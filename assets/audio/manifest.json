@@ -1,8 +1,8 @@
 {
  "pack": "free-licensed-audio",
- "version": 4,
+ "version": 5,
  "added": "2026-11-28",
- "note": "Real recorded chanting/audio verified as free-licensed (CC0, CC-BY, CC-BY-SA, or Free Art License) from Wikimedia Commons and the Internet Archive. Each track lists its source URL and license; attribution in SOURCES.md must ship in the app (About/Credits screen). MP3s were converted from the source files at 128 kbps; sha256 below is of the converted MP3. The builder downloads each source (or the listed MP3 name) into assets/audio/ and wires the MediaRef per track. Nothing here is a commercial label recording. v4 (2026-11-28): added 5 tracks from YouTube videos whose pages display the official 'Creative Commons Attribution license (reuse allowed)' line, verified on each video page on 2026-11-28. For these, source_url is the YouTube video; the builder downloads the audio (yt-dlp) and converts to MP3 128 kbps at the listed file path, then fills in duration_sec and sha256_mp3_prefix. Attribution below and in SOURCES.md is required by the license and must ship in the app.",
+ "note": "Real recorded chanting/audio verified as free-licensed (CC0, CC-BY, CC-BY-SA, or Free Art License) from Wikimedia Commons and the Internet Archive. Each track lists its source URL and license; attribution in SOURCES.md must ship in the app (About/Credits screen). MP3s were converted from the source files at 128 kbps; sha256 below is of the converted MP3. The builder downloads each source (or the listed MP3 name) into assets/audio/ and wires the MediaRef per track. Nothing here is a commercial label recording. v4 (2026-11-28): added 5 tracks from YouTube videos whose pages display the official 'Creative Commons Attribution license (reuse allowed)' line, verified on each video page on 2026-11-28. For these, source_url is the YouTube video; the builder downloads the audio (yt-dlp) and converts to MP3 128 kbps at the listed file path, then fills in duration_sec and sha256_mp3_prefix. Attribution below and in SOURCES.md is required by the license and must ship in the app. v5 (2026-11-28): added 6 more YouTube CC-BY verified tracks (license line verified on each video page 2026-11-28): Lalitha Sahasranamam x3 and Sai Baba Telugu songs x3. Library now covers every day-god signature song except Aditya Hridayam (Sun).",
  "tracks": [
   {
    "id": "audio.free.gayatri_mantra",
@@ -195,6 +195,78 @@
    "source_page": "https://www.youtube.com/watch?v=vhm256mN1rU",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Shubhakrith (YouTube)",
+   "sha256_mp3_prefix": null
+  },
+  {
+   "id": "audio.cc.lalitha_sahasranamam",
+   "title": "Sri Lalitha Sahasranamam (with lyrics)",
+   "file": "assets/audio/lalitha-sahasranamam.mp3",
+   "duration_sec": null,
+   "usage": "Devi/Lakshmi pack; Fri parayanam + after-Archana Friday song.",
+   "source_url": "https://www.youtube.com/watch?v=ZF-VZTR3Ds8",
+   "source_page": "https://www.youtube.com/watch?v=ZF-VZTR3Ds8",
+   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
+   "artist": "Peaceful Aum (YouTube)",
+   "sha256_mp3_prefix": null
+  },
+  {
+   "id": "audio.cc.lalitha_sahasranamam_alt",
+   "title": "Lalitha Sahasranamam",
+   "file": "assets/audio/lalitha-sahasranamam-alt.mp3",
+   "duration_sec": null,
+   "usage": "Alternate Lalitha Sahasranamam rendition.",
+   "source_url": "https://www.youtube.com/watch?v=bEnI2qJB3sA",
+   "source_page": "https://www.youtube.com/watch?v=bEnI2qJB3sA",
+   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
+   "artist": "E - Bhakthi (YouTube)",
+   "sha256_mp3_prefix": null
+  },
+  {
+   "id": "audio.cc.lalitha_sahasranamam_peetika",
+   "title": "Sree Lalitha Sahasranama - Peetika and Dhyana Slokas",
+   "file": "assets/audio/lalitha-sahasranamam-peetika.mp3",
+   "duration_sec": null,
+   "usage": "Lalitha Sahasranamam introductory sections; verify completeness on download - may not be the full 1000 names.",
+   "source_url": "https://www.youtube.com/watch?v=k_j2US37fdM",
+   "source_page": "https://www.youtube.com/watch?v=k_j2US37fdM",
+   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
+   "artist": "Prasanna Rambhatla (YouTube)",
+   "sha256_mp3_prefix": null
+  },
+  {
+   "id": "audio.cc.sai_saranam",
+   "title": "Sai Saranam (Telugu Sai Baba bhajan)",
+   "file": "assets/audio/sai-saranam.mp3",
+   "duration_sec": null,
+   "usage": "Sai Baba pack; Thu after-Archana song (after Guru Stotram). Channel's own original production.",
+   "source_url": "https://www.youtube.com/watch?v=MfxsA460LiE",
+   "source_page": "https://www.youtube.com/watch?v=MfxsA460LiE",
+   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
+   "artist": "Jignaasa (YouTube) - Jignasa Originals",
+   "sha256_mp3_prefix": null
+  },
+  {
+   "id": "audio.cc.sai_baba_chalisa_telugu",
+   "title": "Sai Baba Chalisa (Telugu)",
+   "file": "assets/audio/sai-baba-chalisa.mp3",
+   "duration_sec": null,
+   "usage": "Sai Baba pack chanting; Thu rotation.",
+   "source_url": "https://www.youtube.com/watch?v=uMMYWHcMalQ",
+   "source_page": "https://www.youtube.com/watch?v=uMMYWHcMalQ",
+   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
+   "artist": "my Devotional Life (YouTube)",
+   "sha256_mp3_prefix": null
+  },
+  {
+   "id": "audio.cc.sai_telugu_songs",
+   "title": "Lord Sai Baba Telugu Devotional Songs (compilation)",
+   "file": "assets/audio/sai-telugu-songs.mp3",
+   "duration_sec": null,
+   "usage": "Sai Baba pack Thursday playlist source; compilation - builder may split into individual songs.",
+   "source_url": "https://www.youtube.com/watch?v=ge3-d9DHfug",
+   "source_page": "https://www.youtube.com/watch?v=ge3-d9DHfug",
+   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
+   "artist": "Swansea Creations (YouTube)",
    "sha256_mp3_prefix": null
   }
  ],

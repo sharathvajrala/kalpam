@@ -46,11 +46,23 @@ in this folder.
   https://www.youtube.com/watch?v=MC4cVGCizAk — CC-BY
 - Sri Vishnu Sahasranamam — Shubhakrith —
   https://www.youtube.com/watch?v=vhm256mN1rU — CC-BY
+- Sri Lalitha Sahasranamam (with lyrics) — Peaceful Aum —
+  https://www.youtube.com/watch?v=ZF-VZTR3Ds8 — CC-BY
+- Lalitha Sahasranamam — E - Bhakthi —
+  https://www.youtube.com/watch?v=bEnI2qJB3sA — CC-BY
+- Sree Lalitha Sahasranama (Peetika & Dhyana Slokas) — Prasanna Rambhatla —
+  https://www.youtube.com/watch?v=k_j2US37fdM — CC-BY
+- Sai Saranam (Telugu Sai Baba bhajan) — Jignaasa (Jignasa Originals) —
+  https://www.youtube.com/watch?v=MfxsA460LiE — CC-BY
+- Sai Baba Chalisa (Telugu) — my Devotional Life —
+  https://www.youtube.com/watch?v=uMMYWHcMalQ — CC-BY
+- Lord Sai Baba Telugu Devotional Songs — Swansea Creations —
+  https://www.youtube.com/watch?v=ge3-d9DHfug — CC-BY
 
 ## Still needed (no free version found yet)
 
-Lalitha Sahasranamam, Suprabhatam, Ayyappa 108 Saranams (sung),
-per-god bhajans for Lakshmi / Durga / Surya — every quality recording
+Suprabhatam, Ayyappa 108 Saranams (sung), Aditya Hridayam,
+per-god bhajans for Durga / Surya — every quality recording
 found so far is a commercial label recording. Do not scrape them;
 keep looking for verifiably free-licensed versions (Commons, Archive,
 YouTube videos displaying the Creative Commons Attribution license).
