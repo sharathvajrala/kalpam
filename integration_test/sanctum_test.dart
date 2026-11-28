@@ -205,12 +205,15 @@ void main() {
 
     // -------------------------------------------------------- Watch Mode
     PoojaScreen.debugTimeScale = 0.6;
-    // Back on the setup page, scrolled to Begin: scroll up to the mode switch.
+    // "Back to Today" leaves the sanctum; open the Sannidhanam tab again.
+    KalpamShell.go(1);
+    await wait(t, 1500);
+    final list2 = find.descendant(of: find.byType(PoojaSetupBody), matching: find.byType(Scrollable)).first;
     if (find.byKey(const Key('mode-watch')).evaluate().isEmpty) {
-      await t.scrollUntilVisible(find.byKey(const Key('mode-watch')), -200, scrollable: list);
+      await t.scrollUntilVisible(find.byKey(const Key('mode-watch')), -200, scrollable: list2);
     }
     await tapKey(t, const Key('mode-watch'));
-    await t.scrollUntilVisible(find.byKey(const Key('begin-pooja')), 200, scrollable: list);
+    await t.scrollUntilVisible(find.byKey(const Key('begin-pooja')), 200, scrollable: list2);
     await tapKey(t, const Key('begin-pooja'));
     for (var i = 0; i < 40 && (PoojaScreen.debugSession.value?.status ?? PoojaStatus.notStarted) == PoojaStatus.notStarted; i++) {
       await wait(t, 500);
