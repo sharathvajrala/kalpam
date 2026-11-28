@@ -75,10 +75,15 @@ int _quality(Map<String, String> v) => switch ((v['quality'] ?? '').toLowerCase(
 VoiceChoice selectVoice(List<Map<String, String>> voices, {required String uiLang, required bool ios}) {
   final wantTe = uiLang == 'te';
   VoiceChoice? pick(String langPrefix, String locale, {required String why}) {
-    final candidates = voices.where((v) {
+    final forLang = voices.where((v) {
       final loc = _norm(v['locale']);
-      return loc.startsWith(langPrefix) && (langPrefix != 'en' || loc.contains('in')) && _installed(v);
+      return loc.startsWith(langPrefix) && (langPrefix != 'en' || loc.contains('in'));
     }).toList();
+    // Installed voices first; when the engine has not downloaded any yet
+    // (fresh Google TTS) its voices still speak (network, or downloaded on
+    // first use), so they beat falling back to a non-Indian default.
+    final installed = forLang.where(_installed).toList();
+    final candidates = installed.isNotEmpty ? installed : forLang;
     if (candidates.isEmpty) return null;
     int score(Map<String, String> v) {
       final name = v['name'] ?? '';
@@ -93,7 +98,7 @@ VoiceChoice selectVoice(List<Map<String, String>> voices, {required String uiLan
         final i = prefs.indexWhere((p) => _norm(name).startsWith(p.toLowerCase()));
         if (i >= 0) s += 100 - i * 5;
         // Offline voices first: chanting must work without data.
-        if (v['network_required'] != '1' && !_norm(name).contains('network')) s += 8;
+        if (v['network_required'] != '1' && !_norm(name).contains('network')) s += installed.isNotEmpty ? 8 : -8;
       }
       return s;
     }
@@ -104,7 +109,7 @@ VoiceChoice selectVoice(List<Map<String, String>> voices, {required String uiLan
     return VoiceChoice(
       voice: {'name': best['name'] ?? '', 'locale': best['locale'] ?? locale},
       locale: best['locale'] ?? locale,
-      reason: '$why; gender: $gender; quality: ${best['quality'] ?? '?'}; ${candidates.length} candidate(s)',
+      reason: '$why; gender: $gender; quality: ${best['quality'] ?? '?'}; ${candidates.length} candidate(s)${installed.isEmpty ? ' (none downloaded yet)' : ''}',
       speaksTelugu: langPrefix == 'te',
     );
   }

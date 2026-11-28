@@ -27,6 +27,8 @@ adb shell settings get secure tts_default_synth | sed 's/^/tts_default_synth: /'
 adb shell pm list packages | grep -i tts | tee -a "$LOG" || true
 
 # Audio: everything the emulator plays goes to the "cap" null sink.
+pactl list short sink-inputs | sed 's/^/pulse sink-input: /' | tee -a "$LOG"
+pactl list short clients | sed 's/^/pulse client: /' | tee -a "$LOG"
 parecord -d cap.monitor --file-format=wav "$OUT/audio.wav" &
 AREC=$!
 AUDIO_T0=$(date +%s.%N)

@@ -148,7 +148,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: false
-          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -no-boot-anim -allow-host-audio
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -no-boot-anim -audio pa -allow-host-audio
           script: ./tool/ci_audio_capture.sh
       - uses: actions/upload-artifact@v4
         if: always()

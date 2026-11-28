@@ -108,7 +108,7 @@ class VoiceGuide {
     debugPrint('KALPAM_VOICE lang=$lang platform=${defaultTargetPlatform.name} voices=${_voices.length} chosen=$c');
     if (kDebugMode || kProfileMode) {
       final indian = _voices.where((v) => (v['locale'] ?? '').toLowerCase().replaceAll('_', '-').contains('-in')).toList();
-      debugPrint('KALPAM_VOICES_IN ${indian.map((v) => '${v['name']}|${v['locale']}|${v['gender'] ?? '-'}|${v['quality'] ?? '-'}').join('; ')}');
+      debugPrint('KALPAM_VOICES_IN ${indian.map((v) => '${v['name']}|${v['locale']}|${v['gender'] ?? '-'}|${v['quality'] ?? '-'}|${v['features'] ?? '-'}').join('; ')}');
     }
     return c;
   }

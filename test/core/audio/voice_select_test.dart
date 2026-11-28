@@ -57,6 +57,16 @@ void main() {
       expect(c.speaksTelugu, isTrue);
     });
 
+    test('fresh engine (every voice not installed): still an Indian voice, network first', () {
+      final fresh = [
+        {'name': 'te-in-x-tef-local', 'locale': 'te-IN', 'network_required': '0', 'features': 'notInstalled'},
+        {'name': 'te-in-x-tem-network', 'locale': 'te-IN', 'network_required': '1', 'features': 'notInstalled'},
+      ];
+      final c = selectVoice(fresh, uiLang: 'te', ios: false);
+      expect(c.locale, 'te-IN');
+      expect(c.name, 'te-in-x-tem-network');
+    });
+
     test('nothing Indian installed: system default, never Telugu script', () {
       final c = selectVoice([{'name': 'en-us-x-sfg-local', 'locale': 'en-US'}], uiLang: 'te', ios: false);
       expect(c.voice, isNull);

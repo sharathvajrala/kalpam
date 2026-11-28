@@ -12,7 +12,7 @@ LOG="$OUT/actions.log"
 : > "$LOG"
 act() { echo "$(date -u +%H:%M:%S) $*" | tee -a "$LOG"; }
 
-ffmpeg -hide_banner -loglevel error -f avfoundation -i ":BlackHole 2ch" -ac 2 -ar 44100 "$OUT/audio.wav" &
+ffmpeg -nostdin -hide_banner -loglevel error -f avfoundation -i ":BlackHole 2ch" -ac 2 -ar 44100 "$OUT/audio.wav" &
 AREC=$!
 AUDIO_T0=$(python3 -c 'import time; print(time.time())')
 act "audio recording started (BlackHole 2ch)"

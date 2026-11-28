@@ -125,7 +125,7 @@ void main() {
       await t.scrollUntilVisible(find.byKey(const ValueKey('audio-card')), 300, scrollable: find.byType(Scrollable).first);
       await wait(t, 800);
       await shot(t, 'settings-background-music');
-      await t.pageBack();
+      KalpamApp.navigatorKey.currentState?.maybePop();
       await wait(t, 1000);
     } catch (e) {
       _log('KALPAM_REPORT settings capture skipped: $e');
@@ -188,7 +188,7 @@ void main() {
     await wait(t, 2500);
     await shot(t, 'after-archana-next-step');
     // Let the bed fade out with the ritual.
-    await t.pageBack();
+    KalpamApp.navigatorKey.currentState?.maybePop();
     await wait(t, 3000);
     mark('end');
   }, timeout: const Timeout(Duration(minutes: 15)));
