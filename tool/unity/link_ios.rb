@@ -32,15 +32,9 @@ unless embed.files_references.include?(ref)
   bf.settings = { 'ATTRIBUTES' => %w[CodeSignOnCopy RemoveHeadersOnCopy] }
 end
 
-dir = File.dirname(fw_rel)
-target.build_configurations.each do |c|
-  fsp = c.build_settings['FRAMEWORK_SEARCH_PATHS'] || ['$(inherited)']
-  fsp = [fsp] if fsp.is_a?(String)
-  entry = "$(PROJECT_DIR)/#{dir}"
-  fsp << entry unless fsp.include?(entry)
-  c.build_settings['FRAMEWORK_SEARCH_PATHS'] = fsp
-end
-
+# No FRAMEWORK_SEARCH_PATHS entry: the plugin compiles against its own
+# UnityFramework stub, and the real framework is only embedded (loaded at
+# runtime). A search path to the real one confused Xcode's module scanner.
 thin = target.build_phases.find { |p| p.respond_to?(:name) && p.name == 'Thin Binary' }
 if thin
   target.build_phases.delete(thin)
