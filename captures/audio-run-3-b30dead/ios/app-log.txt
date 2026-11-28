@@ -1,0 +1,35 @@
+KALPAM_REPORT platform=ios ui=te systemControls=true
+KALPAM_REPORT voice te: Geeta [te-IN] - Telugu UI: te-IN voice; gender: female; quality: default; 1 candidate(s)
+KALPAM_REPORT voice en: Rishi [en-IN] - English UI: en-IN voice; gender: male; quality: default; 1 candidate(s)
+KALPAM_REPORT bundled recordings: audio.free.gayatri_mantra, audio.free.guru_stotram, audio.free.lakshmi_aarti, audio.free.aarti_sanskrit_female, audio.free.om_chanting, audio.free.om_namah_shivaya, audio.free.subrahmanya_chant, audio.free.maha_mrityunjaya, audio.free.lingashtakam, audio.free.shankh_conch, audio.free.om_single
+KALPAM_REPORT bed: drone 18% enabled=true
+KALPAM_REPORT settings capture skipped: Expected: exactly one matching candidate
+KALPAM_CAPTURE ritual-open t=2026-11-28T17:10:16.848842
+KALPAM_CAPTURE sankalpam-done t=2026-11-28T17:11:19.670457
+KALPAM_REPORT archana: 16 names (full)
+KALPAM_CAPTURE archana-start t=2026-11-28T17:11:28.723757
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Srinivasaya Namaha | 2/16 | playing | 5s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Lakshmipataye Namaha | 3/16 | playing | 7s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Lakshmipataye Namaha | 3/16 | playing | 9s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Anamayaya Namaha | 4/16 | playing | 9s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Anamayaya Namaha | 4/16 | playing | 11s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Amrutamshaya Namaha | 5/16 | playing | 13s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Amrutamshaya Namaha | 5/16 | playing | 15s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Amrutamshaya Namaha | 5/16 | playing | 17s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Amrutamshaya Namaha | 5/16 | playing | 19s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Amrutamshaya Namaha | 5/16 | playing | 21s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Amrutamshaya Namaha | 5/16 | playing | 24s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Jagadvandyaya Namaha | 6/16 | playing | 16s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Jagadvandyaya Namaha | 6/16 | playing | 18s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Jagadvandyaya Namaha | 6/16 | playing | 20s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Jagadvandyaya Namaha | 6/16 | playing | 22s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Jagadvandyaya Namaha | 6/16 | playing | 25s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Jagadvandyaya Namaha | 6/16 | playing | 27s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Prabhave Namaha | 9/16 | playing | 22s/43s | bed 18%
+KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Devaya Namaha | 11/16 | playing | 28s/43s | bed 18%
+KALPAM_REPORT back in app: program on name 12/16, screen shows "ఓం కేశవాయ నమః", expected "ఓం కేశవాయ నమః", match=true
+KALPAM_CAPTURE back-in-app t=2026-11-28T17:12:18.640849
+KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Madhusudanaya Namaha | 13/16 | playing | 34s/43s | bed 18%
+KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Krishnaya Namaha | 16/16 | playing | 41s/43s | bed 18%
+KALPAM_REPORT archana finished=true wentBackground=true repeat=Repeat.none
+KALPAM_CAPTURE archana-done t=2026-11-28T17:12:21.853810

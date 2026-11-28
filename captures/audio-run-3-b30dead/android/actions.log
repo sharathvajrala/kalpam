@@ -1,0 +1,44 @@
+tts_default_synth: null
+package:com.google.android.tts
+16:53:22.690 audio recording started
+16:58:18.506 app: REPORT platform=android ui=te systemControls=true
+16:58:18.518 app: REPORT voice te: system default (te-IN) [te-IN] - no Indian voice installed: system default voice
+16:58:18.559 app: REPORT voice en: system default (en-IN) [en-IN] - no Indian voice installed: system default voice
+16:58:18.576 app: REPORT bundled recordings: audio.free.gayatri_mantra, audio.free.guru_stotram, audio.free.lakshmi_aarti, audio.free.aarti_sanskrit_female, audio.free.om_chanting, audio.free.om_namah_shivaya, audio.free.subrahmanya_chant, audio.free.maha_mrityunjaya, audio.free.lingashtakam, audio.free.shankh_conch, audio.free.om_single
+16:58:18.587 app: REPORT bed: drone 18% enabled=true
+16:58:24.520 app: REPORT settings capture skipped: Expected: exactly one matching candidate
+16:58:26.514 app: CAPTURE ritual-open t=2026-11-28T16:58:26.239305
+16:59:26.595 app: CAPTURE sankalpam-done t=2026-11-28T16:59:26.323384
+16:59:33.450 app: REPORT archana: 16 names (full)
+16:59:35.354 app: CAPTURE archana-start t=2026-11-28T16:59:35.047964
+16:59:40.165 archana started: locking in 6 s
+16:59:46.252 PHONE LOCKED (screen off)
+16:59:51.292 screen woken: lock screen showing
+16:59:59.166 screenshot l1-lock-screen-playing
+media_session:     metadata: null
+media_session:       state=PlaybackState {state=PLAYING(3), position=22720, buffered position=43840, speed=1.0, updated=443607, actions=3670015, custom actions=[], active item id=8, error=null}
+media_session:       metadata: size=13, description=అర్చన · 16, శ్రీ వేంకటేశ్వరుడు, Om Prabhave Namaha
+media_session:       state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=27640, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+media_session:       metadata: null
+media_session:       state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=27672, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+17:00:16.385 lock-screen button 'pause' not found in UI dump; sent media key 'pause' to the media session instead
+17:00:19.208 screenshot l2-lock-screen-paused
+17:00:25.349 LOCK SCREEN BUTTON tapped: 'Play' at 933,828
+17:00:34.709 screenshot l3-lock-screen-resumed
+17:00:35.089 app: REPORT archana finished=true wentBackground=true repeat=Repeat.none
+17:00:35.126 app: CAPTURE archana-done t=2026-11-28T17:00:34.848786
+17:00:42.137 lock-screen button 'next' not found in UI dump; sent media key 'next' to the media session instead
+17:00:44.875 screenshot l4-lock-screen-next-name
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x649eba6e2fc0] moov atom not found
+[in#0 @ 0x649eba6e2d00] Error opening input: Invalid data found when processing input
+Error opening input file captures/android/audio-4.mp4.
+Error opening input files: Invalid data found when processing input
+17:00:50.936 screen off again (still locked)
+skipped unreadable segment audio-4.mp4
+wrote captures/android/archana-locked.mp4
+audio check: 443 s recorded, 0 s with sound above the noise floor
+17:00:57.315 UNLOCKED: back in the app
+17:01:05.337 INCOMING CALL (simulated)
+17:01:08.345 screenshot l5-during-call
+17:01:13.353 CALL ENDED
+17:01:16.361 screenshot l6-after-call
