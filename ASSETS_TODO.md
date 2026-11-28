@@ -14,7 +14,7 @@ Every item below has a working placeholder in the app (`placeholder://…` Media
 ## Licensed / commissioned audio (NEVER scraped; each needs a license block in the pack)
 | id | item | needed by |
 |---|---|---|
-| audio.voiceguide.{te,en} | Voice guide prompts for every upachara (≈40 lines × 2 langs), Sankalpam TTS voice or recorded segments | A |
+| audio.voiceguide.{te,en} | Voice guide prompts for every upachara (≈40 lines × 2 langs) and recorded Sankalpam segments (device TTS was REJECTED by the founder on 28 Nov 2026; TTS stays only as a labelled placeholder) | A |
 | audio.ayyappa.harivarasanam | Harivarasanam (closing) — commissioned recording, not the K.J. Yesudas version | A |
 | audio.ayyappa.saranam108 | Ayyappa 108 Saranams (sung + slow learn) | A |
 | audio.ayyappa.bhajans | 8–12 Ayyappa bhajans with lyrics and cue points | A |
@@ -75,3 +75,26 @@ Every item below shows a "Sample" flag in the library and a "Sample text" chip i
 | lyrics: hare_rama_maha_mantra | complete (Kali-Santarana Upanishad) | recording only |
 | bhajans for Lakshmi, Durga, Surya | none | Phase B packs |
 | background / lock-screen playback, offline audio downloads | lyrics already offline | Phase A exit item: wire with the first licensed recording, before the closed test build |
+
+## Device TTS is a PLACEHOLDER everywhere (founder decision, 28 Nov 2026)
+
+The founder rejected device TTS voices for pooja and chanting. Nothing read by TTS ships as final.
+Every screen below shows the label "Placeholder voice (device TTS). Licensed recording coming."
+(`placeholderVoice`) while it depends on TTS. Each item has its own recording slot; when a licensed
+recording lands in that slot, `Recitation` (lib/core/voice/recitation.dart) plays it and the label
+goes away for that item. The playback port (lock-screen / background, downloads) is wired with the
+first licensed recording.
+
+| Screen | What TTS reads today | Recording slot that replaces it |
+|---|---|---|
+| Morning / evening ritual: Sankalpam step (lib/features/rituals/ritual_screen.dart) | The full personalised Sankalpam (auto-spoken when the step opens, "Speak the Sankalpam" button) | audio.voiceguide.* recorded Sankalpam segments (fixed parts + name/gotra/god/panchang inserts) |
+| Morning ritual: Archana step | Each name (Full 108 / Short 16), "Read all names aloud" and per-flower | stotra `audio.sung` of each god's namavali (e.g. ayyappa_saranam_108, shiva_ashtottaram …) |
+| Morning ritual: Suprabhatam / morning chant step | Every line | stotra `audio.sung` (venkateswara_suprabhatam, aditya_hridayam) |
+| Evening ritual: chant step | Every line | stotra `audio.sung` |
+| Sannidhanam pooja (lib/features/sannidhanam/pooja_screen.dart, Hands-on + Watch Mode) | Each upachara instruction + mantra, Sankalpam, archana names | pooja step `voice` per upachara in each deity pack |
+| Grantham chant player (lib/features/grantham/chant_player_screen.dart) | Each line while the stotra has no `audio.sung` | stotra `audio.sung` / `audio.learn` |
+| Bhajan player (lib/features/bhajans/bhajan_player_screen.dart) | Each lyric line while the bhajan has no `audio` | bhajan `audio` |
+| Elder Mode: "Listen to today", voice-command replies (lib/features/elder/elder_mode.dart) | Panchangam digest and short prompts (UI readout, not pooja content) | audio.voiceguide.* digest prompts (or keep TTS for UI readouts only, founder to confirm) |
+
+## Sankalpam generic wording (28 Nov 2026)
+| text.sankalpam.generic | Wording when name and/or gotram are not given: te "భక్తుడనైన నేను," / "{gotra} గోత్రోద్భవుడనైన భక్తుడనైన నేను,"; en "I, your devotee," / "I, your devotee of {gotra} gotra,". Needs pandit review with text.sankalpam.template. | A |

@@ -78,7 +78,7 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> with SingleTick
               Text(context.l.bhajanOf(_list.index + 1, _list.items.length), style: tt.labelMedium?.copyWith(color: K.gold)),
             Text(context.l.aboutMin((b.durationSec / 60).round()), style: tt.bodySmall?.copyWith(color: K.inkSoft)),
             if (!b.lyricsVerified) PlaceholderChip(context.l.lyricsSample),
-            if (b.audio.isPlaceholder) PlaceholderChip(context.l.voiceReads),
+            if (b.audio.isPlaceholder) PlaceholderChip(context.l.placeholderVoice),
           ]),
           const SizedBox(height: 12),
           Bi((l) => l.lyrics, style: tt.titleMedium?.copyWith(color: K.maroon)),

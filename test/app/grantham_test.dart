@@ -14,7 +14,7 @@ void main() {
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
     VoiceGuide.spokenLog = [];
-    SharedPreferences.setMockInitialValues({'onboarded': true, 'lang': 'en', 'deity': 'ayyappa', 'city': 'hyderabad'});
+    SharedPreferences.setMockInitialValues({'onboarded': true, 'lang': 'en', 'deity': 'ayyappa', 'godPinned': true, 'city': 'hyderabad'});
     final repo = await t.runAsync(() => PackRepository.load((p) => File(p).readAsString()));
     final fixed = DateTime.parse('2026-11-28T06:30:00+05:30'); // Saturday: Vishnu Sahasranamam + Hanuman Chalisa
     final state = AppState(repo: repo!, prefs: await SharedPreferences.getInstance(), clock: () => fixed);
@@ -29,7 +29,7 @@ void main() {
 
     await t.tap(find.byKey(const ValueKey('stotra-ayyappa_saranam_108')).last);
     await t.pumpAndSettle();
-    expect(find.textContaining('Recording coming soon'), findsOneWidget);
+    expect(find.textContaining('Placeholder voice (device TTS)'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('repeat-11')));
     await t.pump();
     await t.tap(find.byKey(const ValueKey('chant-play')));

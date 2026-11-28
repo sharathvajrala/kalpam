@@ -74,7 +74,8 @@ class DailyRitualPlanner {
       if (r.morningOffering != null) steps.add(RitualStep(RitualStepKind.offering, offering: r.morningOffering));
       steps.add(const RitualStep(RitualStepKind.deepam));
       final names = archanaNames(deity, form);
-      if (names.isNotEmpty) steps.add(RitualStep(RitualStepKind.archana, names: names));
+      // The namavali's own recording slot (audio.sung) goes with the step.
+      if (names.isNotEmpty) steps.add(RitualStep(RitualStepKind.archana, names: names, stotra: st(r.archana)));
       steps.add(const RitualStep(RitualStepKind.aarti));
     } else {
       steps.add(const RitualStep(RitualStepKind.deepam));

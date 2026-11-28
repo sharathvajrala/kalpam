@@ -50,4 +50,56 @@ void main() {
     expect(VoiceGuide.spokenLog, contains('ఓం సాయినాథాయ నమః'));
     VoiceGuide.spokenLog = null;
   });
+
+  testWidgets('every morning ritual: spoken Sankalpam for the day god and the archana read aloud (short 16)', (t) async {
+    t.view.physicalSize = const Size(1170, 2532);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    VoiceGuide.spokenLog = [];
+    SharedPreferences.setMockInitialValues({
+      'onboarded': true, 'lang': 'en', 'city': 'hyderabad', 'archanaFormLast': 'short', // no name, no gotram, Day God
+    });
+    final repo = await t.runAsync(() => PackRepository.load((p) => File(p).readAsString()));
+    final fixed = DateTime.parse('2026-11-30T06:30:00+05:30'); // Monday: Shiva
+    final state = AppState(repo: repo!, prefs: await SharedPreferences.getInstance(), clock: () => fixed);
+    KalpamShell.tabIndex.value = 0;
+    await t.pumpWidget(KalpamApp(state: state));
+    await t.pumpAndSettle();
+
+    await t.scrollUntilVisible(find.byKey(const ValueKey('ritual-morning-includes')), 300);
+    expect(find.text('Sankalpam for Lord Shiva · Archana 16 names'), findsOneWidget);
+    expect(find.text('Reminder 6:30 AM'), findsOneWidget);
+
+    await t.ensureVisible(find.byKey(const ValueKey('ritual-morning')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('ritual-morning')), warnIfMissed: true);
+    await t.pumpAndSettle();
+    expect(find.text('Sankalpam for Lord Shiva'), findsOneWidget);
+    // Spoken as soon as the step opens, naming the god; generic devotee wording.
+    expect(VoiceGuide.spokenLog!.first, contains('to please Lord Shiva'));
+    expect(VoiceGuide.spokenLog!.first, contains('I, your devotee,'));
+    expect(find.text('Placeholder voice (device TTS). Licensed recording coming.'), findsWidgets);
+
+    for (var guard = 0; guard < 10 && find.byKey(const Key('recite-archana')).evaluate().isEmpty; guard++) {
+      final next = find.byKey(const Key('ritual-next'));
+      await t.ensureVisible(next);
+      await t.tap(next);
+      await t.pumpAndSettle();
+    }
+    expect(find.text('Read all 16 names aloud'), findsOneWidget);
+    VoiceGuide.spokenLog!.clear();
+    await t.ensureVisible(find.byKey(const Key('recite-archana')));
+    await t.tap(find.byKey(const Key('recite-archana')));
+    for (var i = 0; i < 16; i++) {
+      await t.pump(const Duration(milliseconds: 2700));
+    }
+    await t.pumpAndSettle();
+    final names = state.ritualPlan(RitualSlot.morning).archana!.names;
+    expect(names.length, 16);
+    for (final n in names) {
+      expect(VoiceGuide.spokenLog, contains(n.script));
+    }
+    expect(find.byKey(const Key('recite-archana')), findsNothing, reason: 'moved on past the archana');
+    VoiceGuide.spokenLog = null;
+  });
 }

@@ -116,7 +116,7 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> with SingleTicker
             Text('${categoryLabel(context.l, _stotra.category)} · ${context.l.linesCount(_stotra.lines.length)}',
                 style: tt.bodySmall?.copyWith(color: K.inkSoft)),
             if (!_stotra.complete) PlaceholderChip(context.l.sampleText),
-            if (_stotra.sung.isPlaceholder) PlaceholderChip(context.l.voiceReads),
+            if (_stotra.sung.isPlaceholder) PlaceholderChip(context.l.placeholderVoice),
           ]),
           const SizedBox(height: 12),
           for (final (i, line) in _stotra.lines.indexed) _line(context, i, line),

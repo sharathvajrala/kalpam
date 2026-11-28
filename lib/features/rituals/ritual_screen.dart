@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_scope.dart';
 import '../../app/theme.dart';
 import '../../core/rituals/daily_rituals.dart';
+import '../../core/content/models.dart';
+import '../../core/voice/recitation.dart';
 import '../../core/voice/voice_guide.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../pooja_engine/pooja_session.dart';
@@ -27,6 +31,10 @@ class _RitualScreenState extends State<RitualScreen> {
 
   bool _spokeFirst = false;
 
+  /// Archana read aloud name by name (Full 108 / Short 16).
+  Timer? _recite;
+  static const reciteInterval = Duration(milliseconds: 2600);
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -38,17 +46,24 @@ class _RitualScreenState extends State<RitualScreen> {
 
   @override
   void dispose() {
-    VoiceGuide.instance.stop();
+    _recite?.cancel();
+    Recitation.stop();
     super.dispose();
   }
 
-  /// Elder Mode: the voice guide reads each step as it becomes active.
+  /// The Sankalpam is always spoken when its step opens (it names the day's
+  /// god and the devotee). In Elder Mode every other step is read too.
   void _guide() {
     if (!mounted) return;
     final app = AppScope.read(context);
-    if (!app.elderMode) return;
     final l = lookupAppLocalizations(Locale(app.lang));
     final plan = app.ritualPlan(widget.slot);
+    final current = _complete ? null : plan.steps[_step];
+    if (current?.kind == RitualStepKind.sankalpam) {
+      _speak(app.sankalpam(deity: plan.deity, vratam: null).full);
+      return;
+    }
+    if (!app.elderMode) return;
     if (_complete) {
       _speak('${l.ritualComplete}. ${l.poojaCompleteMsg(plan.deity.name.of(app.lang))}');
       return;
@@ -68,7 +83,42 @@ class _RitualScreenState extends State<RitualScreen> {
 
   void _speak(String text) => VoiceGuide.instance.speak(text, lang: AppScope.read(context).lang);
 
+  /// Reads the archana aloud from the current name to the last, one flower
+  /// per name, then moves on. The namavali's recording replaces the TTS
+  /// placeholder once it lands.
+  void _startRecite(RitualPlan plan, RitualStep s) {
+    _recite?.cancel();
+    final app = AppScope.read(context);
+    final recording = s.stotra?.sung ?? MediaRef.none;
+    if (!Recitation.usesPlaceholder(recording)) {
+      Recitation.say(recording: recording, text: '', lang: app.lang);
+    } else {
+      VoiceGuide.instance.speak(s.names[_offered].script, lang: app.lang);
+    }
+    setState(() {});
+    _recite = Timer.periodic(reciteInterval, (t) {
+      if (!mounted) return t.cancel();
+      if (_offered + 1 >= s.names.length) {
+        t.cancel();
+        _recite = null;
+        _next(plan);
+        return;
+      }
+      setState(() => _offered++);
+      if (Recitation.usesPlaceholder(recording)) VoiceGuide.instance.speak(s.names[_offered].script, lang: app.lang);
+    });
+  }
+
+  void _stopRecite() {
+    _recite?.cancel();
+    _recite = null;
+    VoiceGuide.instance.stop();
+    setState(() {});
+  }
+
   void _next(RitualPlan plan) {
+    _recite?.cancel();
+    _recite = null;
     if (_step < plan.steps.length - 1) {
       setState(() {
         _step++;
@@ -188,10 +238,23 @@ class _RitualScreenState extends State<RitualScreen> {
       case RitualStepKind.sankalpam:
         final text = app.sankalpam(deity: plan.deity, vratam: null).full;
         body = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(context.l.sankalpamForGod(context.t(plan.deity.name)),
+              key: const Key('sankalpam-for-god'), style: tt.titleSmall?.copyWith(color: K.maroon)),
+          const SizedBox(height: 4),
           Text(context.l.sankalpamDesc, style: tt.bodySmall?.copyWith(color: K.inkSoft)),
           const SizedBox(height: 8),
-          Text(text, style: tt.bodyMedium?.copyWith(height: 1.6)),
-          _actions(context, plan, listen: text),
+          Text(text, key: const Key('sankalpam-text'), style: tt.bodyMedium?.copyWith(height: 1.6)),
+          const SizedBox(height: 10),
+          FilledButton.icon(
+            key: const Key('speak-sankalpam'),
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52), backgroundColor: K.saffron),
+            onPressed: () => _speak(text),
+            icon: const Icon(Icons.record_voice_over),
+            label: Text(context.l.speakSankalpam),
+          ),
+          const SizedBox(height: 6),
+          PlaceholderChip(context.l.placeholderVoice),
+          _actions(context, plan),
         ]);
       case RitualStepKind.suprabhatam || RitualStepKind.chant:
         final st = s.stotra!;
@@ -202,6 +265,7 @@ class _RitualScreenState extends State<RitualScreen> {
             const SizedBox(height: 6),
           ],
           if (!st.complete) PlaceholderChip(context.l.sampleText),
+          if (Recitation.usesPlaceholder(st.sung)) ...[const SizedBox(height: 4), PlaceholderChip(context.l.placeholderVoice)],
           _actions(context, plan, listen: st.lines.map((l) => l.script).join(' ')),
         ]);
       case RitualStepKind.archana:
@@ -220,6 +284,25 @@ class _RitualScreenState extends State<RitualScreen> {
                 valueColor: const AlwaysStoppedAnimation(K.saffron)),
           ),
           const SizedBox(height: 12),
+          if (_recite == null)
+            FilledButton.icon(
+              key: const Key('recite-archana'),
+              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52), backgroundColor: K.saffron),
+              icon: const Icon(Icons.record_voice_over),
+              label: Text(context.l.reciteArchana(n)),
+              onPressed: () => _startRecite(plan, s),
+            )
+          else
+            OutlinedButton.icon(
+              key: const Key('recite-stop'),
+              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+              icon: const Icon(Icons.pause),
+              label: Text(context.l.pause),
+              onPressed: _stopRecite,
+            ),
+          const SizedBox(height: 6),
+          if (Recitation.usesPlaceholder(s.stotra?.sung ?? MediaRef.none)) PlaceholderChip(context.l.placeholderVoice),
+          const SizedBox(height: 10),
           FilledButton.icon(
             key: const Key('offer-flower'),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),

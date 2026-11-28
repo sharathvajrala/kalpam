@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_scope.dart';
+import '../../app/app_state.dart';
 import '../../app/theme.dart';
 import '../../core/rituals/daily_rituals.dart';
 import '../../l10n/gen/app_localizations.dart';
@@ -15,7 +16,6 @@ class RitualsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = context.app;
     final tt = Theme.of(context).textTheme;
-    final p = app.panchang;
     final streak = app.ritualStreak(RitualSlot.morning);
     return GoldCard(
       key: const ValueKey('rituals-card'),
@@ -30,14 +30,19 @@ class RitualsCard extends StatelessWidget {
           slot: RitualSlot.morning,
           icon: Icons.wb_sunny_outlined,
           title: (l) => l.morningRitual,
-          when: context.l.atSunrise(fmtTime(context, p.sunrise)),
+          when: context.l.reminderAt(app.morningReminder.display),
+          includes: () {
+            final plan = app.ritualPlan(RitualSlot.morning);
+            return context.l.morningIncludes(context.t(plan.deity.name), plan.archana?.names.length ?? 0);
+          }(),
         ),
         const Divider(height: 1),
         _RitualRow(
           slot: RitualSlot.evening,
           icon: Icons.light_outlined,
           title: (l) => l.eveningRitual,
-          when: context.l.atSunset(fmtTime(context, p.sunset)),
+          when: context.l.reminderAt(
+              app.eveningAnchor == EveningAnchor.sunset ? fmtTime(context, app.panchang.sunset) : app.eveningReminder.display),
         ),
         if (!app.ritualDone(RitualSlot.morning)) ...[
           const SizedBox(height: 4),
@@ -50,11 +55,14 @@ class RitualsCard extends StatelessWidget {
 }
 
 class _RitualRow extends StatelessWidget {
-  const _RitualRow({required this.slot, required this.icon, required this.title, required this.when});
+  const _RitualRow({required this.slot, required this.icon, required this.title, required this.when, this.includes});
   final RitualSlot slot;
   final IconData icon;
   final String Function(AppLocalizations) title;
   final String when;
+
+  /// Morning: "Sankalpam for {god} · Archana {n} names", always visible.
+  final String? includes;
 
   @override
   Widget build(BuildContext context) {
@@ -78,6 +86,8 @@ class _RitualRow extends StatelessWidget {
               Bi(title, style: tt.titleSmall),
               const SizedBox(height: 2),
               Text(done ? context.l.doneToday : when, style: tt.bodySmall?.copyWith(color: done ? K.success : K.inkSoft)),
+              if (includes != null)
+                Text(includes!, key: ValueKey('ritual-${slot.name}-includes'), style: tt.bodySmall?.copyWith(color: K.maroon, fontWeight: FontWeight.w600)),
             ]),
           ),
           // Elder Mode: the whole row is the button (large text leaves no

@@ -179,7 +179,15 @@ class _PoojaScreenState extends State<PoojaScreen> {
             ),
           ),
         ),
-        Padding(padding: const EdgeInsets.only(left: 12, top: 8), child: PlaceholderChip(context.l.placeholderSanctum)),
+        Padding(
+          padding: const EdgeInsets.only(left: 12, top: 8),
+          child: Wrap(spacing: 6, runSpacing: 4, children: [
+            PlaceholderChip(context.l.placeholderSanctum),
+            // Step guidance and archana names are read by device TTS until
+            // the licensed voice-guide recordings land (ASSETS_TODO).
+            if (widget.vidhanam.steps.any((s) => s.voice.isPlaceholder)) PlaceholderChip(context.l.placeholderVoice),
+          ]),
+        ),
       ]),
     );
   }
