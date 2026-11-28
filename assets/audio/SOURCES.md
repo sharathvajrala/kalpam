@@ -34,9 +34,23 @@ Rules:
 Full per-track source URLs, durations and checksums: see manifest.json
 in this folder.
 
-## Still needed (no free version exists)
+## YouTube Creative Commons (CC-BY — license line verified on each video page, 2026-11-28)
 
-Hanuman Chalisa, Vishnu & Lalitha Sahasranamam, Suprabhatam,
-Harivarasanam, Ayyappa 108 Saranams, per-god bhajans — every quality
-recording is a commercial label recording. These need a license deal or
-commissioned recordings (see ASSETS_TODO.md). Do not scrape them.
+- Hanuman Chalisa (Soothing & Meditative) — Sanatan Ai Cinematics —
+  https://www.youtube.com/watch?v=5W7WOMBWP0s — CC-BY
+- Harivarasanam (Telugu) — sailaja dhoolipala —
+  https://www.youtube.com/watch?v=AbUKtKzCpk8 — CC-BY
+- Harivarasanam | Makara Jyothi — Rhythm and Blues —
+  https://www.youtube.com/watch?v=BWYvMr7OnZo — CC-BY
+- Sri Vishnu Sahasranamam Stotram — Tangirala Lakshmi Murty —
+  https://www.youtube.com/watch?v=MC4cVGCizAk — CC-BY
+- Sri Vishnu Sahasranamam — Shubhakrith —
+  https://www.youtube.com/watch?v=vhm256mN1rU — CC-BY
+
+## Still needed (no free version found yet)
+
+Lalitha Sahasranamam, Suprabhatam, Ayyappa 108 Saranams (sung),
+per-god bhajans for Lakshmi / Durga / Surya — every quality recording
+found so far is a commercial label recording. Do not scrape them;
+keep looking for verifiably free-licensed versions (Commons, Archive,
+YouTube videos displaying the Creative Commons Attribution license).
