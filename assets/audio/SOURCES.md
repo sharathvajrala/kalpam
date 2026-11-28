@@ -15,6 +15,7 @@ Rules:
 ## Credits (ship in app)
 
 - Gayatri Mantra — Wilfredor, via Wikimedia Commons — CC0
+- Lingashtakam — Vaish@26, via Wikimedia Commons — CC0
 - Guru Stotram — Swami Atmananda, via Wikimedia Commons — CC0
 - Lakshmi Aarti — Shri Hari Om Sharan ji, via Wikimedia Commons — CC0
 - Sanskrit Aarti (female voice) — Aarti Shri Radha Govind Dev Ji, Jaipur,
