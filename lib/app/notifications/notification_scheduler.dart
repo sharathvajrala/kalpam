@@ -64,7 +64,7 @@ class LocalNotificationPort implements NotificationPort {
   Future<void> init(void Function(String payload) onTap) async {
     await _plugin.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        android: AndroidInitializationSettings('@drawable/ic_stat_kalpam'),
         iOS: DarwinInitializationSettings(requestAlertPermission: false, requestBadgePermission: false, requestSoundPermission: false),
       ),
       onDidReceiveNotificationResponse: (r) => onTap(r.payload ?? 'today'),
