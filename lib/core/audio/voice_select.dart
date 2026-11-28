@@ -131,32 +131,16 @@ VoiceChoice selectVoice(List<Map<String, String>> voices, {required String uiLan
   );
 }
 
-/// A MALE Indian voice for the one device-voice line the founder allowed
-/// (28 Nov 2026): the Sankalpam's "say your gotram and name" prompt between
-/// the two Guruswamy halves. Telugu when a male te-IN voice exists (Android:
-/// Google's te-in-x-tem; iOS reports gender), otherwise a male en-IN voice
-/// reading the transliteration, otherwise the best te-IN voice of any gender
-/// (the reason says so).
-VoiceChoice selectMaleVoice(List<Map<String, String>> voices, {required bool ios}) {
-  bool isMale(Map<String, String> v) => ios
-      ? (v['gender'] ?? '').toLowerCase() == 'male'
-      : _norm(v['name']).startsWith('te-in-x-tem') || _norm(v['name']).startsWith('en-in-x-end');
-  Map<String, String>? best(String prefix) {
-    final c = voices.where((v) => _norm(v['locale']).startsWith(prefix) && isMale(v)).toList()
-      ..sort((a, b) => (_installed(b) ? 1 : 0).compareTo(_installed(a) ? 1 : 0));
-    return c.isEmpty ? null : c.first;
-  }
 
-  final te = best('te');
-  if (te != null) {
-    return VoiceChoice(voice: {'name': te['name'] ?? '', 'locale': te['locale'] ?? 'te-IN'}, locale: te['locale'] ?? 'te-IN',
-        reason: 'male te-IN voice', speaksTelugu: true);
-  }
-  final en = best('en-in');
-  if (en != null) {
-    return VoiceChoice(voice: {'name': en['name'] ?? '', 'locale': en['locale'] ?? 'en-IN'}, locale: en['locale'] ?? 'en-IN',
-        reason: 'no male te-IN voice: male en-IN voice reads the transliteration', speaksTelugu: false);
-  }
-  final any = selectVoice(voices, uiLang: 'te', ios: ios);
-  return VoiceChoice(voice: any.voice, locale: any.locale, reason: 'NO male Indian voice on this device: ${any.reason}', speaksTelugu: any.speaksTelugu);
+/// The male Telugu device voice for the one founder-approved device-voice
+/// line (the Sankalpam's filled gotram-and-name phrase, Android only):
+/// Google's te-in-x-tem. Null when the device has none (the line is then
+/// shown, not spoken).
+VoiceChoice? selectMaleTeluguVoice(List<Map<String, String>> voices) {
+  final c = voices.where((v) => _norm(v['name']).startsWith('te-in-x-tem')).toList()
+    ..sort((a, b) => (_installed(b) ? 1 : 0).compareTo(_installed(a) ? 1 : 0));
+  if (c.isEmpty) return null;
+  final v = c.first;
+  return VoiceChoice(voice: {'name': v['name'] ?? '', 'locale': v['locale'] ?? 'te-IN'}, locale: v['locale'] ?? 'te-IN',
+      reason: 'male te-IN voice (te-in-x-tem)', speaksTelugu: true);
 }

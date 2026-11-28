@@ -38,7 +38,7 @@ class TtsVoice implements VoicePort {
   }
 
   @override
-  Future<void> sayName(String te, String translit) => VoiceGuide.instance.speakSankalpamName(te, translit);
+  Future<void> sayName(String te) => VoiceGuide.instance.speakSankalpamName(te);
 
   void _release() {
     final t = _track;

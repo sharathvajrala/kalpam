@@ -235,6 +235,7 @@ class _PoojaScreenState extends State<PoojaScreen> {
             Text(s.sankalpamNameLine,
                 key: const Key('sankalpam-name-line'),
                 style: tt.headlineSmall?.copyWith(color: K.goldSoft, fontFamily: K.teluguSerif, height: 1.4)),
+            Text(s.sankalpamNameTranslit, style: tt.bodyMedium?.copyWith(color: Colors.white70)),
             const SizedBox(height: 8),
             OutlinedButton(
               key: const Key('sankalpam-resume'),

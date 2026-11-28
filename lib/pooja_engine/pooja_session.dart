@@ -42,9 +42,11 @@ abstract class VoicePort {
   /// stopped. Null when no recording is bundled for [ref].
   Future<void>? play(MediaRef ref);
 
-  /// The Sankalpam's gotram-and-name line (the founder-approved device-voice
-  /// exception); completes when spoken.
-  Future<void> sayName(String te, String translit);
+  /// The devotee's filled "{gotram} gotrodbhavasya {name} namadheyasya" line,
+  /// the one founder-approved device-voice line: a male Telugu device voice
+  /// on Android; never spoken on iOS (no male Telugu voice there), where it
+  /// is only shown. Completes when spoken (at once when not spoken).
+  Future<void> sayName(String te);
   void stop();
 }
 
@@ -60,7 +62,7 @@ class SilentVoice implements VoicePort {
   }
 
   @override
-  Future<void> sayName(String te, String translit) async => log.add(te);
+  Future<void> sayName(String te) async => log.add(te);
 
   @override
   void stop() {}
@@ -124,19 +126,18 @@ class PoojaSession extends ChangeNotifier {
   bool namePause = false;
   Completer<void>? _resumeName;
 
-  /// The line shown (and spoken) in the pause: the saved gotram and name,
-  /// or the prompt to say them.
-  String get sankalpamNameLine {
-    final n = devoteeName.trim(), g = gotra.trim();
-    if (n.isNotEmpty && g.isNotEmpty) return '$g గోత్రోద్భవస్య $n నామధేయస్య';
-    return 'మీ గోత్రం, మీ పేరు చెప్పండి';
-  }
+  bool get hasNameAndGotra => devoteeName.trim().isNotEmpty && gotra.trim().isNotEmpty;
 
-  String get _sankalpamNameTranslit {
-    final n = devoteeName.trim(), g = gotra.trim();
-    if (n.isNotEmpty && g.isNotEmpty) return '$g gotrodbhavasya $n namadheyasya';
-    return 'Mee gotram, mee peru cheppandi';
-  }
+  /// The line shown in the pause: the saved gotram and name, or the prompt
+  /// to say them.
+  String get sankalpamNameLine => hasNameAndGotra
+      ? '${gotra.trim()} గోత్రోద్భవస్య ${devoteeName.trim()} నామధేయస్య'
+      : 'మీ గోత్రం, మీ పేరు చెప్పండి';
+
+  /// Its transliteration, shown under it. Names are shown as saved.
+  String get sankalpamNameTranslit => hasNameAndGotra
+      ? '${gotra.trim()} gotrodbhavasya ${devoteeName.trim()} namadheyasya'
+      : 'Mee gotram, mee peru cheppandi';
 
   /// Ends the Sankalpam pause early (tap).
   void resumeSankalpam() {
@@ -220,10 +221,14 @@ class PoojaSession extends ChangeNotifier {
     return () async {
       await a;
       if (stale()) return;
+      // Guruswamy's own prompt ("say your gotram and name"), when bundled.
+      final prompt = voice.play(s.voiceNamePrompt);
+      if (prompt != null) await prompt;
+      if (stale()) return;
       namePause = true;
       final r = _resumeName = Completer<void>();
       notifyListeners();
-      await voice.sayName(sankalpamNameLine, _sankalpamNameTranslit);
+      if (hasNameAndGotra) await voice.sayName(sankalpamNameLine);
       await Future.any([r.future, Future<void>.delayed(Duration(milliseconds: (namePauseSeconds * 1000 * timeScale).round()))]);
       namePause = false;
       _resumeName = null;

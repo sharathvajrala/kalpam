@@ -66,6 +66,7 @@ class PoojaStep {
     this.names = const [],
     this.voiceBeforeName = MediaRef.none,
     this.voiceAfterName = MediaRef.none,
+    this.voiceNamePrompt = MediaRef.none,
   });
   final String upachara;
   final LocalizedText title, instruction, mantra;
@@ -88,6 +89,10 @@ class PoojaStep {
   /// part is not bundled the whole-step [voice] plays instead.
   final MediaRef voiceBeforeName, voiceAfterName;
 
+  /// Guruswamy asking the devotee to say their gotram and name, played
+  /// between [voiceBeforeName] and the pause.
+  final MediaRef voiceNamePrompt;
+
   factory PoojaStep.fromJson(Json j) => PoojaStep(
         upachara: j['upachara'] as String,
         title: LocalizedText.fromJson(j['title']),
@@ -101,6 +106,7 @@ class PoojaStep {
         names: _list(j['names'], TextLine.fromJson),
         voiceBeforeName: _media((j['voiceSplit'] as Map?)?['beforeName']),
         voiceAfterName: _media((j['voiceSplit'] as Map?)?['afterName']),
+        voiceNamePrompt: _media((j['voiceSplit'] as Map?)?['prompt']),
       );
 
   /// Builds an archana step from a list of names (target = names.length).

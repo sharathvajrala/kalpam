@@ -115,8 +115,11 @@ def add_split(did, st):
     28 Nov 2026). The app falls back to the whole step 05 until both halves
     are bundled."""
     a, b = f"audio.gs.{did}.step_05a", f"audio.gs.{did}.step_05b"
+    pr = f"audio.gs.{did}.step_05_prompt"
     if st["upachara"] == "sankalpam" and a in MANIFEST and b in MANIFEST:
         st["voiceSplit"] = {"beforeName": rec(a), "afterName": rec(b)}
+        if pr in MANIFEST:
+            st["voiceSplit"]["prompt"] = rec(pr)
 
 LISTEN = L("Listen to Guruswamy and follow along.", "గురుస్వామి చెప్పినట్లు అనుసరించండి.")
 

@@ -1,6 +1,6 @@
 # Audio wiring checklist
 
-61 of 61 tracks wired in the app; 59 of 61 live (wired and MP3 bundled).
+62 of 62 tracks wired in the app; 59 of 62 live (wired and MP3 bundled).
 
 | # | Track | MP3 bundled | Duration | Status | Where it plays |
 |---|---|---|---|---|---|
@@ -65,3 +65,4 @@
 | 59 | `audio.gs.ayyappa.step_36`<br>assets/audio/guruswamy/step-36-ending.mp3 | yes | 8 s | LIVE | ayyappa pooja nitya5: step 8 voice (Guruswamy)<br>ayyappa pooja nitya15: step 15 voice (Guruswamy)<br>ayyappa pooja shodasha: step 24 voice (Guruswamy)<br>ayyappa pooja guruswamy_nitya: step 36 voice (Guruswamy) |
 | 60 | `audio.gs.ayyappa.step_05a`<br>assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 | no | - | wired, MP3 missing | ayyappa pooja nitya5: step 1 voice (Guruswamy)<br>ayyappa pooja nitya15: step 1 voice (Guruswamy)<br>ayyappa pooja shodasha: step 1 voice (Guruswamy)<br>ayyappa pooja guruswamy_nitya: step 5 voice (Guruswamy) |
 | 61 | `audio.gs.ayyappa.step_05b`<br>assets/audio/guruswamy/step-05b-sankalpam-after-name.mp3 | no | - | wired, MP3 missing | ayyappa pooja nitya5: step 1 voice (Guruswamy)<br>ayyappa pooja nitya15: step 1 voice (Guruswamy)<br>ayyappa pooja shodasha: step 1 voice (Guruswamy)<br>ayyappa pooja guruswamy_nitya: step 5 voice (Guruswamy) |
+| 62 | `audio.gs.ayyappa.step_05_prompt`<br>assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 | no | - | wired, MP3 missing | ayyappa pooja nitya5: step 1 voice (Guruswamy)<br>ayyappa pooja nitya15: step 1 voice (Guruswamy)<br>ayyappa pooja shodasha: step 1 voice (Guruswamy)<br>ayyappa pooja guruswamy_nitya: step 5 voice (Guruswamy) |

@@ -781,6 +781,19 @@
    "artist": "Guruswamy (Kalpam voice)",
    "sha256_mp3_prefix": "",
    "encoding": "48 kbps mono 24 kHz, tanpura bed mixed in (VOICE-SPEC.md)"
+  },
+  {
+   "id": "audio.gs.ayyappa.step_05_prompt",
+   "title": "Ayyappa nitya pooja step 5: prompt to say your gotram and name (Guruswamy)",
+   "file": "assets/audio/guruswamy/step-05-prompt-guruswamy.mp3",
+   "duration_sec": 0,
+   "usage": "Sankalpam pause prompt, after 05a (founder decision 28 Nov 23:52 UTC). FILE PENDING: not yet received.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "",
+   "encoding": "48 kbps mono 24 kHz, tanpura bed mixed in (VOICE-SPEC.md)"
   }
  ],
  "not_available_free": [

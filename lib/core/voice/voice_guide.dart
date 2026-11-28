@@ -164,29 +164,32 @@ class VoiceGuide {
   }
 
   /// The ONE device-voice line allowed while [deviceTts] is off (founder
-  /// decision, 28 Nov 2026): the Sankalpam prompt for the devotee's gotram
-  /// and name, between the two Guruswamy halves, in a male voice
-  /// ([selectMaleVoice]). [te] in Telugu script, [translit] for a voice that
-  /// cannot read Telugu.
-  Future<void> speakSankalpamName(String te, String translit) async {
+  /// decision, 28 Nov 2026): the devotee's filled gotram-and-name phrase in
+  /// the Sankalpam pause, in a MALE TELUGU device voice on Android
+  /// ([selectMaleTeluguVoice]). Never spoken on iOS (no male Telugu voice;
+  /// the founder ruled out an English voice reading it): the screen shows it
+  /// and the devotee says it. Never imitates Guruswamy.
+  Future<void> speakSankalpamName(String te) async {
     if (!enabled || te.trim().isEmpty) return;
     if (spokenLog != null) {
       spokenLog!.add(te);
       return;
     }
+    if (defaultTargetPlatform != TargetPlatform.android) return;
     try {
       debugEngineCalls++;
       final t = await _engine();
       if (t == null) return;
+      final c = selectMaleTeluguVoice(_voices);
+      debugPrint('KALPAM_VOICE sankalpam name line: ${c ?? 'no male te-IN voice: shown, not spoken'}');
+      if (c == null) return;
       await stop();
-      final c = selectMaleVoice(_voices, ios: defaultTargetPlatform == TargetPlatform.iOS);
-      debugPrint('KALPAM_VOICE sankalpam name prompt: $c');
       await t.setLanguage(c.locale);
       if (c.voice != null) await t.setVoice(c.voice!);
       await t.setSpeechRate(Delivery.rate);
       await t.setPitch(Delivery.pitch);
       _activeLang = null;
-      await _say(t, c.speaksTelugu || translit.trim().isEmpty ? te : translit);
+      await _say(t, te);
     } catch (_) {
       _done();
     }

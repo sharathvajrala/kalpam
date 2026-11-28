@@ -19,7 +19,7 @@ class _RecordedVoice implements VoicePort {
   final names = <String>[];
   Completer<void>? current;
   @override
-  Future<void> sayName(String te, String translit) async => names.add(te);
+  Future<void> sayName(String te) async => names.add(te);
   @override
   void speak(String text) => spoken.add(text);
   @override
@@ -104,8 +104,12 @@ void main() {
     expect(voice.played.last, 'manifest://audio.gs.ayyappa.step_05a');
     voice.finish();
     await Future<void>.delayed(Duration.zero);
+    expect(voice.played.last, 'manifest://audio.gs.ayyappa.step_05_prompt', reason: "Guruswamy's own prompt");
+    voice.finish();
+    await Future<void>.delayed(Duration.zero);
     await Future<void>.delayed(Duration.zero);
     expect(s.namePause, isTrue);
+    expect(s.sankalpamNameTranslit, 'భారద్వాజ gotrodbhavasya రాము namadheyasya');
     expect(voice.names, ['భారద్వాజ గోత్రోద్భవస్య రాము నామధేయస్య']);
     s.recognizer.tap(const Vec(0.5, 0.5)); // resumes, does not finish the step
     await Future<void>.delayed(Duration.zero);
@@ -122,10 +126,11 @@ void main() {
     s.dispose();
   });
 
-  test('Sankalpam prompt when no name and gotram are saved', () {
+  test('Sankalpam prompt when no name and gotram are saved: nothing is spoken by the device', () async {
     final d = repo.deities['ayyappa']!;
     final s = PoojaSession(deity: d, vidhanam: d.pooja('nitya5')!, mode: PoojaMode.handsOn, bridge: SanctumBridge(), lang: 'te');
     expect(s.sankalpamNameLine, 'మీ గోత్రం, మీ పేరు చెప్పండి');
+    expect(s.hasNameAndGotra, isFalse);
     s.dispose();
   });
 }
