@@ -1,6 +1,6 @@
 {
   "pack": "free-licensed-audio",
-  "version": 2,
+  "version": 3,
   "added": "2026-11-28",
   "note": "Real recorded chanting/audio verified as free-licensed (CC0, CC-BY, CC-BY-SA, or Free Art License) from Wikimedia Commons and the Internet Archive. Each track lists its source URL and license; attribution in SOURCES.md must ship in the app (About/Credits screen). MP3s were converted from the source files at 128 kbps; sha256 below is of the converted MP3. The builder downloads each source (or the listed MP3 name) into assets/audio/ and wires the MediaRef per track. Nothing here is a commercial label recording.",
   "tracks": [
@@ -111,6 +111,30 @@
       "license": "CC0",
       "artist": "Vaish@26 (Wikimedia Commons)",
       "sha256_mp3_prefix": "e4d311588ab6590e"
+    },
+    {
+      "id": "audio.free.shankh_conch",
+      "title": "Shankh (conch blow) — SFX",
+      "file": "assets/audio/shankh-conch.mp3",
+      "duration_sec": 7,
+      "usage": "SFX for the Sannidhanam shankh step and pooja opening. Real conch recording.",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Conch_shell.ogg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Conch_shell.ogg",
+      "license": "CC-BY 2.5",
+      "artist": "Wikimedia Commons contributor (see source page)",
+      "sha256_mp3_prefix": "9e6126ab4cac6df1"
+    },
+    {
+      "id": "audio.free.om_single",
+      "title": "Om (single utterance)",
+      "file": "assets/audio/om-single.mp3",
+      "duration_sec": 1,
+      "usage": "Pooja opening Om / meditation start marker.",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Om.ogg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Om.ogg",
+      "license": "CC0",
+      "artist": "Titodutta (Wikimedia Commons)",
+      "sha256_mp3_prefix": "bfb36abf21818866"
     }
   ],
   "not_available_free": [

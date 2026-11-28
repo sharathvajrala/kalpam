@@ -21,6 +21,9 @@ Rules:
 - Sanskrit Aarti (female voice) — Aarti Shri Radha Govind Dev Ji, Jaipur,
   via Wikimedia Commons — CC0
 - Om Chanting — deepbimali, via Internet Archive — CC BY 3.0
+- Shankh / conch blow — via Wikimedia Commons — CC BY 2.5
+  (https://creativecommons.org/licenses/by/2.5/)
+- Om (single) — Titodutta, via Wikimedia Commons — CC0
   (https://creativecommons.org/licenses/by/3.0/)
 - Om Namah Shivaya — via Wikimedia Commons — CC BY-SA 4.0
   (https://creativecommons.org/licenses/by-sa/4.0/)
