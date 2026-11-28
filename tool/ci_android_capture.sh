@@ -4,7 +4,7 @@
 set -euo pipefail
 mkdir -p captures/android
 adb shell settings put global window_animation_scale 1
-adb shell 'for i in 1 2 3 4; do screenrecord --bit-rate 4000000 --time-limit 170 /sdcard/run-$i.mp4; done' &
+adb shell 'for i in 1 2 3 4; do screenrecord --bit-rate 4000000 --time-limit 170 /data/local/tmp/run-$i.mp4; done' &
 REC=$!
 sleep 2
 set +e
@@ -14,7 +14,7 @@ set -e
 adb shell pkill -INT screenrecord || true
 sleep 4
 kill $REC 2>/dev/null || true
-for i in 1 2 3 4; do adb pull /sdcard/run-$i.mp4 captures/android/ 2>/dev/null || true; done
+for i in 1 2 3 4; do adb pull /data/local/tmp/run-$i.mp4 captures/android/ 2>/dev/null || true; done
 adb exec-out screencap -p > captures/android/zz-last-frame.png || true
 ls -la captures/android
 exit $STATUS

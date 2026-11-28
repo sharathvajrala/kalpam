@@ -121,8 +121,8 @@ void main() {
     await t.pageBack();
     await wait(t, 1200);
 
-    // 5. Sannidhanam (stand-in sanctum): Watch Mode, short archana, 6x speed.
-    PoojaScreen.debugTimeScale = 1 / 6;
+    // 5. Sannidhanam (stand-in sanctum): Watch Mode, short archana, 3x speed.
+    PoojaScreen.debugTimeScale = 1 / 3;
     KalpamShell.go(1);
     await wait(t, 1500);
     await shot(t, 'sannidhanam-setup');
