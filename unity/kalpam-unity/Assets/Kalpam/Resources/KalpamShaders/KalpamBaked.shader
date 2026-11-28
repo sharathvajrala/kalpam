@@ -159,7 +159,7 @@ Shader "Kalpam/Baked"
                     half ham = 0.85 + 0.3 * vnoise(i.wpos * 55.0);
                     half rim = pow(1.0 - saturate(dot(n, vdir)), 3.0);
                     half3 tint = i.col.rgb / max(0.05, max(i.col.r, max(i.col.g, i.col.b)));
-                    col = col * (1.0 - 0.25 * gloss) + (env * tint * 0.55 * ham + spec * 0.8) * gloss;
+                    col = col * (1.0 - 0.3 * gloss) + (env * lerp(half3(1,1,1), tint, 0.6) * 0.42 * ham + spec * 0.8) * gloss;
                     col += rim * gloss * half3(0.6, 0.42, 0.14) * (0.4 + _KAmbient.r);
                 }
                 col += _Emission.rgb;

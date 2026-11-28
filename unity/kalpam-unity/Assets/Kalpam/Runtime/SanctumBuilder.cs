@@ -449,6 +449,25 @@ namespace Kalpam.Sanctum
                 }
             }
 
+            if (d.FullyBuilt)
+            {
+                // Ayyappa's gold kavacham (chest armour) with an embossed rim,
+                // shoulder plates, and a second long garland to the knees -
+                // how the deity is seen at darshan.
+                k.Sphere(Matrix4x4.TRS(chest + new Vector3(0, 0.01f, -0.035f), Quaternion.identity, new Vector3(1.04f, 0.88f, 0.7f)), 0.205f, gold, 10, 14);
+                k.Torus(Matrix4x4.TRS(chest + new Vector3(0, 0.1f, -0.085f), Quaternion.Euler(-35, 0, 0), new Vector3(1.05f, 1, 0.7f)), 0.15f, 0.012f, gold, 0, 5);
+                foreach (float sx in new[] { -1f, 1f })
+                    k.Sphere(Matrix4x4.TRS(new Vector3(0.2f * sx, y0 + 0.585f, z - 0.01f), Quaternion.identity, new Vector3(1.1f, 0.7f, 1.1f)), 0.07f, gold, 6, 8);
+                int longBeads = 44;
+                for (int b = 0; b < longBeads; b++)
+                {
+                    float t = (float)b / longBeads * Mathf.PI * 2f;
+                    Vector3 p = neck + new Vector3(Mathf.Sin(t) * 0.24f, -0.08f - (1f - Mathf.Cos(t)) * 0.2f, -Mathf.Cos(t) * 0.12f - 0.1f);
+                    Color c = b % 4 == 0 ? Rose : (b % 2 == 0 ? Jasmine : Marigold);
+                    k.Sphere(Matrix4x4.Translate(p), 0.026f, MeshKit.Matte(c), 4, 6);
+                }
+            }
+
             // Flower garland around the neck down to the chest.
             int beads = 30;
             for (int b = 0; b < beads; b++)

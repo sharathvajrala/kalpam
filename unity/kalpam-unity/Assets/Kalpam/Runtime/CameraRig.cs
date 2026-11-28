@@ -35,7 +35,7 @@ namespace Kalpam.Sanctum
             // (above the step panel) with the prabhavali and both deepam
             // stands around it.
             _target = new Vector3(0, rig.IdolBaseY + 0.22f, 1.35f);
-            _homePos = new Vector3(0, rig.IdolBaseY + 0.42f, -1.05f);
+            _homePos = new Vector3(0, rig.IdolBaseY + 0.45f, -1.55f);
             _orbitHome = new Vector3(0, midY + 0.2f, -4.6f);
             _pivot = new Vector3(0, py + 0.9f, 1.25f);
             Orbit = OrbitTarget = 0;

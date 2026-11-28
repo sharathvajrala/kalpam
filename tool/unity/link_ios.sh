@@ -60,3 +60,11 @@ echo "== Plugin now vendors the real UnityFramework: $(du -sh "$STUB" | cut -f1)
 ls "$STUB"
 # Undo any earlier Runner-project edits from the previous approach.
 git checkout -- ios/Runner.xcodeproj/project.pbxproj 2>/dev/null || true
+# Xcode 26 plans explicit Swift module builds before CocoaPods' copy phase
+# has placed the vendored xcframework ("Unable to resolve module
+# dependency: 'UnityFramework'"). Build these targets with implicit modules;
+# Flutter passes FLUTTER_XCODE_* through to xcodebuild for every target.
+if [ -n "${GITHUB_ENV:-}" ]; then
+  echo "FLUTTER_XCODE_SWIFT_ENABLE_EXPLICIT_MODULES=NO" >> "$GITHUB_ENV"
+  echo "FLUTTER_XCODE__EXPERIMENTAL_SWIFT_EXPLICIT_MODULES=NO" >> "$GITHUB_ENV"
+fi
