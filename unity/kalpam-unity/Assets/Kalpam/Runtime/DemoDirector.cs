@@ -47,9 +47,12 @@ namespace Kalpam.Sanctum
             Cue("aarti", "bell");
             for (int i = 0; i < 3; i++) { Cue("aarti", "aartiCircle"); yield return new WaitForSeconds(3.4f); }
 
-            Step("abhishekam", "milk");
-            Cue("abhishekam", "pour", "\"milk\"");
-            yield return new WaitForSeconds(8f);
+            Step("abhishekam", "water");
+            foreach (var liquid in new[] { "water", "milk", "panchamrutam", "ghee" })
+            {
+                Cue("abhishekam", "pour", "\"" + liquid + "\"");
+                yield return new WaitForSeconds(4.4f);
+            }
 
             Step("coconut");
             yield return new WaitForSeconds(1f);
@@ -83,6 +86,24 @@ namespace Kalpam.Sanctum
             Cue("closing", "curtainsClose");
             yield return new WaitForSeconds(6f);
             Msg("{\"type\":\"closeSanctum\"}");
+            yield return new WaitForSeconds(2f);
+
+            // God-aware: the same sanctum re-dressed for each pack's god.
+            var gods = new[] {
+                ("shiva", "sanctum_shiva", "#1F2A44", "#C0C0C0"), ("ganapathy", "sanctum_ganapathy", "#7A1E1E", "#E0A82E"),
+                ("venkateswara", "sanctum_venkateswara", "#2A1B3D", "#D4AF37"), ("lakshmi", "sanctum_lakshmi", "#7A1F3D", "#E8B84A"),
+                ("durga", "sanctum_durga", "#6E0F1A", "#D9A23A"), ("hanuman", "sanctum_hanuman", "#8A3A12", "#E3A33A"),
+                ("subrahmanya", "sanctum_subrahmanya", "#123A4A", "#D4AF37"), ("sai_baba", "sai_baba", "#5A4632", "#E8D9B0"),
+                ("surya", "surya", "#8A3A0A", "#F0B030") };
+            foreach (var (god, scene, primary, accent) in gods)
+            {
+                Msg("{\"type\":\"loadSanctum\",\"sceneId\":\"" + scene + "\",\"deityId\":\"" + god + "\",\"alankaram\":\"daily\",\"primary\":\"" + primary + "\",\"accent\":\"" + accent + "\",\"closingType\":\"aarti\",\"archanaCount\":12}");
+                yield return new WaitForSeconds(0.6f);
+                Step("deepam");
+                Cue("deepam", "focusIdol");
+                Cue("deepam", "lightLamp");
+                yield return new WaitForSeconds(3.2f);
+            }
         }
     }
 }

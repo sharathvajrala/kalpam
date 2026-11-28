@@ -146,7 +146,7 @@ jobs:
     needs: export
     if: ${{ !cancelled() && needs.export.result != 'skipped' && contains(inputs.targets, 'linux-demo') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     permissions:
       contents: write
     steps:
@@ -167,8 +167,8 @@ jobs:
           ./demo/KalpamSanctum.x86_64 -kalpamDemo -screen-width 720 -screen-height 960 -screen-fullscreen 0 -logFile out/player.log &
           PID=$!
           sleep 4
-          ffmpeg -y -loglevel error -f x11grab -framerate 24 -video_size 720x960 -i :99 -t 95 -c:v libx264 -pix_fmt yuv420p out/sanctum-demo.mp4
-          for s in 6 12 20 30 42 55 70 88; do ffmpeg -y -loglevel error -ss $s -i out/sanctum-demo.mp4 -frames:v 1 out/frame-$(printf %03d $s)s.png; done
+          ffmpeg -y -loglevel error -f x11grab -framerate 24 -video_size 720x960 -i :99 -t 150 -c:v libx264 -pix_fmt yuv420p out/sanctum-demo.mp4
+          for s in 6 10 16 24 33 42 50 62 74 92 100 112 116 120 124 128 132 136 140 144; do ffmpeg -y -loglevel error -ss $s -i out/sanctum-demo.mp4 -frames:v 1 out/frame-$(printf %03d $s)s.png; done
           kill $PID || true
           grep -E "\[Kalpam\]|Exception|Error" out/player.log | head -40 || true
           ls -la out
