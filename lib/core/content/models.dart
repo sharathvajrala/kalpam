@@ -64,6 +64,8 @@ class PoojaStep {
     required this.autoDurationSec,
     this.options = const [],
     this.names = const [],
+    this.voiceBeforeName = MediaRef.none,
+    this.voiceAfterName = MediaRef.none,
   });
   final String upachara;
   final LocalizedText title, instruction, mantra;
@@ -80,6 +82,12 @@ class PoojaStep {
   /// Archana: one name per flower (Ashtottaram 108 / Shodasha 16).
   final List<TextLine> names;
 
+  /// Sankalpam split around the devotee's gotram and name (founder decision,
+  /// 28 Nov 2026): [voiceBeforeName], a pause where the devotee says (or the
+  /// app speaks) the gotram and name, then [voiceAfterName]. When either
+  /// part is not bundled the whole-step [voice] plays instead.
+  final MediaRef voiceBeforeName, voiceAfterName;
+
   factory PoojaStep.fromJson(Json j) => PoojaStep(
         upachara: j['upachara'] as String,
         title: LocalizedText.fromJson(j['title']),
@@ -91,6 +99,8 @@ class PoojaStep {
         autoDurationSec: (j['autoDurationSec'] as num?)?.toInt() ?? 8,
         options: _strings(j['options']),
         names: _list(j['names'], TextLine.fromJson),
+        voiceBeforeName: _media((j['voiceSplit'] as Map?)?['beforeName']),
+        voiceAfterName: _media((j['voiceSplit'] as Map?)?['afterName']),
       );
 
   /// Builds an archana step from a list of names (target = names.length).

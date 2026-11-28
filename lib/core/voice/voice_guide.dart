@@ -147,13 +147,46 @@ class VoiceGuide {
       if (t == null) return;
       await stop();
       await _use(t, lang);
-      final c = _utterance = Completer<void>();
-      speaking.value = true;
-      await t.speak(text);
-      // Completion arrives through the handlers; a generous timeout keeps a
-      // lost callback from stalling a chant.
-      final words = text.split(RegExp(r'\s+')).length;
-      await c.future.timeout(Duration(seconds: 6 + words * 2), onTimeout: _done);
+      await _say(t, text);
+    } catch (_) {
+      _done();
+    }
+  }
+
+  Future<void> _say(FlutterTts t, String text) async {
+    final c = _utterance = Completer<void>();
+    speaking.value = true;
+    await t.speak(text);
+    // Completion arrives through the handlers; a generous timeout keeps a
+    // lost callback from stalling a chant.
+    final words = text.split(RegExp(r'\s+')).length;
+    await c.future.timeout(Duration(seconds: 6 + words * 2), onTimeout: _done);
+  }
+
+  /// The ONE device-voice line allowed while [deviceTts] is off (founder
+  /// decision, 28 Nov 2026): the Sankalpam prompt for the devotee's gotram
+  /// and name, between the two Guruswamy halves, in a male voice
+  /// ([selectMaleVoice]). [te] in Telugu script, [translit] for a voice that
+  /// cannot read Telugu.
+  Future<void> speakSankalpamName(String te, String translit) async {
+    if (!enabled || te.trim().isEmpty) return;
+    if (spokenLog != null) {
+      spokenLog!.add(te);
+      return;
+    }
+    try {
+      debugEngineCalls++;
+      final t = await _engine();
+      if (t == null) return;
+      await stop();
+      final c = selectMaleVoice(_voices, ios: defaultTargetPlatform == TargetPlatform.iOS);
+      debugPrint('KALPAM_VOICE sankalpam name prompt: $c');
+      await t.setLanguage(c.locale);
+      if (c.voice != null) await t.setVoice(c.voice!);
+      await t.setSpeechRate(Delivery.rate);
+      await t.setPitch(Delivery.pitch);
+      _activeLang = null;
+      await _say(t, c.speaksTelugu || translit.trim().isEmpty ? te : translit);
     } catch (_) {
       _done();
     }

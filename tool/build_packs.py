@@ -110,6 +110,14 @@ def gs_voice(did, u):
     n = GS_BY_UPACHARA.get(did, {}).get(u)
     return rec(f"audio.gs.{did}.step_{n:02d}") if n else f"placeholder://audio/voiceguide/{u}"
 
+def add_split(did, st):
+    """Sankalpam: 05a, the gotram-and-name pause, 05b (founder decision,
+    28 Nov 2026). The app falls back to the whole step 05 until both halves
+    are bundled."""
+    a, b = f"audio.gs.{did}.step_05a", f"audio.gs.{did}.step_05b"
+    if st["upachara"] == "sankalpam" and a in MANIFEST and b in MANIFEST:
+        st["voiceSplit"] = {"beforeName": rec(a), "afterName": rec(b)}
+
 LISTEN = L("Listen to Guruswamy and follow along.", "గురుస్వామి చెప్పినట్లు అనుసరించండి.")
 
 def guruswamy_pooja(deity):
@@ -123,6 +131,7 @@ def guruswamy_pooja(deity):
               "autoDurationSec": max(5, MANIFEST[tid]["duration_sec"])}
         if u == "abhishekam":
             st["options"] = deity["liquids"]
+        add_split(deity["id"], st)
         steps.append(st)
     mins = round(sum(s["autoDurationSec"] for s in steps) / 60)
     return {"id": "guruswamy_nitya", "name": L(f"Nitya Pooja with Guruswamy ({mins} min)", f"గురుస్వామితో నిత్య పూజ ({mins} నిమిషాలు)"),
@@ -143,6 +152,7 @@ def pooja(deity, pid):
               "autoDurationSec": auto}
         if u == "abhishekam":
             st["options"] = deity["liquids"]
+        add_split(deity["id"], st)
         steps.append(st)
     return {"id": pid, "name": name, "lengthMin": mins, "steps": steps}
 

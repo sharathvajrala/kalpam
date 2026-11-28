@@ -12,19 +12,26 @@ import 'package:kalpam/pooja_engine/sanctum_bridge.dart';
 
 /// Plays every manifest:// step "recording" until the test finishes it.
 class _RecordedVoice implements VoicePort {
+  _RecordedVoice({this.missing = const {}});
+  final Set<String> missing;
   final played = <String>[];
   final spoken = <String>[];
+  final names = <String>[];
   Completer<void>? current;
+  @override
+  Future<void> sayName(String te, String translit) async => names.add(te);
   @override
   void speak(String text) => spoken.add(text);
   @override
   Future<void>? play(MediaRef ref) {
-    if (!ref.uri.startsWith('manifest://')) return null;
+    if (!ref.uri.startsWith('manifest://') || missing.contains(ref.uri)) return null;
     played.add(ref.uri);
     return (current = Completer<void>()).future;
   }
 
-  void finish() => current?.complete();
+  void finish() {
+    if (current != null && !current!.isCompleted) current!.complete();
+  }
   @override
   void stop() {
     if (current != null && !current!.isCompleted) current!.complete();
@@ -65,13 +72,13 @@ void main() {
 
   test('hands-on: a finished step waits for Guruswamy to finish speaking it', () async {
     final d = repo.deities['ayyappa']!;
-    final voice = _RecordedVoice();
+    final voice = _RecordedVoice(missing: {'manifest://audio.gs.ayyappa.step_05a'});
     final s = PoojaSession(
       deity: d, vidhanam: d.pooja('nitya5')!, mode: PoojaMode.handsOn,
       bridge: SanctumBridge(), lang: 'te', sankalpamText: 'సంకల్పం', voice: voice, timeScale: 0.001,
     );
     await s.start();
-    expect(voice.played, ['manifest://audio.gs.ayyappa.step_05']);
+    expect(voice.played, ['manifest://audio.gs.ayyappa.step_05'], reason: 'split halves not bundled: the whole step plays');
     expect(voice.spoken, isEmpty, reason: 'the recording replaces the spoken text');
     s.recognizer.tap(const Vec(0.5, 0.5));
     expect(s.step.upachara, 'sankalpam', reason: 'still speaking');
@@ -81,6 +88,44 @@ void main() {
     expect(s.step.upachara, 'bell');
     expect(s.voicePlaying, isFalse, reason: 'the bell has no Guruswamy step');
     s.end();
+    s.dispose();
+  });
+
+  test('Sankalpam: 05a, a pause with the gotram and name, then 05b on tap', () async {
+    final d = repo.deities['ayyappa']!;
+    final voice = _RecordedVoice();
+    final s = PoojaSession(
+      deity: d, vidhanam: d.pooja('nitya5')!, mode: PoojaMode.handsOn,
+      bridge: SanctumBridge(), lang: 'te', devoteeName: 'రాము', gotra: 'భారద్వాజ', voice: voice,
+      timeScale: 1, namePauseSeconds: 30,
+    );
+    await s.start();
+    expect(s.step.upachara, 'sankalpam');
+    expect(voice.played.last, 'manifest://audio.gs.ayyappa.step_05a');
+    voice.finish();
+    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(Duration.zero);
+    expect(s.namePause, isTrue);
+    expect(voice.names, ['భారద్వాజ గోత్రోద్భవస్య రాము నామధేయస్య']);
+    s.recognizer.tap(const Vec(0.5, 0.5)); // resumes, does not finish the step
+    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(Duration.zero);
+    expect(s.namePause, isFalse);
+    expect(voice.played.last, 'manifest://audio.gs.ayyappa.step_05b');
+    expect(s.step.upachara, 'sankalpam');
+    s.recognizer.tap(const Vec(0.5, 0.5));
+    voice.finish();
+    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(Duration.zero);
+    expect(s.step.upachara, isNot('sankalpam'));
+    s.end();
+    s.dispose();
+  });
+
+  test('Sankalpam prompt when no name and gotram are saved', () {
+    final d = repo.deities['ayyappa']!;
+    final s = PoojaSession(deity: d, vidhanam: d.pooja('nitya5')!, mode: PoojaMode.handsOn, bridge: SanctumBridge(), lang: 'te');
+    expect(s.sankalpamNameLine, 'మీ గోత్రం, మీ పేరు చెప్పండి');
     s.dispose();
   });
 }

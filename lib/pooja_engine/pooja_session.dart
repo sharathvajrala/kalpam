@@ -41,6 +41,10 @@ abstract class VoicePort {
   /// Plays [ref]'s bundled recording and completes when it ends or is
   /// stopped. Null when no recording is bundled for [ref].
   Future<void>? play(MediaRef ref);
+
+  /// The Sankalpam's gotram-and-name line (the founder-approved device-voice
+  /// exception); completes when spoken.
+  Future<void> sayName(String te, String translit);
   void stop();
 }
 
@@ -56,6 +60,9 @@ class SilentVoice implements VoicePort {
   }
 
   @override
+  Future<void> sayName(String te, String translit) async => log.add(te);
+
+  @override
   void stop() {}
 }
 
@@ -67,6 +74,9 @@ class PoojaSession extends ChangeNotifier {
     required this.bridge,
     required this.lang,
     this.sankalpamText = '',
+    this.devoteeName = '',
+    this.gotra = '',
+    this.namePauseSeconds = 6,
     VoicePort? voice,
     this.timeScale = 1.0,
     this.choreography = const WatchChoreography(),
@@ -82,6 +92,12 @@ class PoojaSession extends ChangeNotifier {
 
   /// Generated for the active family profile, city and day.
   final String sankalpamText;
+
+  /// The active profile's name and gotram for the Sankalpam pause.
+  final String devoteeName, gotra;
+
+  /// How long the Sankalpam waits for the devotee before resuming.
+  final double namePauseSeconds;
   final VoicePort voice;
 
   /// Watch Mode timing multiplier (tests use small values).
@@ -103,6 +119,30 @@ class PoojaSession extends ChangeNotifier {
 
   /// The devotee finished the step; Guruswamy is still speaking it.
   bool get waitingForVoice => _pendingComplete;
+
+  /// Sankalpam pause: the devotee says their gotram and name now.
+  bool namePause = false;
+  Completer<void>? _resumeName;
+
+  /// The line shown (and spoken) in the pause: the saved gotram and name,
+  /// or the prompt to say them.
+  String get sankalpamNameLine {
+    final n = devoteeName.trim(), g = gotra.trim();
+    if (n.isNotEmpty && g.isNotEmpty) return '$g గోత్రోద్భవస్య $n నామధేయస్య';
+    return 'మీ గోత్రం, మీ పేరు చెప్పండి';
+  }
+
+  String get _sankalpamNameTranslit {
+    final n = devoteeName.trim(), g = gotra.trim();
+    if (n.isNotEmpty && g.isNotEmpty) return '$g gotrodbhavasya $n namadheyasya';
+    return 'Mee gotram, mee peru cheppandi';
+  }
+
+  /// Ends the Sankalpam pause early (tap).
+  void resumeSankalpam() {
+    final r = _resumeName;
+    if (r != null && !r.isCompleted) r.complete();
+  }
   late UpacharaRecognizer recognizer = NoopRecognizer(GestureSink(onAction: () {}));
 
   PoojaStep get step => vidhanam.steps[stepIndex];
@@ -168,11 +208,38 @@ class PoojaSession extends ChangeNotifier {
     }
   }
 
+  /// 05a, the gotram-and-name pause, then 05b. Null when either half is
+  /// not bundled (the whole-step recording plays instead).
+  Future<void>? _splitSankalpam() {
+    final s = step;
+    if (s.voiceBeforeName.isPlaceholder || s.voiceAfterName.isPlaceholder) return null;
+    final a = voice.play(s.voiceBeforeName);
+    if (a == null) return null;
+    final at = stepIndex;
+    bool stale() => at != stepIndex || !isActive;
+    return () async {
+      await a;
+      if (stale()) return;
+      namePause = true;
+      final r = _resumeName = Completer<void>();
+      notifyListeners();
+      await voice.sayName(sankalpamNameLine, _sankalpamNameTranslit);
+      await Future.any([r.future, Future<void>.delayed(Duration(milliseconds: (namePauseSeconds * 1000 * timeScale).round()))]);
+      namePause = false;
+      _resumeName = null;
+      if (stale()) return;
+      notifyListeners();
+      final b = voice.play(s.voiceAfterName);
+      if (b != null) await b;
+    }();
+  }
+
   void _startVoice() {
     _pendingComplete = false;
     _voiceDone = null;
+    namePause = false;
     voice.stop();
-    final f = voice.play(step.voice);
+    final f = (step.upachara == 'sankalpam' ? _splitSankalpam() : null) ?? voice.play(step.voice);
     if (f == null) {
       voice.speak(_spokenFor(step));
       return;
@@ -224,6 +291,10 @@ class PoojaSession extends ChangeNotifier {
 
   void _registerAction() {
     if (!isActive || mode == PoojaMode.watch) return;
+    if (namePause) {
+      resumeSankalpam();
+      return;
+    }
     actionsDone++;
     stepProgress = 0;
     final effect = WatchChoreography.effectOfAction(step.upachara);

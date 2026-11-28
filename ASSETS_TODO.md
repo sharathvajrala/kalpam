@@ -96,8 +96,13 @@ spoken, with the label `placeholderVoice` ("Guruswamy's voice for this is coming
   - The on-screen text for the 36 steps is the step title plus the generic upachara instruction. The words
     Guruswamy speaks are in ayyappa-nitya-pooja-vidhanam-tts-script.md, which is not in the repo; add it so the
     screen can show them.
-  - Step 05 (Sankalpam) is one fixed recording, while the on-screen Sankalpam names the day, the city and the
-    devotee. Name/gotram handling is pending the founder's choice.
+  - Sankalpam (founder decision 28 Nov 23:44 UTC): play step-05a, pause, then step-05b. In the pause, a male
+    DEVICE voice (the one approved exception to Guruswamy-only) says "మీ గోత్రం, మీ పేరు చెప్పండి", or, when the
+    profile has both, "{gotram} గోత్రోద్భవస్య {name} నామధేయస్య", which is also shown on screen. 05b resumes on a tap or
+    after 6 s. Wired (step.voiceSplit, PoojaSession._splitSankalpam), but step-05a-sankalpam-before-name.mp3 and
+    step-05b-sankalpam-after-name.mp3 have NOT been received, so the whole step-05 plays until they are bundled.
+    Male device voice: Android te-in-x-tem; iOS has no male te-IN voice, so a male en-IN voice reads the
+    transliteration (selectMaleVoice).
   - The Archana has no 16-name (short) file: an Ayyappa Archana with a recording always plays all 108.
   - Every other god, the ritual Sankalpam, chant-along stotras, bhajans without a recording, and Elder Mode
     read-outs are now silent until their Guruswamy files arrive. Elder Mode's spoken "today" digest is built at

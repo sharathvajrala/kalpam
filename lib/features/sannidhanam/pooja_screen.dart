@@ -58,7 +58,8 @@ class _PoojaScreenState extends State<PoojaScreen> {
   @override
   void initState() {
     super.initState();
-    final lang = AppScope.read(context).lang;
+    final app = AppScope.read(context);
+    final lang = app.lang;
     _session = PoojaSession(
       deity: widget.deity,
       vidhanam: widget.vidhanam,
@@ -66,6 +67,8 @@ class _PoojaScreenState extends State<PoojaScreen> {
       bridge: _bridge,
       lang: lang,
       sankalpamText: widget.sankalpamText,
+      devoteeName: app.devoteeName,
+      gotra: app.gotra,
       voice: widget.voice ?? TtsVoice(lang),
       timeScale: widget.timeScale ?? PoojaScreen.debugTimeScale,
     );
@@ -226,6 +229,19 @@ class _PoojaScreenState extends State<PoojaScreen> {
                 key: const Key('archana-name'),
                 style: tt.headlineSmall?.copyWith(color: Colors.white, fontFamily: K.teluguSerif)),
             Text(step.names[s.nameIndex].translit, style: tt.bodySmall?.copyWith(color: Colors.white70)),
+          ] else if (s.namePause) ...[
+            // Founder decision (28 Nov 2026): Guruswamy pauses here for the
+            // devotee's own gotram and name; a tap resumes.
+            Text(s.sankalpamNameLine,
+                key: const Key('sankalpam-name-line'),
+                style: tt.headlineSmall?.copyWith(color: K.goldSoft, fontFamily: K.teluguSerif, height: 1.4)),
+            const SizedBox(height: 8),
+            OutlinedButton(
+              key: const Key('sankalpam-resume'),
+              onPressed: s.resumeSankalpam,
+              style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: Colors.white54)),
+              child: Text(context.l.next),
+            ),
           ] else if (step.upachara == 'sankalpam' && widget.sankalpamText.isNotEmpty)
             ConstrainedBox(
               constraints: const BoxConstraints(maxHeight: 120),

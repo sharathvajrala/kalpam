@@ -36,7 +36,8 @@ def uses(tid):
             out.append(f"song {j['id']} ({title(j)}) for {', '.join(j['deityIds'])}")
         elif kind == "deity":
             for pj in j.get("poojas", []):
-                hits = [f"{n}" for n, st in enumerate(pj.get("steps", []), 1) if st.get("voice") == ref]
+                hits = [f"{n}" for n, st in enumerate(pj.get("steps", []), 1)
+                        if st.get("voice") == ref or ref in (st.get("voiceSplit") or {}).values()]
                 if hits:
                     out.append(f"{j['id']} pooja {pj['id']}: step {', '.join(hits)} voice (Guruswamy)")
             c = (j.get("sanctum") or {}).get("closing") or {}

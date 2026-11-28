@@ -112,7 +112,11 @@
      "voice": "manifest://audio.gs.ayyappa.step_05",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 25
+     "autoDurationSec": 25,
+     "voiceSplit": {
+      "beforeName": "manifest://audio.gs.ayyappa.step_05a",
+      "afterName": "manifest://audio.gs.ayyappa.step_05b"
+     }
     },
     {
      "upachara": "bell",
@@ -274,7 +278,11 @@
      "voice": "manifest://audio.gs.ayyappa.step_05",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 25
+     "autoDurationSec": 25,
+     "voiceSplit": {
+      "beforeName": "manifest://audio.gs.ayyappa.step_05a",
+      "afterName": "manifest://audio.gs.ayyappa.step_05b"
+     }
     },
     {
      "upachara": "dhyanam",
@@ -575,7 +583,11 @@
      "voice": "manifest://audio.gs.ayyappa.step_05",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 25
+     "autoDurationSec": 25,
+     "voiceSplit": {
+      "beforeName": "manifest://audio.gs.ayyappa.step_05a",
+      "afterName": "manifest://audio.gs.ayyappa.step_05b"
+     }
     },
     {
      "upachara": "dhyanam",
@@ -1123,7 +1135,11 @@
      "voice": "manifest://audio.gs.ayyappa.step_05",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 87
+     "autoDurationSec": 87,
+     "voiceSplit": {
+      "beforeName": "manifest://audio.gs.ayyappa.step_05a",
+      "afterName": "manifest://audio.gs.ayyappa.step_05b"
+     }
     },
     {
      "upachara": "ganapathi_dhyanam",
