@@ -111,7 +111,8 @@ void main() {
         await tapSanctum(t, x: 0.7, y: 0.35);
         await wait(t, 500);
       case PoojaAction.shower:
-        await swipe(t, const Offset(0.5, 0.92), const Offset(0.5, 0.42));
+        // The 3D view runs behind the step panel, so stay in its upper part.
+        await swipe(t, const Offset(0.5, 0.62), const Offset(0.5, 0.2));
         await wait(t, 900);
       case PoojaAction.dragCircle:
         await circle(t);
@@ -126,7 +127,7 @@ void main() {
           await swipe(t, const Offset(0.15, 0.5), const Offset(0.85, 0.5), steps: 16, ms: 700);
         }
       case PoojaAction.archana:
-        await tapSanctum(t, x: 0.5, y: 0.7);
+        await tapSanctum(t, x: 0.5, y: 0.55);
       case PoojaAction.none:
         await wait(t, 500);
     }
@@ -179,10 +180,13 @@ void main() {
     };
     final s = PoojaScreen.debugSession.value!;
     var guard = 0;
+    var tries = 0;
     while (s.status != PoojaStatus.completed && s.step.upachara != 'closing' && guard++ < 260) {
       final up = s.step.upachara;
       final before = s.stepIndex;
       await perform(t, s);
+      tries = s.stepIndex == before ? tries + 1 : 0;
+      if (tries > 40) fail('Step "$up" did not advance after 40 attempts');
       if (s.stepIndex != before || s.status == PoojaStatus.completed) {
         final name = shots.remove(up);
         if (name != null) await shot(t, name);

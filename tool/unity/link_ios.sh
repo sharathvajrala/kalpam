@@ -43,8 +43,19 @@ PY
 )
 STUB="$PLUG/ios/flutter_embed_unity_2022_3_ios/UnityFrameworkStubs/StaticFramework/UnityFramework.xcframework"
 test -d "$(dirname "$STUB")" || { echo "::error::Plugin stub folder not found at $STUB"; exit 1; }
+# Compile against the stub's two small headers (the plugin's whole API
+# surface); Unity's full header set does not build as an explicit Clang
+# module on Xcode 26 ("Unable to resolve module dependency"). Link and embed
+# the real binary and Data.
+case "$SDK" in iphonesimulator) SLICE=ios-arm64_x86_64-simulator ;; *) SLICE=ios-arm64 ;; esac
+HYB="$PWD/ios/UnityFrameworkHybrid/UnityFramework.framework"
+rm -rf "$(dirname "$HYB")" && mkdir -p "$(dirname "$HYB")"
+cp -R "$OUT/UnityFramework.framework" "$HYB"
+rm -rf "$HYB/Headers" "$HYB/Modules"
+cp -R "$STUB/$SLICE/UnityFramework.framework/Headers" "$HYB/Headers"
+cp -R "$STUB/$SLICE/UnityFramework.framework/Modules" "$HYB/Modules"
 rm -rf "$STUB"
-xcodebuild -create-xcframework -framework "$OUT/UnityFramework.framework" -output "$STUB"
+xcodebuild -create-xcframework -framework "$HYB" -output "$STUB"
 echo "== Plugin now vendors the real UnityFramework: $(du -sh "$STUB" | cut -f1)"
 ls "$STUB"
 # Undo any earlier Runner-project edits from the previous approach.
