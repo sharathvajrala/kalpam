@@ -114,6 +114,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq pulseaudio pulseaudio-utils ffmpeg >/dev/null
           pulseaudio -D --exit-idle-time=-1 || true
           sleep 2
+          pactl load-module module-native-protocol-unix socket=/tmp/kalpam-pulse.sock auth-anonymous=1
           pactl load-module module-null-sink sink_name=cap sink_properties=device.description=cap
           pactl set-default-sink cap
           pactl info | grep -i "default sink"
@@ -137,6 +138,7 @@ jobs:
         env:
           QEMU_AUDIO_DRV: pa
           PULSE_SINK: cap
+          PULSE_SERVER: unix:/tmp/kalpam-pulse.sock
         with:
           api-level: 34
           target: google_apis_playstore

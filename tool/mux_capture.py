@@ -20,9 +20,12 @@ for row in (out / "segments.txt").read_text().split("\n"):
         continue
     offset = max(0.0, float(start) - t0 + 0.35)  # screenrecord starts ~0.35 s after the call
     part = out / f"part-{i}.mp4"
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(seg), "-ss", f"{offset:.2f}", "-i", str(out / "audio.wav"),
-                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", str(part)], check=True)
-    parts.append(part)
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(seg), "-ss", f"{offset:.2f}", "-i", str(out / "audio.wav"),
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", str(part)])
+    if r.returncode == 0:
+        parts.append(part)
+    else:
+        print(f"skipped unreadable segment {seg.name}")
 if parts:
     lst = out / "parts.txt"
     lst.write_text("".join(f"file '{p.name}'\n" for p in parts))

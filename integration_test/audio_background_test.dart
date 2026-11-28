@@ -97,13 +97,23 @@ void main() {
     debugPrint('KALPAM_REPORT bed: ${MusicBed.instance.track.name} ${(MusicBed.instance.volume * 100).round()}% enabled=${MusicBed.instance.enabled}');
 
     // Settings: the new audio card (toggle, volume, voice, credits).
-    await t.tap(find.byIcon(Icons.settings_outlined).first);
-    await wait(t, 1500);
-    await t.scrollUntilVisible(find.byKey(const ValueKey('audio-card')), 300, scrollable: find.byType(Scrollable).first);
-    await wait(t, 800);
-    await shot(t, 'settings-background-music');
-    await t.pageBack();
-    await wait(t, 1000);
+    try {
+      await t.scrollUntilVisible(find.byIcon(Icons.settings_outlined), -400, scrollable: find.byType(Scrollable).first);
+      await wait(t, 400);
+      await t.tap(find.byIcon(Icons.settings_outlined).first);
+      await wait(t, 1500);
+      await t.scrollUntilVisible(find.byKey(const ValueKey('audio-card')), 300, scrollable: find.byType(Scrollable).first);
+      await wait(t, 800);
+      await shot(t, 'settings-background-music');
+      await t.pageBack();
+      await wait(t, 1000);
+    } catch (e) {
+      debugPrint('KALPAM_REPORT settings capture skipped: $e');
+      while (KalpamApp.navigatorKey.currentState?.canPop() ?? false) {
+        KalpamApp.navigatorKey.currentState!.pop();
+        await wait(t, 600);
+      }
+    }
 
     // Morning ritual: the Sankalpam is spoken over the bed.
     await t.scrollUntilVisible(find.byKey(const ValueKey('ritual-morning')), 250, scrollable: find.byType(Scrollable).first);

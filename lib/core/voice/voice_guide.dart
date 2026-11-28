@@ -69,7 +69,14 @@ class VoiceGuide {
       }
       await t.setSpeechRate(Delivery.rate);
       await t.setPitch(Delivery.pitch);
-      final raw = await t.getVoices;
+      // Android binds the engine asynchronously: the voice list can be
+      // empty for the first moments, so ask again before giving up.
+      Object? raw;
+      for (var i = 0; i < 20; i++) {
+        raw = await t.getVoices;
+        if (raw is List && raw.isNotEmpty) break;
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+      }
       _voices = [
         if (raw is List)
           for (final v in raw)
@@ -96,7 +103,7 @@ class VoiceGuide {
     if (cached != null) return cached;
     await _engine();
     final c = selectVoice(_voices, uiLang: lang, ios: defaultTargetPlatform == TargetPlatform.iOS);
-    _choice[lang] = c;
+    if (_voices.isNotEmpty) _choice[lang] = c; // an empty list may be a slow engine: ask again next time
     choices.value = Map.unmodifiable(_choice);
     debugPrint('KALPAM_VOICE lang=$lang platform=${defaultTargetPlatform.name} voices=${_voices.length} chosen=$c');
     if (kDebugMode || kProfileMode) {

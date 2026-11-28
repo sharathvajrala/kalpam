@@ -91,5 +91,6 @@ else
   act "no audio file recorded (ffmpeg could not open BlackHole: likely no microphone permission on this runner)"
   cp "$OUT/run.mp4" "$OUT/archana-locked-video-only.mp4" 2>/dev/null || true
 fi
+echo "----- flutter drive log (tail) -----"; grep -vE "^\s*$" "$DRIVE_LOG" | tail -70
 ls -la "$OUT"
 exit $STATUS
