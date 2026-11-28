@@ -234,8 +234,9 @@ namespace Kalpam.Sanctum
 
             // Vastram and yagnopavitam: offered folded onto the peetham beside the feet
             // (the painted idol cannot be re-dressed).
-            Object.Destroy(rig.Vastram.gameObject);
-            Object.Destroy(rig.Yagnopavitam.gameObject);
+            // (the procedural idol builds these; the plate has its own)
+            if (rig.Vastram != null) Object.Destroy(rig.Vastram.gameObject);
+            if (rig.Yagnopavitam != null) Object.Destroy(rig.Yagnopavitam.gameObject);
             var vk = new MeshKit { Detail = detail };
             Color silk = MeshKit.Fabric(MeshKit.Hex("#E0A43A")), border = MeshKit.Polished(d.Gold, 0.5f);
             vk.Box(Vector3.zero, new Vector3(0.24f, 0.035f, 0.13f), silk);
