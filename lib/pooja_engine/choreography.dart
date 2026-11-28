@@ -68,7 +68,14 @@ class WatchChoreography {
         cues.add(Cue(d * 0.02, CueType.bell));
         repeat(CueType.aartiCircle, step.target, d * 0.1, d * 0.28);
       case 'abhishekam':
-        cues.add(Cue(d * 0.1, CueType.pour, option ?? 'water'));
+        // Watch Mode offers every liquid the pack lists (water, milk,
+        // panchamrutam, ghee ...), starting with the chosen one.
+        final liquids = <String>[option ?? (step.options.isNotEmpty ? step.options.first : 'water'), ...step.options.where((o) => o != option)];
+        final seen = <String>{};
+        final order = [for (final l in liquids) if (seen.add(l)) l];
+        for (var i = 0; i < order.length; i++) {
+          cues.add(Cue(d * (0.06 + 0.22 * i), CueType.pour, order[i]));
+        }
       case 'coconut':
         cues.add(Cue(d * 0.4, CueType.coconut));
       case 'bell':

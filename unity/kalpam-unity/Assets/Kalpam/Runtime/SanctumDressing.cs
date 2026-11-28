@@ -9,7 +9,11 @@ namespace Kalpam.Sanctum
         /// Any other god until its own sanctum is dressed (Phase B): a seated
         /// figure in padmasana tinted by the pack's colours.
         GenericSeated,
+        /// Shiva: Shivalingam on its yoni peetham instead of a figure.
+        Lingam,
     }
+
+    public enum Headwear { Kireetam, TallKireetam, HeadCloth, Jata, None }
 
     /// Everything god-specific about a sanctum. The geometry, lighting and
     /// interactions are shared; a dressing only changes the look. New gods
@@ -17,7 +21,15 @@ namespace Kalpam.Sanctum
     public class SanctumDressing
     {
         public string SceneId = "sanctum_generic";
+        /// Deity id from the pack (ayyappa, shiva, sai_baba ...).
+        public string God = "generic";
         public IdolStyle Idol = IdolStyle.GenericSeated;
+        public Headwear Crown = Headwear.Kireetam;
+        /// Idol stone / skin tone, and the waist cloth.
+        public Color Skin = MeshKit.Hex("#2B2320");
+        public Color Cloth = MeshKit.Hex("#C2561E");
+        /// Fully built sanctum (true only for Ayyappa today) vs re-dressed.
+        public bool FullyBuilt;
 
         /// Pathinettam Padi for Ayyappa; a short sopanam elsewhere.
         public int Steps = 5;
@@ -41,15 +53,61 @@ namespace Kalpam.Sanctum
 
         public float PlatformY => Steps * StepRise;
 
-        public static SanctumDressing For(string sceneId, Color? primary = null, Color? accent = null, string closingType = null)
+        public static SanctumDressing For(string sceneId, Color? primary = null, Color? accent = null, string closingType = null, string god = null)
         {
             var d = new SanctumDressing { SceneId = string.IsNullOrEmpty(sceneId) ? "sanctum_generic" : sceneId };
-            if (d.SceneId == "sanctum_ayyappa")
+            if (string.IsNullOrEmpty(god))
+                god = d.SceneId.StartsWith("sanctum_") ? d.SceneId.Substring(8) : d.SceneId;
+            d.God = god;
+            switch (god)
             {
-                d.Idol = IdolStyle.AyyappaYogapatta;
-                d.Steps = 18;
-                d.StepRise = 0.06f;
-                d.StepLamps = true;
+                case "ayyappa":
+                    d.Idol = IdolStyle.AyyappaYogapatta;
+                    d.FullyBuilt = true;
+                    d.Steps = 18;
+                    d.StepRise = 0.06f;
+                    d.StepLamps = true;
+                    d.Cloth = MeshKit.Hex("#1E1C3E");
+                    break;
+                case "shiva":
+                    d.Idol = IdolStyle.Lingam;
+                    d.Crown = Headwear.None;
+                    d.Skin = MeshKit.Hex("#1F1D1F");
+                    break;
+                case "ganapathy":
+                    d.Skin = MeshKit.Hex("#C9663A"); // sindhura-coated
+                    d.Cloth = MeshKit.Hex("#B3122B");
+                    break;
+                case "hanuman":
+                    d.Skin = MeshKit.Hex("#D2552A"); // sindoor
+                    d.Cloth = MeshKit.Hex("#E39B1E");
+                    break;
+                case "venkateswara":
+                    d.Crown = Headwear.TallKireetam;
+                    d.Skin = MeshKit.Hex("#1C1A22");
+                    d.Cloth = MeshKit.Hex("#E3B23C"); // pitambaram
+                    break;
+                case "lakshmi":
+                    d.Skin = MeshKit.Hex("#C98C5A");
+                    d.Cloth = MeshKit.Hex("#C0245A");
+                    break;
+                case "durga":
+                    d.Skin = MeshKit.Hex("#B8794C");
+                    d.Cloth = MeshKit.Hex("#B3122B");
+                    break;
+                case "subrahmanya":
+                    d.Skin = MeshKit.Hex("#3A2E2A");
+                    d.Cloth = MeshKit.Hex("#1F5E7A");
+                    break;
+                case "sai_baba":
+                    d.Crown = Headwear.HeadCloth;
+                    d.Skin = MeshKit.Hex("#CDB8A0");
+                    d.Cloth = MeshKit.Hex("#F3EEE2");
+                    break;
+                case "surya":
+                    d.Skin = MeshKit.Hex("#B07A3E");
+                    d.Cloth = MeshKit.Hex("#D9481E");
+                    break;
             }
             if (primary.HasValue) d.Primary = primary.Value;
             if (accent.HasValue) d.Accent = accent.Value;

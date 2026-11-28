@@ -41,7 +41,7 @@ void main() {
 
   test('abhishekam pours the chosen liquid', () {
     final tl = c.forStep(_step('abhishekam'), closingType: 'aarti', option: 'milk');
-    expect(tl.cues.singleWhere((q) => q.type == CueType.pour).arg, 'milk');
+    expect(tl.cues.where((q) => q.type == CueType.pour).first.arg, 'milk');
   });
 
   test('Ayyappa closing: Harivarasanam plays, then the curtains close', () {

@@ -307,8 +307,9 @@ namespace Kalpam.Sanctum
             _devoteeName = MiniJson.Str(m, "devoteeName", "");
             _gotram = MiniJson.Str(m, "gotram", "");
             _upachara = null;
-            var d = SanctumDressing.For(sceneId, primary, accent, closing);
-            bool rebuild = _rig == null || _rig.Dressing.SceneId != d.SceneId
+            string god = MiniJson.Str(m, "deityId", null);
+            var d = SanctumDressing.For(sceneId, primary, accent, closing, god);
+            bool rebuild = _rig == null || _rig.Dressing.SceneId != d.SceneId || _rig.Dressing.God != d.God
                            || _rig.Dressing.Accent != d.Accent || _rig.Dressing.Primary != d.Primary;
             if (rebuild) Build(d);
             else
@@ -317,7 +318,7 @@ namespace Kalpam.Sanctum
                 _flowers.SetArchanaCount(_archanaCount);
                 ResetScene();
             }
-            Debug.Log($"[Kalpam] loadSanctum {sceneId} archana={_archanaCount} devotee='{_devoteeName}' gotram='{_gotram}'");
+            Debug.Log($"[Kalpam] loadSanctum {sceneId} god={d.God} {(d.FullyBuilt ? "fully built" : "re-dressed")} archana={_archanaCount} devotee='{_devoteeName}' gotram='{_gotram}'");
         }
 
         static Color? ParseColor(string s)
@@ -353,6 +354,7 @@ namespace Kalpam.Sanctum
                 case "pour":
                     SetLiquid(arg as string ?? _option);
                     _pourAuto = true;
+                    _pourShown = 0; // each offering is a fresh pour
                     break;
                 case "coconut": BreakCoconut(); break;
                 case "bell": RingBell(); break;
@@ -483,6 +485,9 @@ namespace Kalpam.Sanctum
                 case "milk": _liquid = new Color(0.98f, 0.97f, 0.93f, 0.95f); break;
                 case "panchamrutam": _liquid = new Color(0.86f, 0.62f, 0.3f, 0.9f); break;
                 case "ghee": _liquid = new Color(0.98f, 0.82f, 0.35f, 0.9f); break;
+                case "turmeric_water": _liquid = new Color(0.98f, 0.78f, 0.2f, 0.75f); break;
+                case "bilva_water": _liquid = new Color(0.7f, 0.86f, 0.62f, 0.65f); break;
+                case "coconut_water": _liquid = new Color(0.9f, 0.93f, 0.88f, 0.6f); break;
                 default: _liquid = new Color(0.75f, 0.88f, 1f, 0.6f); break;
             }
             ParticleKit.Tint(_droplets, _liquid, _liquid * 0.95f);
@@ -648,7 +653,7 @@ namespace Kalpam.Sanctum
             if (_upachara == "abhishekam" || _pourAuto)
             {
                 bool pouring = _pourAuto ? _pourShown < 1f : (time - _pourLastChange) < 0.25f;
-                if (_pourAuto) _pourShown = Mathf.MoveTowards(_pourShown, 1f, dt / 7f);
+                if (_pourAuto) _pourShown = Mathf.MoveTowards(_pourShown, 1f, dt / 3.8f);
                 else _pourShown = Mathf.Max(_pourShown, _pourLevel);
                 Vector3 above = _rig.IdolCenter + new Vector3(0.05f, 0.75f, -0.12f);
                 Vector3 home = _rig.Root.TransformPoint(new Vector3(-0.5f, _rig.PlatformY, 1.05f));

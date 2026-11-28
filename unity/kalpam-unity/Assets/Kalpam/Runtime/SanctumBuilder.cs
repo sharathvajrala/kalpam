@@ -337,15 +337,21 @@ namespace Kalpam.Sanctum
             var k = new MeshKit { Detail = Mathf.Max(10, detail) };
             float y0 = rig.IdolBaseY;
             float z = PeethamZ + 0.02f;
-            Color skin = MeshKit.Matte(Color.Lerp(IdolStone, d.Primary, d.Idol == IdolStyle.GenericSeated ? 0.35f : 0.12f));
+            Color skin = MeshKit.Matte(Color.Lerp(d.Skin, d.Primary, d.FullyBuilt ? 0.12f : 0.15f));
             Color gold = d.Gold;
-            Color cloth = MeshKit.Matte(MeshKit.Hex(d.Idol == IdolStyle.AyyappaYogapatta ? "#1E1C3E" : "#C2561E"));
+            Color cloth = MeshKit.Matte(d.Cloth);
 
             Vector3 hip = new Vector3(0, y0 + 0.12f, z + 0.02f);
             Vector3 chest = new Vector3(0, y0 + 0.5f, z);
             Vector3 neck = new Vector3(0, y0 + 0.66f, z);
             Vector3 head = new Vector3(0, y0 + 0.78f, z - 0.01f);
 
+            if (d.Idol == IdolStyle.Lingam)
+            {
+                IdolDressings.Lingam(k, d, y0, z, gold);
+            }
+            else
+            {
             // Torso and waist cloth.
             k.Limb(hip, chest, 0.17f, 0.2f, skin, false);
             k.Sphere(Matrix4x4.TRS(chest, Quaternion.identity, new Vector3(1.05f, 0.85f, 0.75f)), 0.2f, skin);
@@ -354,9 +360,13 @@ namespace Kalpam.Sanctum
 
             // Head, crown (kireetam), earrings, tilak.
             k.Sphere(Matrix4x4.TRS(head, Quaternion.identity, new Vector3(0.92f, 1.08f, 0.95f)), 0.115f, skin);
-            k.Lathe(Matrix4x4.Translate(head + new Vector3(0, 0.07f, 0)), new[] {
+            var crown = new[] {
                 new Vector2(0.1f, 0), new Vector2(0.115f, 0.02f), new Vector2(0.1f, 0.05f), new Vector2(0.085f, 0.1f),
-                new Vector2(0.095f, 0.12f), new Vector2(0.06f, 0.18f), new Vector2(0.065f, 0.2f), new Vector2(0.03f, 0.27f), new Vector2(0, 0.31f) }, gold);
+                new Vector2(0.095f, 0.12f), new Vector2(0.06f, 0.18f), new Vector2(0.065f, 0.2f), new Vector2(0.03f, 0.27f), new Vector2(0, 0.31f) };
+            if (d.Crown == Headwear.Kireetam)
+                k.Lathe(Matrix4x4.Translate(head + new Vector3(0, 0.07f, 0)), crown, gold);
+            else if (d.Crown == Headwear.TallKireetam)
+                k.Lathe(Matrix4x4.TRS(head + new Vector3(0, 0.07f, 0), Quaternion.identity, new Vector3(1.1f, 1.7f, 1.1f)), crown, gold);
             foreach (float sx in new[] { -0.105f, 0.105f })
                 k.Torus(Matrix4x4.TRS(head + new Vector3(sx, -0.05f, 0), Quaternion.Euler(0, 0, 90), Vector3.one), 0.025f, 0.008f, gold, 10, 4);
             k.Sphere(Matrix4x4.TRS(head + new Vector3(0, 0.04f, -0.105f), Quaternion.identity, new Vector3(1, 1.6f, 0.4f)), 0.012f, MeshKit.Matte(MeshKit.Hex("#E03A2E")), 4, 6);
@@ -418,6 +428,10 @@ namespace Kalpam.Sanctum
                 Vector3 p = neck + new Vector3(Mathf.Sin(t) * 0.17f, -0.06f - (1f - Mathf.Cos(t)) * 0.13f, -Mathf.Cos(t) * 0.1f - 0.04f);
                 Color c = b % 3 == 0 ? Jasmine : (b % 2 == 0 ? MarigoldDeep : Marigold);
                 k.Sphere(Matrix4x4.Translate(p), 0.028f, MeshKit.Matte(c), 4, 6);
+            }
+
+            // God-specific attributes (re-dress): trunk, mace, vel, namam ...
+            IdolDressings.Add(k, d, y0, z, hip, chest, neck, head, skin, gold);
             }
 
             k.Bake((p, n, c) => c * (0.85f + 0.15f * n.y));
