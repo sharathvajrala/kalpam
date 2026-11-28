@@ -75,3 +75,12 @@ fi
 if [ -n "${GITHUB_ENV:-}" ]; then
   echo "FLUTTER_XCODE_FRAMEWORK_SEARCH_PATHS=$(dirname "$HYB") \$(inherited)" >> "$GITHUB_ENV"
 fi
+# The plugin's static library references the UnityFramework class, so the
+# app itself must link the framework ("Undefined symbol:
+# _OBJC_CLASS_$_UnityFramework" otherwise). Check the class is exported,
+# then link it into every target explicitly.
+echo "== Exported UnityFramework class symbol:"
+nm -gU "$HYB/UnityFramework" 2>/dev/null | grep 'OBJC_CLASS_\$_UnityFramework$' || echo "::warning::UnityFramework class symbol not exported by $HYB/UnityFramework"
+if [ -n "${GITHUB_ENV:-}" ]; then
+  echo "FLUTTER_XCODE_OTHER_LDFLAGS=\$(inherited) -F$(dirname "$HYB") -framework UnityFramework" >> "$GITHUB_ENV"
+fi
