@@ -380,7 +380,7 @@ namespace Kalpam.Sanctum
                 k.Lathe(Matrix4x4.TRS(head + new Vector3(0, 0.07f, 0), Quaternion.identity, new Vector3(1.1f, 1.7f, 1.1f)), crown, gold);
             foreach (float sx in new[] { -0.105f, 0.105f })
                 k.Torus(Matrix4x4.TRS(head + new Vector3(sx, -0.05f, 0), Quaternion.Euler(0, 0, 90), Vector3.one), 0.025f, 0.008f, gold, 10, 4);
-            k.Sphere(Matrix4x4.TRS(head + new Vector3(0, 0.04f, -0.105f), Quaternion.identity, new Vector3(1, 1.6f, 0.4f)), 0.012f, MeshKit.Matte(MeshKit.Hex("#E03A2E")), 4, 6);
+            k.Sphere(Matrix4x4.TRS(head + new Vector3(0, 0.058f, -0.109f), Quaternion.identity, new Vector3(1, 1.4f, 0.4f)), 0.0075f, MeshKit.Matte(MeshKit.Hex("#D8322A")), 4, 6);
             // Face. Jaw and cheeks shape the head; large almond eyes (silver-
             // white, as on temple idols) with dark irises; brow ridge, nose,
             // lips; sandal-paste namam above the kumkum dot.
@@ -401,7 +401,9 @@ namespace Kalpam.Sanctum
             k.Limb(head + new Vector3(0, 0.02f, -0.108f), head + new Vector3(0, -0.022f, -0.121f), 0.009f, 0.014f, skin, false);
             k.Sphere(Matrix4x4.TRS(head + new Vector3(0, -0.026f, -0.118f), Quaternion.identity, new Vector3(1.5f, 0.8f, 0.9f)), 0.011f, skin, 4, 6);
             k.Sphere(Matrix4x4.TRS(head + new Vector3(0, -0.052f, -0.104f), Quaternion.identity, new Vector3(2.4f, 0.65f, 0.7f)), 0.012f, lip, 4, 6);
-            k.Limb(head + new Vector3(0, 0.05f, -0.106f), head + new Vector3(0, 0.1f, -0.094f), 0.007f, 0.0045f, sandal, false);
+            // Forehead: sandal-paste (chandanam) band with the kumkum dot,
+            // as on the hero plate - the one mark used for this deity.
+            k.Sphere(Matrix4x4.TRS(head + new Vector3(0, 0.058f, -0.098f), Quaternion.Euler(-12, 0, 0), new Vector3(3.6f, 0.9f, 0.5f)), 0.016f, sandal, 4, 8);
 
             // Ornaments: necklaces, kavacham band, armlets.
             k.Torus(Matrix4x4.TRS(neck + new Vector3(0, -0.05f, -0.01f), Quaternion.Euler(-12, 0, 0), new Vector3(1, 1, 0.8f)), 0.12f, 0.016f, gold, 0, 5);
