@@ -36,15 +36,18 @@ jobs:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         run: |
-          # A Personal .ulf activates on its own (game-ci -manualLicenseFile);
-          # email + password are only needed for serial (Pro) activation.
-          if [ -z "$UNITY_LICENSE" ]; then
-            echo "::error::Unity licensing is not set up: repository secret UNITY_LICENSE (contents of Unity_lic.ulf) is missing or empty. See project-docs/UNITY.md."
+          # Unity 6's licensing client signs in to activate even a Personal
+          # .ulf (run 46170920620: "Access token is unavailable; Failed to
+          # activate ULF license" without a real password), so all three are needed.
+          missing=""
+          for v in UNITY_LICENSE UNITY_EMAIL UNITY_PASSWORD; do
+            if [ -z "${!v}" ]; then missing="$missing $v"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Unity licensing is not set up, so no Unity export can be made. Empty or missing repository secrets:$missing."
+            echo "::error::Fix: GitHub repo > Settings > Secrets and variables > Actions > Repository secrets: add UNITY_LICENSE (Unity_lic.ulf contents), UNITY_EMAIL and UNITY_PASSWORD (the Unity ID password; set one at id.unity.com if you sign in with Google/Apple; 2-step verification must be off). See project-docs/UNITY.md."
             exit 1
           fi
-          for v in UNITY_EMAIL UNITY_PASSWORD; do
-            [ -n "${!v}" ] || echo "::warning::Secret $v is empty. Fine for a Personal .ulf; needed only for serial activation."
-          done
           grep -q "<License" <<< "$UNITY_LICENSE" || { echo "::error::UNITY_LICENSE does not look like a .ulf license file (expected XML with a <License> element)."; exit 1; }
           echo "Unity license secrets present."
 
@@ -92,16 +95,12 @@ jobs:
           key: unity-library-${{ steps.t.outputs.platform }}-${{ hashFiles('unity/kalpam-unity/Packages/**', 'unity/kalpam-unity/ProjectSettings/ProjectVersion.txt') }}
           restore-keys: unity-library-${{ steps.t.outputs.platform }}-
 
-      # game-ci insists on UNITY_PASSWORD being non-empty, but a Personal
-      # .ulf is activated from the file alone (-manualLicenseFile), so an
-      # empty secret is replaced by a marker. If activation really needs the
-      # password the Unity log below says so, and the job fails.
       - name: Unity export (${{ matrix.target }})
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD || 'not-set-ulf-only' }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           projectPath: unity/kalpam-unity
           unityVersion: 6000.3.23f1

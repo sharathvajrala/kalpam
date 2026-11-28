@@ -33,7 +33,10 @@ Unity Personal is free, but CI needs an activated license file:
 4. In GitHub → repo Settings → Secrets and variables → Actions, add:
    - `UNITY_LICENSE` = the full .ulf contents
    - `UNITY_EMAIL` = the Unity ID email
-   - `UNITY_PASSWORD` = its password (avoid unusual special characters)
+   - `UNITY_PASSWORD` = its password (avoid unusual special characters). Required: Unity 6 signs in to activate
+     even a Personal .ulf. Accounts that use Google/Apple sign-in must set a password at id.unity.com, and
+     2-step verification must be off for the CI account.
+   - Add them as **Repository secrets** under Actions (not Environment or Dependabot secrets), or CI reads them as empty.
 5. Optionally sign out of Hub (return the seat) so CI can use it.
 
 The `license` job in `unity-export.yml` fails with these exact instructions until the secrets exist.
