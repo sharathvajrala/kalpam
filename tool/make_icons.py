@@ -23,9 +23,14 @@ def resized(px):
 # ---------------------------------------------------------------- iOS
 ios = ROOT / 'ios/Runner/Assets.xcassets/AppIcon.appiconset'
 meta = json.loads((ios / 'Contents.json').read_text())
+# iOS 26 draws the home-screen icon from the single-size 1024 "universal"
+# entry; without it the simulator shows the blank icon template.
+if not any(i.get('idiom') == 'universal' for i in meta['images']):
+    meta['images'].insert(0, {'filename': 'Icon-App-1024x1024@1x.png', 'idiom': 'universal', 'platform': 'ios', 'size': '1024x1024'})
+    (ios / 'Contents.json').write_text(json.dumps(meta, indent=2) + '\n')
 for img in meta['images']:
     pt = float(img['size'].split('x')[0])
-    scale = int(img['scale'].rstrip('x'))
+    scale = int(img.get('scale', '1x').rstrip('x'))
     px = round(pt * scale)
     resized(px).save(ios / img['filename'], optimize=True)
 
