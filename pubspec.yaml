@@ -49,6 +49,9 @@ dependencies:
   speech_to_text: ^7.5.0
   flutter_embed_unity: ^2.0.0
   flutter_embed_unity_6000_0_android: ^2.0.0
+  just_audio: ^0.10.6
+  audio_service: ^0.18.19
+  audio_session: ^0.2.4
 
 dev_dependencies:
   flutter_test:
@@ -83,6 +86,9 @@ flutter:
     - assets/packs/stotras/
     - assets/packs/bhajans/
     - assets/packs/flagship/
+    - assets/audio/
+    - assets/audio/bed/
+    - assets/brand/
   fonts:
     - family: KalpamSerif
       fonts:

@@ -189,11 +189,15 @@ for d in DEITIES:
     })
 
 # --------------------------------------------------------------- stotras
+# Free-licensed recordings (assets/audio/manifest.json) that ARE the stotra.
+# The app plays them only when the MP3 is bundled; otherwise TTS placeholder.
+RECORDED = {"lingashtakam": "manifest://audio.free.lingashtakam"}
+
 def stotra(sid, title, deities, cat, days, source, lines, complete=False):
     write(f"stotras/{sid}.json", {"schema": "kalpam.stotra/1", "id": sid, "version": 1, "title": title,
         "deityIds": deities, "category": cat, "parayanamDays": days, "source": source, "verifiedBy": None,
         "complete": complete,
-        "audio": {"sung": f"placeholder://audio/stotra/{sid}/sung", "learn": f"placeholder://audio/stotra/{sid}/learn"},
+        "audio": {"sung": RECORDED.get(sid, f"placeholder://audio/stotra/{sid}/sung"), "learn": f"placeholder://audio/stotra/{sid}/learn"},
         "lines": [{"id": f"l{i+1}", "te": te, "translit": tr, "meaning": m} for i, (te, tr, m) in enumerate(lines)]})
 
 SAR = [

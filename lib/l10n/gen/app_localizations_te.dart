@@ -669,6 +669,34 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
+  String get bgMusic => 'జపం సమయంలో నేపథ్య సంగీతం';
+
+  @override
+  String get bgMusicDesc =>
+      'స్వరం కింద మృదువైన తంబూరా నాదం. ఫోన్ లాక్ చేసినా ఆగదు.';
+
+  @override
+  String get bgVolume => 'సంగీతం శబ్దం';
+
+  @override
+  String get bedDrone => 'తంబూరా నాదం';
+
+  @override
+  String get bedOm => 'ఓంకార జపం';
+
+  @override
+  String get chantingVoice => 'జప స్వరం';
+
+  @override
+  String get chantingVoiceDesc => 'ప్రతి రికార్డింగ్ వచ్చే వరకు మాత్రమే.';
+
+  @override
+  String get audioCredits => 'ఆడియో క్రెడిట్స్';
+
+  @override
+  String get droneCredit => 'తంబూరా నాదం: కల్పం కోసం రూపొందించినది';
+
+  @override
   String get placeholderVoice =>
       'తాత్కాలిక యంత్ర స్వరం. అసలు రికార్డింగ్ త్వరలో.';
 

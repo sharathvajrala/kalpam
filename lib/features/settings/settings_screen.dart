@@ -9,6 +9,7 @@ import '../../core/profile/family_profile.dart';
 import '../common/god_picker.dart';
 import '../common/profile_form.dart';
 import '../today/city_picker_screen.dart';
+import 'audio_card.dart';
 import 'notifications_card.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -101,6 +102,8 @@ class SettingsScreen extends StatelessWidget {
             ),
           ]),
         ),
+        const SizedBox(height: 12),
+        const AudioCard(),
         const SizedBox(height: 12),
         const NotificationsCard(),
         const SizedBox(height: 12),

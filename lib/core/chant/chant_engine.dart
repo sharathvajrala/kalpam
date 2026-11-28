@@ -65,6 +65,12 @@ class ChantEngine extends ChangeNotifier {
   /// Called at the start of every line repetition (voice guide hook).
   void Function(TextLine line, int index)? onLineStart;
 
+  /// Voice-driven timing (TTS placeholder voice): time only fills the
+  /// karaoke bar; a repetition ends when the voice has finished the line
+  /// and breathed ([completeRepetition]), never on the estimate, so the
+  /// voice is never cut off mid-name.
+  bool voiceDriven = false;
+
   int lineIndex = 0;
   int repeatIndex = 0; // 0-based
   double _t = 0; // seconds into the current repetition
@@ -76,7 +82,10 @@ class ChantEngine extends ChangeNotifier {
   TextLine get line => lines[lineIndex];
 
   /// Karaoke fill of the current line, 0..1.
-  double get lineProgress => (_t / lineDuration(lineIndex)).clamp(0, 1);
+  double get lineProgress => (_t / lineDuration(lineIndex)).clamp(0, voiceDriven ? 0.97 : 1);
+
+  /// Seconds into the current repetition.
+  double get elapsedInLine => _t;
 
   /// Seconds for one repetition of line [i] in the current mode: the
   /// recording's cue points when present, else an estimate from the text.
@@ -145,28 +154,83 @@ class ChantEngine extends ChangeNotifier {
   void next() => seekLine(lineIndex + 1);
   void previous() => seekLine(lineIndex - 1);
 
-  /// Advances time by [seconds] (from a ticker, or the audio position).
+  /// Advances time by [seconds] (from a clock, or the audio position).
   void advance(double seconds) {
     if (!playing || lines.isEmpty) return;
     _t += seconds;
+    if (voiceDriven) {
+      notifyListeners();
+      return;
+    }
     var changed = false;
     while (playing && _t >= lineDuration(lineIndex)) {
       _t -= lineDuration(lineIndex);
       changed = true;
-      if (countRepeatsOnMala) japa.tap();
-      if (repeatIndex + 1 < repeat) {
-        repeatIndex++;
-      } else if (lineIndex + 1 < lines.length) {
-        repeatIndex = 0;
-        lineIndex++;
-      } else {
-        playing = false;
-        finished = true;
-        _t = 0;
-        break;
-      }
+      if (!_step()) break;
       onLineStart?.call(line, lineIndex);
     }
     if (changed || playing) notifyListeners();
+  }
+
+  /// One repetition done: counts the bead, moves to the next repetition or
+  /// line. False when the chant has finished.
+  bool _step() {
+    if (countRepeatsOnMala) japa.tap();
+    if (repeatIndex + 1 < repeat) {
+      repeatIndex++;
+    } else if (lineIndex + 1 < lines.length) {
+      repeatIndex = 0;
+      lineIndex++;
+    } else {
+      playing = false;
+      finished = true;
+      _t = 0;
+      return false;
+    }
+    return true;
+  }
+
+  /// Voice-driven mode: the voice finished this repetition.
+  void completeRepetition() {
+    if (!playing || lines.isEmpty) return;
+    _t = 0;
+    if (_step()) onLineStart?.call(line, lineIndex);
+    notifyListeners();
+  }
+
+  /// Starts the current repetition over (after a pause or interruption the
+  /// voice re-reads the line from its beginning).
+  void restartRepetition() {
+    _t = 0;
+    notifyListeners();
+  }
+
+  /// Recording-driven mode: puts the engine on [index] at [seconds] into
+  /// the line, from the audio position. Moving forward counts the lines
+  /// passed on the mala when [countRepeatsOnMala] is on.
+  void syncTo(int index, double seconds) {
+    if (lines.isEmpty) return;
+    final i = index.clamp(0, lines.length - 1);
+    if (countRepeatsOnMala && i > lineIndex) {
+      for (var k = lineIndex; k < i; k++) {
+        japa.tap();
+      }
+    }
+    if (i == lineIndex && (seconds - _t).abs() < 0.01) return;
+    final changed = i != lineIndex;
+    lineIndex = i;
+    repeatIndex = 0;
+    _t = seconds;
+    if (changed) onLineStart?.call(line, lineIndex);
+    notifyListeners();
+  }
+
+  /// Marks the chant finished (the recording ended).
+  void finish() {
+    if (countRepeatsOnMala && !finished) japa.tap();
+    playing = false;
+    finished = true;
+    _t = 0;
+    notifyListeners();
   }
 }

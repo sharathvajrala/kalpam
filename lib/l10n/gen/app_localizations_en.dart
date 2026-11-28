@@ -672,6 +672,35 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bgMusic => 'Background music during chanting';
+
+  @override
+  String get bgMusicDesc =>
+      'A soft tanpura drone under the voice. Keeps playing when the phone is locked.';
+
+  @override
+  String get bgVolume => 'Music volume';
+
+  @override
+  String get bedDrone => 'Tanpura drone';
+
+  @override
+  String get bedOm => 'Om chanting';
+
+  @override
+  String get chantingVoice => 'Chanting voice';
+
+  @override
+  String get chantingVoiceDesc => 'Used only until each recording arrives.';
+
+  @override
+  String get audioCredits => 'Audio credits';
+
+  @override
+  String get droneCredit =>
+      'Tanpura drone: synthesised for Kalpam (original, no samples)';
+
+  @override
   String get placeholderVoice =>
       'Placeholder voice (device TTS). Licensed recording coming.';
 

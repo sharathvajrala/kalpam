@@ -75,9 +75,12 @@ void main() {
     await t.tap(find.byKey(const ValueKey('ritual-morning')), warnIfMissed: true);
     await t.pumpAndSettle();
     expect(find.text('Sankalpam for Lord Shiva'), findsOneWidget);
-    // Spoken as soon as the step opens, naming the god; generic devotee wording.
-    expect(VoiceGuide.spokenLog!.first, contains('to please Lord Shiva'));
-    expect(VoiceGuide.spokenLog!.first, contains('I, your devotee,'));
+    // Spoken as soon as the step opens, phrase by phrase with a breath
+    // between, naming the god; generic devotee wording.
+    await t.pump(const Duration(seconds: 10));
+    final sankalpam = VoiceGuide.spokenLog!.join(' ');
+    expect(sankalpam, contains('to please Lord Shiva'));
+    expect(sankalpam, contains('I, your devotee,'));
     expect(find.text('Placeholder voice (device TTS). Licensed recording coming.'), findsWidgets);
 
     for (var guard = 0; guard < 10 && find.byKey(const Key('recite-archana')).evaluate().isEmpty; guard++) {

@@ -74,7 +74,7 @@ Every item below shows a "Sample" flag in the library and a "Sample text" chip i
 | text.{god}_ashtottaram | first 16 names each | full 108 per god, verified |
 | text.{god}_suprabhatam | Venkatesa opening only | others pending verification + licence check |
 | audio.stotra.*.sung / learn | none (placeholder) | commissioned recordings with per-line cue points (tSung / tLearn); the player already reads cue points |
-| player.background_playback | — | wire audio_service / lock-screen controls when the first licensed recording lands |
+| player.background_playback | DONE 28 Nov 2026 (lib/core/audio): audio_service + just_audio, lock-screen controls, background chant sync + japa | per-line cue points for every recording (Lingashtakam's lines are spread across the recording by syllable count until cue points land) |
 | player.offline_downloads | text packs are bundled (offline today) | audio pack download manager with the recordings |
 
 ## Bhajans core (added 27 Nov 2026)
@@ -85,7 +85,7 @@ Every item below shows a "Sample" flag in the library and a "Sample text" chip i
 | lyrics: sai_namo_namah | 2 lines, flagged | verification + licence check |
 | lyrics: hare_rama_maha_mantra | complete (Kali-Santarana Upanishad) | recording only |
 | bhajans for Lakshmi, Durga, Surya | none | Phase B packs |
-| background / lock-screen playback, offline audio downloads | lyrics already offline | Phase A exit item: wire with the first licensed recording, before the closed test build |
+| offline audio downloads | lyrics already offline; free recordings bundled | download manager for the commissioned packs (background / lock-screen playback is done, 28 Nov 2026) |
 
 ## Device TTS is a PLACEHOLDER everywhere (founder decision, 28 Nov 2026)
 
@@ -93,8 +93,22 @@ The founder rejected device TTS voices for pooja and chanting. Nothing read by T
 Every screen below shows the label "Placeholder voice (device TTS). Licensed recording coming."
 (`placeholderVoice`) while it depends on TTS. Each item has its own recording slot; when a licensed
 recording lands in that slot, `Recitation` (lib/core/voice/recitation.dart) plays it and the label
-goes away for that item. The playback port (lock-screen / background, downloads) is wired with the
-first licensed recording.
+goes away for that item. Background / lock-screen playback is wired (lib/core/audio, 28 Nov 2026).
+
+Placeholder voice settings (28 Nov 2026, founder spec): te-IN voice for the Telugu UI, en-IN for the
+English UI, warmest female voice available (lib/core/audio/voice_select.dart), rate 0.43, pitch 0.9,
+0.75 s breath between lines, 0.9 s between archana names, 0.5 s between Sankalpam phrases. When a
+device has no te-IN voice the en-IN voice reads the transliteration (and the English Sankalpam). This
+is still TTS: still PLACEHOLDER, still labelled, still to be replaced by recordings.
+
+Recordings wired from assets/audio/manifest.json (play instead of TTS once the MP3 is bundled):
+| Item | Track | Note |
+|---|---|---|
+| Lingashtakam (stotra) | audio.free.lingashtakam (CC0) | pack text is still the 4-line sample; needs full 8 verses + cue points |
+| Music bed option "Om chanting" | audio.free.om_chanting (CC BY 3.0, deepbimali; credited in Settings → Audio credits) | |
+| Music bed default "Tanpura drone" | assets/audio/bed/tanpura-drone.wav | original, synthesised by tool/make_drone.py; no licence needed |
+The other manifest tracks (Gayatri, Guru Stotram, Lakshmi Aarti, Sanskrit Aarti, Om Namah Shivaya,
+Subrahmanya, Maha Mrityunjaya, shankh, single Om) have no matching item in the app yet.
 
 | Screen | What TTS reads today | Recording slot that replaces it |
 |---|---|---|

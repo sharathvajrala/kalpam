@@ -1,15 +1,18 @@
-import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_scope.dart';
 import '../../app/theme.dart';
-import '../../core/chant/playlist.dart';
+import '../../core/audio/audio_program.dart';
+import '../../core/audio/god_label.dart';
+import '../../core/audio/kalpam_audio.dart';
+import '../../core/chant/chant_engine.dart';
 import '../../core/content/models.dart';
-import '../../core/voice/voice_guide.dart';
+import '../../core/voice/recitation.dart';
 
-/// Bhajan player: big karaoke lyrics, playlist with auto-advance and loop.
-/// Without a licensed recording the voice guide reads each line, and the
-/// screen says so.
+/// Bhajan player: big karaoke lyrics, playlist with auto-advance, loop
+/// (all) and repeat-one. Runs in the audio service, so the queue keeps
+/// advancing with the phone locked. Without a bundled recording the
+/// placeholder voice reads each line, and the screen says so.
 class BhajanPlayerScreen extends StatefulWidget {
   const BhajanPlayerScreen({super.key, required this.bhajanId, this.playlistIds});
   final String bhajanId;
@@ -21,64 +24,71 @@ class BhajanPlayerScreen extends StatefulWidget {
   State<BhajanPlayerScreen> createState() => _BhajanPlayerScreenState();
 }
 
-class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> with SingleTickerProviderStateMixin {
-  late final BhajanPlaylist _list;
-  late final Ticker _ticker;
-  Duration _last = Duration.zero;
+class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> {
+  late final List<BhajanItem> _items;
+  late final PlaylistProgram _list;
 
   @override
   void initState() {
     super.initState();
-    final repo = AppScope.read(context).repo;
+    final app = AppScope.read(context);
+    final repo = app.repo;
     final ids = (widget.playlistIds ?? [widget.bhajanId]).where(repo.bhajans.containsKey).toList();
     if (!ids.contains(widget.bhajanId)) ids.insert(0, widget.bhajanId);
-    final items = ids.map((id) => repo.bhajans[id]!).toList();
-    _list = BhajanPlaylist(items, start: ids.indexOf(widget.bhajanId), onLineStart: _read)..addListener(_onChange);
-    _ticker = createTicker((elapsed) {
-      final dt = (elapsed - _last).inMicroseconds / 1e6;
-      _last = elapsed;
-      _list.advance(dt.clamp(0, 0.1));
-    });
-  }
-
-  void _read(TextLine line, int _) {
-    if (_list.current.audio.isPlaceholder) VoiceGuide.instance.speak(line.script, lang: 'te');
+    _items = ids.map((id) => repo.bhajans[id]!).toList();
+    _list = PlaylistProgram(
+      id: 'bhajans:${ids.join(',')}',
+      titles: [for (final b in _items) b.title.of(app.lang)],
+      artists: [for (final b in _items) godLabel(repo, b.deityIds, app.lang)],
+      start: ids.indexOf(widget.bhajanId),
+      build: (i) => ChantProgram(
+        id: 'bhajan:${_items[i].id}',
+        engine: ChantEngine(lines: _items[i].lyrics),
+        title: _items[i].title.of(app.lang),
+        artist: godLabel(repo, _items[i].deityIds, app.lang),
+        lang: app.lang,
+        recordingAsset: Recitation.recordingFor(_items[i].audio),
+        player: recordingPlayer,
+      ),
+    )..addListener(_onChange);
+    KalpamAudio.instance.attach(_list);
   }
 
   void _onChange() {
-    if (_list.playing && !_ticker.isActive) {
-      _last = Duration.zero;
-      _ticker.start();
-    } else if (!_list.playing && _ticker.isActive) {
-      _ticker.stop();
-    }
-    setState(() {});
+    if (mounted) setState(() {});
   }
+
+  void _toggle() => _list.playing ? KalpamAudio.instance.pause() : KalpamAudio.instance.play();
+
+  /// Off → loop the playlist → repeat this bhajan → off.
+  void _cycleRepeat() => _list.repeat = switch (_list.repeat) {
+        Repeat.none => Repeat.all,
+        Repeat.all => Repeat.one,
+        Repeat.one => Repeat.none,
+      };
 
   @override
   void dispose() {
-    _ticker.dispose();
-    _list.dispose();
-    VoiceGuide.instance.stop();
+    _list.removeListener(_onChange);
+    KalpamAudio.instance.detach(_list).whenComplete(_list.dispose);
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final tt = Theme.of(context).textTheme;
-    final b = _list.current;
-    final e = _list.engine;
+    final b = _items[_list.queueIndex];
     return Scaffold(
       appBar: AppBar(title: BiL(b.title, style: tt.titleLarge)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
           Wrap(spacing: 8, runSpacing: 6, children: [
-            if (_list.items.length > 1)
-              Text(context.l.bhajanOf(_list.index + 1, _list.items.length), style: tt.labelMedium?.copyWith(color: K.gold)),
+            if (_items.length > 1)
+              Text(context.l.bhajanOf(_list.queueIndex + 1, _items.length), style: tt.labelMedium?.copyWith(color: K.gold)),
             Text(context.l.aboutMin((b.durationSec / 60).round()), style: tt.bodySmall?.copyWith(color: K.inkSoft)),
             if (!b.lyricsVerified) PlaceholderChip(context.l.lyricsSample),
-            if (b.audio.isPlaceholder) PlaceholderChip(context.l.placeholderVoice),
+            if (!_list.current.usesRecording) PlaceholderChip(context.l.placeholderVoice),
           ]),
           const SizedBox(height: 12),
           Bi((l) => l.lyrics, style: tt.titleMedium?.copyWith(color: K.maroon)),
@@ -86,27 +96,27 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> with SingleTick
           for (final (i, line) in b.lyrics.indexed) _lyric(context, i, line),
           const SizedBox(height: 8),
           Text(b.source, style: tt.bodySmall?.copyWith(color: K.inkSoft)),
-          if (_list.items.length > 1) ...[
+          if (_items.length > 1) ...[
             const SizedBox(height: 16),
             GoldCard(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Bi((l) => l.upNext, style: tt.titleSmall?.copyWith(color: K.maroon)),
-                for (final (i, item) in _list.items.indexed)
+                for (final (i, item) in _items.indexed)
                   ListTile(
                     key: ValueKey('queue-${item.id}'),
                     contentPadding: EdgeInsets.zero,
                     dense: true,
-                    leading: Icon(i == _list.index ? Icons.graphic_eq : Icons.music_note_outlined,
-                        color: i == _list.index ? K.maroon : K.gold),
+                    leading: Icon(i == _list.queueIndex ? Icons.graphic_eq : Icons.music_note_outlined,
+                        color: i == _list.queueIndex ? K.maroon : K.gold),
                     title: Text(context.t(item.title),
-                        style: tt.bodyMedium?.copyWith(fontWeight: i == _list.index ? FontWeight.w700 : null)),
-                    onTap: () => _list.jumpTo(i),
+                        style: tt.bodyMedium?.copyWith(fontWeight: i == _list.queueIndex ? FontWeight.w700 : null)),
+                    onTap: () => _list.skipTo(i),
                   ),
               ]),
             ),
           ],
-          if (e.finished && _list.finished) ...[
+          if (_list.finished) ...[
             const SizedBox(height: 12),
             Center(child: Bi((l) => l.chantComplete, style: tt.titleMedium, align: CrossAxisAlignment.center)),
           ],
@@ -118,7 +128,7 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> with SingleTick
 
   Widget _lyric(BuildContext context, int i, TextLine line) {
     final tt = Theme.of(context).textTheme;
-    final e = _list.engine;
+    final e = _list.current.engine;
     final current = i == e.lineIndex && !e.finished;
     final base = tt.titleLarge?.copyWith(fontFamily: K.teluguSerif, height: 1.5, fontSize: 22);
     Widget script = Text(line.script, style: base?.copyWith(color: current ? K.ink : K.ink.withValues(alpha: 0.75)));
@@ -131,7 +141,7 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> with SingleTick
       );
     }
     return GestureDetector(
-      onTap: () => e.seekLine(i),
+      onTap: () => _list.current.skipTo(i),
       child: Container(
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
@@ -150,7 +160,7 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> with SingleTick
 
   Widget _controls(BuildContext context) {
     final tt = Theme.of(context).textTheme;
-    final e = _list.engine;
+    final e = _list.current.engine;
     return Container(
       decoration: const BoxDecoration(color: K.maroonDeep, borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
@@ -171,21 +181,22 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> with SingleTick
             IconButton(
               key: const ValueKey('bhajan-loop'),
               tooltip: context.l.loopPlaylist,
-              onPressed: () => _list.setLoop(!_list.loop),
-              icon: Icon(Icons.repeat, color: _list.loop ? K.goldBright : Colors.white38),
+              onPressed: _cycleRepeat,
+              icon: Icon(_list.repeat == Repeat.one ? Icons.repeat_one : Icons.repeat,
+                  color: _list.repeat == Repeat.none ? Colors.white38 : K.goldBright),
             ),
             const Spacer(),
-            IconButton(onPressed: _list.items.length > 1 ? _list.previous : null, icon: const Icon(Icons.skip_previous, color: K.goldSoft, size: 32)),
+            IconButton(onPressed: _items.length > 1 ? _list.previous : null, icon: const Icon(Icons.skip_previous, color: K.goldSoft, size: 32)),
             const SizedBox(width: 8),
             IconButton.filled(
               key: const ValueKey('bhajan-play'),
               tooltip: _list.playing ? context.l.pause : context.l.listen,
-              onPressed: _list.toggle,
+              onPressed: _toggle,
               style: IconButton.styleFrom(backgroundColor: K.goldBright, foregroundColor: K.maroonDeep, minimumSize: const Size(64, 64)),
               icon: Icon(_list.playing ? Icons.pause : Icons.play_arrow, size: 36),
             ),
             const SizedBox(width: 8),
-            IconButton(onPressed: _list.items.length > 1 ? _list.next : null, icon: const Icon(Icons.skip_next, color: K.goldSoft, size: 32)),
+            IconButton(onPressed: _items.length > 1 ? _list.next : null, icon: const Icon(Icons.skip_next, color: K.goldSoft, size: 32)),
             const Spacer(),
             const SizedBox(width: 48),
           ]),

@@ -1,20 +1,26 @@
 import 'dart:math' as math;
 
-import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_scope.dart';
 import '../../app/app_state.dart';
 import '../../app/theme.dart';
+import '../../core/audio/audio_program.dart';
+import '../../core/audio/god_label.dart';
+import '../../core/audio/kalpam_audio.dart';
 import '../../core/chant/chant_engine.dart';
 import '../../core/content/models.dart';
-import '../../core/voice/voice_guide.dart';
+import '../../core/voice/recitation.dart';
 import 'stotra_tile.dart';
 
 /// Chant-along player (sample 4): the current line fills karaoke-style,
 /// Sung or slow Learn mode, repeat-line ×11/21/108, meaning toggle and the
 /// japa mala counter with bead progress.
+///
+/// Playback runs in the audio service ([ChantProgram]): it keeps chanting,
+/// counting and syncing lines with the phone locked; this screen renders
+/// whatever line and count the program is on.
 class ChantPlayerScreen extends StatefulWidget {
   const ChantPlayerScreen({super.key, required this.stotraId});
   final String stotraId;
@@ -23,11 +29,10 @@ class ChantPlayerScreen extends StatefulWidget {
   State<ChantPlayerScreen> createState() => _ChantPlayerScreenState();
 }
 
-class _ChantPlayerScreenState extends State<ChantPlayerScreen> with SingleTickerProviderStateMixin {
+class _ChantPlayerScreenState extends State<ChantPlayerScreen> {
   late final StotraItem _stotra;
   late final ChantEngine _engine;
-  late final Ticker _ticker;
-  Duration _last = Duration.zero;
+  late final ChantProgram _program;
   bool _meaning = true;
   late final AppState _app;
   final _lineKeys = <GlobalKey>[];
@@ -43,24 +48,28 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> with SingleTicker
       lines: _stotra.lines,
       mode: app.elderMode ? ChantMode.learn : ChantMode.sung,
       japa: JapaCounter(target: app.japaTarget(_stotra.id), initial: app.japaCount(_stotra.id)),
-      // No licensed recording yet: the voice guide reads each line (flagged).
-      onLineStart: _stotra.sung.isPlaceholder ? (l, _) => VoiceGuide.instance.speak(l.script, lang: 'te') : null,
+    );
+    // The bundled recording when there is one; otherwise the placeholder
+    // voice reads each line (flagged on screen).
+    _program = ChantProgram(
+      id: 'stotra:${_stotra.id}',
+      engine: _engine,
+      title: _stotra.title.of(app.lang),
+      artist: godLabel(app.repo, _stotra.deityIds, app.lang),
+      lang: app.lang,
+      recordingAsset: Recitation.recordingFor(_stotra.sung),
+      player: recordingPlayer,
     )..addListener(_onEngine);
-    _ticker = createTicker((elapsed) {
-      final dt = (elapsed - _last).inMicroseconds / 1e6;
-      _last = elapsed;
-      _engine.advance(dt.clamp(0, 0.1));
-    });
+    _engine.japa.addListener(_saveJapa);
+    KalpamAudio.instance.attach(_program);
   }
 
+  void _toggle() => _program.playing ? KalpamAudio.instance.pause() : KalpamAudio.instance.play();
+
+  void _cycleLoop() => _program.repeat = _program.repeat == Repeat.none ? Repeat.all : Repeat.none;
+
   void _onEngine() {
-    // The ticker runs only while chanting.
-    if (_engine.playing && !_ticker.isActive) {
-      _last = Duration.zero;
-      _ticker.start();
-    } else if (!_engine.playing && _ticker.isActive) {
-      _ticker.stop();
-    }
+    if (!mounted) return;
     if (_engine.lineIndex != _shownLine) {
       _shownLine = _engine.lineIndex;
       final ctx = _lineKeys[_shownLine].currentContext;
@@ -74,9 +83,12 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> with SingleTicker
   @override
   void dispose() {
     _saveJapa();
-    _ticker.dispose();
-    _engine.dispose();
-    VoiceGuide.instance.stop();
+    _engine.japa.removeListener(_saveJapa);
+    _program.removeListener(_onEngine);
+    KalpamAudio.instance.detach(_program).whenComplete(() {
+      _program.dispose();
+      _engine.dispose();
+    });
     super.dispose();
   }
 
@@ -116,7 +128,7 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> with SingleTicker
             Text('${categoryLabel(context.l, _stotra.category)} · ${context.l.linesCount(_stotra.lines.length)}',
                 style: tt.bodySmall?.copyWith(color: K.inkSoft)),
             if (!_stotra.complete) PlaceholderChip(context.l.sampleText),
-            if (_stotra.sung.isPlaceholder) PlaceholderChip(context.l.placeholderVoice),
+            if (!_program.usesRecording) PlaceholderChip(context.l.placeholderVoice),
           ]),
           const SizedBox(height: 12),
           for (final (i, line) in _stotra.lines.indexed) _line(context, i, line),
@@ -151,7 +163,7 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> with SingleTicker
     }
     return GestureDetector(
       key: _lineKeys[i],
-      onTap: () => e.seekLine(i),
+      onTap: () => _program.skipTo(i),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
         margin: const EdgeInsets.only(bottom: 8),
@@ -199,17 +211,26 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> with SingleTicker
             if (e.repeat > 1) Text(context.l.repeatOf(e.repeatIndex + 1, e.repeat), style: tt.labelMedium?.copyWith(color: K.goldSoft)),
           ]),
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            IconButton(onPressed: e.previous, icon: const Icon(Icons.skip_previous, color: K.goldSoft, size: 32)),
+            IconButton(
+              key: const ValueKey('chant-loop'),
+              tooltip: context.l.loopPlaylist,
+              onPressed: _cycleLoop,
+              icon: Icon(Icons.repeat, color: _program.repeat == Repeat.all ? K.goldBright : Colors.white38),
+            ),
+            const Spacer(),
+            IconButton(onPressed: _program.previous, icon: const Icon(Icons.skip_previous, color: K.goldSoft, size: 32)),
             const SizedBox(width: 8),
             IconButton.filled(
               key: const ValueKey('chant-play'),
               tooltip: e.playing ? context.l.pause : context.l.listen,
-              onPressed: e.toggle,
+              onPressed: _toggle,
               style: IconButton.styleFrom(backgroundColor: K.goldBright, foregroundColor: K.maroonDeep, minimumSize: const Size(64, 64)),
               icon: Icon(e.playing ? Icons.pause : Icons.play_arrow, size: 36),
             ),
             const SizedBox(width: 8),
-            IconButton(onPressed: e.next, icon: const Icon(Icons.skip_next, color: K.goldSoft, size: 32)),
+            IconButton(onPressed: _program.next, icon: const Icon(Icons.skip_next, color: K.goldSoft, size: 32)),
+            const Spacer(),
+            const SizedBox(width: 48),
           ]),
           Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, spacing: 6, children: [
             Text(context.l.repeatLine, style: tt.labelMedium?.copyWith(color: Colors.white70)),
