@@ -22,7 +22,7 @@ NDKV=$(grep -rhoE "ndkVersion *=? *['\"][0-9.]+['\"]" "$U/build.gradle" 2>/dev/n
 [ -n "$NDKV" ] || NDKV=27.2.12479018
 echo "== Unity export wants NDK $NDKV"
 if [ ! -d "$SDK/ndk/$NDKV" ]; then
-  yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDKV" > /dev/null
+  { yes || true; } | "$SDK/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDKV" > /dev/null
 fi
 NDK="$SDK/ndk/$NDKV"
 test -d "$NDK" || { echo "::error::NDK $NDKV could not be installed"; exit 1; }

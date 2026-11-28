@@ -87,6 +87,12 @@ namespace Kalpam.Sanctum
             gameObject.name = ObjectName;
             DontDestroyOnLoad(gameObject);
             Input.multiTouchEnabled = false;
+            // Desktop showcase only: keep running without window focus (the
+            // CI recording has no window manager, and an unfocused player
+            // freezes on its first frame). Inside the app the plugin pauses
+            // Unity with the widget, so this stays off there.
+            if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-kalpamDemo") >= 0)
+                Application.runInBackground = true;
             _audio = gameObject.AddComponent<SanctumAudio>();
             _q = QualityTier.For(QualityTier.AutoTier());
             _q.Apply();

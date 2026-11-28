@@ -120,6 +120,7 @@ namespace Kalpam.Sanctum.EditorTools
             PlayerSettings.defaultScreenWidth = 720;
             PlayerSettings.defaultScreenHeight = 960;
             PlayerSettings.resizableWindow = false;
+            PlayerSettings.runInBackground = true;
             PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.StandaloneLinux64, false);
             PlayerSettings.SetGraphicsAPIs(BuildTarget.StandaloneLinux64, new[] { UnityEngine.Rendering.GraphicsDeviceType.OpenGLCore });
             CreateScene();
