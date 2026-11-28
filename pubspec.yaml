@@ -86,6 +86,7 @@ flutter:
     - assets/packs/flagship/
     - assets/audio/
     - assets/audio/bed/
+    - assets/audio/guruswamy/
     - assets/brand/
   fonts:
     - family: KalpamSerif

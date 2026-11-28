@@ -1331,8 +1331,14 @@ abstract class AppLocalizations {
   /// No description provided for @placeholderVoice.
   ///
   /// In en, this message translates to:
-  /// **'Placeholder voice (device TTS). Licensed recording coming.'**
+  /// **'Guruswamy\'s voice for this is coming. Follow the text on screen.'**
   String get placeholderVoice;
+
+  /// No description provided for @guruswamyFinishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Guruswamy is finishing this step…'**
+  String get guruswamyFinishing;
 
   /// No description provided for @morningIncludes.
   ///

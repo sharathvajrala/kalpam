@@ -695,7 +695,10 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get placeholderVoice =>
-      'తాత్కాలిక యంత్ర స్వరం. అసలు రికార్డింగ్ త్వరలో.';
+      'దీనికి గురుస్వామి స్వరం త్వరలో. తెరపై పాఠం అనుసరించండి.';
+
+  @override
+  String get guruswamyFinishing => 'గురుస్వామి ఈ ఘట్టం పూర్తి చేస్తున్నారు…';
 
   @override
   String morningIncludes(String god, int n) {

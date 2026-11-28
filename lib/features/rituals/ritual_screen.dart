@@ -152,7 +152,7 @@ class _RitualScreenState extends State<RitualScreen> {
     final v = _voice;
     if (v == null || !mounted) return;
     setState(() {
-      if (_reciting) _offered = v.engine.lineIndex;
+      if (_reciting && !v.usesRecording) _offered = v.engine.lineIndex;
     });
   }
 
@@ -241,17 +241,27 @@ class _RitualScreenState extends State<RitualScreen> {
   Future<void> _startRecite(RitualPlan plan, RitualStep s) async {
     final app = AppScope.read(context);
     final l = lookupAppLocalizations(Locale(app.lang));
-    final engine = ChantEngine(lines: s.names)..seekLine(_offered);
-    final p = ChantProgram(
-      id: 'archana:${plan.deity.id}:${s.names.length}',
-      engine: engine,
-      title: '${l.archana} · ${s.names.length}',
-      artist: plan.deity.name.of(app.lang),
-      lang: app.lang,
-      recordingAsset: Recitation.recordingFor(s.stotra?.sung ?? MediaRef.none),
-      player: recordingPlayer,
-      pauseAfterLine: Delivery.namePause,
-    );
+    final rec = Recitation.recordingFor(s.stotra?.sung ?? MediaRef.none);
+    // A Guruswamy Archana recording is the whole archana (its own lead-in
+    // and every name): it plays from the start while the devotee offers
+    // flowers at their own pace.
+    final ChantProgram p = rec != null
+        ? recordingProgram(
+            id: 'archana:${plan.deity.id}:recording',
+            title: s.stotra!.title.of(app.lang),
+            artist: plan.deity.name.of(app.lang),
+            lang: app.lang,
+            asset: rec,
+            player: recordingPlayer,
+          )
+        : ChantProgram(
+            id: 'archana:${plan.deity.id}:${s.names.length}',
+            engine: ChantEngine(lines: s.names)..seekLine(_offered),
+            title: '${l.archana} · ${s.names.length}',
+            artist: plan.deity.name.of(app.lang),
+            lang: app.lang,
+            pauseAfterLine: Delivery.namePause,
+          );
     await _startVoice(p, onDone: () => _next(plan));
     if (mounted) setState(() => _reciting = true);
   }

@@ -31,16 +31,30 @@ class NotificationGate {
   static bool get allowNotifications => !poojaActive.value;
 }
 
-/// Where spoken guidance goes (device TTS today, recorded voice later).
+/// Where spoken guidance goes. Each step plays its pre-rendered Guruswamy
+/// recording (decision of 28 Nov 2026: every male voice is a Guruswamy MP3,
+/// the device TTS no longer speaks). [speak] remains for lines that have no
+/// recording yet; the app's port keeps those silent.
 abstract class VoicePort {
   void speak(String text);
+
+  /// Plays [ref]'s bundled recording and completes when it ends or is
+  /// stopped. Null when no recording is bundled for [ref].
+  Future<void>? play(MediaRef ref);
   void stop();
 }
 
 class SilentVoice implements VoicePort {
   final List<String> log = [];
+  final List<String> played = [];
   @override
   void speak(String text) => log.add(text);
+  @override
+  Future<void>? play(MediaRef ref) {
+    played.add(ref.uri);
+    return null;
+  }
+
   @override
   void stop() {}
 }
@@ -81,6 +95,14 @@ class PoojaSession extends ChangeNotifier {
   double stepProgress = 0;
   String? chosenOption;
   final List<Timer> _timers = [];
+  Future<void>? _voiceDone;
+  bool _pendingComplete = false;
+
+  /// True while the step's recording plays; a finished step waits for it.
+  bool get voicePlaying => _voiceDone != null;
+
+  /// The devotee finished the step; Guruswamy is still speaking it.
+  bool get waitingForVoice => _pendingComplete;
   late UpacharaRecognizer recognizer = NoopRecognizer(GestureSink(onAction: () {}));
 
   PoojaStep get step => vidhanam.steps[stepIndex];
@@ -124,7 +146,7 @@ class PoojaSession extends ChangeNotifier {
     stepProgress = 0;
     chosenOption = step.options.isNotEmpty ? step.options.first : null;
     if (step.upachara == 'closing') status = PoojaStatus.closing;
-    voice.speak(_spokenFor(step));
+    _startVoice();
 
     if (mode == PoojaMode.watch || step.action == PoojaAction.none) {
       recognizer = NoopRecognizer(GestureSink(onAction: () {}));
@@ -146,6 +168,39 @@ class PoojaSession extends ChangeNotifier {
     }
   }
 
+  void _startVoice() {
+    _pendingComplete = false;
+    _voiceDone = null;
+    voice.stop();
+    final f = voice.play(step.voice);
+    if (f == null) {
+      voice.speak(_spokenFor(step));
+      return;
+    }
+    _voiceDone = f;
+    final at = stepIndex;
+    f.whenComplete(() {
+      if (!identical(_voiceDone, f)) return;
+      _voiceDone = null;
+      if (_pendingComplete && at == stepIndex && isActive) {
+        _pendingComplete = false;
+        _complete();
+      } else {
+        notifyListeners();
+      }
+    });
+  }
+
+  /// Completes the step, after the step's recording when it is still playing.
+  void _completeWhenHeard() {
+    if (_voiceDone != null) {
+      _pendingComplete = true;
+      notifyListeners();
+      return;
+    }
+    _complete();
+  }
+
   void _playTimeline() {
     bridge.send(SanctumCommand.autoPerform(step.upachara, option: chosenOption));
     final tl = choreography.forStep(step, closingType: deity.closingType, option: chosenOption);
@@ -158,7 +213,7 @@ class PoojaSession extends ChangeNotifier {
         }
       });
     }
-    _after(tl.duration, _complete);
+    _after(tl.duration, _completeWhenHeard);
   }
 
   void chooseOption(String option) {
@@ -175,11 +230,11 @@ class PoojaSession extends ChangeNotifier {
     if (effect != null) {
       bridge.send(SanctumCommand('cue', {'upachara': step.upachara, 'cue': effect.name, 'arg': null}));
     }
-    if (step.action == PoojaAction.archana && actionsDone < step.target) {
+    if (step.action == PoojaAction.archana && actionsDone < step.target && _voiceDone == null) {
       voice.speak(step.names[nameIndex].script);
     }
     if (actionsDone >= step.target) {
-      _complete();
+      _completeWhenHeard();
     } else {
       notifyListeners();
     }
@@ -209,6 +264,8 @@ class PoojaSession extends ChangeNotifier {
   void pause() {
     if (!isActive) return;
     _cancelTimers();
+    _pendingComplete = false;
+    _voiceDone = null;
     voice.stop();
     status = PoojaStatus.paused;
     notifyListeners();
@@ -223,6 +280,7 @@ class PoojaSession extends ChangeNotifier {
 
   void _complete() {
     _cancelTimers();
+    _pendingComplete = false;
     actionsDone = step.target;
     if (isLastStep) {
       status = PoojaStatus.completed;
@@ -237,6 +295,8 @@ class PoojaSession extends ChangeNotifier {
 
   void end() {
     _cancelTimers();
+    _pendingComplete = false;
+    _voiceDone = null;
     voice.stop();
     if (status != PoojaStatus.completed) {
       status = PoojaStatus.completed;

@@ -35,6 +35,10 @@ def uses(tid):
         elif kind == "bhajan" and j.get("audio") == ref:
             out.append(f"song {j['id']} ({title(j)}) for {', '.join(j['deityIds'])}")
         elif kind == "deity":
+            for pj in j.get("poojas", []):
+                hits = [f"{n}" for n, st in enumerate(pj.get("steps", []), 1) if st.get("voice") == ref]
+                if hits:
+                    out.append(f"{j['id']} pooja {pj['id']}: step {', '.join(hits)} voice (Guruswamy)")
             c = (j.get("sanctum") or {}).get("closing") or {}
             if c.get("audio") == ref:
                 out.append(f"{j['id']} closing ({c.get('type')}): Sannidhanam closing" + (" + ritual aarti step" if c.get("type") == "aarti" else ""))

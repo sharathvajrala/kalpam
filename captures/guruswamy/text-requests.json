@@ -1,14 +1,5 @@
 [
  {
-  "id": "audio.gs.pooja.sankalpam.01",
-  "file": "assets/audio/guruswamy/pooja-sankalpam-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/nitya5 #1, ayyappa/nitya15 #1, ayyappa/shodasha #1, durga/nitya5 #1, durga/nitya15 #1, durga/shodasha #1, ganapathy/nitya5 #1, ganapathy/nitya15 #1, ganapathy/shodasha #1, hanuman/nitya5 #1, hanuman/nitya15 #1, hanuman/shodasha #1, lakshmi/nitya5 #1, lakshmi/nitya15 #1, lakshmi/shodasha #1, shiva/nitya5 #1, shiva/nitya15 #1, shiva/shodasha #1, subrahmanya/nitya5 #1, subrahmanya/nitya15 #1, subrahmanya/shodasha #1, venkateswara/nitya5 #1, venkateswara/nitya15 #1, venkateswara/shodasha #1",
-  "te": "కుడి అరచేతిలో అక్షతలు పట్టుకుని మీ సంకల్పం వినండి.",
-  "translit": "",
-  "en": "Hold akshatas in your right palm and listen to your Sankalpam."
- },
- {
   "id": "audio.gs.pooja.bell.01",
   "file": "assets/audio/guruswamy/pooja-bell-01.mp3",
   "section": "Sannidhanam pooja steps",
@@ -16,96 +7,6 @@
   "te": "గంట మోగించండి: ఫోన్ ఊపండి (లేదా గంటను తాకండి).",
   "translit": "",
   "en": "Ring the bell: shake your phone (or tap the bell)."
- },
- {
-  "id": "audio.gs.pooja.deepam.01",
-  "file": "assets/audio/guruswamy/pooja-deepam-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/nitya5 #3, ayyappa/nitya15 #8, ayyappa/shodasha #15",
-  "te": "దీపం వెలిగించండి. వత్తిని తాకండి. ఓం శ్రీ ధర్మశాస్త్రే నమః దీపం దర్శయామి",
-  "translit": "",
-  "en": "Light the deepam. Tap the wick. Om Sri Dharma Sasthre Namaha — deepam darshayami"
- },
- {
-  "id": "audio.gs.pooja.pushpam.01",
-  "file": "assets/audio/guruswamy/pooja-pushpam-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/nitya5 #4, ayyappa/nitya15 #6, ayyappa/shodasha #13",
-  "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ ధర్మశాస్త్రే నమః పుష్పైః పూజయామి",
-  "translit": "",
-  "en": "Shower flowers: swipe up three times. Om Sri Dharma Sasthre Namaha — pushpaih pujayami"
- },
- {
-  "id": "audio.gs.pooja.naivedyam.01",
-  "file": "assets/audio/guruswamy/pooja-naivedyam-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/nitya5 #5, ayyappa/nitya15 #9, ayyappa/shodasha #16",
-  "te": "నైవేద్యం సమర్పించండి. ఓం శ్రీ ధర్మశాస్త్రే నమః నైవేద్యం సమర్పయామి",
-  "translit": "",
-  "en": "Place the naivedyam before the Lord. Om Sri Dharma Sasthre Namaha — naivedyam samarpayami"
- },
- {
-  "id": "audio.gs.pooja.aarti.01",
-  "file": "assets/audio/guruswamy/pooja-aarti-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/nitya5 #6, ayyappa/nitya15 #11, ayyappa/shodasha #19",
-  "te": "హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం శ్రీ ధర్మశాస్త్రే నమః నీరాజనం సమర్పయామి",
-  "translit": "",
-  "en": "Wave the aarti plate in three clockwise circles. Om Sri Dharma Sasthre Namaha — nirajanam samarpayami"
- },
- {
-  "id": "audio.gs.pooja.namaskaram.01",
-  "file": "assets/audio/guruswamy/pooja-namaskaram-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/nitya5 #7, ayyappa/nitya15 #14, ayyappa/shodasha #23",
-  "te": "సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం శ్రీ ధర్మశాస్త్రే నమః నమస్కరోమి",
-  "translit": "",
-  "en": "Bow down and offer your prayer. Om Sri Dharma Sasthre Namaha — namaskaromi"
- },
- {
-  "id": "audio.gs.pooja.closing.01",
-  "file": "assets/audio/guruswamy/pooja-closing-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/nitya5 #8, ayyappa/nitya15 #15, ayyappa/shodasha #24, durga/nitya5 #8, durga/nitya15 #15, durga/shodasha #24, ganapathy/nitya5 #8, ganapathy/nitya15 #15, ganapathy/shodasha #24, hanuman/nitya5 #8, hanuman/nitya15 #15, hanuman/shodasha #24, lakshmi/nitya5 #8, lakshmi/nitya15 #15, lakshmi/shodasha #24, shiva/nitya5 #8, shiva/nitya15 #15, shiva/shodasha #24, subrahmanya/nitya5 #8, subrahmanya/nitya15 #15, subrahmanya/shodasha #24, venkateswara/nitya5 #8, venkateswara/nitya15 #15, venkateswara/shodasha #24",
-  "te": "స్వామి ఆశీస్సులు స్వీకరించండి.",
-  "translit": "",
-  "en": "Receive the Lord's blessings."
- },
- {
-  "id": "audio.gs.pooja.dhyanam.01",
-  "file": "assets/audio/guruswamy/pooja-dhyanam-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/nitya15 #2, ayyappa/shodasha #2",
-  "te": "చేతులు జోడించి స్వామి రూపాన్ని ధ్యానించండి. భూతనాథ సదానంద సర్వభూత దయాపర । రక్ష రక్ష మహాబాహో శాస్త్రే తుభ్యం నమో నమః ॥",
-  "translit": "",
-  "en": "Fold your hands and meditate on the form of the Lord. Bhutanatha sadananda sarvabhuta dayapara, raksha raksha mahabaho shastre tubhyam namo namah"
- },
- {
-  "id": "audio.gs.pooja.abhishekam.01",
-  "file": "assets/audio/guruswamy/pooja-abhishekam-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/nitya15 #4, ayyappa/shodasha #9",
-  "te": "ద్రవ్యాన్ని ఎంచుకుని పాత్రను వంచి అభిషేకం చేయండి. ఓం శ్రీ ధర్మశాస్త్రే నమః స్నపయామి",
-  "translit": "",
-  "en": "Choose the offering and tilt the vessel to pour it over the Lord. Om Sri Dharma Sasthre Namaha — snapayami"
- },
- {
-  "id": "audio.gs.pooja.gandham.01",
-  "file": "assets/audio/guruswamy/pooja-gandham-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/nitya15 #5, ayyappa/shodasha #12",
-  "te": "గంధం, కుంకుమ అలంకరించండి. ఓం శ్రీ ధర్మశాస్త్రే నమః గంధం సమర్పయామి",
-  "translit": "",
-  "en": "Apply sandal paste and kumkum. Tap the forehead of the idol. Om Sri Dharma Sasthre Namaha — gandham samarpayami"
- },
- {
-  "id": "audio.gs.pooja.dhoopam.01",
-  "file": "assets/audio/guruswamy/pooja-dhoopam-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/nitya15 #7, ayyappa/shodasha #14",
-  "te": "ధూపం: మూడు వలయాలు గీయండి. ఓం శ్రీ ధర్మశాస్త్రే నమః ధూపం ఆఘ్రాపయామి",
-  "translit": "",
-  "en": "Wave the incense: draw three circles. Om Sri Dharma Sasthre Namaha — dhoopam aaghrapayami"
  },
  {
   "id": "audio.gs.pooja.coconut.01",
@@ -126,98 +27,17 @@
   "en": "Blow into the microphone, or press and hold the shankh."
  },
  {
-  "id": "audio.gs.pooja.pradakshina.01",
-  "file": "assets/audio/guruswamy/pooja-pradakshina-01.mp3",
+  "id": "audio.gs.pooja.sankalpam.01",
+  "file": "assets/audio/guruswamy/pooja-sankalpam-01.mp3",
   "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/nitya15 #13, ayyappa/shodasha #22",
-  "te": "మూడు ప్రదక్షిణలు: గర్భగుడి చుట్టూ స్వైప్ చేయండి. ఓం శ్రీ ధర్మశాస్త్రే నమః ప్రదక్షిణ నమస్కారాన్ సమర్పయామి",
+  "where": "durga/nitya5 #1, durga/nitya15 #1, durga/shodasha #1, ganapathy/nitya5 #1, ganapathy/nitya15 #1, ganapathy/shodasha #1, hanuman/nitya5 #1, hanuman/nitya15 #1, hanuman/shodasha #1, lakshmi/nitya5 #1, lakshmi/nitya15 #1, lakshmi/shodasha #1, shiva/nitya5 #1, shiva/nitya15 #1, shiva/shodasha #1, subrahmanya/nitya5 #1, subrahmanya/nitya15 #1, subrahmanya/shodasha #1, venkateswara/nitya5 #1, venkateswara/nitya15 #1, venkateswara/shodasha #1",
+  "te": "కుడి అరచేతిలో అక్షతలు పట్టుకుని మీ సంకల్పం వినండి.",
   "translit": "",
-  "en": "Walk around the Lord three times: swipe around the sanctum. Om Sri Dharma Sasthre Namaha — pradakshina namaskaran samarpayami"
+  "en": "Hold akshatas in your right palm and listen to your Sankalpam."
  },
  {
-  "id": "audio.gs.pooja.avahanam.01",
-  "file": "assets/audio/guruswamy/pooja-avahanam-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/shodasha #4",
-  "te": "స్వామిని ఆహ్వానించండి. విగ్రహాన్ని తాకండి. ఓం శ్రీ ధర్మశాస్త్రే నమః ఆవాహయామి",
-  "translit": "",
-  "en": "Invite the Lord into the sanctum. Tap the idol. Om Sri Dharma Sasthre Namaha — avahayami"
- },
- {
-  "id": "audio.gs.pooja.asanam.01",
-  "file": "assets/audio/guruswamy/pooja-asanam-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/shodasha #5",
-  "te": "ఆసనం సమర్పించండి. పీఠాన్ని తాకండి. ఓం శ్రీ ధర్మశాస్త్రే నమః ఆసనం సమర్పయామి",
-  "translit": "",
-  "en": "Offer a seat. Tap the peetham. Om Sri Dharma Sasthre Namaha — asanam samarpayami"
- },
- {
-  "id": "audio.gs.pooja.padyam.01",
-  "file": "assets/audio/guruswamy/pooja-padyam-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/shodasha #6",
-  "te": "పాదాలకు జలం సమర్పించండి. ఓం శ్రీ ధర్మశాస్త్రే నమః పాద్యం సమర్పయామి",
-  "translit": "",
-  "en": "Offer water to wash the Lord's feet. Om Sri Dharma Sasthre Namaha — padyam samarpayami"
- },
- {
-  "id": "audio.gs.pooja.arghyam.01",
-  "file": "assets/audio/guruswamy/pooja-arghyam-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/shodasha #7",
-  "te": "హస్తాలకు జలం సమర్పించండి. ఓం శ్రీ ధర్మశాస్త్రే నమః అర్ఘ్యం సమర్పయామి",
-  "translit": "",
-  "en": "Offer water to the hands. Om Sri Dharma Sasthre Namaha — arghyam samarpayami"
- },
- {
-  "id": "audio.gs.pooja.achamaniyam.01",
-  "file": "assets/audio/guruswamy/pooja-achamaniyam-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/shodasha #8",
-  "te": "ఆచమనానికి జలం సమర్పించండి. ఓం శ్రీ ధర్మశాస్త్రే నమః ఆచమనీయం సమర్పయామి",
-  "translit": "",
-  "en": "Offer water for achamanam. Om Sri Dharma Sasthre Namaha — achamaniyam samarpayami"
- },
- {
-  "id": "audio.gs.pooja.vastram.01",
-  "file": "assets/audio/guruswamy/pooja-vastram-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/shodasha #10",
-  "te": "నూతన వస్త్రం సమర్పించండి. ఓం శ్రీ ధర్మశాస్త్రే నమః వస్త్రం సమర్పయామి",
-  "translit": "",
-  "en": "Offer the new cloth. Tap to drape it. Om Sri Dharma Sasthre Namaha — vastram samarpayami"
- },
- {
-  "id": "audio.gs.pooja.yagnopavitam.01",
-  "file": "assets/audio/guruswamy/pooja-yagnopavitam-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/shodasha #11",
-  "te": "యజ్ఞోపవీతం సమర్పించండి. ఓం శ్రీ ధర్మశాస్త్రే నమః యజ్ఞోపవీతం సమర్పయామి",
-  "translit": "",
-  "en": "Offer the sacred thread. Om Sri Dharma Sasthre Namaha — yagnopavitam samarpayami"
- },
- {
-  "id": "audio.gs.pooja.tambulam.01",
-  "file": "assets/audio/guruswamy/pooja-tambulam-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/shodasha #17",
-  "te": "తాంబూలం సమర్పించండి. ఓం శ్రీ ధర్మశాస్త్రే నమః తాంబూలం సమర్పయామి",
-  "translit": "",
-  "en": "Offer betel leaves and nuts. Om Sri Dharma Sasthre Namaha — tambulam samarpayami"
- },
- {
-  "id": "audio.gs.pooja.mantrapushpam.01",
-  "file": "assets/audio/guruswamy/pooja-mantrapushpam-01.mp3",
-  "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/shodasha #21",
-  "te": "చేతులు జోడించి మంత్రపుష్పం సమర్పించండి. ఓం శ్రీ ధర్మశాస్త్రే నమః మంత్రపుష్పం సమర్పయామి",
-  "translit": "",
-  "en": "Offer flowers with folded hands. Om Sri Dharma Sasthre Namaha — mantrapushpam samarpayami"
- },
- {
-  "id": "audio.gs.pooja.deepam.02",
-  "file": "assets/audio/guruswamy/pooja-deepam-02.mp3",
+  "id": "audio.gs.pooja.deepam.01",
+  "file": "assets/audio/guruswamy/pooja-deepam-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/nitya5 #3, durga/nitya15 #8, durga/shodasha #15",
   "te": "దీపం వెలిగించండి. వత్తిని తాకండి. ఓం శ్రీ దుర్గాయై నమః దీపం దర్శయామి",
@@ -225,8 +45,8 @@
   "en": "Light the deepam. Tap the wick. Om Sri Durgayai Namaha — deepam darshayami"
  },
  {
-  "id": "audio.gs.pooja.pushpam.02",
-  "file": "assets/audio/guruswamy/pooja-pushpam-02.mp3",
+  "id": "audio.gs.pooja.pushpam.01",
+  "file": "assets/audio/guruswamy/pooja-pushpam-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/nitya5 #4, durga/nitya15 #6, durga/shodasha #13",
   "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ దుర్గాయై నమః పుష్పైః పూజయామి",
@@ -234,8 +54,8 @@
   "en": "Shower flowers: swipe up three times. Om Sri Durgayai Namaha — pushpaih pujayami"
  },
  {
-  "id": "audio.gs.pooja.naivedyam.02",
-  "file": "assets/audio/guruswamy/pooja-naivedyam-02.mp3",
+  "id": "audio.gs.pooja.naivedyam.01",
+  "file": "assets/audio/guruswamy/pooja-naivedyam-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/nitya5 #5, durga/nitya15 #9, durga/shodasha #16",
   "te": "నైవేద్యం సమర్పించండి. ఓం శ్రీ దుర్గాయై నమః నైవేద్యం సమర్పయామి",
@@ -243,8 +63,8 @@
   "en": "Place the naivedyam before the Lord. Om Sri Durgayai Namaha — naivedyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.aarti.02",
-  "file": "assets/audio/guruswamy/pooja-aarti-02.mp3",
+  "id": "audio.gs.pooja.aarti.01",
+  "file": "assets/audio/guruswamy/pooja-aarti-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/nitya5 #6, durga/nitya15 #11, durga/shodasha #19",
   "te": "హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం శ్రీ దుర్గాయై నమః నీరాజనం సమర్పయామి",
@@ -252,8 +72,8 @@
   "en": "Wave the aarti plate in three clockwise circles. Om Sri Durgayai Namaha — nirajanam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.namaskaram.02",
-  "file": "assets/audio/guruswamy/pooja-namaskaram-02.mp3",
+  "id": "audio.gs.pooja.namaskaram.01",
+  "file": "assets/audio/guruswamy/pooja-namaskaram-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/nitya5 #7, durga/nitya15 #14, durga/shodasha #23",
   "te": "సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం శ్రీ దుర్గాయై నమః నమస్కరోమి",
@@ -261,8 +81,17 @@
   "en": "Bow down and offer your prayer. Om Sri Durgayai Namaha — namaskaromi"
  },
  {
-  "id": "audio.gs.pooja.dhyanam.02",
-  "file": "assets/audio/guruswamy/pooja-dhyanam-02.mp3",
+  "id": "audio.gs.pooja.closing.01",
+  "file": "assets/audio/guruswamy/pooja-closing-01.mp3",
+  "section": "Sannidhanam pooja steps",
+  "where": "durga/nitya5 #8, durga/nitya15 #15, durga/shodasha #24, ganapathy/nitya5 #8, ganapathy/nitya15 #15, ganapathy/shodasha #24, hanuman/nitya5 #8, hanuman/nitya15 #15, hanuman/shodasha #24, lakshmi/nitya5 #8, lakshmi/nitya15 #15, lakshmi/shodasha #24, shiva/nitya5 #8, shiva/nitya15 #15, shiva/shodasha #24, subrahmanya/nitya5 #8, subrahmanya/nitya15 #15, subrahmanya/shodasha #24, venkateswara/nitya5 #8, venkateswara/nitya15 #15, venkateswara/shodasha #24",
+  "te": "స్వామి ఆశీస్సులు స్వీకరించండి.",
+  "translit": "",
+  "en": "Receive the Lord's blessings."
+ },
+ {
+  "id": "audio.gs.pooja.dhyanam.01",
+  "file": "assets/audio/guruswamy/pooja-dhyanam-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/nitya15 #2, durga/shodasha #2",
   "te": "చేతులు జోడించి స్వామి రూపాన్ని ధ్యానించండి. సర్వమంగళ మాంగల్యే శివే సర్వార్థ సాధికే",
@@ -270,8 +99,8 @@
   "en": "Fold your hands and meditate on the form of the Lord. Sarva mangala mangalye shive sarvartha sadhike"
  },
  {
-  "id": "audio.gs.pooja.abhishekam.02",
-  "file": "assets/audio/guruswamy/pooja-abhishekam-02.mp3",
+  "id": "audio.gs.pooja.abhishekam.01",
+  "file": "assets/audio/guruswamy/pooja-abhishekam-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/nitya15 #4, durga/shodasha #9",
   "te": "ద్రవ్యాన్ని ఎంచుకుని పాత్రను వంచి అభిషేకం చేయండి. ఓం శ్రీ దుర్గాయై నమః స్నపయామి",
@@ -279,8 +108,8 @@
   "en": "Choose the offering and tilt the vessel to pour it over the Lord. Om Sri Durgayai Namaha — snapayami"
  },
  {
-  "id": "audio.gs.pooja.gandham.02",
-  "file": "assets/audio/guruswamy/pooja-gandham-02.mp3",
+  "id": "audio.gs.pooja.gandham.01",
+  "file": "assets/audio/guruswamy/pooja-gandham-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/nitya15 #5, durga/shodasha #12",
   "te": "గంధం, కుంకుమ అలంకరించండి. ఓం శ్రీ దుర్గాయై నమః గంధం సమర్పయామి",
@@ -288,8 +117,8 @@
   "en": "Apply sandal paste and kumkum. Tap the forehead of the idol. Om Sri Durgayai Namaha — gandham samarpayami"
  },
  {
-  "id": "audio.gs.pooja.dhoopam.02",
-  "file": "assets/audio/guruswamy/pooja-dhoopam-02.mp3",
+  "id": "audio.gs.pooja.dhoopam.01",
+  "file": "assets/audio/guruswamy/pooja-dhoopam-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/nitya15 #7, durga/shodasha #14",
   "te": "ధూపం: మూడు వలయాలు గీయండి. ఓం శ్రీ దుర్గాయై నమః ధూపం ఆఘ్రాపయామి",
@@ -306,8 +135,8 @@
   "en": "Break the coconut: swipe down firmly. Om Sri Durgayai Namaha — narikelam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.pradakshina.02",
-  "file": "assets/audio/guruswamy/pooja-pradakshina-02.mp3",
+  "id": "audio.gs.pooja.pradakshina.01",
+  "file": "assets/audio/guruswamy/pooja-pradakshina-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/nitya15 #13, durga/shodasha #22",
   "te": "మూడు ప్రదక్షిణలు: గర్భగుడి చుట్టూ స్వైప్ చేయండి. ఓం శ్రీ దుర్గాయై నమః ప్రదక్షిణ నమస్కారాన్ సమర్పయామి",
@@ -315,8 +144,8 @@
   "en": "Walk around the Lord three times: swipe around the sanctum. Om Sri Durgayai Namaha — pradakshina namaskaran samarpayami"
  },
  {
-  "id": "audio.gs.pooja.avahanam.02",
-  "file": "assets/audio/guruswamy/pooja-avahanam-02.mp3",
+  "id": "audio.gs.pooja.avahanam.01",
+  "file": "assets/audio/guruswamy/pooja-avahanam-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/shodasha #4",
   "te": "స్వామిని ఆహ్వానించండి. విగ్రహాన్ని తాకండి. ఓం శ్రీ దుర్గాయై నమః ఆవాహయామి",
@@ -324,8 +153,8 @@
   "en": "Invite the Lord into the sanctum. Tap the idol. Om Sri Durgayai Namaha — avahayami"
  },
  {
-  "id": "audio.gs.pooja.asanam.02",
-  "file": "assets/audio/guruswamy/pooja-asanam-02.mp3",
+  "id": "audio.gs.pooja.asanam.01",
+  "file": "assets/audio/guruswamy/pooja-asanam-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/shodasha #5",
   "te": "ఆసనం సమర్పించండి. పీఠాన్ని తాకండి. ఓం శ్రీ దుర్గాయై నమః ఆసనం సమర్పయామి",
@@ -333,8 +162,8 @@
   "en": "Offer a seat. Tap the peetham. Om Sri Durgayai Namaha — asanam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.padyam.02",
-  "file": "assets/audio/guruswamy/pooja-padyam-02.mp3",
+  "id": "audio.gs.pooja.padyam.01",
+  "file": "assets/audio/guruswamy/pooja-padyam-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/shodasha #6",
   "te": "పాదాలకు జలం సమర్పించండి. ఓం శ్రీ దుర్గాయై నమః పాద్యం సమర్పయామి",
@@ -342,8 +171,8 @@
   "en": "Offer water to wash the Lord's feet. Om Sri Durgayai Namaha — padyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.arghyam.02",
-  "file": "assets/audio/guruswamy/pooja-arghyam-02.mp3",
+  "id": "audio.gs.pooja.arghyam.01",
+  "file": "assets/audio/guruswamy/pooja-arghyam-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/shodasha #7",
   "te": "హస్తాలకు జలం సమర్పించండి. ఓం శ్రీ దుర్గాయై నమః అర్ఘ్యం సమర్పయామి",
@@ -351,8 +180,8 @@
   "en": "Offer water to the hands. Om Sri Durgayai Namaha — arghyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.achamaniyam.02",
-  "file": "assets/audio/guruswamy/pooja-achamaniyam-02.mp3",
+  "id": "audio.gs.pooja.achamaniyam.01",
+  "file": "assets/audio/guruswamy/pooja-achamaniyam-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/shodasha #8",
   "te": "ఆచమనానికి జలం సమర్పించండి. ఓం శ్రీ దుర్గాయై నమః ఆచమనీయం సమర్పయామి",
@@ -360,8 +189,8 @@
   "en": "Offer water for achamanam. Om Sri Durgayai Namaha — achamaniyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.vastram.02",
-  "file": "assets/audio/guruswamy/pooja-vastram-02.mp3",
+  "id": "audio.gs.pooja.vastram.01",
+  "file": "assets/audio/guruswamy/pooja-vastram-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/shodasha #10",
   "te": "నూతన వస్త్రం సమర్పించండి. ఓం శ్రీ దుర్గాయై నమః వస్త్రం సమర్పయామి",
@@ -369,8 +198,8 @@
   "en": "Offer the new cloth. Tap to drape it. Om Sri Durgayai Namaha — vastram samarpayami"
  },
  {
-  "id": "audio.gs.pooja.yagnopavitam.02",
-  "file": "assets/audio/guruswamy/pooja-yagnopavitam-02.mp3",
+  "id": "audio.gs.pooja.yagnopavitam.01",
+  "file": "assets/audio/guruswamy/pooja-yagnopavitam-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/shodasha #11",
   "te": "యజ్ఞోపవీతం సమర్పించండి. ఓం శ్రీ దుర్గాయై నమః యజ్ఞోపవీతం సమర్పయామి",
@@ -378,8 +207,8 @@
   "en": "Offer the sacred thread. Om Sri Durgayai Namaha — yagnopavitam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.tambulam.02",
-  "file": "assets/audio/guruswamy/pooja-tambulam-02.mp3",
+  "id": "audio.gs.pooja.tambulam.01",
+  "file": "assets/audio/guruswamy/pooja-tambulam-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/shodasha #17",
   "te": "తాంబూలం సమర్పించండి. ఓం శ్రీ దుర్గాయై నమః తాంబూలం సమర్పయామి",
@@ -387,8 +216,8 @@
   "en": "Offer betel leaves and nuts. Om Sri Durgayai Namaha — tambulam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.mantrapushpam.02",
-  "file": "assets/audio/guruswamy/pooja-mantrapushpam-02.mp3",
+  "id": "audio.gs.pooja.mantrapushpam.01",
+  "file": "assets/audio/guruswamy/pooja-mantrapushpam-01.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/shodasha #21",
   "te": "చేతులు జోడించి మంత్రపుష్పం సమర్పించండి. ఓం శ్రీ దుర్గాయై నమః మంత్రపుష్పం సమర్పయామి",
@@ -396,8 +225,8 @@
   "en": "Offer flowers with folded hands. Om Sri Durgayai Namaha — mantrapushpam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.deepam.03",
-  "file": "assets/audio/guruswamy/pooja-deepam-03.mp3",
+  "id": "audio.gs.pooja.deepam.02",
+  "file": "assets/audio/guruswamy/pooja-deepam-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/nitya5 #3, ganapathy/nitya15 #8, ganapathy/shodasha #15",
   "te": "దీపం వెలిగించండి. వత్తిని తాకండి. ఓం శ్రీ మహాగణాధిపతయే నమః దీపం దర్శయామి",
@@ -405,8 +234,8 @@
   "en": "Light the deepam. Tap the wick. Om Sri Mahaganadhipataye Namaha — deepam darshayami"
  },
  {
-  "id": "audio.gs.pooja.pushpam.03",
-  "file": "assets/audio/guruswamy/pooja-pushpam-03.mp3",
+  "id": "audio.gs.pooja.pushpam.02",
+  "file": "assets/audio/guruswamy/pooja-pushpam-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/nitya5 #4, ganapathy/nitya15 #6, ganapathy/shodasha #13",
   "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ మహాగణాధిపతయే నమః పుష్పైః పూజయామి",
@@ -414,8 +243,8 @@
   "en": "Shower flowers: swipe up three times. Om Sri Mahaganadhipataye Namaha — pushpaih pujayami"
  },
  {
-  "id": "audio.gs.pooja.naivedyam.03",
-  "file": "assets/audio/guruswamy/pooja-naivedyam-03.mp3",
+  "id": "audio.gs.pooja.naivedyam.02",
+  "file": "assets/audio/guruswamy/pooja-naivedyam-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/nitya5 #5, ganapathy/nitya15 #9, ganapathy/shodasha #16",
   "te": "నైవేద్యం సమర్పించండి. ఓం శ్రీ మహాగణాధిపతయే నమః నైవేద్యం సమర్పయామి",
@@ -423,8 +252,8 @@
   "en": "Place the naivedyam before the Lord. Om Sri Mahaganadhipataye Namaha — naivedyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.aarti.03",
-  "file": "assets/audio/guruswamy/pooja-aarti-03.mp3",
+  "id": "audio.gs.pooja.aarti.02",
+  "file": "assets/audio/guruswamy/pooja-aarti-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/nitya5 #6, ganapathy/nitya15 #11, ganapathy/shodasha #19",
   "te": "హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం శ్రీ మహాగణాధిపతయే నమః నీరాజనం సమర్పయామి",
@@ -432,8 +261,8 @@
   "en": "Wave the aarti plate in three clockwise circles. Om Sri Mahaganadhipataye Namaha — nirajanam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.namaskaram.03",
-  "file": "assets/audio/guruswamy/pooja-namaskaram-03.mp3",
+  "id": "audio.gs.pooja.namaskaram.02",
+  "file": "assets/audio/guruswamy/pooja-namaskaram-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/nitya5 #7, ganapathy/nitya15 #14, ganapathy/shodasha #23",
   "te": "సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం శ్రీ మహాగణాధిపతయే నమః నమస్కరోమి",
@@ -441,8 +270,8 @@
   "en": "Bow down and offer your prayer. Om Sri Mahaganadhipataye Namaha — namaskaromi"
  },
  {
-  "id": "audio.gs.pooja.dhyanam.03",
-  "file": "assets/audio/guruswamy/pooja-dhyanam-03.mp3",
+  "id": "audio.gs.pooja.dhyanam.02",
+  "file": "assets/audio/guruswamy/pooja-dhyanam-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/nitya15 #2, ganapathy/shodasha #2",
   "te": "చేతులు జోడించి స్వామి రూపాన్ని ధ్యానించండి. శుక్లాంబరధరం విష్ణుం శశివర్ణం చతుర్భుజమ్ । ప్రసన్నవదనం ధ్యాయేత్ సర్వవిఘ్నోపశాంతయే ॥",
@@ -450,8 +279,8 @@
   "en": "Fold your hands and meditate on the form of the Lord. Shuklambaradharam vishnum shashivarnam chaturbhujam, prasanna vadanam dhyayet sarva vighnopashantaye"
  },
  {
-  "id": "audio.gs.pooja.abhishekam.03",
-  "file": "assets/audio/guruswamy/pooja-abhishekam-03.mp3",
+  "id": "audio.gs.pooja.abhishekam.02",
+  "file": "assets/audio/guruswamy/pooja-abhishekam-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/nitya15 #4, ganapathy/shodasha #9",
   "te": "ద్రవ్యాన్ని ఎంచుకుని పాత్రను వంచి అభిషేకం చేయండి. ఓం శ్రీ మహాగణాధిపతయే నమః స్నపయామి",
@@ -459,8 +288,8 @@
   "en": "Choose the offering and tilt the vessel to pour it over the Lord. Om Sri Mahaganadhipataye Namaha — snapayami"
  },
  {
-  "id": "audio.gs.pooja.gandham.03",
-  "file": "assets/audio/guruswamy/pooja-gandham-03.mp3",
+  "id": "audio.gs.pooja.gandham.02",
+  "file": "assets/audio/guruswamy/pooja-gandham-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/nitya15 #5, ganapathy/shodasha #12",
   "te": "గంధం, కుంకుమ అలంకరించండి. ఓం శ్రీ మహాగణాధిపతయే నమః గంధం సమర్పయామి",
@@ -468,8 +297,8 @@
   "en": "Apply sandal paste and kumkum. Tap the forehead of the idol. Om Sri Mahaganadhipataye Namaha — gandham samarpayami"
  },
  {
-  "id": "audio.gs.pooja.dhoopam.03",
-  "file": "assets/audio/guruswamy/pooja-dhoopam-03.mp3",
+  "id": "audio.gs.pooja.dhoopam.02",
+  "file": "assets/audio/guruswamy/pooja-dhoopam-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/nitya15 #7, ganapathy/shodasha #14",
   "te": "ధూపం: మూడు వలయాలు గీయండి. ఓం శ్రీ మహాగణాధిపతయే నమః ధూపం ఆఘ్రాపయామి",
@@ -486,8 +315,8 @@
   "en": "Break the coconut: swipe down firmly. Om Sri Mahaganadhipataye Namaha — narikelam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.pradakshina.03",
-  "file": "assets/audio/guruswamy/pooja-pradakshina-03.mp3",
+  "id": "audio.gs.pooja.pradakshina.02",
+  "file": "assets/audio/guruswamy/pooja-pradakshina-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/nitya15 #13, ganapathy/shodasha #22",
   "te": "మూడు ప్రదక్షిణలు: గర్భగుడి చుట్టూ స్వైప్ చేయండి. ఓం శ్రీ మహాగణాధిపతయే నమః ప్రదక్షిణ నమస్కారాన్ సమర్పయామి",
@@ -495,8 +324,8 @@
   "en": "Walk around the Lord three times: swipe around the sanctum. Om Sri Mahaganadhipataye Namaha — pradakshina namaskaran samarpayami"
  },
  {
-  "id": "audio.gs.pooja.avahanam.03",
-  "file": "assets/audio/guruswamy/pooja-avahanam-03.mp3",
+  "id": "audio.gs.pooja.avahanam.02",
+  "file": "assets/audio/guruswamy/pooja-avahanam-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/shodasha #4",
   "te": "స్వామిని ఆహ్వానించండి. విగ్రహాన్ని తాకండి. ఓం శ్రీ మహాగణాధిపతయే నమః ఆవాహయామి",
@@ -504,8 +333,8 @@
   "en": "Invite the Lord into the sanctum. Tap the idol. Om Sri Mahaganadhipataye Namaha — avahayami"
  },
  {
-  "id": "audio.gs.pooja.asanam.03",
-  "file": "assets/audio/guruswamy/pooja-asanam-03.mp3",
+  "id": "audio.gs.pooja.asanam.02",
+  "file": "assets/audio/guruswamy/pooja-asanam-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/shodasha #5",
   "te": "ఆసనం సమర్పించండి. పీఠాన్ని తాకండి. ఓం శ్రీ మహాగణాధిపతయే నమః ఆసనం సమర్పయామి",
@@ -513,8 +342,8 @@
   "en": "Offer a seat. Tap the peetham. Om Sri Mahaganadhipataye Namaha — asanam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.padyam.03",
-  "file": "assets/audio/guruswamy/pooja-padyam-03.mp3",
+  "id": "audio.gs.pooja.padyam.02",
+  "file": "assets/audio/guruswamy/pooja-padyam-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/shodasha #6",
   "te": "పాదాలకు జలం సమర్పించండి. ఓం శ్రీ మహాగణాధిపతయే నమః పాద్యం సమర్పయామి",
@@ -522,8 +351,8 @@
   "en": "Offer water to wash the Lord's feet. Om Sri Mahaganadhipataye Namaha — padyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.arghyam.03",
-  "file": "assets/audio/guruswamy/pooja-arghyam-03.mp3",
+  "id": "audio.gs.pooja.arghyam.02",
+  "file": "assets/audio/guruswamy/pooja-arghyam-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/shodasha #7",
   "te": "హస్తాలకు జలం సమర్పించండి. ఓం శ్రీ మహాగణాధిపతయే నమః అర్ఘ్యం సమర్పయామి",
@@ -531,8 +360,8 @@
   "en": "Offer water to the hands. Om Sri Mahaganadhipataye Namaha — arghyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.achamaniyam.03",
-  "file": "assets/audio/guruswamy/pooja-achamaniyam-03.mp3",
+  "id": "audio.gs.pooja.achamaniyam.02",
+  "file": "assets/audio/guruswamy/pooja-achamaniyam-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/shodasha #8",
   "te": "ఆచమనానికి జలం సమర్పించండి. ఓం శ్రీ మహాగణాధిపతయే నమః ఆచమనీయం సమర్పయామి",
@@ -540,8 +369,8 @@
   "en": "Offer water for achamanam. Om Sri Mahaganadhipataye Namaha — achamaniyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.vastram.03",
-  "file": "assets/audio/guruswamy/pooja-vastram-03.mp3",
+  "id": "audio.gs.pooja.vastram.02",
+  "file": "assets/audio/guruswamy/pooja-vastram-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/shodasha #10",
   "te": "నూతన వస్త్రం సమర్పించండి. ఓం శ్రీ మహాగణాధిపతయే నమః వస్త్రం సమర్పయామి",
@@ -549,8 +378,8 @@
   "en": "Offer the new cloth. Tap to drape it. Om Sri Mahaganadhipataye Namaha — vastram samarpayami"
  },
  {
-  "id": "audio.gs.pooja.yagnopavitam.03",
-  "file": "assets/audio/guruswamy/pooja-yagnopavitam-03.mp3",
+  "id": "audio.gs.pooja.yagnopavitam.02",
+  "file": "assets/audio/guruswamy/pooja-yagnopavitam-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/shodasha #11",
   "te": "యజ్ఞోపవీతం సమర్పించండి. ఓం శ్రీ మహాగణాధిపతయే నమః యజ్ఞోపవీతం సమర్పయామి",
@@ -558,8 +387,8 @@
   "en": "Offer the sacred thread. Om Sri Mahaganadhipataye Namaha — yagnopavitam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.tambulam.03",
-  "file": "assets/audio/guruswamy/pooja-tambulam-03.mp3",
+  "id": "audio.gs.pooja.tambulam.02",
+  "file": "assets/audio/guruswamy/pooja-tambulam-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/shodasha #17",
   "te": "తాంబూలం సమర్పించండి. ఓం శ్రీ మహాగణాధిపతయే నమః తాంబూలం సమర్పయామి",
@@ -567,8 +396,8 @@
   "en": "Offer betel leaves and nuts. Om Sri Mahaganadhipataye Namaha — tambulam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.mantrapushpam.03",
-  "file": "assets/audio/guruswamy/pooja-mantrapushpam-03.mp3",
+  "id": "audio.gs.pooja.mantrapushpam.02",
+  "file": "assets/audio/guruswamy/pooja-mantrapushpam-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/shodasha #21",
   "te": "చేతులు జోడించి మంత్రపుష్పం సమర్పించండి. ఓం శ్రీ మహాగణాధిపతయే నమః మంత్రపుష్పం సమర్పయామి",
@@ -576,8 +405,8 @@
   "en": "Offer flowers with folded hands. Om Sri Mahaganadhipataye Namaha — mantrapushpam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.deepam.04",
-  "file": "assets/audio/guruswamy/pooja-deepam-04.mp3",
+  "id": "audio.gs.pooja.deepam.03",
+  "file": "assets/audio/guruswamy/pooja-deepam-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/nitya5 #3, hanuman/nitya15 #8, hanuman/shodasha #15",
   "te": "దీపం వెలిగించండి. వత్తిని తాకండి. ఓం శ్రీ ఆంజనేయాయ నమః దీపం దర్శయామి",
@@ -585,8 +414,8 @@
   "en": "Light the deepam. Tap the wick. Om Sri Anjaneyaya Namaha — deepam darshayami"
  },
  {
-  "id": "audio.gs.pooja.pushpam.04",
-  "file": "assets/audio/guruswamy/pooja-pushpam-04.mp3",
+  "id": "audio.gs.pooja.pushpam.03",
+  "file": "assets/audio/guruswamy/pooja-pushpam-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/nitya5 #4, hanuman/nitya15 #6, hanuman/shodasha #13",
   "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ ఆంజనేయాయ నమః పుష్పైః పూజయామి",
@@ -594,8 +423,8 @@
   "en": "Shower flowers: swipe up three times. Om Sri Anjaneyaya Namaha — pushpaih pujayami"
  },
  {
-  "id": "audio.gs.pooja.naivedyam.04",
-  "file": "assets/audio/guruswamy/pooja-naivedyam-04.mp3",
+  "id": "audio.gs.pooja.naivedyam.03",
+  "file": "assets/audio/guruswamy/pooja-naivedyam-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/nitya5 #5, hanuman/nitya15 #9, hanuman/shodasha #16",
   "te": "నైవేద్యం సమర్పించండి. ఓం శ్రీ ఆంజనేయాయ నమః నైవేద్యం సమర్పయామి",
@@ -603,8 +432,8 @@
   "en": "Place the naivedyam before the Lord. Om Sri Anjaneyaya Namaha — naivedyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.aarti.04",
-  "file": "assets/audio/guruswamy/pooja-aarti-04.mp3",
+  "id": "audio.gs.pooja.aarti.03",
+  "file": "assets/audio/guruswamy/pooja-aarti-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/nitya5 #6, hanuman/nitya15 #11, hanuman/shodasha #19",
   "te": "హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం శ్రీ ఆంజనేయాయ నమః నీరాజనం సమర్పయామి",
@@ -612,8 +441,8 @@
   "en": "Wave the aarti plate in three clockwise circles. Om Sri Anjaneyaya Namaha — nirajanam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.namaskaram.04",
-  "file": "assets/audio/guruswamy/pooja-namaskaram-04.mp3",
+  "id": "audio.gs.pooja.namaskaram.03",
+  "file": "assets/audio/guruswamy/pooja-namaskaram-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/nitya5 #7, hanuman/nitya15 #14, hanuman/shodasha #23",
   "te": "సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం శ్రీ ఆంజనేయాయ నమః నమస్కరోమి",
@@ -621,8 +450,8 @@
   "en": "Bow down and offer your prayer. Om Sri Anjaneyaya Namaha — namaskaromi"
  },
  {
-  "id": "audio.gs.pooja.dhyanam.04",
-  "file": "assets/audio/guruswamy/pooja-dhyanam-04.mp3",
+  "id": "audio.gs.pooja.dhyanam.03",
+  "file": "assets/audio/guruswamy/pooja-dhyanam-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/nitya15 #2, hanuman/shodasha #2",
   "te": "చేతులు జోడించి స్వామి రూపాన్ని ధ్యానించండి. మనోజవం మారుత తుల్యవేగం జితేంద్రియం బుద్ధిమతాం వరిష్ఠమ్",
@@ -630,8 +459,8 @@
   "en": "Fold your hands and meditate on the form of the Lord. Manojavam maruta tulya vegam jitendriyam buddhimatam varishtam"
  },
  {
-  "id": "audio.gs.pooja.abhishekam.04",
-  "file": "assets/audio/guruswamy/pooja-abhishekam-04.mp3",
+  "id": "audio.gs.pooja.abhishekam.03",
+  "file": "assets/audio/guruswamy/pooja-abhishekam-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/nitya15 #4, hanuman/shodasha #9",
   "te": "ద్రవ్యాన్ని ఎంచుకుని పాత్రను వంచి అభిషేకం చేయండి. ఓం శ్రీ ఆంజనేయాయ నమః స్నపయామి",
@@ -639,8 +468,8 @@
   "en": "Choose the offering and tilt the vessel to pour it over the Lord. Om Sri Anjaneyaya Namaha — snapayami"
  },
  {
-  "id": "audio.gs.pooja.gandham.04",
-  "file": "assets/audio/guruswamy/pooja-gandham-04.mp3",
+  "id": "audio.gs.pooja.gandham.03",
+  "file": "assets/audio/guruswamy/pooja-gandham-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/nitya15 #5, hanuman/shodasha #12",
   "te": "గంధం, కుంకుమ అలంకరించండి. ఓం శ్రీ ఆంజనేయాయ నమః గంధం సమర్పయామి",
@@ -648,8 +477,8 @@
   "en": "Apply sandal paste and kumkum. Tap the forehead of the idol. Om Sri Anjaneyaya Namaha — gandham samarpayami"
  },
  {
-  "id": "audio.gs.pooja.dhoopam.04",
-  "file": "assets/audio/guruswamy/pooja-dhoopam-04.mp3",
+  "id": "audio.gs.pooja.dhoopam.03",
+  "file": "assets/audio/guruswamy/pooja-dhoopam-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/nitya15 #7, hanuman/shodasha #14",
   "te": "ధూపం: మూడు వలయాలు గీయండి. ఓం శ్రీ ఆంజనేయాయ నమః ధూపం ఆఘ్రాపయామి",
@@ -666,8 +495,8 @@
   "en": "Break the coconut: swipe down firmly. Om Sri Anjaneyaya Namaha — narikelam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.pradakshina.04",
-  "file": "assets/audio/guruswamy/pooja-pradakshina-04.mp3",
+  "id": "audio.gs.pooja.pradakshina.03",
+  "file": "assets/audio/guruswamy/pooja-pradakshina-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/nitya15 #13, hanuman/shodasha #22",
   "te": "మూడు ప్రదక్షిణలు: గర్భగుడి చుట్టూ స్వైప్ చేయండి. ఓం శ్రీ ఆంజనేయాయ నమః ప్రదక్షిణ నమస్కారాన్ సమర్పయామి",
@@ -675,8 +504,8 @@
   "en": "Walk around the Lord three times: swipe around the sanctum. Om Sri Anjaneyaya Namaha — pradakshina namaskaran samarpayami"
  },
  {
-  "id": "audio.gs.pooja.avahanam.04",
-  "file": "assets/audio/guruswamy/pooja-avahanam-04.mp3",
+  "id": "audio.gs.pooja.avahanam.03",
+  "file": "assets/audio/guruswamy/pooja-avahanam-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/shodasha #4",
   "te": "స్వామిని ఆహ్వానించండి. విగ్రహాన్ని తాకండి. ఓం శ్రీ ఆంజనేయాయ నమః ఆవాహయామి",
@@ -684,8 +513,8 @@
   "en": "Invite the Lord into the sanctum. Tap the idol. Om Sri Anjaneyaya Namaha — avahayami"
  },
  {
-  "id": "audio.gs.pooja.asanam.04",
-  "file": "assets/audio/guruswamy/pooja-asanam-04.mp3",
+  "id": "audio.gs.pooja.asanam.03",
+  "file": "assets/audio/guruswamy/pooja-asanam-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/shodasha #5",
   "te": "ఆసనం సమర్పించండి. పీఠాన్ని తాకండి. ఓం శ్రీ ఆంజనేయాయ నమః ఆసనం సమర్పయామి",
@@ -693,8 +522,8 @@
   "en": "Offer a seat. Tap the peetham. Om Sri Anjaneyaya Namaha — asanam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.padyam.04",
-  "file": "assets/audio/guruswamy/pooja-padyam-04.mp3",
+  "id": "audio.gs.pooja.padyam.03",
+  "file": "assets/audio/guruswamy/pooja-padyam-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/shodasha #6",
   "te": "పాదాలకు జలం సమర్పించండి. ఓం శ్రీ ఆంజనేయాయ నమః పాద్యం సమర్పయామి",
@@ -702,8 +531,8 @@
   "en": "Offer water to wash the Lord's feet. Om Sri Anjaneyaya Namaha — padyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.arghyam.04",
-  "file": "assets/audio/guruswamy/pooja-arghyam-04.mp3",
+  "id": "audio.gs.pooja.arghyam.03",
+  "file": "assets/audio/guruswamy/pooja-arghyam-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/shodasha #7",
   "te": "హస్తాలకు జలం సమర్పించండి. ఓం శ్రీ ఆంజనేయాయ నమః అర్ఘ్యం సమర్పయామి",
@@ -711,8 +540,8 @@
   "en": "Offer water to the hands. Om Sri Anjaneyaya Namaha — arghyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.achamaniyam.04",
-  "file": "assets/audio/guruswamy/pooja-achamaniyam-04.mp3",
+  "id": "audio.gs.pooja.achamaniyam.03",
+  "file": "assets/audio/guruswamy/pooja-achamaniyam-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/shodasha #8",
   "te": "ఆచమనానికి జలం సమర్పించండి. ఓం శ్రీ ఆంజనేయాయ నమః ఆచమనీయం సమర్పయామి",
@@ -720,8 +549,8 @@
   "en": "Offer water for achamanam. Om Sri Anjaneyaya Namaha — achamaniyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.vastram.04",
-  "file": "assets/audio/guruswamy/pooja-vastram-04.mp3",
+  "id": "audio.gs.pooja.vastram.03",
+  "file": "assets/audio/guruswamy/pooja-vastram-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/shodasha #10",
   "te": "నూతన వస్త్రం సమర్పించండి. ఓం శ్రీ ఆంజనేయాయ నమః వస్త్రం సమర్పయామి",
@@ -729,8 +558,8 @@
   "en": "Offer the new cloth. Tap to drape it. Om Sri Anjaneyaya Namaha — vastram samarpayami"
  },
  {
-  "id": "audio.gs.pooja.yagnopavitam.04",
-  "file": "assets/audio/guruswamy/pooja-yagnopavitam-04.mp3",
+  "id": "audio.gs.pooja.yagnopavitam.03",
+  "file": "assets/audio/guruswamy/pooja-yagnopavitam-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/shodasha #11",
   "te": "యజ్ఞోపవీతం సమర్పించండి. ఓం శ్రీ ఆంజనేయాయ నమః యజ్ఞోపవీతం సమర్పయామి",
@@ -738,8 +567,8 @@
   "en": "Offer the sacred thread. Om Sri Anjaneyaya Namaha — yagnopavitam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.tambulam.04",
-  "file": "assets/audio/guruswamy/pooja-tambulam-04.mp3",
+  "id": "audio.gs.pooja.tambulam.03",
+  "file": "assets/audio/guruswamy/pooja-tambulam-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/shodasha #17",
   "te": "తాంబూలం సమర్పించండి. ఓం శ్రీ ఆంజనేయాయ నమః తాంబూలం సమర్పయామి",
@@ -747,8 +576,8 @@
   "en": "Offer betel leaves and nuts. Om Sri Anjaneyaya Namaha — tambulam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.mantrapushpam.04",
-  "file": "assets/audio/guruswamy/pooja-mantrapushpam-04.mp3",
+  "id": "audio.gs.pooja.mantrapushpam.03",
+  "file": "assets/audio/guruswamy/pooja-mantrapushpam-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/shodasha #21",
   "te": "చేతులు జోడించి మంత్రపుష్పం సమర్పించండి. ఓం శ్రీ ఆంజనేయాయ నమః మంత్రపుష్పం సమర్పయామి",
@@ -756,8 +585,8 @@
   "en": "Offer flowers with folded hands. Om Sri Anjaneyaya Namaha — mantrapushpam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.deepam.05",
-  "file": "assets/audio/guruswamy/pooja-deepam-05.mp3",
+  "id": "audio.gs.pooja.deepam.04",
+  "file": "assets/audio/guruswamy/pooja-deepam-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/nitya5 #3, lakshmi/nitya15 #8, lakshmi/shodasha #15",
   "te": "దీపం వెలిగించండి. వత్తిని తాకండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః దీపం దర్శయామి",
@@ -765,8 +594,8 @@
   "en": "Light the deepam. Tap the wick. Om Sri Mahalakshmyai Namaha — deepam darshayami"
  },
  {
-  "id": "audio.gs.pooja.pushpam.05",
-  "file": "assets/audio/guruswamy/pooja-pushpam-05.mp3",
+  "id": "audio.gs.pooja.pushpam.04",
+  "file": "assets/audio/guruswamy/pooja-pushpam-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/nitya5 #4, lakshmi/nitya15 #6, lakshmi/shodasha #13",
   "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః పుష్పైః పూజయామి",
@@ -774,8 +603,8 @@
   "en": "Shower flowers: swipe up three times. Om Sri Mahalakshmyai Namaha — pushpaih pujayami"
  },
  {
-  "id": "audio.gs.pooja.naivedyam.05",
-  "file": "assets/audio/guruswamy/pooja-naivedyam-05.mp3",
+  "id": "audio.gs.pooja.naivedyam.04",
+  "file": "assets/audio/guruswamy/pooja-naivedyam-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/nitya5 #5, lakshmi/nitya15 #9, lakshmi/shodasha #16",
   "te": "నైవేద్యం సమర్పించండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః నైవేద్యం సమర్పయామి",
@@ -783,8 +612,8 @@
   "en": "Place the naivedyam before the Lord. Om Sri Mahalakshmyai Namaha — naivedyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.aarti.05",
-  "file": "assets/audio/guruswamy/pooja-aarti-05.mp3",
+  "id": "audio.gs.pooja.aarti.04",
+  "file": "assets/audio/guruswamy/pooja-aarti-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/nitya5 #6, lakshmi/nitya15 #11, lakshmi/shodasha #19",
   "te": "హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః నీరాజనం సమర్పయామి",
@@ -792,8 +621,8 @@
   "en": "Wave the aarti plate in three clockwise circles. Om Sri Mahalakshmyai Namaha — nirajanam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.namaskaram.05",
-  "file": "assets/audio/guruswamy/pooja-namaskaram-05.mp3",
+  "id": "audio.gs.pooja.namaskaram.04",
+  "file": "assets/audio/guruswamy/pooja-namaskaram-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/nitya5 #7, lakshmi/nitya15 #14, lakshmi/shodasha #23",
   "te": "సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః నమస్కరోమి",
@@ -801,8 +630,8 @@
   "en": "Bow down and offer your prayer. Om Sri Mahalakshmyai Namaha — namaskaromi"
  },
  {
-  "id": "audio.gs.pooja.dhyanam.05",
-  "file": "assets/audio/guruswamy/pooja-dhyanam-05.mp3",
+  "id": "audio.gs.pooja.dhyanam.04",
+  "file": "assets/audio/guruswamy/pooja-dhyanam-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/nitya15 #2, lakshmi/shodasha #2",
   "te": "చేతులు జోడించి స్వామి రూపాన్ని ధ్యానించండి. పద్మాసనే పద్మకరే సర్వలోకైక పూజితే",
@@ -810,8 +639,8 @@
   "en": "Fold your hands and meditate on the form of the Lord. Padmasana padmakare sarva lokaika pujite"
  },
  {
-  "id": "audio.gs.pooja.abhishekam.05",
-  "file": "assets/audio/guruswamy/pooja-abhishekam-05.mp3",
+  "id": "audio.gs.pooja.abhishekam.04",
+  "file": "assets/audio/guruswamy/pooja-abhishekam-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/nitya15 #4, lakshmi/shodasha #9",
   "te": "ద్రవ్యాన్ని ఎంచుకుని పాత్రను వంచి అభిషేకం చేయండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః స్నపయామి",
@@ -819,8 +648,8 @@
   "en": "Choose the offering and tilt the vessel to pour it over the Lord. Om Sri Mahalakshmyai Namaha — snapayami"
  },
  {
-  "id": "audio.gs.pooja.gandham.05",
-  "file": "assets/audio/guruswamy/pooja-gandham-05.mp3",
+  "id": "audio.gs.pooja.gandham.04",
+  "file": "assets/audio/guruswamy/pooja-gandham-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/nitya15 #5, lakshmi/shodasha #12",
   "te": "గంధం, కుంకుమ అలంకరించండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః గంధం సమర్పయామి",
@@ -828,8 +657,8 @@
   "en": "Apply sandal paste and kumkum. Tap the forehead of the idol. Om Sri Mahalakshmyai Namaha — gandham samarpayami"
  },
  {
-  "id": "audio.gs.pooja.dhoopam.05",
-  "file": "assets/audio/guruswamy/pooja-dhoopam-05.mp3",
+  "id": "audio.gs.pooja.dhoopam.04",
+  "file": "assets/audio/guruswamy/pooja-dhoopam-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/nitya15 #7, lakshmi/shodasha #14",
   "te": "ధూపం: మూడు వలయాలు గీయండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః ధూపం ఆఘ్రాపయామి",
@@ -846,8 +675,8 @@
   "en": "Break the coconut: swipe down firmly. Om Sri Mahalakshmyai Namaha — narikelam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.pradakshina.05",
-  "file": "assets/audio/guruswamy/pooja-pradakshina-05.mp3",
+  "id": "audio.gs.pooja.pradakshina.04",
+  "file": "assets/audio/guruswamy/pooja-pradakshina-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/nitya15 #13, lakshmi/shodasha #22",
   "te": "మూడు ప్రదక్షిణలు: గర్భగుడి చుట్టూ స్వైప్ చేయండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః ప్రదక్షిణ నమస్కారాన్ సమర్పయామి",
@@ -855,8 +684,8 @@
   "en": "Walk around the Lord three times: swipe around the sanctum. Om Sri Mahalakshmyai Namaha — pradakshina namaskaran samarpayami"
  },
  {
-  "id": "audio.gs.pooja.avahanam.05",
-  "file": "assets/audio/guruswamy/pooja-avahanam-05.mp3",
+  "id": "audio.gs.pooja.avahanam.04",
+  "file": "assets/audio/guruswamy/pooja-avahanam-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/shodasha #4",
   "te": "స్వామిని ఆహ్వానించండి. విగ్రహాన్ని తాకండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః ఆవాహయామి",
@@ -864,8 +693,8 @@
   "en": "Invite the Lord into the sanctum. Tap the idol. Om Sri Mahalakshmyai Namaha — avahayami"
  },
  {
-  "id": "audio.gs.pooja.asanam.05",
-  "file": "assets/audio/guruswamy/pooja-asanam-05.mp3",
+  "id": "audio.gs.pooja.asanam.04",
+  "file": "assets/audio/guruswamy/pooja-asanam-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/shodasha #5",
   "te": "ఆసనం సమర్పించండి. పీఠాన్ని తాకండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః ఆసనం సమర్పయామి",
@@ -873,8 +702,8 @@
   "en": "Offer a seat. Tap the peetham. Om Sri Mahalakshmyai Namaha — asanam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.padyam.05",
-  "file": "assets/audio/guruswamy/pooja-padyam-05.mp3",
+  "id": "audio.gs.pooja.padyam.04",
+  "file": "assets/audio/guruswamy/pooja-padyam-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/shodasha #6",
   "te": "పాదాలకు జలం సమర్పించండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః పాద్యం సమర్పయామి",
@@ -882,8 +711,8 @@
   "en": "Offer water to wash the Lord's feet. Om Sri Mahalakshmyai Namaha — padyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.arghyam.05",
-  "file": "assets/audio/guruswamy/pooja-arghyam-05.mp3",
+  "id": "audio.gs.pooja.arghyam.04",
+  "file": "assets/audio/guruswamy/pooja-arghyam-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/shodasha #7",
   "te": "హస్తాలకు జలం సమర్పించండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః అర్ఘ్యం సమర్పయామి",
@@ -891,8 +720,8 @@
   "en": "Offer water to the hands. Om Sri Mahalakshmyai Namaha — arghyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.achamaniyam.05",
-  "file": "assets/audio/guruswamy/pooja-achamaniyam-05.mp3",
+  "id": "audio.gs.pooja.achamaniyam.04",
+  "file": "assets/audio/guruswamy/pooja-achamaniyam-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/shodasha #8",
   "te": "ఆచమనానికి జలం సమర్పించండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః ఆచమనీయం సమర్పయామి",
@@ -900,8 +729,8 @@
   "en": "Offer water for achamanam. Om Sri Mahalakshmyai Namaha — achamaniyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.vastram.05",
-  "file": "assets/audio/guruswamy/pooja-vastram-05.mp3",
+  "id": "audio.gs.pooja.vastram.04",
+  "file": "assets/audio/guruswamy/pooja-vastram-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/shodasha #10",
   "te": "నూతన వస్త్రం సమర్పించండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః వస్త్రం సమర్పయామి",
@@ -909,8 +738,8 @@
   "en": "Offer the new cloth. Tap to drape it. Om Sri Mahalakshmyai Namaha — vastram samarpayami"
  },
  {
-  "id": "audio.gs.pooja.yagnopavitam.05",
-  "file": "assets/audio/guruswamy/pooja-yagnopavitam-05.mp3",
+  "id": "audio.gs.pooja.yagnopavitam.04",
+  "file": "assets/audio/guruswamy/pooja-yagnopavitam-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/shodasha #11",
   "te": "యజ్ఞోపవీతం సమర్పించండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః యజ్ఞోపవీతం సమర్పయామి",
@@ -918,8 +747,8 @@
   "en": "Offer the sacred thread. Om Sri Mahalakshmyai Namaha — yagnopavitam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.tambulam.05",
-  "file": "assets/audio/guruswamy/pooja-tambulam-05.mp3",
+  "id": "audio.gs.pooja.tambulam.04",
+  "file": "assets/audio/guruswamy/pooja-tambulam-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/shodasha #17",
   "te": "తాంబూలం సమర్పించండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః తాంబూలం సమర్పయామి",
@@ -927,8 +756,8 @@
   "en": "Offer betel leaves and nuts. Om Sri Mahalakshmyai Namaha — tambulam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.mantrapushpam.05",
-  "file": "assets/audio/guruswamy/pooja-mantrapushpam-05.mp3",
+  "id": "audio.gs.pooja.mantrapushpam.04",
+  "file": "assets/audio/guruswamy/pooja-mantrapushpam-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/shodasha #21",
   "te": "చేతులు జోడించి మంత్రపుష్పం సమర్పించండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః మంత్రపుష్పం సమర్పయామి",
@@ -936,8 +765,8 @@
   "en": "Offer flowers with folded hands. Om Sri Mahalakshmyai Namaha — mantrapushpam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.deepam.06",
-  "file": "assets/audio/guruswamy/pooja-deepam-06.mp3",
+  "id": "audio.gs.pooja.deepam.05",
+  "file": "assets/audio/guruswamy/pooja-deepam-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/nitya5 #3, shiva/nitya15 #8, shiva/shodasha #15",
   "te": "దీపం వెలిగించండి. వత్తిని తాకండి. ఓం నమః శివాయ దీపం దర్శయామి",
@@ -945,8 +774,8 @@
   "en": "Light the deepam. Tap the wick. Om Namah Shivaya — deepam darshayami"
  },
  {
-  "id": "audio.gs.pooja.pushpam.06",
-  "file": "assets/audio/guruswamy/pooja-pushpam-06.mp3",
+  "id": "audio.gs.pooja.pushpam.05",
+  "file": "assets/audio/guruswamy/pooja-pushpam-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/nitya5 #4, shiva/nitya15 #6, shiva/shodasha #13",
   "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం నమః శివాయ పుష్పైః పూజయామి",
@@ -954,8 +783,8 @@
   "en": "Shower flowers: swipe up three times. Om Namah Shivaya — pushpaih pujayami"
  },
  {
-  "id": "audio.gs.pooja.naivedyam.06",
-  "file": "assets/audio/guruswamy/pooja-naivedyam-06.mp3",
+  "id": "audio.gs.pooja.naivedyam.05",
+  "file": "assets/audio/guruswamy/pooja-naivedyam-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/nitya5 #5, shiva/nitya15 #9, shiva/shodasha #16",
   "te": "నైవేద్యం సమర్పించండి. ఓం నమః శివాయ నైవేద్యం సమర్పయామి",
@@ -963,8 +792,8 @@
   "en": "Place the naivedyam before the Lord. Om Namah Shivaya — naivedyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.aarti.06",
-  "file": "assets/audio/guruswamy/pooja-aarti-06.mp3",
+  "id": "audio.gs.pooja.aarti.05",
+  "file": "assets/audio/guruswamy/pooja-aarti-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/nitya5 #6, shiva/nitya15 #11, shiva/shodasha #19",
   "te": "హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం నమః శివాయ నీరాజనం సమర్పయామి",
@@ -972,8 +801,8 @@
   "en": "Wave the aarti plate in three clockwise circles. Om Namah Shivaya — nirajanam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.namaskaram.06",
-  "file": "assets/audio/guruswamy/pooja-namaskaram-06.mp3",
+  "id": "audio.gs.pooja.namaskaram.05",
+  "file": "assets/audio/guruswamy/pooja-namaskaram-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/nitya5 #7, shiva/nitya15 #14, shiva/shodasha #23",
   "te": "సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం నమః శివాయ నమస్కరోమి",
@@ -981,8 +810,8 @@
   "en": "Bow down and offer your prayer. Om Namah Shivaya — namaskaromi"
  },
  {
-  "id": "audio.gs.pooja.dhyanam.06",
-  "file": "assets/audio/guruswamy/pooja-dhyanam-06.mp3",
+  "id": "audio.gs.pooja.dhyanam.05",
+  "file": "assets/audio/guruswamy/pooja-dhyanam-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/nitya15 #2, shiva/shodasha #2",
   "te": "చేతులు జోడించి స్వామి రూపాన్ని ధ్యానించండి. ధ్యాయేన్నిత్యం మహేశం రజతగిరినిభం చారుచంద్రావతంసం",
@@ -990,8 +819,8 @@
   "en": "Fold your hands and meditate on the form of the Lord. Dhyayen nityam mahesham rajatagiri nibham charu chandravatamsam"
  },
  {
-  "id": "audio.gs.pooja.abhishekam.06",
-  "file": "assets/audio/guruswamy/pooja-abhishekam-06.mp3",
+  "id": "audio.gs.pooja.abhishekam.05",
+  "file": "assets/audio/guruswamy/pooja-abhishekam-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/nitya15 #4, shiva/shodasha #9",
   "te": "ద్రవ్యాన్ని ఎంచుకుని పాత్రను వంచి అభిషేకం చేయండి. ఓం నమః శివాయ స్నపయామి",
@@ -999,8 +828,8 @@
   "en": "Choose the offering and tilt the vessel to pour it over the Lord. Om Namah Shivaya — snapayami"
  },
  {
-  "id": "audio.gs.pooja.gandham.06",
-  "file": "assets/audio/guruswamy/pooja-gandham-06.mp3",
+  "id": "audio.gs.pooja.gandham.05",
+  "file": "assets/audio/guruswamy/pooja-gandham-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/nitya15 #5, shiva/shodasha #12",
   "te": "గంధం, కుంకుమ అలంకరించండి. ఓం నమః శివాయ గంధం సమర్పయామి",
@@ -1008,8 +837,8 @@
   "en": "Apply sandal paste and kumkum. Tap the forehead of the idol. Om Namah Shivaya — gandham samarpayami"
  },
  {
-  "id": "audio.gs.pooja.dhoopam.06",
-  "file": "assets/audio/guruswamy/pooja-dhoopam-06.mp3",
+  "id": "audio.gs.pooja.dhoopam.05",
+  "file": "assets/audio/guruswamy/pooja-dhoopam-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/nitya15 #7, shiva/shodasha #14",
   "te": "ధూపం: మూడు వలయాలు గీయండి. ఓం నమః శివాయ ధూపం ఆఘ్రాపయామి",
@@ -1026,8 +855,8 @@
   "en": "Break the coconut: swipe down firmly. Om Namah Shivaya — narikelam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.pradakshina.06",
-  "file": "assets/audio/guruswamy/pooja-pradakshina-06.mp3",
+  "id": "audio.gs.pooja.pradakshina.05",
+  "file": "assets/audio/guruswamy/pooja-pradakshina-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/nitya15 #13, shiva/shodasha #22",
   "te": "మూడు ప్రదక్షిణలు: గర్భగుడి చుట్టూ స్వైప్ చేయండి. ఓం నమః శివాయ ప్రదక్షిణ నమస్కారాన్ సమర్పయామి",
@@ -1035,8 +864,8 @@
   "en": "Walk around the Lord three times: swipe around the sanctum. Om Namah Shivaya — pradakshina namaskaran samarpayami"
  },
  {
-  "id": "audio.gs.pooja.avahanam.06",
-  "file": "assets/audio/guruswamy/pooja-avahanam-06.mp3",
+  "id": "audio.gs.pooja.avahanam.05",
+  "file": "assets/audio/guruswamy/pooja-avahanam-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/shodasha #4",
   "te": "స్వామిని ఆహ్వానించండి. విగ్రహాన్ని తాకండి. ఓం నమః శివాయ ఆవాహయామి",
@@ -1044,8 +873,8 @@
   "en": "Invite the Lord into the sanctum. Tap the idol. Om Namah Shivaya — avahayami"
  },
  {
-  "id": "audio.gs.pooja.asanam.06",
-  "file": "assets/audio/guruswamy/pooja-asanam-06.mp3",
+  "id": "audio.gs.pooja.asanam.05",
+  "file": "assets/audio/guruswamy/pooja-asanam-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/shodasha #5",
   "te": "ఆసనం సమర్పించండి. పీఠాన్ని తాకండి. ఓం నమః శివాయ ఆసనం సమర్పయామి",
@@ -1053,8 +882,8 @@
   "en": "Offer a seat. Tap the peetham. Om Namah Shivaya — asanam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.padyam.06",
-  "file": "assets/audio/guruswamy/pooja-padyam-06.mp3",
+  "id": "audio.gs.pooja.padyam.05",
+  "file": "assets/audio/guruswamy/pooja-padyam-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/shodasha #6",
   "te": "పాదాలకు జలం సమర్పించండి. ఓం నమః శివాయ పాద్యం సమర్పయామి",
@@ -1062,8 +891,8 @@
   "en": "Offer water to wash the Lord's feet. Om Namah Shivaya — padyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.arghyam.06",
-  "file": "assets/audio/guruswamy/pooja-arghyam-06.mp3",
+  "id": "audio.gs.pooja.arghyam.05",
+  "file": "assets/audio/guruswamy/pooja-arghyam-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/shodasha #7",
   "te": "హస్తాలకు జలం సమర్పించండి. ఓం నమః శివాయ అర్ఘ్యం సమర్పయామి",
@@ -1071,8 +900,8 @@
   "en": "Offer water to the hands. Om Namah Shivaya — arghyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.achamaniyam.06",
-  "file": "assets/audio/guruswamy/pooja-achamaniyam-06.mp3",
+  "id": "audio.gs.pooja.achamaniyam.05",
+  "file": "assets/audio/guruswamy/pooja-achamaniyam-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/shodasha #8",
   "te": "ఆచమనానికి జలం సమర్పించండి. ఓం నమః శివాయ ఆచమనీయం సమర్పయామి",
@@ -1080,8 +909,8 @@
   "en": "Offer water for achamanam. Om Namah Shivaya — achamaniyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.vastram.06",
-  "file": "assets/audio/guruswamy/pooja-vastram-06.mp3",
+  "id": "audio.gs.pooja.vastram.05",
+  "file": "assets/audio/guruswamy/pooja-vastram-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/shodasha #10",
   "te": "నూతన వస్త్రం సమర్పించండి. ఓం నమః శివాయ వస్త్రం సమర్పయామి",
@@ -1089,8 +918,8 @@
   "en": "Offer the new cloth. Tap to drape it. Om Namah Shivaya — vastram samarpayami"
  },
  {
-  "id": "audio.gs.pooja.yagnopavitam.06",
-  "file": "assets/audio/guruswamy/pooja-yagnopavitam-06.mp3",
+  "id": "audio.gs.pooja.yagnopavitam.05",
+  "file": "assets/audio/guruswamy/pooja-yagnopavitam-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/shodasha #11",
   "te": "యజ్ఞోపవీతం సమర్పించండి. ఓం నమః శివాయ యజ్ఞోపవీతం సమర్పయామి",
@@ -1098,8 +927,8 @@
   "en": "Offer the sacred thread. Om Namah Shivaya — yagnopavitam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.tambulam.06",
-  "file": "assets/audio/guruswamy/pooja-tambulam-06.mp3",
+  "id": "audio.gs.pooja.tambulam.05",
+  "file": "assets/audio/guruswamy/pooja-tambulam-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/shodasha #17",
   "te": "తాంబూలం సమర్పించండి. ఓం నమః శివాయ తాంబూలం సమర్పయామి",
@@ -1107,8 +936,8 @@
   "en": "Offer betel leaves and nuts. Om Namah Shivaya — tambulam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.mantrapushpam.06",
-  "file": "assets/audio/guruswamy/pooja-mantrapushpam-06.mp3",
+  "id": "audio.gs.pooja.mantrapushpam.05",
+  "file": "assets/audio/guruswamy/pooja-mantrapushpam-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/shodasha #21",
   "te": "చేతులు జోడించి మంత్రపుష్పం సమర్పించండి. ఓం నమః శివాయ మంత్రపుష్పం సమర్పయామి",
@@ -1116,8 +945,8 @@
   "en": "Offer flowers with folded hands. Om Namah Shivaya — mantrapushpam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.deepam.07",
-  "file": "assets/audio/guruswamy/pooja-deepam-07.mp3",
+  "id": "audio.gs.pooja.deepam.06",
+  "file": "assets/audio/guruswamy/pooja-deepam-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/nitya5 #3, subrahmanya/nitya15 #8, subrahmanya/shodasha #15",
   "te": "దీపం వెలిగించండి. వత్తిని తాకండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః దీపం దర్శయామి",
@@ -1125,8 +954,8 @@
   "en": "Light the deepam. Tap the wick. Om Sri Subrahmanyaya Namaha — deepam darshayami"
  },
  {
-  "id": "audio.gs.pooja.pushpam.07",
-  "file": "assets/audio/guruswamy/pooja-pushpam-07.mp3",
+  "id": "audio.gs.pooja.pushpam.06",
+  "file": "assets/audio/guruswamy/pooja-pushpam-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/nitya5 #4, subrahmanya/nitya15 #6, subrahmanya/shodasha #13",
   "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః పుష్పైః పూజయామి",
@@ -1134,8 +963,8 @@
   "en": "Shower flowers: swipe up three times. Om Sri Subrahmanyaya Namaha — pushpaih pujayami"
  },
  {
-  "id": "audio.gs.pooja.naivedyam.07",
-  "file": "assets/audio/guruswamy/pooja-naivedyam-07.mp3",
+  "id": "audio.gs.pooja.naivedyam.06",
+  "file": "assets/audio/guruswamy/pooja-naivedyam-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/nitya5 #5, subrahmanya/nitya15 #9, subrahmanya/shodasha #16",
   "te": "నైవేద్యం సమర్పించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః నైవేద్యం సమర్పయామి",
@@ -1143,8 +972,8 @@
   "en": "Place the naivedyam before the Lord. Om Sri Subrahmanyaya Namaha — naivedyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.aarti.07",
-  "file": "assets/audio/guruswamy/pooja-aarti-07.mp3",
+  "id": "audio.gs.pooja.aarti.06",
+  "file": "assets/audio/guruswamy/pooja-aarti-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/nitya5 #6, subrahmanya/nitya15 #11, subrahmanya/shodasha #19",
   "te": "హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః నీరాజనం సమర్పయామి",
@@ -1152,8 +981,8 @@
   "en": "Wave the aarti plate in three clockwise circles. Om Sri Subrahmanyaya Namaha — nirajanam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.namaskaram.07",
-  "file": "assets/audio/guruswamy/pooja-namaskaram-07.mp3",
+  "id": "audio.gs.pooja.namaskaram.06",
+  "file": "assets/audio/guruswamy/pooja-namaskaram-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/nitya5 #7, subrahmanya/nitya15 #14, subrahmanya/shodasha #23",
   "te": "సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః నమస్కరోమి",
@@ -1161,8 +990,8 @@
   "en": "Bow down and offer your prayer. Om Sri Subrahmanyaya Namaha — namaskaromi"
  },
  {
-  "id": "audio.gs.pooja.dhyanam.07",
-  "file": "assets/audio/guruswamy/pooja-dhyanam-07.mp3",
+  "id": "audio.gs.pooja.dhyanam.06",
+  "file": "assets/audio/guruswamy/pooja-dhyanam-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/nitya15 #2, subrahmanya/shodasha #2",
   "te": "చేతులు జోడించి స్వామి రూపాన్ని ధ్యానించండి. షడాననం కుంకుమ రక్తవర్ణం మహామతిం దివ్య మయూర వాహనమ్",
@@ -1170,8 +999,8 @@
   "en": "Fold your hands and meditate on the form of the Lord. Shadananam kumkuma raktavarnam mahamatim divya mayura vahanam"
  },
  {
-  "id": "audio.gs.pooja.abhishekam.07",
-  "file": "assets/audio/guruswamy/pooja-abhishekam-07.mp3",
+  "id": "audio.gs.pooja.abhishekam.06",
+  "file": "assets/audio/guruswamy/pooja-abhishekam-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/nitya15 #4, subrahmanya/shodasha #9",
   "te": "ద్రవ్యాన్ని ఎంచుకుని పాత్రను వంచి అభిషేకం చేయండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః స్నపయామి",
@@ -1179,8 +1008,8 @@
   "en": "Choose the offering and tilt the vessel to pour it over the Lord. Om Sri Subrahmanyaya Namaha — snapayami"
  },
  {
-  "id": "audio.gs.pooja.gandham.07",
-  "file": "assets/audio/guruswamy/pooja-gandham-07.mp3",
+  "id": "audio.gs.pooja.gandham.06",
+  "file": "assets/audio/guruswamy/pooja-gandham-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/nitya15 #5, subrahmanya/shodasha #12",
   "te": "గంధం, కుంకుమ అలంకరించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః గంధం సమర్పయామి",
@@ -1188,8 +1017,8 @@
   "en": "Apply sandal paste and kumkum. Tap the forehead of the idol. Om Sri Subrahmanyaya Namaha — gandham samarpayami"
  },
  {
-  "id": "audio.gs.pooja.dhoopam.07",
-  "file": "assets/audio/guruswamy/pooja-dhoopam-07.mp3",
+  "id": "audio.gs.pooja.dhoopam.06",
+  "file": "assets/audio/guruswamy/pooja-dhoopam-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/nitya15 #7, subrahmanya/shodasha #14",
   "te": "ధూపం: మూడు వలయాలు గీయండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః ధూపం ఆఘ్రాపయామి",
@@ -1206,8 +1035,8 @@
   "en": "Break the coconut: swipe down firmly. Om Sri Subrahmanyaya Namaha — narikelam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.pradakshina.07",
-  "file": "assets/audio/guruswamy/pooja-pradakshina-07.mp3",
+  "id": "audio.gs.pooja.pradakshina.06",
+  "file": "assets/audio/guruswamy/pooja-pradakshina-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/nitya15 #13, subrahmanya/shodasha #22",
   "te": "మూడు ప్రదక్షిణలు: గర్భగుడి చుట్టూ స్వైప్ చేయండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః ప్రదక్షిణ నమస్కారాన్ సమర్పయామి",
@@ -1215,8 +1044,8 @@
   "en": "Walk around the Lord three times: swipe around the sanctum. Om Sri Subrahmanyaya Namaha — pradakshina namaskaran samarpayami"
  },
  {
-  "id": "audio.gs.pooja.avahanam.07",
-  "file": "assets/audio/guruswamy/pooja-avahanam-07.mp3",
+  "id": "audio.gs.pooja.avahanam.06",
+  "file": "assets/audio/guruswamy/pooja-avahanam-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/shodasha #4",
   "te": "స్వామిని ఆహ్వానించండి. విగ్రహాన్ని తాకండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః ఆవాహయామి",
@@ -1224,8 +1053,8 @@
   "en": "Invite the Lord into the sanctum. Tap the idol. Om Sri Subrahmanyaya Namaha — avahayami"
  },
  {
-  "id": "audio.gs.pooja.asanam.07",
-  "file": "assets/audio/guruswamy/pooja-asanam-07.mp3",
+  "id": "audio.gs.pooja.asanam.06",
+  "file": "assets/audio/guruswamy/pooja-asanam-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/shodasha #5",
   "te": "ఆసనం సమర్పించండి. పీఠాన్ని తాకండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః ఆసనం సమర్పయామి",
@@ -1233,8 +1062,8 @@
   "en": "Offer a seat. Tap the peetham. Om Sri Subrahmanyaya Namaha — asanam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.padyam.07",
-  "file": "assets/audio/guruswamy/pooja-padyam-07.mp3",
+  "id": "audio.gs.pooja.padyam.06",
+  "file": "assets/audio/guruswamy/pooja-padyam-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/shodasha #6",
   "te": "పాదాలకు జలం సమర్పించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః పాద్యం సమర్పయామి",
@@ -1242,8 +1071,8 @@
   "en": "Offer water to wash the Lord's feet. Om Sri Subrahmanyaya Namaha — padyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.arghyam.07",
-  "file": "assets/audio/guruswamy/pooja-arghyam-07.mp3",
+  "id": "audio.gs.pooja.arghyam.06",
+  "file": "assets/audio/guruswamy/pooja-arghyam-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/shodasha #7",
   "te": "హస్తాలకు జలం సమర్పించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః అర్ఘ్యం సమర్పయామి",
@@ -1251,8 +1080,8 @@
   "en": "Offer water to the hands. Om Sri Subrahmanyaya Namaha — arghyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.achamaniyam.07",
-  "file": "assets/audio/guruswamy/pooja-achamaniyam-07.mp3",
+  "id": "audio.gs.pooja.achamaniyam.06",
+  "file": "assets/audio/guruswamy/pooja-achamaniyam-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/shodasha #8",
   "te": "ఆచమనానికి జలం సమర్పించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః ఆచమనీయం సమర్పయామి",
@@ -1260,8 +1089,8 @@
   "en": "Offer water for achamanam. Om Sri Subrahmanyaya Namaha — achamaniyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.vastram.07",
-  "file": "assets/audio/guruswamy/pooja-vastram-07.mp3",
+  "id": "audio.gs.pooja.vastram.06",
+  "file": "assets/audio/guruswamy/pooja-vastram-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/shodasha #10",
   "te": "నూతన వస్త్రం సమర్పించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః వస్త్రం సమర్పయామి",
@@ -1269,8 +1098,8 @@
   "en": "Offer the new cloth. Tap to drape it. Om Sri Subrahmanyaya Namaha — vastram samarpayami"
  },
  {
-  "id": "audio.gs.pooja.yagnopavitam.07",
-  "file": "assets/audio/guruswamy/pooja-yagnopavitam-07.mp3",
+  "id": "audio.gs.pooja.yagnopavitam.06",
+  "file": "assets/audio/guruswamy/pooja-yagnopavitam-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/shodasha #11",
   "te": "యజ్ఞోపవీతం సమర్పించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః యజ్ఞోపవీతం సమర్పయామి",
@@ -1278,8 +1107,8 @@
   "en": "Offer the sacred thread. Om Sri Subrahmanyaya Namaha — yagnopavitam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.tambulam.07",
-  "file": "assets/audio/guruswamy/pooja-tambulam-07.mp3",
+  "id": "audio.gs.pooja.tambulam.06",
+  "file": "assets/audio/guruswamy/pooja-tambulam-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/shodasha #17",
   "te": "తాంబూలం సమర్పించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః తాంబూలం సమర్పయామి",
@@ -1287,8 +1116,8 @@
   "en": "Offer betel leaves and nuts. Om Sri Subrahmanyaya Namaha — tambulam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.mantrapushpam.07",
-  "file": "assets/audio/guruswamy/pooja-mantrapushpam-07.mp3",
+  "id": "audio.gs.pooja.mantrapushpam.06",
+  "file": "assets/audio/guruswamy/pooja-mantrapushpam-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/shodasha #21",
   "te": "చేతులు జోడించి మంత్రపుష్పం సమర్పించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః మంత్రపుష్పం సమర్పయామి",
@@ -1296,8 +1125,8 @@
   "en": "Offer flowers with folded hands. Om Sri Subrahmanyaya Namaha — mantrapushpam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.deepam.08",
-  "file": "assets/audio/guruswamy/pooja-deepam-08.mp3",
+  "id": "audio.gs.pooja.deepam.07",
+  "file": "assets/audio/guruswamy/pooja-deepam-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/nitya5 #3, venkateswara/nitya15 #8, venkateswara/shodasha #15",
   "te": "దీపం వెలిగించండి. వత్తిని తాకండి. ఓం నమో వేంకటేశాయ దీపం దర్శయామి",
@@ -1305,8 +1134,8 @@
   "en": "Light the deepam. Tap the wick. Om Namo Venkatesaya — deepam darshayami"
  },
  {
-  "id": "audio.gs.pooja.pushpam.08",
-  "file": "assets/audio/guruswamy/pooja-pushpam-08.mp3",
+  "id": "audio.gs.pooja.pushpam.07",
+  "file": "assets/audio/guruswamy/pooja-pushpam-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/nitya5 #4, venkateswara/nitya15 #6, venkateswara/shodasha #13",
   "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం నమో వేంకటేశాయ పుష్పైః పూజయామి",
@@ -1314,8 +1143,8 @@
   "en": "Shower flowers: swipe up three times. Om Namo Venkatesaya — pushpaih pujayami"
  },
  {
-  "id": "audio.gs.pooja.naivedyam.08",
-  "file": "assets/audio/guruswamy/pooja-naivedyam-08.mp3",
+  "id": "audio.gs.pooja.naivedyam.07",
+  "file": "assets/audio/guruswamy/pooja-naivedyam-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/nitya5 #5, venkateswara/nitya15 #9, venkateswara/shodasha #16",
   "te": "నైవేద్యం సమర్పించండి. ఓం నమో వేంకటేశాయ నైవేద్యం సమర్పయామి",
@@ -1323,8 +1152,8 @@
   "en": "Place the naivedyam before the Lord. Om Namo Venkatesaya — naivedyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.aarti.08",
-  "file": "assets/audio/guruswamy/pooja-aarti-08.mp3",
+  "id": "audio.gs.pooja.aarti.07",
+  "file": "assets/audio/guruswamy/pooja-aarti-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/nitya5 #6, venkateswara/nitya15 #11, venkateswara/shodasha #19",
   "te": "హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం నమో వేంకటేశాయ నీరాజనం సమర్పయామి",
@@ -1332,8 +1161,8 @@
   "en": "Wave the aarti plate in three clockwise circles. Om Namo Venkatesaya — nirajanam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.namaskaram.08",
-  "file": "assets/audio/guruswamy/pooja-namaskaram-08.mp3",
+  "id": "audio.gs.pooja.namaskaram.07",
+  "file": "assets/audio/guruswamy/pooja-namaskaram-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/nitya5 #7, venkateswara/nitya15 #14, venkateswara/shodasha #23",
   "te": "సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం నమో వేంకటేశాయ నమస్కరోమి",
@@ -1341,8 +1170,8 @@
   "en": "Bow down and offer your prayer. Om Namo Venkatesaya — namaskaromi"
  },
  {
-  "id": "audio.gs.pooja.dhyanam.08",
-  "file": "assets/audio/guruswamy/pooja-dhyanam-08.mp3",
+  "id": "audio.gs.pooja.dhyanam.07",
+  "file": "assets/audio/guruswamy/pooja-dhyanam-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/nitya15 #2, venkateswara/shodasha #2",
   "te": "చేతులు జోడించి స్వామి రూపాన్ని ధ్యానించండి. శాంతాకారం భుజగశయనం పద్మనాభం సురేశం",
@@ -1350,8 +1179,8 @@
   "en": "Fold your hands and meditate on the form of the Lord. Shantakaram bhujagashayanam padmanabham suresham"
  },
  {
-  "id": "audio.gs.pooja.abhishekam.08",
-  "file": "assets/audio/guruswamy/pooja-abhishekam-08.mp3",
+  "id": "audio.gs.pooja.abhishekam.07",
+  "file": "assets/audio/guruswamy/pooja-abhishekam-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/nitya15 #4, venkateswara/shodasha #9",
   "te": "ద్రవ్యాన్ని ఎంచుకుని పాత్రను వంచి అభిషేకం చేయండి. ఓం నమో వేంకటేశాయ స్నపయామి",
@@ -1359,8 +1188,8 @@
   "en": "Choose the offering and tilt the vessel to pour it over the Lord. Om Namo Venkatesaya — snapayami"
  },
  {
-  "id": "audio.gs.pooja.gandham.08",
-  "file": "assets/audio/guruswamy/pooja-gandham-08.mp3",
+  "id": "audio.gs.pooja.gandham.07",
+  "file": "assets/audio/guruswamy/pooja-gandham-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/nitya15 #5, venkateswara/shodasha #12",
   "te": "గంధం, కుంకుమ అలంకరించండి. ఓం నమో వేంకటేశాయ గంధం సమర్పయామి",
@@ -1368,8 +1197,8 @@
   "en": "Apply sandal paste and kumkum. Tap the forehead of the idol. Om Namo Venkatesaya — gandham samarpayami"
  },
  {
-  "id": "audio.gs.pooja.dhoopam.08",
-  "file": "assets/audio/guruswamy/pooja-dhoopam-08.mp3",
+  "id": "audio.gs.pooja.dhoopam.07",
+  "file": "assets/audio/guruswamy/pooja-dhoopam-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/nitya15 #7, venkateswara/shodasha #14",
   "te": "ధూపం: మూడు వలయాలు గీయండి. ఓం నమో వేంకటేశాయ ధూపం ఆఘ్రాపయామి",
@@ -1386,8 +1215,8 @@
   "en": "Break the coconut: swipe down firmly. Om Namo Venkatesaya — narikelam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.pradakshina.08",
-  "file": "assets/audio/guruswamy/pooja-pradakshina-08.mp3",
+  "id": "audio.gs.pooja.pradakshina.07",
+  "file": "assets/audio/guruswamy/pooja-pradakshina-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/nitya15 #13, venkateswara/shodasha #22",
   "te": "మూడు ప్రదక్షిణలు: గర్భగుడి చుట్టూ స్వైప్ చేయండి. ఓం నమో వేంకటేశాయ ప్రదక్షిణ నమస్కారాన్ సమర్పయామి",
@@ -1395,8 +1224,8 @@
   "en": "Walk around the Lord three times: swipe around the sanctum. Om Namo Venkatesaya — pradakshina namaskaran samarpayami"
  },
  {
-  "id": "audio.gs.pooja.avahanam.08",
-  "file": "assets/audio/guruswamy/pooja-avahanam-08.mp3",
+  "id": "audio.gs.pooja.avahanam.07",
+  "file": "assets/audio/guruswamy/pooja-avahanam-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/shodasha #4",
   "te": "స్వామిని ఆహ్వానించండి. విగ్రహాన్ని తాకండి. ఓం నమో వేంకటేశాయ ఆవాహయామి",
@@ -1404,8 +1233,8 @@
   "en": "Invite the Lord into the sanctum. Tap the idol. Om Namo Venkatesaya — avahayami"
  },
  {
-  "id": "audio.gs.pooja.asanam.08",
-  "file": "assets/audio/guruswamy/pooja-asanam-08.mp3",
+  "id": "audio.gs.pooja.asanam.07",
+  "file": "assets/audio/guruswamy/pooja-asanam-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/shodasha #5",
   "te": "ఆసనం సమర్పించండి. పీఠాన్ని తాకండి. ఓం నమో వేంకటేశాయ ఆసనం సమర్పయామి",
@@ -1413,8 +1242,8 @@
   "en": "Offer a seat. Tap the peetham. Om Namo Venkatesaya — asanam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.padyam.08",
-  "file": "assets/audio/guruswamy/pooja-padyam-08.mp3",
+  "id": "audio.gs.pooja.padyam.07",
+  "file": "assets/audio/guruswamy/pooja-padyam-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/shodasha #6",
   "te": "పాదాలకు జలం సమర్పించండి. ఓం నమో వేంకటేశాయ పాద్యం సమర్పయామి",
@@ -1422,8 +1251,8 @@
   "en": "Offer water to wash the Lord's feet. Om Namo Venkatesaya — padyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.arghyam.08",
-  "file": "assets/audio/guruswamy/pooja-arghyam-08.mp3",
+  "id": "audio.gs.pooja.arghyam.07",
+  "file": "assets/audio/guruswamy/pooja-arghyam-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/shodasha #7",
   "te": "హస్తాలకు జలం సమర్పించండి. ఓం నమో వేంకటేశాయ అర్ఘ్యం సమర్పయామి",
@@ -1431,8 +1260,8 @@
   "en": "Offer water to the hands. Om Namo Venkatesaya — arghyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.achamaniyam.08",
-  "file": "assets/audio/guruswamy/pooja-achamaniyam-08.mp3",
+  "id": "audio.gs.pooja.achamaniyam.07",
+  "file": "assets/audio/guruswamy/pooja-achamaniyam-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/shodasha #8",
   "te": "ఆచమనానికి జలం సమర్పించండి. ఓం నమో వేంకటేశాయ ఆచమనీయం సమర్పయామి",
@@ -1440,8 +1269,8 @@
   "en": "Offer water for achamanam. Om Namo Venkatesaya — achamaniyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.vastram.08",
-  "file": "assets/audio/guruswamy/pooja-vastram-08.mp3",
+  "id": "audio.gs.pooja.vastram.07",
+  "file": "assets/audio/guruswamy/pooja-vastram-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/shodasha #10",
   "te": "నూతన వస్త్రం సమర్పించండి. ఓం నమో వేంకటేశాయ వస్త్రం సమర్పయామి",
@@ -1449,8 +1278,8 @@
   "en": "Offer the new cloth. Tap to drape it. Om Namo Venkatesaya — vastram samarpayami"
  },
  {
-  "id": "audio.gs.pooja.yagnopavitam.08",
-  "file": "assets/audio/guruswamy/pooja-yagnopavitam-08.mp3",
+  "id": "audio.gs.pooja.yagnopavitam.07",
+  "file": "assets/audio/guruswamy/pooja-yagnopavitam-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/shodasha #11",
   "te": "యజ్ఞోపవీతం సమర్పించండి. ఓం నమో వేంకటేశాయ యజ్ఞోపవీతం సమర్పయామి",
@@ -1458,8 +1287,8 @@
   "en": "Offer the sacred thread. Om Namo Venkatesaya — yagnopavitam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.tambulam.08",
-  "file": "assets/audio/guruswamy/pooja-tambulam-08.mp3",
+  "id": "audio.gs.pooja.tambulam.07",
+  "file": "assets/audio/guruswamy/pooja-tambulam-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/shodasha #17",
   "te": "తాంబూలం సమర్పించండి. ఓం నమో వేంకటేశాయ తాంబూలం సమర్పయామి",
@@ -1467,8 +1296,8 @@
   "en": "Offer betel leaves and nuts. Om Namo Venkatesaya — tambulam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.mantrapushpam.08",
-  "file": "assets/audio/guruswamy/pooja-mantrapushpam-08.mp3",
+  "id": "audio.gs.pooja.mantrapushpam.07",
+  "file": "assets/audio/guruswamy/pooja-mantrapushpam-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/shodasha #21",
   "te": "చేతులు జోడించి మంత్రపుష్పం సమర్పించండి. ఓం నమో వేంకటేశాయ మంత్రపుష్పం సమర్పయామి",
@@ -1509,114 +1338,6 @@
   "where": "Aditya Hridayam · line 4 of 4",
   "te": "ఉపాగమ్యాబ్రవీద్రామమగస్త్యో భగవాన్ ఋషిః",
   "translit": "Upagamyabravid ramam agastyo bhagavan rishih",
-  "en": ""
- },
- {
-  "id": "audio.gs.stotra.ayyappa_saranam_108.001",
-  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-001.mp3",
-  "section": "Archana names (ashtottaram / namavali)",
-  "where": "Ayyappa 108 Saranams · line 1 of 12",
-  "te": "స్వామియే శరణం అయ్యప్ప",
-  "translit": "Swamiye saranam Ayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.stotra.ayyappa_saranam_108.002",
-  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-002.mp3",
-  "section": "Archana names (ashtottaram / namavali)",
-  "where": "Ayyappa 108 Saranams · line 2 of 12",
-  "te": "హరిహర సుతనే శరణం అయ్యప్ప",
-  "translit": "Harihara sutane saranam Ayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.stotra.ayyappa_saranam_108.003",
-  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-003.mp3",
-  "section": "Archana names (ashtottaram / namavali)",
-  "where": "Ayyappa 108 Saranams · line 3 of 12",
-  "te": "అన్నదాన ప్రభువే శరణం అయ్యప్ప",
-  "translit": "Annadana prabhuve saranam Ayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.stotra.ayyappa_saranam_108.004",
-  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-004.mp3",
-  "section": "Archana names (ashtottaram / namavali)",
-  "where": "Ayyappa 108 Saranams · line 4 of 12",
-  "te": "ఆరియంగావు అయ్యావే శరణం అయ్యప్ప",
-  "translit": "Ariyangavu ayyave saranam Ayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.stotra.ayyappa_saranam_108.005",
-  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-005.mp3",
-  "section": "Archana names (ashtottaram / namavali)",
-  "where": "Ayyappa 108 Saranams · line 5 of 12",
-  "te": "అచ్చన్‌కోవిల్ అరసే శరణం అయ్యప్ప",
-  "translit": "Achankovil arase saranam Ayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.stotra.ayyappa_saranam_108.006",
-  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-006.mp3",
-  "section": "Archana names (ashtottaram / namavali)",
-  "where": "Ayyappa 108 Saranams · line 6 of 12",
-  "te": "కుళత్తుపుళ బాలకనే శరణం అయ్యప్ప",
-  "translit": "Kulathupuzha balakane saranam Ayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.stotra.ayyappa_saranam_108.007",
-  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-007.mp3",
-  "section": "Archana names (ashtottaram / namavali)",
-  "where": "Ayyappa 108 Saranams · line 7 of 12",
-  "te": "ఎరుమేలి శాస్తావే శరణం అయ్యప్ప",
-  "translit": "Erumeli sasthave saranam Ayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.stotra.ayyappa_saranam_108.008",
-  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-008.mp3",
-  "section": "Archana names (ashtottaram / namavali)",
-  "where": "Ayyappa 108 Saranams · line 8 of 12",
-  "te": "వావర్ స్వామియే శరణం అయ్యప్ప",
-  "translit": "Vavar swamiye saranam Ayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.stotra.ayyappa_saranam_108.009",
-  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-009.mp3",
-  "section": "Archana names (ashtottaram / namavali)",
-  "where": "Ayyappa 108 Saranams · line 9 of 12",
-  "te": "కన్నిమూల గణపతి భగవానే శరణం అయ్యప్ప",
-  "translit": "Kannimoola Ganapathi bhagavane saranam Ayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.stotra.ayyappa_saranam_108.010",
-  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-010.mp3",
-  "section": "Archana names (ashtottaram / namavali)",
-  "where": "Ayyappa 108 Saranams · line 10 of 12",
-  "te": "మాళికప్పురత్తు మంజమ్మ దేవియే శరణం అయ్యప్ప",
-  "translit": "Malikappurathu Manjamma deviye saranam Ayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.stotra.ayyappa_saranam_108.011",
-  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-011.mp3",
-  "section": "Archana names (ashtottaram / namavali)",
-  "where": "Ayyappa 108 Saranams · line 11 of 12",
-  "te": "పదునెట్టాంపడియే శరణం అయ్యప్ప",
-  "translit": "Pathinettampadiye saranam Ayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.stotra.ayyappa_saranam_108.012",
-  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-012.mp3",
-  "section": "Archana names (ashtottaram / namavali)",
-  "where": "Ayyappa 108 Saranams · line 12 of 12",
-  "te": "మకరజ్యోతియే శరణం అయ్యప్ప",
-  "translit": "Makarajyothiye saranam Ayyappa",
   "en": ""
  },
  {

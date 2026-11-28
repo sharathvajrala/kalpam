@@ -61,6 +61,73 @@ LENGTHS = {
               "namaskaram", "closing"]),
 }
 
+# ------------------------------------------------- Guruswamy voice (28 Nov 2026)
+# Every male voice in the app is a pre-rendered Guruswamy MP3 (VOICE-SPEC.md);
+# the device TTS no longer speaks. First delivery: the Ayyappa nitya pooja
+# vidhanam (36 steps) and the Ayyappa Archana. Each app upachara plays the
+# matching step; upacharas with no step (bell, coconut, shankh) have no voice.
+GS_STEPS = [  # (n, file slug, app upachara or None, title en, title te, action)
+ (1, "prarthana", None, "Prarthana", "ప్రార్థన", "none"),
+ (2, "achamanam", None, "Achamanam", "ఆచమనం", "none"),
+ (3, "deeparadhana", "deepam", "Deeparadhana", "దీపారాధన", "tap"),
+ (4, "pranayamam", None, "Pranayamam", "ప్రాణాయామం", "none"),
+ (5, "sankalpam", "sankalpam", "Sankalpam", "సంకల్పం", "tap"),
+ (6, "ganapathi-dhyanam", None, "Ganapathi Dhyanam", "గణపతి ధ్యానం", "none"),
+ (7, "punah-sankalpam", None, "Punah Sankalpam", "పునః సంకల్పం", "none"),
+ (8, "dhyanam", "dhyanam", "Dhyanam", "ధ్యానం", "tap"),
+ (9, "avahanam", "avahanam", "Avahanam", "ఆవాహనం", "tap"),
+ (10, "asanam", "asanam", "Asanam", "ఆసనం", "tap"),
+ (11, "padyam", "padyam", "Padyam", "పాద్యం", "tap"),
+ (12, "arghyam", "arghyam", "Arghyam", "అర్ఘ్యం", "tap"),
+ (13, "achamaniyam", "achamaniyam", "Achamaniyam", "ఆచమనీయం", "tap"),
+ (14, "madhuparkam", None, "Madhuparkam", "మధుపర్కం", "none"),
+ (15, "panchamruta-snanam", "abhishekam", "Panchamruta Snanam", "పంచామృత స్నానం", "pour"),
+ (16, "shuddhodaka-snanam", None, "Shuddhodaka Snanam", "శుద్ధోదక స్నానం", "none"),
+ (17, "vastram", "vastram", "Vastram", "వస్త్రం", "tap"),
+ (18, "yajnopaveetam", "yagnopavitam", "Yajnopaveetam", "యజ్ఞోపవీతం", "tap"),
+ (19, "parimala-dravyani", "gandham", "Parimala Dravyani", "పరిమళ ద్రవ్యాణి", "tap"),
+ (20, "akshatalu", None, "Akshatalu", "అక్షతలు", "none"),
+ (21, "anga-pooja", None, "Anga Pooja", "అంగ పూజ", "none"),
+ (22, "moolamantram", None, "Moola Mantram", "మూల మంత్రం", "none"),
+ (23, "namaskaram", "namaskaram", "Namaskaram", "నమస్కారం", "tap"),
+ (24, "pushpam-archana", "pushpam", "Pushpam, Archana", "పుష్పం, అర్చన", "shower"),
+ (25, "dhoopam", "dhoopam", "Dhoopam", "ధూపం", "drag_circle"),
+ (26, "deepam", None, "Deepam", "దీపం", "none"),
+ (27, "naivedyam", "naivedyam", "Naivedyam", "నైవేద్యం", "tap"),
+ (28, "tambulam", "tambulam", "Tambulam", "తాంబూలం", "tap"),
+ (29, "neerajanam", "aarti", "Neerajanam", "నీరాజనం", "drag_circle"),
+ (30, "pancharatna-namaskaram", None, "Pancharatna Namaskaram", "పంచరత్న నమస్కారం", "none"),
+ (31, "mantrapushpam", "mantrapushpam", "Mantrapushpam", "మంత్రపుష్పం", "shower"),
+ (32, "pradakshina", "pradakshina", "Pradakshina", "ప్రదక్షిణ", "walk_around"),
+ (33, "kshama-prarthana", None, "Kshama Prarthana", "క్షమా ప్రార్థన", "none"),
+ (34, "sharanu-ghosha", None, "Sharanu Ghosha", "శరణు ఘోష", "none"),
+ (35, "udvasanam", None, "Udvasanam", "ఉద్వాసనం", "none"),
+ (36, "ending", "closing", "Closing", "ముగింపు", "none"),
+]
+GS_BY_UPACHARA = {"ayyappa": {u: n for (n, _, u, *_r) in GS_STEPS if u}}
+
+def gs_voice(did, u):
+    n = GS_BY_UPACHARA.get(did, {}).get(u)
+    return rec(f"audio.gs.{did}.step_{n:02d}") if n else f"placeholder://audio/voiceguide/{u}"
+
+LISTEN = L("Listen to Guruswamy and follow along.", "గురుస్వామి చెప్పినట్లు అనుసరించండి.")
+
+def guruswamy_pooja(deity):
+    steps = []
+    for n, slug, u, en, te, action in GS_STEPS:
+        tid = f"audio.gs.{deity['id']}.step_{n:02d}"
+        known = u in U
+        st = {"upachara": u if known else slug.replace("-", "_"), "title": L(en, te),
+              "instruction": U[u][1] if known else LISTEN, "mantra": {"en": "", "te": ""},
+              "voice": rec(tid), "action": action, "target": U[u][4] if known and action != "none" else 1,
+              "autoDurationSec": max(5, MANIFEST[tid]["duration_sec"])}
+        if u == "abhishekam":
+            st["options"] = deity["liquids"]
+        steps.append(st)
+    mins = round(sum(s["autoDurationSec"] for s in steps) / 60)
+    return {"id": "guruswamy_nitya", "name": L(f"Nitya Pooja with Guruswamy ({mins} min)", f"గురుస్వామితో నిత్య పూజ ({mins} నిమిషాలు)"),
+            "lengthMin": mins, "steps": steps}
+
 def pooja(deity, pid):
     name, mins, ids = LENGTHS[pid]
     steps = []
@@ -72,7 +139,7 @@ def pooja(deity, pid):
         elif suffix:
             mantra = {"en": f'{deity["mantra"]["en"]} — {suffix["en"]}', "te": f'{deity["mantra"]["te"]} {suffix["te"]}'}
         st = {"upachara": u, "title": title, "instruction": instr, "mantra": mantra,
-              "voice": f"placeholder://audio/voiceguide/{u}", "action": action, "target": target,
+              "voice": gs_voice(deity["id"], u), "action": action, "target": target,
               "autoDurationSec": auto}
         if u == "abhishekam":
             st["options"] = deity["liquids"]
@@ -186,6 +253,7 @@ def lic(tid):
 # Recordings that ARE the stotra (primary first, then alternate renditions).
 RECORDED = {
  "lingashtakam": ["audio.free.lingashtakam"],
+ "ayyappa_saranam_108": ["audio.gs.ayyappa.archana_108"],
  "hanuman_chalisa": ["audio.cc.hanuman_chalisa"],
  "harivarasanam": ["audio.cc.harivarasanam_sailaja", "audio.cc.harivarasanam_alt"],
  "vishnu_sahasranamam": ["audio.cc.vishnu_sahasranamam", "audio.cc.vishnu_sahasranamam_alt"],
@@ -223,7 +291,7 @@ for d in DEITIES:
         "art": {"icon": f"placeholder://art/{d['id']}/icon", "hero": f"placeholder://art/{d['id']}/hero"},
         "sanctum": {"sceneId": f"sanctum_{d['id']}", "defaultAlankaram": "daily", "alankarams": d["alankarams"],
                     "closing": closing(d), "abhishekamLiquids": d["liquids"], "peakEvents": d["peaks"]},
-        "poojas": [pooja(d, p) for p in LENGTHS],
+        "poojas": [pooja(d, p) for p in LENGTHS] + ([guruswamy_pooja(d)] if d["id"] in GS_BY_UPACHARA else []),
         "chantings": d["chantings"],
         "stotras": list(dict.fromkeys(d["stotras"] + [x for x in (RITUALS[d["id"]].get(k) for k in ("archana", "suprabhatam", "eveningChant")) if x] + [x for x in RITUALS[d["id"]].get("afterArchana", []) if x in RECORDED])),
         "bhajans": d["bhajans"] + EXTRA_BHAJANS.get(d["id"], []),

@@ -29,7 +29,7 @@ void main() {
 
     await t.tap(find.byKey(const ValueKey('stotra-ayyappa_saranam_108')).last);
     await t.pumpAndSettle();
-    expect(find.textContaining('Placeholder voice (device TTS)'), findsOneWidget);
+    expect(find.textContaining("Guruswamy's voice for this is coming"), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('repeat-11')));
     await t.pump();
     await t.tap(find.byKey(const ValueKey('chant-play')));

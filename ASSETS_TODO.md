@@ -76,7 +76,35 @@ Every item below shows a "Sample" flag in the library and a "Sample text" chip i
 | bhajans for Lakshmi, Durga, Surya | none | Phase B packs |
 | offline audio downloads | lyrics already offline; free recordings bundled | download manager for the commissioned packs (background / lock-screen playback is done, 28 Nov 2026) |
 
-## Device TTS is a PLACEHOLDER everywhere (founder decision, 28 Nov 2026)
+## Guruswamy voice: every male voice is a pre-rendered MP3; device TTS is OFF (founder decision, 28 Nov 2026, 23:03 UTC)
+
+All spoken pooja / chant / guidance audio is "Guruswamy" (project-files kalpam/audio/guruswamy/VOICE-SPEC.md):
+an Indian male voice at 125% pace over a real tanpura (CC0, Sankalp Gulati, Freesound 153262) about 10 dB under it.
+It cannot be synthesized in the app. `VoiceGuide.deviceTts = false`: lines without a Guruswamy file are SHOWN, not
+spoken, with the label `placeholderVoice` ("Guruswamy's voice for this is coming. Follow the text on screen.").
+
+- WIRED (bundled in assets/audio/guruswamy/, manifest ids audio.gs.ayyappa.*):
+  - The Ayyappa Archana (stotra ayyappa_saranam_108 → archana-108-names-guruswamy.mp3). It plays whole in the
+    morning ritual while flowers are offered at the devotee's pace.
+  - Every step of every Ayyappa pooja (nitya5, nitya15, shodasha) plays the matching vidhanam step. Bell, coconut
+    and shankh have no step, so they are silent.
+  - New Ayyappa pooja "Nitya Pooja with Guruswamy" (guruswamy_nitya): all 36 steps.
+  - A finished step waits for Guruswamy to finish speaking it.
+- NOT BUNDLED: ayyappa-nitya-pooja-full-voiceover.mp3 (21 min, 7.6 MB). It is the same audio as the 36 steps, and
+  Play's 200 MB download cap leaves no room for it.
+- OPEN:
+  - The on-screen text for the 36 steps is the step title plus the generic upachara instruction. The words
+    Guruswamy speaks are in ayyappa-nitya-pooja-vidhanam-tts-script.md, which is not in the repo; add it so the
+    screen can show them.
+  - Step 05 (Sankalpam) is one fixed recording, while the on-screen Sankalpam names the day, the city and the
+    devotee. Name/gotram handling is pending the founder's choice.
+  - The Archana has no 16-name (short) file: an Ayyappa Archana with a recording always plays all 108.
+  - Every other god, the ritual Sankalpam, chant-along stotras, bhajans without a recording, and Elder Mode
+    read-outs are now silent until their Guruswamy files arrive. Elder Mode's spoken "today" digest is built at
+    run time, so it cannot be pre-rendered as one file.
+  - Exact text for every missing file: captures/guruswamy/text-requests.md (`python3 tool/guruswamy_requests.py`).
+
+## (Superseded 28 Nov 23:03 UTC by the Guruswamy section above) Device TTS is a PLACEHOLDER everywhere (founder decision, 28 Nov 2026)
 
 The founder rejected device TTS voices for pooja and chanting. Nothing read by TTS ships as final.
 Every screen below shows the label "Placeholder voice (device TTS). Licensed recording coming."

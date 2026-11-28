@@ -699,7 +699,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placeholderVoice =>
-      'Placeholder voice (device TTS). Licensed recording coming.';
+      'Guruswamy\'s voice for this is coming. Follow the text on screen.';
+
+  @override
+  String get guruswamyFinishing => 'Guruswamy is finishing this step…';
 
   @override
   String morningIncludes(String god, int n) {

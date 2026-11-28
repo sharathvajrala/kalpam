@@ -29,6 +29,16 @@ class VoiceGuide {
   Future<FlutterTts?>? _init;
   final ValueNotifier<bool> speaking = ValueNotifier(false);
   bool enabled = true;
+
+  /// Device TTS is OFF: every male voice in Kalpam is a pre-rendered
+  /// Guruswamy recording (founder decision, 28 Nov 2026). Lines without a
+  /// recording are shown, not spoken. [spokenLog] still records the request
+  /// in tests so the missing recordings can be listed.
+  static bool deviceTts = false;
+
+  /// Test hook: how many times the TTS engine was asked to speak.
+  @visibleForTesting
+  static int debugEngineCalls = 0;
   Completer<void>? _utterance;
   List<Map<String, String>> _voices = const [];
   final Map<String, VoiceChoice> _choice = {};
@@ -130,7 +140,9 @@ class VoiceGuide {
       spokenLog!.add(text);
       return;
     }
+    if (!deviceTts) return;
     try {
+      debugEngineCalls++;
       final t = await _engine();
       if (t == null) return;
       await stop();

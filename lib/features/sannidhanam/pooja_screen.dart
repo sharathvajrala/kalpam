@@ -7,6 +7,7 @@ import '../../app/app_scope.dart';
 import '../../app/theme.dart';
 import '../../core/content/models.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../core/voice/recitation.dart';
 import '../../pooja_engine/pooja_session.dart';
 import '../../pooja_engine/sanctum_bridge.dart';
 import '../../pooja_engine/tts_voice.dart';
@@ -183,9 +184,10 @@ class _PoojaScreenState extends State<PoojaScreen> {
           padding: const EdgeInsets.only(left: 12, top: 8),
           child: Wrap(spacing: 6, runSpacing: 4, children: [
             PlaceholderChip(context.l.placeholderSanctum),
-            // Step guidance and archana names are read by device TTS until
-            // the licensed voice-guide recordings land (ASSETS_TODO).
-            if (widget.vidhanam.steps.any((s) => s.voice.isPlaceholder)) PlaceholderChip(context.l.placeholderVoice),
+            // Steps without a Guruswamy recording are shown, not spoken
+            // (device TTS is off; ASSETS_TODO lists the missing files).
+            if (widget.vidhanam.steps.any((s) => Recitation.usesPlaceholder(s.voice))) PlaceholderChip(context.l.placeholderVoice),
+            if (_session.waitingForVoice) PlaceholderChip(context.l.guruswamyFinishing),
           ]),
         ),
       ]),

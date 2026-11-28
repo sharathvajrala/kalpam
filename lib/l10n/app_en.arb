@@ -418,7 +418,8 @@
  "chantingVoiceDesc": "Used only until each recording arrives.",
  "audioCredits": "Audio credits",
  "droneCredit": "Tanpura drone: synthesised for Kalpam (original, no samples)",
- "placeholderVoice": "Placeholder voice (device TTS). Licensed recording coming.",
+ "placeholderVoice": "Guruswamy's voice for this is coming. Follow the text on screen.",
+ "guruswamyFinishing": "Guruswamy is finishing this step…",
  "morningIncludes": "Sankalpam for {god} · Archana {n} names",
  "@morningIncludes": {
   "placeholders": {

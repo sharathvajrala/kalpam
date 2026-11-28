@@ -90,7 +90,7 @@ void main() {
     expect(p.playing, isTrue);
     expect((p as PlaylistProgram).current.usesRecording, isTrue, reason: 'a real recording, not TTS');
     expect(MusicBed.instance.active, isFalse, reason: 'the bed steps aside under a sung recording');
-    expect(find.text('Placeholder voice (device TTS). Licensed recording coming.'), findsNothing);
+    expect(find.text("Guruswamy's voice for this is coming. Follow the text on screen."), findsNothing);
 
     // The recording ends: the ritual moves on to the aarti by itself.
     tracks.last.skipAhead(const Duration(seconds: 5));
@@ -108,7 +108,7 @@ void main() {
     await boot(t, '2026-11-28T06:30:00+05:30');
     KalpamApp.navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const ChantPlayerScreen(stotraId: 'vishnu_sahasranamam')));
     await t.pumpAndSettle();
-    expect(find.text('Placeholder voice (device TTS). Licensed recording coming.'), findsNothing);
+    expect(find.text("Guruswamy's voice for this is coming. Follow the text on screen."), findsNothing);
     expect(find.byKey(const ValueKey('rendition-0')), findsOneWidget);
     expect(find.text('Tangirala Lakshmi Murty'), findsOneWidget);
     expect(find.text('Shubhakrith'), findsOneWidget);
@@ -124,13 +124,43 @@ void main() {
     KalpamApp.navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const BhajanPlayerScreen(bhajanId: 'sai_baba_chalisa')));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('lyrics-to-follow')), findsOneWidget);
-    expect(find.text('Placeholder voice (device TTS). Licensed recording coming.'), findsNothing);
+    expect(find.text("Guruswamy's voice for this is coming. Follow the text on screen."), findsNothing);
     await t.tap(find.byKey(const ValueKey('bhajan-play')));
     await t.pump(const Duration(milliseconds: 200));
     expect(KalpamAudio.instance.program!.playing, isTrue);
     await t.tap(find.byKey(const ValueKey('bhajan-play')));
     KalpamApp.navigatorKey.currentState!.pop();
     await t.pumpAndSettle();
+  });
+
+  testWidgets('Wednesday: the Ayyappa Archana plays the Guruswamy recording, not TTS', (t) async {
+    final state = await boot(t, '2026-12-02T06:30:00+05:30'); // Wednesday, Ayyappa
+    expect(state.deity.id, 'ayyappa');
+    await t.scrollUntilVisible(find.byKey(const ValueKey('rituals-card')), 300);
+    await t.ensureVisible(find.byKey(const ValueKey('ritual-morning')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('ritual-morning')));
+    await t.pumpAndSettle();
+    for (var guard = 0; guard < 10 && find.byKey(const Key('recite-archana')).evaluate().isEmpty; guard++) {
+      await t.ensureVisible(find.byKey(const Key('ritual-next')));
+      await t.tap(find.byKey(const Key('ritual-next')));
+      for (var i = 0; i < 4; i++) {
+        await t.pump(const Duration(milliseconds: 150));
+      }
+    }
+    await t.ensureVisible(find.byKey(const Key('recite-archana')));
+    await t.tap(find.byKey(const Key('recite-archana')));
+    for (var i = 0; i < 4; i++) {
+      await t.pump(const Duration(milliseconds: 150));
+    }
+    final p = KalpamAudio.instance.program as ChantProgram;
+    expect(p.id, 'archana:ayyappa:recording');
+    expect(p.usesRecording, isTrue);
+    expect(tracks, isNotEmpty);
+    await KalpamAudio.instance.pause();
+    await t.tap(find.byType(BackButton));
+    await t.pumpAndSettle();
+    VoiceGuide.spokenLog = null;
   });
 
   testWidgets('Settings → About → Audio credits shows the full SOURCES.md', (t) async {
