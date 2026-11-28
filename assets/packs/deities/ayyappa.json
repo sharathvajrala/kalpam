@@ -62,7 +62,7 @@
   ],
   "closing": {
    "type": "curtains",
-   "audio": "placeholder://audio/ayyappa/harivarasanam",
+   "audio": "manifest://audio.cc.harivarasanam_sailaja",
    "name": {
     "en": "Harivarasanam — Nada closes",
     "te": "హరివరాసనం — నడ మూసివేత"
@@ -1045,7 +1045,10 @@
   "suprabhatam": null,
   "archana": "ayyappa_saranam_108",
   "shortCount": 16,
-  "eveningChant": "harivarasanam"
+  "eveningChant": "harivarasanam",
+  "afterArchana": [
+   "harivarasanam"
+  ]
  },
  "status": "complete"
 }

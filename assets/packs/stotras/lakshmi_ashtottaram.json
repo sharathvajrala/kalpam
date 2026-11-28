@@ -16,6 +16,7 @@
  "complete": false,
  "audio": {
   "sung": "placeholder://audio/stotra/lakshmi_ashtottaram/sung",
+  "alternates": [],
   "learn": "placeholder://audio/stotra/lakshmi_ashtottaram/learn"
  },
  "lines": [

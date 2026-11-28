@@ -18,9 +18,26 @@
  "verifiedBy": null,
  "complete": false,
  "audio": {
-  "sung": "placeholder://audio/stotra/vishnu_sahasranamam/sung",
+  "sung": "manifest://audio.cc.vishnu_sahasranamam",
+  "alternates": [
+   "manifest://audio.cc.vishnu_sahasranamam_alt"
+  ],
   "learn": "placeholder://audio/stotra/vishnu_sahasranamam/learn"
  },
+ "license": [
+  {
+   "holder": "Tangirala Lakshmi Murty (YouTube; composed and sung by the artist per video description)",
+   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
+   "source": "https://www.youtube.com/watch?v=MC4cVGCizAk",
+   "track": "audio.cc.vishnu_sahasranamam"
+  },
+  {
+   "holder": "Shubhakrith (YouTube)",
+   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
+   "source": "https://www.youtube.com/watch?v=vhm256mN1rU",
+   "track": "audio.cc.vishnu_sahasranamam_alt"
+  }
+ ],
  "lines": [
   {
    "id": "l1",

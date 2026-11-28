@@ -1,0 +1,26 @@
+{
+ "schema": "kalpam.bhajan/1",
+ "id": "sai_baba_chalisa",
+ "version": 1,
+ "title": {
+  "en": "Sai Baba Chalisa (Telugu)",
+  "te": "సాయిబాబా చాలీసా"
+ },
+ "deityIds": [
+  "sai_baba"
+ ],
+ "language": "te",
+ "artist": "my Devotional Life (YouTube)",
+ "audio": "manifest://audio.cc.sai_baba_chalisa_telugu",
+ "license": {
+  "holder": "my Devotional Life (YouTube)",
+  "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
+  "source": "https://www.youtube.com/watch?v=uMMYWHcMalQ",
+  "track": "audio.cc.sai_baba_chalisa_telugu"
+ },
+ "durationSec": 600,
+ "seasons": [],
+ "source": "Recording only: lyrics to follow after verification. See Audio credits for the recording's licence.",
+ "lyricsVerified": false,
+ "lyrics": []
+}

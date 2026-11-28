@@ -17,6 +17,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../chant/chant_engine.dart';
+import '../content/localized.dart';
 import '../content/models.dart';
 import '../voice/voice_guide.dart';
 import 'voice_select.dart';
@@ -383,6 +384,27 @@ class ChantProgram extends AudioProgram {
     super.dispose();
   }
 }
+
+/// A recording with no lyrics bundled yet (a song whose words are still
+/// being verified): one "line", the title, spans the whole recording.
+ChantProgram recordingProgram({
+  required String id,
+  required String title,
+  required String artist,
+  required String lang,
+  required String asset,
+  List<TextLine> lines = const [],
+  TrackPlayer Function()? player,
+}) =>
+    ChantProgram(
+      id: id,
+      engine: ChantEngine(lines: lines.isNotEmpty ? lines : [TextLine(id: 'rec', script: title, translit: '', meaning: const LocalizedText({}))]),
+      title: title,
+      artist: artist,
+      lang: lang,
+      recordingAsset: asset,
+      player: player,
+    );
 
 /// A queue of chants (bhajan playlist) with auto-advance, loop (all) and
 /// repeat-one, all running in the background.

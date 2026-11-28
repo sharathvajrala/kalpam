@@ -47,7 +47,11 @@
   "sai_baba_namajapam"
  ],
  "bhajans": [
-  "sai_namo_namah"
+  "sai_namo_namah",
+  "sai_saranam",
+  "sai_baba_chalisa",
+  "sai_telugu_songs",
+  "guru_stotram"
  ],
  "rituals": {
   "purpose": {
@@ -57,7 +61,11 @@
   "suprabhatam": null,
   "archana": "sai_baba_ashtottaram",
   "shortCount": 16,
-  "eveningChant": "sai_baba_namajapam"
+  "eveningChant": "sai_baba_namajapam",
+  "afterArchana": [
+   "guru_stotram",
+   "sai_saranam"
+  ]
  },
  "status": "light"
 }

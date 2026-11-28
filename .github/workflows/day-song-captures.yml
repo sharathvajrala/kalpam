@@ -1,0 +1,83 @@
+# Recorded-audio proof: the morning ritual flowing from the Archana into
+# the day's real recording, the chant player on the Hanuman Chalisa and the
+# Vishnu Sahasranamam recordings, and Settings > About > Audio credits.
+# iOS Simulator only: the Android emulator's sound cannot be recorded on CI
+# (see audio-captures.yml), and a silent video is not proof.
+# Trigger: push of .github/day-song-run.txt, or by hand.
+name: Day song captures
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/day-song-run.txt
+
+permissions:
+  contents: write
+
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - name: Packages and content packs
+        run: |
+          flutter pub get
+          python3 tool/build_packs.py
+          python3 tool/build_arb.py
+          flutter gen-l10n
+      - name: Virtual audio device (to record what the Simulator plays)
+        run: |
+          brew install --quiet blackhole-2ch switchaudio-osx ffmpeg || true
+          # Microphone (to record BlackHole) and Accessibility (Cmd+L = lock)
+          # for the tools this job runs. Runner images allow TCC.db edits.
+          python3 tool/ci_grant_tcc.py || true
+          sudo launchctl kickstart -kp system/com.apple.audio.coreaudiod || sudo killall coreaudiod || true
+          sleep 5
+          SwitchAudioSource -a -t output || true
+          SwitchAudioSource -t output -s "BlackHole 2ch" || true
+          SwitchAudioSource -c -t output || true
+          ffmpeg -hide_banner -f avfoundation -list_devices true -i "" 2>&1 | tail -12 || true
+      - name: Boot an iPhone simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone') and 'Pro' in x['name'] and 'Max' not in x['name']]
+          c=c or [x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]
+          print(c[-1]['udid'])")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "6:35" --batteryState charged --batteryLevel 100 --cellularBars 4 || true
+          open -a Simulator --args -CurrentDeviceUDID "$UDID" || true
+          sleep 8
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+      - name: Ritual Archana into the day song, chant player recordings, credits; record screen + sound
+        env:
+          KALPAM_TARGET: integration_test/day_song_test.dart
+          KALPAM_CLIP: archana-into-day-song
+          CAPTURE_DIR: ios
+        run: ./tool/ci_audio_capture_ios.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: daysong-ios-${{ github.run_number }}
+          path: captures/ios
+          if-no-files-found: ignore
+      - name: Commit the proof to the branch (captures/day-song/ios)
+        if: always()
+        run: |
+          mkdir -p captures/day-song
+          rm -rf captures/day-song/ios && cp -r captures/ios captures/day-song/ios
+          rm -f captures/day-song/ios/audio.wav captures/day-song/ios/run.mp4
+          git config user.name "kalpam-captures"
+          git config user.email "actions@users.noreply.github.com"
+          git add captures/day-song
+          git commit -qm "Day-song proof captures (iOS Simulator, run ${{ github.run_number }})" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done

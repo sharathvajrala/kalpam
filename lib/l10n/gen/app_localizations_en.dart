@@ -1162,5 +1162,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get digestAllDone => 'Today\'s rituals are complete. Blessings.';
 
   @override
+  String get daySong => 'Today\'s song';
+
+  @override
+  String get daySongDesc => 'A real recording plays after the Archana.';
+
+  @override
+  String get recordingPending => 'Recording to come. Mark done to continue.';
+
+  @override
+  String get lyricsToFollow =>
+      'Lyrics to follow after verification. The recording plays in full.';
+
+  @override
+  String get recordingLabel => 'Recording';
+
+  @override
+  String recordingN(int n) {
+    return 'Version $n';
+  }
+
+  @override
+  String get nextSong => 'Next song';
+
+  @override
+  String get aboutKalpam => 'About Kalpam';
+
+  @override
+  String get audioCreditsDesc => 'Every recording, its artist and licence';
+
+  @override
   String get elderModeOnboard => 'Larger text and voice guidance?';
 }

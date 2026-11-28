@@ -16,6 +16,7 @@
  "complete": false,
  "audio": {
   "sung": "placeholder://audio/stotra/hanuman_ashtottaram/sung",
+  "alternates": [],
   "learn": "placeholder://audio/stotra/hanuman_ashtottaram/learn"
  },
  "lines": [

@@ -851,5 +851,21 @@
   }
  },
  "digestAllDone": "Today's rituals are complete. Blessings.",
+ "daySong": "Today's song",
+ "daySongDesc": "A real recording plays after the Archana.",
+ "recordingPending": "Recording to come. Mark done to continue.",
+ "lyricsToFollow": "Lyrics to follow after verification. The recording plays in full.",
+ "recordingLabel": "Recording",
+ "recordingN": "Version {n}",
+ "@recordingN": {
+  "placeholders": {
+   "n": {
+    "type": "int"
+   }
+  }
+ },
+ "nextSong": "Next song",
+ "aboutKalpam": "About Kalpam",
+ "audioCreditsDesc": "Every recording, its artist and licence",
  "elderModeOnboard": "Larger text and voice guidance?"
 }

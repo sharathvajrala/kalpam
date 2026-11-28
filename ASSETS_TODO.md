@@ -90,14 +90,24 @@ English UI, warmest female voice available (lib/core/audio/voice_select.dart), r
 device has no te-IN voice the en-IN voice reads the transliteration (and the English Sankalpam). This
 is still TTS: still PLACEHOLDER, still labelled, still to be replaced by recordings.
 
-Recordings wired from assets/audio/manifest.json (play instead of TTS once the MP3 is bundled):
-| Item | Track | Note |
-|---|---|---|
-| Lingashtakam (stotra) | audio.free.lingashtakam (CC0) | pack text is still the 4-line sample; needs full 8 verses + cue points |
-| Music bed option "Om chanting" | audio.free.om_chanting (CC BY 3.0, deepbimali; credited in Settings → Audio credits) | |
-| Music bed default "Tanpura drone" | assets/audio/bed/tanpura-drone.wav | original, synthesised by tool/make_drone.py; no licence needed |
-The other manifest tracks (Gayatri, Guru Stotram, Lakshmi Aarti, Sanskrit Aarti, Om Namah Shivaya,
-Subrahmanya, Maha Mrityunjaya, shankh, single Om) have no matching item in the app yet.
+Recordings wired from assets/audio/manifest.json (play instead of TTS once the MP3 is bundled).
+All 22 manifest tracks are wired; the track-by-track list, with what is bundled, is
+captures/audio-wiring.md (regenerate: `python3 tool/audio_wiring_report.py`).
+- 11 Wikimedia / Internet Archive tracks: bundled and live.
+- 11 YouTube CC-BY tracks (audio.cc.*): wired, MP3 NOT bundled yet. GitHub Actions is refused by
+  YouTube ("Sign in to confirm you're not a bot"), so tool/fetch_audio.py must run from a normal
+  connection. It reads each video page's licence first and refuses anything not Creative Commons.
+  Until then these items keep the labelled placeholder voice (stotras) or stay hidden (recording-only songs).
+- Hanuman Chalisa (audio.cc.hanuman_chalisa) is from an AI-assisted channel: founder to approve the voice.
+- Stotra texts for Hanuman Chalisa, Vishnu / Lalitha Sahasranamam, Lingashtakam, Harivarasanam are still
+  samples (opening portion). With a full recording the line highlight is spread over the sample lines by
+  syllable count: needs the full verified text + per-line cue points.
+- Recording-only songs (lyrics to follow, verification pending): Guru Stotram, Sai Saranam, Sai Baba
+  Chalisa (Telugu), Sai Telugu songs compilation (one long track; split later), Lakshmi Aarti,
+  Subrahmanya Ahvanam.
+- Gayatri and Maha Mrityunjaya mantra texts added (full mantra, pending pandit verification).
+- The Sanskrit female aarti is a Govinda aarti: used as Venkateswara's closing only.
+- Om (single) and shankh play in the Sannidhanam (sanctum_sounds.dart, 3D Sannidhanam branch).
 
 | Screen | What TTS reads today | Recording slot that replaces it |
 |---|---|---|

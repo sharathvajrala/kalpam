@@ -42,7 +42,7 @@
   ],
   "closing": {
    "type": "aarti",
-   "audio": "placeholder://audio/durga/aarti",
+   "audio": "manifest://audio.free.lakshmi_aarti",
    "name": {
     "en": "Mangala Aarti",
     "te": "మంగళ హారతి"
@@ -1000,7 +1000,9 @@
   "lalitha_sahasranamam",
   "durga_ashtottaram"
  ],
- "bhajans": [],
+ "bhajans": [
+  "lakshmi_aarti"
+ ],
  "rituals": {
   "purpose": {
    "en": "for protection from all dangers and courage in every difficulty",
@@ -1009,7 +1011,11 @@
   "suprabhatam": null,
   "archana": "durga_ashtottaram",
   "shortCount": 16,
-  "eveningChant": "lalitha_sahasranamam"
+  "eveningChant": "lalitha_sahasranamam",
+  "afterArchana": [
+   "lakshmi_aarti",
+   "lalitha_sahasranamam"
+  ]
  },
  "status": "phase_a_minimum"
 }

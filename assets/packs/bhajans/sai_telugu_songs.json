@@ -1,0 +1,26 @@
+{
+ "schema": "kalpam.bhajan/1",
+ "id": "sai_telugu_songs",
+ "version": 1,
+ "title": {
+  "en": "Sai Baba Telugu devotional songs",
+  "te": "సాయిబాబా తెలుగు భక్తి గీతాలు"
+ },
+ "deityIds": [
+  "sai_baba"
+ ],
+ "language": "te",
+ "artist": "Swansea Creations (YouTube)",
+ "audio": "manifest://audio.cc.sai_telugu_songs",
+ "license": {
+  "holder": "Swansea Creations (YouTube)",
+  "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
+  "source": "https://www.youtube.com/watch?v=ge3-d9DHfug",
+  "track": "audio.cc.sai_telugu_songs"
+ },
+ "durationSec": 1800,
+ "seasons": [],
+ "source": "Recording only: lyrics to follow after verification. See Audio credits for the recording's licence.",
+ "lyricsVerified": false,
+ "lyrics": []
+}

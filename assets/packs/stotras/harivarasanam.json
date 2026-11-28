@@ -15,9 +15,26 @@
  "verifiedBy": null,
  "complete": false,
  "audio": {
-  "sung": "placeholder://audio/stotra/harivarasanam/sung",
+  "sung": "manifest://audio.cc.harivarasanam_sailaja",
+  "alternates": [
+   "manifest://audio.cc.harivarasanam_alt"
+  ],
   "learn": "placeholder://audio/stotra/harivarasanam/learn"
  },
+ "license": [
+  {
+   "holder": "sailaja dhoolipala (YouTube)",
+   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
+   "source": "https://www.youtube.com/watch?v=AbUKtKzCpk8",
+   "track": "audio.cc.harivarasanam_sailaja"
+  },
+  {
+   "holder": "Rhythm and Blues (YouTube)",
+   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
+   "source": "https://www.youtube.com/watch?v=BWYvMr7OnZo",
+   "track": "audio.cc.harivarasanam_alt"
+  }
+ ],
  "lines": [
   {
    "id": "l1",

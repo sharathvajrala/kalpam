@@ -243,6 +243,15 @@ S = {
  "digestGod": ("Today's god: {god}.", "నేటి దైవం: {god}."),
  "digestPending": ("Your {ritual} is ready whenever you are.", "మీ {ritual} మీకు వీలైనప్పుడు సిద్ధంగా ఉంది."),
  "digestAllDone": ("Today's rituals are complete. Blessings.", "నేటి పూజలు పూర్తయ్యాయి. శుభాశీస్సులు."),
+ "daySong": ("Today's song", "నేటి గీతం"),
+ "daySongDesc": ("A real recording plays after the Archana.", "అర్చన తర్వాత అసలు రికార్డింగ్ వినిపిస్తుంది."),
+ "recordingPending": ("Recording to come. Mark done to continue.", "రికార్డింగ్ త్వరలో. కొనసాగడానికి పూర్తయింది నొక్కండి."),
+ "lyricsToFollow": ("Lyrics to follow after verification. The recording plays in full.", "సాహిత్యం ధృవీకరణ తర్వాత. రికార్డింగ్ పూర్తిగా వినిపిస్తుంది."),
+ "recordingLabel": ("Recording", "రికార్డింగ్"),
+ "recordingN": ("Version {n}", "రూపం {n}"),
+ "nextSong": ("Next song", "తదుపరి గీతం"),
+ "aboutKalpam": ("About Kalpam", "కల్పం గురించి"),
+ "audioCreditsDesc": ("Every recording, its artist and licence", "ప్రతి రికార్డింగ్, కళాకారులు, లైసెన్స్"),
  "elderModeOnboard": ("Larger text and voice guidance?", "పెద్ద అక్షరాలు, వాయిస్ మార్గదర్శనం కావాలా?"),
 }
 PL = {"day","total","days","peak","name","time","n","god","count","vratam"}

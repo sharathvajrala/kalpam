@@ -16,6 +16,7 @@
  "complete": false,
  "audio": {
   "sung": "placeholder://audio/stotra/ganapathy_ashtottaram/sung",
+  "alternates": [],
   "learn": "placeholder://audio/stotra/ganapathy_ashtottaram/learn"
  },
  "lines": [

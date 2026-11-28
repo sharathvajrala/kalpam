@@ -25,5 +25,10 @@ class Recitation {
   /// show the placeholder-voice label.
   static bool usesPlaceholder(MediaRef recording) => recordingFor(recording) == null;
 
+  /// A bhajan can be offered when it has lyrics (TTS placeholder reads
+  /// them) or its recording is bundled; recording-only songs whose MP3 is
+  /// not in this build stay hidden.
+  static bool playable(BhajanItem b) => b.lyrics.isNotEmpty || recordingFor(b.audio) != null;
+
   static Future<void> stop() => VoiceGuide.instance.stop();
 }
