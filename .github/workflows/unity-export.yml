@@ -92,12 +92,16 @@ jobs:
           key: unity-library-${{ steps.t.outputs.platform }}-${{ hashFiles('unity/kalpam-unity/Packages/**', 'unity/kalpam-unity/ProjectSettings/ProjectVersion.txt') }}
           restore-keys: unity-library-${{ steps.t.outputs.platform }}-
 
+      # game-ci insists on UNITY_PASSWORD being non-empty, but a Personal
+      # .ulf is activated from the file alone (-manualLicenseFile), so an
+      # empty secret is replaced by a marker. If activation really needs the
+      # password the Unity log below says so, and the job fails.
       - name: Unity export (${{ matrix.target }})
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD || 'not-set-ulf-only' }}
         with:
           projectPath: unity/kalpam-unity
           unityVersion: 6000.3.23f1

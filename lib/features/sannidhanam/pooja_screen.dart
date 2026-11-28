@@ -9,6 +9,7 @@ import '../../core/content/models.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../pooja_engine/pooja_session.dart';
 import '../../pooja_engine/sanctum_bridge.dart';
+import 'sanctum_sounds.dart';
 import '../../pooja_engine/tts_voice.dart';
 import 'sanctum_view.dart';
 
@@ -53,6 +54,7 @@ class PoojaScreen extends StatefulWidget {
 
 class _PoojaScreenState extends State<PoojaScreen> {
   final _bridge = SanctumBridge();
+  late final SanctumSounds _sounds = SanctumSounds(_bridge, widget.deity);
   late final PoojaSession _session;
   StreamSubscription<AccelerometerEvent>? _accel;
   final _clock = Stopwatch()..start();
@@ -75,6 +77,7 @@ class _PoojaScreenState extends State<PoojaScreen> {
       sankalpamText: widget.sankalpamText,
       devoteeName: profile?.name ?? '',
       gotram: profile?.gotra ?? '',
+      sanctumExtra: {'recordedSfx': _sounds.recorded},
       voice: widget.voice ?? TtsVoice(lang),
       timeScale: widget.timeScale ?? PoojaScreen.debugTimeScale,
     );
@@ -114,6 +117,7 @@ class _PoojaScreenState extends State<PoojaScreen> {
     _reported = true; // leaving early is not completing
     _session.end();
     _session.dispose();
+    unawaited(_sounds.dispose());
     super.dispose();
   }
 

@@ -24,6 +24,7 @@ namespace Kalpam.Sanctum
         CameraRig _cam;
         FlowerShower _flowers;
         SanctumAudio _audio;
+        readonly HashSet<string> _recordedSfx = new HashSet<string>();
         QualityTier _q;
         bool _tierLocked;
 
@@ -308,6 +309,10 @@ namespace Kalpam.Sanctum
             _gotram = MiniJson.Str(m, "gotram", "");
             _upachara = null;
             string god = MiniJson.Str(m, "deityId", null);
+            // Sounds Flutter plays from real recordings: mute our synthesised stand-ins.
+            _recordedSfx.Clear();
+            if (m.TryGetValue("recordedSfx", out var rec) && rec is List<object> recList)
+                foreach (var r in recList) if (r is string rs) _recordedSfx.Add(rs);
             var d = SanctumDressing.For(sceneId, primary, accent, closing, god);
             bool rebuild = _rig == null || _rig.Dressing.SceneId != d.SceneId || _rig.Dressing.God != d.God
                            || _rig.Dressing.Accent != d.Accent || _rig.Dressing.Primary != d.Primary;
@@ -510,7 +515,7 @@ namespace Kalpam.Sanctum
             while (k < 1f) { k += Time.deltaTime / 0.35f; t.position = Vector3.Lerp(home, up, Mathf.SmoothStep(0, 1, k)); yield return null; }
             k = 0;
             while (k < 1f) { k += Time.deltaTime / 0.09f; t.position = Vector3.Lerp(up, home, k * k); yield return null; }
-            _audio.PlayCrack();
+            if (!_recordedSfx.Contains("coconut")) _audio.PlayCrack();
             t.gameObject.SetActive(false);
             ParticleKit.Burst(_cocoWater, Mathf.RoundToInt(60 * _q.ParticleScale) + 10, home + Vector3.up * 0.04f);
             SpawnHalves(home);
@@ -567,13 +572,13 @@ namespace Kalpam.Sanctum
         {
             _bellT = 0;
             _bellAmp = Mathf.Min(28f, _bellAmp * 0.4f + 22f);
-            _audio.PlayBell();
+            if (!_recordedSfx.Contains("bell")) _audio.PlayBell();
         }
 
         void BlowShankh()
         {
             _shankhT = 0;
-            _audio.PlayShankh();
+            if (!_recordedSfx.Contains("shankh")) _audio.PlayShankh();
             ParticleKit.Burst(_rings, 1, _rig.Shankh.position + new Vector3(0, 0.1f, 0));
             StartCoroutine(MoreRings());
         }
