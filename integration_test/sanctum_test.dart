@@ -205,6 +205,10 @@ void main() {
 
     // -------------------------------------------------------- Watch Mode
     PoojaScreen.debugTimeScale = 0.6;
+    // Back on the setup page, scrolled to Begin: scroll up to the mode switch.
+    if (find.byKey(const Key('mode-watch')).evaluate().isEmpty) {
+      await t.scrollUntilVisible(find.byKey(const Key('mode-watch')), -200, scrollable: list);
+    }
     await tapKey(t, const Key('mode-watch'));
     await t.scrollUntilVisible(find.byKey(const Key('begin-pooja')), 200, scrollable: list);
     await tapKey(t, const Key('begin-pooja'));
