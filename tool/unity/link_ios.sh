@@ -28,9 +28,3 @@ lipo -info "$OUT/UnityFramework.framework/UnityFramework" || true
 test -d "$OUT/UnityFramework.framework/Data" && echo "Data folder embedded in the framework" || echo "::warning::No Data folder inside UnityFramework.framework"
 gem list -i xcodeproj >/dev/null 2>&1 || sudo gem install xcodeproj --no-document
 ruby tool/unity/link_ios.rb ios/Runner.xcodeproj UnityFrameworkBuild/UnityFramework.framework
-# The plugin's Swift Package route fails to resolve the UnityFramework stub
-# module when the real framework is embedded (Xcode 26: "Unable to resolve
-# module dependency: 'UnityFramework'"). Its CocoaPods route vendors the stub
-# as a static framework, the set-up the plugin documents, so Unity builds use
-# CocoaPods for plugins.
-flutter config --no-enable-swift-package-manager

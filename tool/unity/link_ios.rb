@@ -1,8 +1,11 @@
-# Embeds a prebuilt UnityFramework.framework in the Runner target, the
-# step flutter_embed_unity 2.0.0 documents as "Frameworks, Libraries and
-# Embedded Content -> UnityFramework.framework (Embed & Sign)". The plugin
-# loads it at runtime from Runner.app/Frameworks, so it is embedded, not
-# linked. Also moves "Thin Binary" below "Embed Frameworks" (build cycle).
+# Puts a prebuilt UnityFramework.framework inside Runner.app/Frameworks,
+# where flutter_embed_unity 2.0.0 loads it at runtime. The plugin compiles
+# and links against its own UnityFramework stub (a Swift package binary
+# target), so the real framework must NOT be a file reference in the Runner
+# project: a second "UnityFramework" there makes Xcode 26 fail with "Unable
+# to resolve module dependency: 'UnityFramework'", and the CocoaPods route
+# fails to link (_OBJC_CLASS_$_UnityFramework). A Run Script phase copies
+# and signs it instead, after the other frameworks are embedded.
 #
 #   ruby tool/unity/link_ios.rb ios/Runner.xcodeproj UnityFrameworkBuild/UnityFramework.framework
 require 'xcodeproj'
@@ -13,28 +16,28 @@ abort "usage: link_ios.rb <Runner.xcodeproj> <framework path relative to ios/>" 
 project = Xcodeproj::Project.open(proj_path)
 target = project.targets.find { |t| t.name == 'Runner' } or abort 'Runner target not found'
 
-group = project.main_group.find_subpath('Frameworks', true)
-ref = group.files.find { |f| f.path == fw_rel }
-unless ref
-  ref = group.new_reference(fw_rel)
-  ref.source_tree = 'SOURCE_ROOT'
-  ref.last_known_file_type = 'wrapper.framework'
-  ref.name = 'UnityFramework.framework'
-end
+name = 'Embed UnityFramework'
+phase = target.shell_script_build_phases.find { |p| p.name == name } || target.new_shell_script_build_phase(name)
+phase.shell_path = '/bin/sh'
+phase.input_paths = ["$(PROJECT_DIR)/#{fw_rel}"]
+phase.output_paths = ['$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/UnityFramework.framework']
+phase.shell_script = <<~SH
+  set -e
+  SRC="${PROJECT_DIR}/#{fw_rel}"
+  DST="${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}"
+  mkdir -p "$DST"
+  rm -rf "$DST/UnityFramework.framework"
+  cp -R "$SRC" "$DST/"
+  rm -rf "$DST/UnityFramework.framework/Headers" "$DST/UnityFramework.framework/Modules"
+  if [ -n "${EXPANDED_CODE_SIGN_IDENTITY:-}" ] && [ "${CODE_SIGNING_ALLOWED:-YES}" != "NO" ]; then
+    codesign --force --sign "$EXPANDED_CODE_SIGN_IDENTITY" --timestamp=none "$DST/UnityFramework.framework"
+  fi
+  echo "Embedded UnityFramework.framework ($(du -sh "$DST/UnityFramework.framework" | cut -f1))"
+SH
 
-embed = target.copy_files_build_phases.find { |p| p.symbol_dst_subfolder_spec == :frameworks }
-unless embed
-  embed = target.new_copy_files_build_phase('Embed Frameworks')
-  embed.symbol_dst_subfolder_spec = :frameworks
-end
-unless embed.files_references.include?(ref)
-  bf = embed.add_file_reference(ref, true)
-  bf.settings = { 'ATTRIBUTES' => %w[CodeSignOnCopy RemoveHeadersOnCopy] }
-end
-
-# No FRAMEWORK_SEARCH_PATHS entry: the plugin compiles against its own
-# UnityFramework stub, and the real framework is only embedded (loaded at
-# runtime). A search path to the real one confused Xcode's module scanner.
+# Keep it after the standard embed phase, and Thin Binary last.
+target.build_phases.delete(phase)
+target.build_phases << phase
 thin = target.build_phases.find { |p| p.respond_to?(:name) && p.name == 'Thin Binary' }
 if thin
   target.build_phases.delete(thin)
@@ -42,5 +45,4 @@ if thin
 end
 
 project.save
-puts "Embedded #{fw_rel} in Runner (Embed Frameworks: #{embed.files.map { |f| f.display_name }.join(', ')})"
-puts "Build phases: #{target.build_phases.map(&:display_name).join(' -> ')}"
+puts "Runner build phases: #{target.build_phases.map(&:display_name).join(' -> ')}"

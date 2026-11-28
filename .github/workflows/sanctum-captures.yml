@@ -172,13 +172,7 @@ jobs:
       - name: Link the Unity library
         if: ${{ needs.setup.outputs.unity == 'true' }}
         run: |
-          mv unity-export/android/unityLibrary android/unityLibrary
-          # Artifact upload/download drops the executable bit; the Gradle
-          # buildIl2Cpp task runs these tools directly.
-          chmod -R a+x android/unityLibrary/src/main/Il2CppOutputProject/IL2CPP/build/deploy 2>/dev/null || true
-          find android/unityLibrary -type f \( -name '*.sh' -o -name 'il2cpp' -o -name 'bee_backend' \) -exec chmod a+x {} + || true
-          ls android/unityLibrary
-          ls android/unityLibrary/src/main/jniLibs || true
+          ./tool/unity/link_android.sh unity-export/android
           echo "DART_DEFINES=--dart-define=KALPAM_UNITY=true" >> "$GITHUB_ENV"
       - name: Run the pooja on an emulator and capture
         uses: reactivecircus/android-emulator-runner@v2
