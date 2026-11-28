@@ -28,8 +28,8 @@ key() {  # $1 = keystroke, $2 = modifiers (AppleScript), to the Simulator window
 shot() { xcrun simctl io "$UDID" screenshot "$OUT/$1.png" >/dev/null 2>&1; act "screenshot $1"; }
 
 choreography() {
-  act "archana started: locking in 6 s"
-  sleep 6
+  act "archana started: locking in 3 s"
+  sleep 3
   if key l "command down"; then
     act "PHONE LOCKED (Simulator Device > Lock, Cmd+L)"
     LOCKED=1
@@ -38,12 +38,12 @@ choreography() {
     xcrun simctl launch "$UDID" com.apple.Preferences >/dev/null
     LOCKED=0
   fi
-  sleep 4
+  sleep 3
   shot l1-lock-screen-playing
-  sleep 8
+  sleep 6
   shot l2-lock-screen-still-playing
   act "lock-screen buttons: the iOS Simulator offers no way to press Now Playing controls from a script; not exercised on iOS"
-  sleep 12
+  sleep 6
   shot l3-lock-screen-later
   if [ "$LOCKED" = 1 ]; then
     key h "command down, shift down" && act "Home pressed (Cmd+Shift+H): unlocking"

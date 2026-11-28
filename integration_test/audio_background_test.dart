@@ -62,6 +62,11 @@ void main() {
   }
 
   Future<void> shot(WidgetTester t, String name) async {
+    // A screenshot needs the app on screen (never while locked).
+    for (var i = 0; i < 600 && !foreground(); i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+    if (!foreground()) return;
     if (Platform.isAndroid && !converted) {
       await binding.convertFlutterSurfaceToImage();
       converted = true;

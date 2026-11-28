@@ -82,31 +82,29 @@ media_key() {  # $1 = pause|play|next ; lock-screen button first, media key as f
 lockscreen_shot() { adb exec-out screencap -p > "$OUT/$1.png"; act "screenshot $1"; }
 
 choreography() {
-  act "archana started: locking in 6 s"
-  sleep 6
-  adb shell input keyevent KEYCODE_SLEEP; act "PHONE LOCKED (screen off)"
-  sleep 5
-  adb shell input keyevent KEYCODE_WAKEUP; act "screen woken: lock screen showing"
-  sleep 2
-  lockscreen_shot l1-lock-screen-playing
-  adb shell dumpsys media_session | grep -E "state=PlaybackState|description=|metadata" | head -6 | sed 's/^/media_session: /' | tee -a "$LOG"
-  sleep 2
-  media_key pause; sleep 2; lockscreen_shot l2-lock-screen-paused
-  sleep 4
-  media_key play; sleep 3; lockscreen_shot l3-lock-screen-resumed
+  # The 16-name archana takes about 45 s: lock, use the lock-screen
+  # buttons, unlock and take a call all while it is still running.
+  act "archana started: locking in 3 s"
   sleep 3
-  media_key next; sleep 2; lockscreen_shot l4-lock-screen-next-name
-  sleep 6
+  adb shell input keyevent KEYCODE_SLEEP; act "PHONE LOCKED (screen off)"
+  sleep 4
+  adb shell input keyevent KEYCODE_WAKEUP; act "screen woken: lock screen showing"
+  sleep 1
+  lockscreen_shot l1-lock-screen-playing
+  media_key pause; sleep 1; lockscreen_shot l2-lock-screen-paused
+  sleep 3
+  media_key play; sleep 2; lockscreen_shot l3-lock-screen-resumed
+  media_key next; sleep 1; lockscreen_shot l4-lock-screen-next-name
   adb shell input keyevent KEYCODE_SLEEP; act "screen off again (still locked)"
-  sleep 6
+  sleep 3
   adb shell input keyevent KEYCODE_WAKEUP
   adb shell wm dismiss-keyguard; act "UNLOCKED: back in the app"
-  sleep 8
+  sleep 4
   adb emu gsm call 5551234; act "INCOMING CALL (simulated)"
-  sleep 3; lockscreen_shot l5-during-call
-  sleep 5
+  sleep 2; lockscreen_shot l5-during-call
+  sleep 4
   adb emu gsm cancel 5551234; act "CALL ENDED"
-  sleep 3; lockscreen_shot l6-after-call
+  sleep 2; lockscreen_shot l6-after-call
 }
 
 DRIVE_LOG="$OUT/drive.log"
