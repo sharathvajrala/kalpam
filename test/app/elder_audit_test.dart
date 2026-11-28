@@ -29,7 +29,7 @@ void main() {
       SharedPreferences.setMockInitialValues({
         'onboarded': true,
         'lang': lang,
-        'deity': 'ayyappa',
+        'deity': 'ayyappa', 'godPinned': true,
         'city': 'visakhapatnam',
         'elder': true,
         'remindMorning': '05:30',

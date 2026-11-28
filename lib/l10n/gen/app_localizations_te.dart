@@ -623,6 +623,58 @@ class AppLocalizationsTe extends AppLocalizations {
   String get hintArchana => 'పుష్పం సమర్పించడానికి తాకండి లేదా పైకి విసరండి';
 
   @override
+  String get dayGodTitle => 'వారపు దైవం — ప్రతి రోజుకు ఒక దైవం';
+
+  @override
+  String get dayGodDefault =>
+      'సిఫార్సు. నిత్య పూజ, జపం, అర్చన, సంకల్పం ఆ రోజు దైవాన్ని అనుసరిస్తాయి.';
+
+  @override
+  String get chooseMyGod => 'నా ఇష్టదైవాన్ని ఎంచుకుంటాను';
+
+  @override
+  String get yourGod => 'మీ దైవం';
+
+  @override
+  String get skip => 'దాటవేయి';
+
+  @override
+  String get aboutYouOptional =>
+      'రెండూ ఐచ్ఛికం. ఇవ్వకపోతే సంకల్పంలో \"భక్తుడనైన నేను\" అని చెప్పబడుతుంది.';
+
+  @override
+  String devoteeN(int n) {
+    return 'భక్తులు $n';
+  }
+
+  @override
+  String reminderAt(String time) {
+    return 'రిమైండర్ $time';
+  }
+
+  @override
+  String sankalpamForGod(String god) {
+    return '$god సంకల్పం';
+  }
+
+  @override
+  String get speakSankalpam => 'సంకల్పం వినిపించు';
+
+  @override
+  String reciteArchana(int n) {
+    return '$n నామాలను వినిపించు';
+  }
+
+  @override
+  String get placeholderVoice =>
+      'తాత్కాలిక యంత్ర స్వరం. అసలు రికార్డింగ్ త్వరలో.';
+
+  @override
+  String morningIncludes(String god, int n) {
+    return '$god సంకల్పం · అర్చన $n నామాలు';
+  }
+
+  @override
   String get chooseByDay => 'రోజును బట్టి ఎంచుకోండి';
 
   @override

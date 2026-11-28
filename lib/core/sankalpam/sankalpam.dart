@@ -43,10 +43,19 @@ class SankalpamGenerator {
     final d = i.day;
     final te = lang == 'te';
     String s(LocalizedText t) => t.of(te ? 'te' : 'en');
-    final name = i.devoteeName.trim().isEmpty
-        ? (te ? 'భక్తుడనైన నేను' : 'I, your devotee')
-        : i.devoteeName.trim();
+    // Name and gotram are optional: without them the devotee line uses
+    // generic wording (never a blank). Pending pandit review with the rest
+    // of the template (ASSETS_TODO.md text.sankalpam.template).
+    final name = i.devoteeName.trim();
     final gotra = (i.gotra ?? '').trim();
+    final String devoteeTe, devoteeEn;
+    if (name.isNotEmpty) {
+      devoteeTe = gotra.isNotEmpty ? '$gotra గోత్రస్య, $name నామధేయస్య,' : '$name నామధేయస్య,';
+      devoteeEn = gotra.isNotEmpty ? '$name of $gotra gotra,' : '$name,';
+    } else {
+      devoteeTe = gotra.isNotEmpty ? '$gotra గోత్రోద్భవుడనైన భక్తుడనైన నేను,' : 'భక్తుడనైన నేను,';
+      devoteeEn = gotra.isNotEmpty ? 'I, your devotee of $gotra gotra,' : 'I, your devotee,';
+    }
     final city = s(d.city.name);
 
     if (te) {
@@ -57,7 +66,7 @@ class SankalpamGenerator {
         'జంబూద్వీపే భరతవర్షే భరతఖండే, $city నగరే,',
         'శ్రీ ${s(d.samvatsara)} నామ సంవత్సరే, ${s(d.ayana)}, ${s(d.ritu)} ఋతౌ,',
         '${s(d.masa)} మాసే, ${s(d.tithi.paksha)}, ${s(d.tithi.name)} తిథౌ, ${s(d.vasara)}, ${s(d.nakshatra.name)} నక్షత్రే,',
-        if (gotra.isNotEmpty) '$gotra గోత్రస్య, $name నామధేయస్య,' else '$name నామధేయస్య,',
+        devoteeTe,
         if (i.familyIncluded) 'సకుటుంబస్య క్షేమ స్థైర్య విజయ ఆయురారోగ్య ఐశ్వర్యాభివృద్ధ్యర్థం,',
         'శ్రీ ${s(i.deityName)} ప్రీత్యర్థం, ${s(i.purpose)},',
         'యథాశక్తి పూజాం కరిష్యే.',
@@ -70,7 +79,7 @@ class SankalpamGenerator {
       'in Jambudvipa, Bharata Varsha, in the city of $city,',
       'in the year ${s(d.samvatsara)}, ${s(d.ayana)}, ${s(d.ritu)} ritu,',
       'in the month of ${s(d.masa)}, ${s(d.tithi.paksha)}, on ${s(d.tithi.name)} tithi, ${s(d.vasara)}, under ${s(d.nakshatra.name)} nakshatra,',
-      gotra.isNotEmpty ? '$name of $gotra gotra,' : '$name,',
+      devoteeEn,
       if (i.familyIncluded) 'for the well-being, health, success and prosperity of my family,',
       'to please ${s(i.deityName)}, ${s(i.purpose)},',
       'I perform this pooja to the best of my ability.',

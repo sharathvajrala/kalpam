@@ -5,7 +5,7 @@ import '../../app/theme.dart';
 import '../../core/panchangam/names.dart';
 import '../../core/profile/family_profile.dart';
 
-/// Name + gotram (required) and janma nakshatram (optional) — the complete,
+/// Name, gotram and janma nakshatram, all optional — the complete,
 /// approved set of personal fields. Used in onboarding and family profiles.
 class ProfileFields extends StatelessWidget {
   const ProfileFields({
@@ -30,7 +30,7 @@ class ProfileFields extends StatelessWidget {
         controller: name,
         textCapitalization: TextCapitalization.words,
         onChanged: (_) => onChanged?.call(),
-        decoration: InputDecoration(labelText: '${l.yourName} *', border: const OutlineInputBorder()),
+        decoration: InputDecoration(labelText: '${l.yourName} (${l.optional})', border: const OutlineInputBorder()),
       ),
       const SizedBox(height: 14),
       TextField(
@@ -38,7 +38,7 @@ class ProfileFields extends StatelessWidget {
         controller: gotra,
         textCapitalization: TextCapitalization.words,
         onChanged: (_) => onChanged?.call(),
-        decoration: InputDecoration(labelText: '${l.gotra} *', helperText: l.gotraHelp, border: const OutlineInputBorder()),
+        decoration: InputDecoration(labelText: '${l.gotra} (${l.optional})', helperText: l.gotraHelp, border: const OutlineInputBorder()),
       ),
       const SizedBox(height: 14),
       DropdownButtonFormField<int?>(

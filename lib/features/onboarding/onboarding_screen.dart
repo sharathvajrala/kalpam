@@ -4,13 +4,13 @@ import '../../app/app_scope.dart';
 import '../../app/app_state.dart';
 import '../../app/theme.dart';
 import '../../core/profile/family_profile.dart';
-import '../common/deity_avatar.dart';
+import '../common/god_picker.dart';
 import '../common/profile_form.dart';
 import '../today/city_chooser.dart';
 
-/// Onboarding collects exactly the approved required set — language, god,
-/// city, name, gotram, reminder times — plus optional janma nakshatram.
-/// Required steps cannot be skipped.
+/// Onboarding: language, god (Day God by default, one tap to keep it),
+/// city, optional name / gotram / janma nakshatram, reminder times.
+/// Only the city is required; the name step has a Skip.
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
   @override
@@ -24,8 +24,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final _name = TextEditingController();
   final _gotra = TextEditingController();
   int? _nakshatra;
-  ReminderTime _morning = const ReminderTime(5, 30);
-  ReminderTime _evening = const ReminderTime(18, 30);
+  ReminderTime _morning = AppState.defaultMorning;
+  ReminderTime _evening = AppState.defaultEvening;
 
   @override
   void dispose() {
@@ -37,7 +37,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   bool _canProceed(BuildContext context) => switch (_index) {
         2 => context.app.hasCity,
-        3 => _name.text.trim().isNotEmpty && _gotra.text.trim().isNotEmpty,
         _ => true,
       };
 
@@ -54,7 +53,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Future<void> _finish() async {
     final app = AppScope.read(context);
-    await app.saveFamilyProfile(name: _name.text, gotra: _gotra.text, janmaNakshatra: _nakshatra);
+    // Name and gotram are optional: a profile is kept only if something was
+    // entered; the Sankalpam then uses generic devotee wording.
+    if (_name.text.trim().isNotEmpty || _gotra.text.trim().isNotEmpty || _nakshatra != null) {
+      await app.saveFamilyProfile(name: _name.text, gotra: _gotra.text, janmaNakshatra: _nakshatra);
+    }
     await app.setReminders(morning: _morning, evening: _evening);
     await app.completeOnboarding();
   }
@@ -88,16 +91,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   await app.setLang(code);
                   _next();
                 }),
-                _GodPage(onPick: (id) async {
-                  await app.setProfile(deity: id);
-                  _next();
-                }),
+                _GodPage(onPicked: _next),
                 _CityPage(onChosen: _next),
                 ListView(padding: const EdgeInsets.all(20), children: [
                   const SizedBox(height: 12),
                   Bi((l) => l.aboutYou, style: Theme.of(context).textTheme.headlineMedium),
                   const SizedBox(height: 8),
                   Text(context.l.aboutYouDesc, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: K.inkSoft)),
+                  const SizedBox(height: 6),
+                  Text(context.l.aboutYouOptional, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: K.maroon)),
                   const SizedBox(height: 20),
                   ProfileFields(
                     name: _name,
@@ -134,6 +136,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   decoration: BoxDecoration(color: i == _index ? K.maroon : K.goldSoft, borderRadius: BorderRadius.circular(4)),
                 ),
               const Spacer(),
+              if (_index == 3 && _name.text.trim().isEmpty && _gotra.text.trim().isEmpty) ...[
+                TextButton(key: const ValueKey('onboarding-skip'), onPressed: _next, child: Text(context.l.skip)),
+                const SizedBox(width: 8),
+              ],
               FilledButton(
                 key: const ValueKey('onboarding-next'),
                 onPressed: ok ? _next : null,
@@ -192,56 +198,19 @@ class _LanguagePage extends StatelessWidget {
 }
 
 class _GodPage extends StatelessWidget {
-  const _GodPage({required this.onPick});
-  final ValueChanged<String> onPick;
+  const _GodPage({required this.onPicked});
+  final VoidCallback onPicked;
   @override
   Widget build(BuildContext context) {
-    final app = context.app;
-    final gods = app.repo.deities.values.where((d) => !d.isLight).toList();
-    return ListView(padding: const EdgeInsets.all(20), children: [
+    return ListView(padding: const EdgeInsets.symmetric(vertical: 20), children: [
       const SizedBox(height: 12),
-      Bi((l) => l.chooseGod, style: Theme.of(context).textTheme.headlineMedium),
-      const SizedBox(height: 20),
-      GridView.count(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        crossAxisCount: 2,
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
-        childAspectRatio: 0.95,
-        children: [
-          for (final d in gods)
-            GoldCard(
-              key: ValueKey('god-${d.id}'),
-              onTap: () => onPick(d.id),
-              color: app.deityId == d.id ? K.goldSoft.withValues(alpha: 0.5) : null,
-              padding: const EdgeInsets.all(12),
-              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                DeityAvatar(deity: d, size: 64),
-                const SizedBox(height: 10),
-                BiL(d.name, align: CrossAxisAlignment.center, style: Theme.of(context).textTheme.titleMedium?.copyWith(color: K.maroon), maxLines: 1),
-              ]),
-            ),
-        ],
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: Bi((l) => l.yourGod, style: Theme.of(context).textTheme.headlineMedium),
       ),
-      const SizedBox(height: 12),
-      // Day God mode: the weekday god leads each day (founder map).
-      GoldCard(
-        key: const ValueKey('god-day'),
-        onTap: () => onPick(AppState.dayGodId),
-        color: app.dayGodMode ? K.goldSoft.withValues(alpha: 0.5) : null,
-        child: Row(children: [
-          const Icon(Icons.calendar_view_week, color: K.maroon, size: 36),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Bi((l) => l.chooseByDay, style: Theme.of(context).textTheme.titleMedium?.copyWith(color: K.maroon)),
-              const SizedBox(height: 6),
-              Text(context.l.chooseByDayDesc, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: K.inkSoft)),
-            ]),
-          ),
-        ]),
-      ),
+      const SizedBox(height: 16),
+      // Day God is already selected; Next keeps it, a god tap pins one.
+      GodChoices(onPicked: onPicked, padding: const EdgeInsets.symmetric(horizontal: 20)),
     ]);
   }
 }

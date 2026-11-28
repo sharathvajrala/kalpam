@@ -33,7 +33,7 @@ class JoinVratamSheet extends StatefulWidget {
 class _JoinVratamSheetState extends State<JoinVratamSheet> {
   late int _days = widget.vratam.defaultDays.clamp(JoinVratamSheet.minDays, JoinVratamSheet.maxDays);
   late DateTime _start = widget.suggestedStart ?? AppScope.read(context).today;
-  late ReminderTime _time = AppScope.read(context).morningReminder ?? const ReminderTime(5, 30);
+  late ReminderTime _time = AppScope.read(context).morningReminder;
 
   int get _min => widget.vratam.minDays.clamp(JoinVratamSheet.minDays, JoinVratamSheet.maxDays);
   int get _max => widget.vratam.maxDays.clamp(_min, JoinVratamSheet.maxDays);

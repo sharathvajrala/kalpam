@@ -150,7 +150,7 @@ class NotificationPlanner {
 
     // 2. Morning ritual reminder (skipped once done).
     final morningAt = app.ritualReminderAt(RitualSlot.morning, day);
-    if (prefs.enabled(NotifType.morningRitual) && morningAt != null && !app.ritualDone(RitualSlot.morning, day)) {
+    if (prefs.enabled(NotifType.morningRitual) && !app.ritualDone(RitualSlot.morning, day)) {
       out.add(PlannedNotification(
         id: id(NotifKind.morningRitual),
         kind: NotifKind.morningRitual,
@@ -162,7 +162,7 @@ class NotificationPlanner {
     }
 
     // 3. Evening Sandhya push (skipped once done).
-    final eveningAt = app.ritualReminderAt(RitualSlot.evening, day) ?? p.sunset;
+    final eveningAt = app.ritualReminderAt(RitualSlot.evening, day);
     if (prefs.enabled(NotifType.eveningRitual) && !app.ritualDone(RitualSlot.evening, day)) {
       out.add(PlannedNotification(
         id: id(NotifKind.eveningRitual),
@@ -209,7 +209,7 @@ class NotificationPlanner {
     final total = r.totalDays;
     final name = v.name.of(lang);
     final required = app.requiredChecks(v);
-    final reminder = ReminderTime.parse(r.reminder) ?? app.morningReminder ?? const ReminderTime(6, 0);
+    final reminder = ReminderTime.parse(r.reminder) ?? app.morningReminder;
     final checkInAt = app.city.utcFromLocal(day.year, day.month, day.day, reminder.hour, reminder.minute);
     final slot = _slotOf(r.vratamId);
 

@@ -38,13 +38,20 @@ class AppState extends ChangeNotifier {
   final List<FamilyProfile> profiles = [];
   String? activeProfileId;
 
-  /// Required at onboarding (approved data model).
-  ReminderTime? morningReminder;
-  ReminderTime? eveningReminder;
+  /// Fixed clock defaults (founder, 28 Nov): 6:30 AM and 6:30 PM, editable.
+  /// Sunrise/sunset is shown in the digest but never drives these.
+  static const defaultMorning = ReminderTime(6, 30);
+  static const defaultEvening = ReminderTime(18, 30);
+  ReminderTime? _morningReminder;
+  ReminderTime? _eveningReminder;
+  ReminderTime get morningReminder => _morningReminder ?? defaultMorning;
+  ReminderTime get eveningReminder => _eveningReminder ?? defaultEvening;
   /// null until the user picks a city; Hyderabad is only the fallback.
   String? cityId;
   /// A god id, or [dayGodId] for Day God mode (the weekday god leads).
-  String deityId = 'ayyappa';
+  /// Day God is the default; a god is used only when the user pinned one
+  /// ("Choose my god instead").
+  String deityId = dayGodId;
   static const dayGodId = 'day';
   EveningAnchor eveningAnchor = EveningAnchor.time;
   bool groupsNotify = false;
@@ -66,15 +73,18 @@ class AppState extends ChangeNotifier {
     }
     activeProfileId = _prefs.getString('activeProfile');
     if (profiles.isNotEmpty && !profiles.any((p) => p.id == activeProfileId)) activeProfileId = profiles.first.id;
-    morningReminder = ReminderTime.parse(_prefs.getString('remindMorning'));
-    eveningReminder = ReminderTime.parse(_prefs.getString('remindEvening'));
+    _morningReminder = ReminderTime.parse(_prefs.getString('remindMorning'));
+    _eveningReminder = ReminderTime.parse(_prefs.getString('remindEvening'));
     cityId = _prefs.getString('city');
     for (final k in const ['gpsLat', 'gpsLon', 'gpsOffset', 'gpsNear', 'name', 'gotra']) {
       _prefs.remove(k); // pre-approval keys: coordinates are never kept
     }
     if (cityId != null && !cities.any((c) => c.id == cityId)) cityId = null;
-    deityId = _prefs.getString('deity') ?? 'ayyappa';
-    if (deityId != dayGodId && !repo.deities.containsKey(deityId)) deityId = repo.deities.keys.first;
+    // Only a god the user pinned overrides Day God. Before 28 Nov the god
+    // step was mandatory, so a saved god without the pin flag is not a choice.
+    final saved = _prefs.getString('deity');
+    final pinned = _prefs.getBool('godPinned') ?? false;
+    deityId = pinned && saved != null && repo.deities.containsKey(saved) ? saved : dayGodId;
     eveningAnchor = _prefs.getString('eveningAnchor') == 'sunset' ? EveningAnchor.sunset : EveningAnchor.time;
     groupsNotify = _prefs.getBool('groupsNotify') ?? false;
     notificationPrefs = NotificationPrefs.decode(_prefs.getString('notifPrefs'));
@@ -195,6 +205,7 @@ class AppState extends ChangeNotifier {
     await Future.wait([
       if (cityId != null) _prefs.setString('city', cityId!),
       _prefs.setString('deity', deityId),
+      _prefs.setBool('godPinned', deityId != dayGodId),
     ]);
     notifyListeners();
   }
@@ -244,11 +255,11 @@ class AppState extends ChangeNotifier {
   // ------------------------------------------------------------ reminders
   Future<void> setReminders({ReminderTime? morning, ReminderTime? evening}) async {
     if (morning != null) {
-      morningReminder = morning;
+      _morningReminder = morning;
       await _prefs.setString('remindMorning', morning.hhmm);
     }
     if (evening != null) {
-      eveningReminder = evening;
+      _eveningReminder = evening;
       await _prefs.setString('remindEvening', evening.hhmm);
     }
     notifyListeners();
@@ -272,7 +283,7 @@ class AppState extends ChangeNotifier {
         for (final k in _prefs.getKeys().where((k) => k.startsWith('ritual:'))) k.substring(7): _prefs.getStringList(k),
       },
       'elderMode': elderMode,
-      'reminders': {'morning': morningReminder?.hhmm, 'evening': eveningReminder?.hhmm},
+      'reminders': {'morning': morningReminder.hhmm, 'evening': eveningReminder.hhmm},
       'profiles': [for (final p in profiles) p.toJson()],
       'activeProfile': activeProfileId,
       'deekshas': [for (final d in deekshas.values) d.toJson()],
@@ -292,10 +303,10 @@ class AppState extends ChangeNotifier {
     elderMode = false;
     profiles.clear();
     activeProfileId = null;
-    morningReminder = null;
-    eveningReminder = null;
+    _morningReminder = null;
+    _eveningReminder = null;
     cityId = null;
-    deityId = repo.deities.containsKey('ayyappa') ? 'ayyappa' : repo.deities.keys.first;
+    deityId = dayGodId;
     eveningAnchor = EveningAnchor.time;
     groupsNotify = false;
     notificationPrefs = NotificationPrefs();
@@ -422,11 +433,10 @@ class AppState extends ChangeNotifier {
 
   /// When the ritual's reminder fires today (UTC): the morning time, and the
   /// evening time or local sunset (Settings choice).
-  DateTime? ritualReminderAt(RitualSlot slot, [DateTime? day]) {
+  DateTime ritualReminderAt(RitualSlot slot, [DateTime? day]) {
     final d = day ?? today;
     if (slot == RitualSlot.evening && eveningAnchor == EveningAnchor.sunset) return panchangFor(d).sunset;
     final t = slot == RitualSlot.morning ? morningReminder : eveningReminder;
-    if (t == null) return null;
     return DateTime.utc(d.year, d.month, d.day, t.hour, t.minute).subtract(Duration(minutes: city.utcOffsetMin));
   }
 

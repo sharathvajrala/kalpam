@@ -6,6 +6,7 @@ import '../../app/app_state.dart';
 import '../../app/theme.dart';
 import '../../core/panchangam/names.dart';
 import '../../core/profile/family_profile.dart';
+import '../common/god_picker.dart';
 import '../common/profile_form.dart';
 import '../today/city_picker_screen.dart';
 import 'notifications_card.dart';
@@ -56,6 +57,19 @@ class SettingsScreen extends StatelessWidget {
           ]),
         ),
         const SizedBox(height: 12),
+        GoldCard(
+          key: const ValueKey('your-god'),
+          padding: const EdgeInsets.fromLTRB(0, 14, 0, 4),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Bi((l) => l.yourGod, style: tt.titleMedium?.copyWith(color: K.maroon)),
+            ),
+            const SizedBox(height: 10),
+            const GodChoices(),
+          ]),
+        ),
+        const SizedBox(height: 12),
         const _FamilyProfilesCard(),
         const SizedBox(height: 12),
         GoldCard(
@@ -65,8 +79,8 @@ class SettingsScreen extends StatelessWidget {
             Text(l.remindersDesc, style: tt.bodySmall),
             const SizedBox(height: 12),
             ReminderFields(
-              morning: app.morningReminder ?? const ReminderTime(5, 30),
-              evening: app.eveningReminder ?? const ReminderTime(18, 30),
+              morning: app.morningReminder,
+              evening: app.eveningReminder,
               onMorning: (v) => app.setReminders(morning: v),
               onEvening: (v) => app.setReminders(evening: v),
             ),
@@ -115,14 +129,14 @@ class _FamilyProfilesCard extends StatelessWidget {
           groupValue: app.activeProfile?.id,
           onChanged: (id) => id == null ? null : app.switchProfile(id),
           child: Column(children: [
-            for (final p in app.profiles)
+            for (final (i, p) in app.profiles.indexed)
               ListTile(
                 key: ValueKey('profile-${p.id}'),
                 contentPadding: EdgeInsets.zero,
                 leading: Radio<String>(value: p.id),
-                title: Text(p.name),
+                title: Text(p.name.isEmpty ? context.l.devoteeN(i + 1) : p.name),
                 subtitle: Text([
-                  '${context.l.gotra}: ${p.gotra}',
+                  if (p.gotra.isNotEmpty) '${context.l.gotra}: ${p.gotra}',
                   if (p.janmaNakshatra != null) context.t(nakshatraNames[p.janmaNakshatra! - 1]),
                 ].join(' · ')),
                 onTap: () => app.switchProfile(p.id),
@@ -181,7 +195,6 @@ class _ProfileEditorState extends State<_ProfileEditor> {
   Widget build(BuildContext context) {
     final app = context.app;
     final l = context.l;
-    final ok = _name.text.trim().isNotEmpty && _gotra.text.trim().isNotEmpty;
     return Padding(
       padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.of(context).viewInsets.bottom + 20),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -209,12 +222,10 @@ class _ProfileEditorState extends State<_ProfileEditor> {
           const SizedBox(width: 8),
           FilledButton(
             key: const ValueKey('profile-save'),
-            onPressed: ok
-                ? () async {
-                    await app.saveFamilyProfile(id: widget.existing?.id, name: _name.text, gotra: _gotra.text, janmaNakshatra: _nak);
-                    if (context.mounted) Navigator.pop(context);
-                  }
-                : null,
+            onPressed: () async {
+              await app.saveFamilyProfile(id: widget.existing?.id, name: _name.text, gotra: _gotra.text, janmaNakshatra: _nak);
+              if (context.mounted) Navigator.pop(context);
+            },
             child: Text(l.save),
           ),
         ]),

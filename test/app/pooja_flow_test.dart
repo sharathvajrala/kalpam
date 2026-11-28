@@ -17,7 +17,7 @@ void main() {
     PoojaScreen.debugTimeScale = 0.002;
     PoojaScreen.debugUseSensors = false;
     SharedPreferences.setMockInitialValues({
-      'onboarded': true, 'lang': 'en', 'deity': 'ayyappa', 'city': 'hyderabad',
+      'onboarded': true, 'lang': 'en', 'deity': 'ayyappa', 'godPinned': true, 'city': 'hyderabad',
       'profiles': '[{"id":"p1","name":"Sharath","gotra":"Bharadwaja"}]', 'activeProfile': 'p1',
     });
     final repo = await t.runAsync(() => PackRepository.load((p) => File(p).readAsString()));

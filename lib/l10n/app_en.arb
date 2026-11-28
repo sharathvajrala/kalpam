@@ -370,6 +370,57 @@
  "hintBlow": "Press and hold to blow the shankh",
  "hintWalk": "Sweep left and right to walk around Swamy",
  "hintArchana": "Tap or flick up to offer a flower",
+ "dayGodTitle": "Day God — a god for each day",
+ "dayGodDefault": "Recommended. Daily pooja, chanting, archana and Sankalpam follow that day's god.",
+ "chooseMyGod": "Choose my god instead",
+ "yourGod": "Your god",
+ "skip": "Skip",
+ "aboutYouOptional": "Both are optional. Without them the Sankalpam says \"I, your devotee\".",
+ "devoteeN": "Devotee {n}",
+ "@devoteeN": {
+  "placeholders": {
+   "n": {
+    "type": "int"
+   }
+  }
+ },
+ "reminderAt": "Reminder {time}",
+ "@reminderAt": {
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "sankalpamForGod": "Sankalpam for {god}",
+ "@sankalpamForGod": {
+  "placeholders": {
+   "god": {
+    "type": "String"
+   }
+  }
+ },
+ "speakSankalpam": "Speak the Sankalpam",
+ "reciteArchana": "Read all {n} names aloud",
+ "@reciteArchana": {
+  "placeholders": {
+   "n": {
+    "type": "int"
+   }
+  }
+ },
+ "placeholderVoice": "Placeholder voice (device TTS). Licensed recording coming.",
+ "morningIncludes": "Sankalpam for {god} · Archana {n} names",
+ "@morningIncludes": {
+  "placeholders": {
+   "god": {
+    "type": "String"
+   },
+   "n": {
+    "type": "int"
+   }
+  }
+ },
  "chooseByDay": "Choose for me by day",
  "chooseByDayDesc": "Mon Shiva · Tue Hanuman · Wed Ayyappa · Thu Sai Baba · Fri Lakshmi · Sat Venkateswara · Sun Surya",
  "godByDay": "Today's God · by the day",

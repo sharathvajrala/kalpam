@@ -32,7 +32,7 @@ void main() {
     final text = s.sankalpam(deity: s.deity, vratam: null).full;
     expect(text, contains('Shirdi Sai Baba'));
     expect(text, contains('shraddha and saburi'));
-    final chosen = await state('2026-11-26T07:00:00+05:30', {'deity': 'hanuman'});
+    final chosen = await state('2026-11-26T07:00:00+05:30', {'deity': 'hanuman', 'godPinned': true});
     expect(chosen.sankalpam(deity: chosen.deity, vratam: null).full, contains('freedom from fear'));
   });
 

@@ -626,6 +626,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hintArchana => 'Tap or flick up to offer a flower';
 
   @override
+  String get dayGodTitle => 'Day God — a god for each day';
+
+  @override
+  String get dayGodDefault =>
+      'Recommended. Daily pooja, chanting, archana and Sankalpam follow that day\'s god.';
+
+  @override
+  String get chooseMyGod => 'Choose my god instead';
+
+  @override
+  String get yourGod => 'Your god';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get aboutYouOptional =>
+      'Both are optional. Without them the Sankalpam says \"I, your devotee\".';
+
+  @override
+  String devoteeN(int n) {
+    return 'Devotee $n';
+  }
+
+  @override
+  String reminderAt(String time) {
+    return 'Reminder $time';
+  }
+
+  @override
+  String sankalpamForGod(String god) {
+    return 'Sankalpam for $god';
+  }
+
+  @override
+  String get speakSankalpam => 'Speak the Sankalpam';
+
+  @override
+  String reciteArchana(int n) {
+    return 'Read all $n names aloud';
+  }
+
+  @override
+  String get placeholderVoice =>
+      'Placeholder voice (device TTS). Licensed recording coming.';
+
+  @override
+  String morningIncludes(String god, int n) {
+    return 'Sankalpam for $god · Archana $n names';
+  }
+
+  @override
   String get chooseByDay => 'Choose for me by day';
 
   @override

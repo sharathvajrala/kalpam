@@ -15,7 +15,7 @@ void main() {
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
     SharedPreferences.setMockInitialValues({
-      'onboarded': true, 'lang': 'en', 'deity': 'ayyappa', 'city': 'hyderabad',
+      'onboarded': true, 'lang': 'en', 'deity': 'ayyappa', 'godPinned': true, 'city': 'hyderabad',
       'remindMorning': '05:30', 'remindEvening': '18:30',
       'profiles': '[{"id":"p1","name":"Sharath","gotra":"Bharadwaja"}]', 'activeProfile': 'p1',
       'notifPrefs': '{"permissionAsked":true}',

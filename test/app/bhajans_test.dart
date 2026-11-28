@@ -14,7 +14,7 @@ void main() {
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
     VoiceGuide.spokenLog = [];
-    SharedPreferences.setMockInitialValues({'onboarded': true, 'lang': 'en', 'deity': 'venkateswara', 'city': 'hyderabad'});
+    SharedPreferences.setMockInitialValues({'onboarded': true, 'lang': 'en', 'deity': 'venkateswara', 'godPinned': true, 'city': 'hyderabad'});
     final repo = await t.runAsync(() => PackRepository.load((p) => File(p).readAsString()));
     final fixed = DateTime.parse('2026-11-28T06:30:00+05:30');
     final state = AppState(repo: repo!, prefs: await SharedPreferences.getInstance(), clock: () => fixed);

@@ -8,9 +8,9 @@ import '../../app/theme.dart';
 import '../../core/content/models.dart';
 import '../../core/flagship/flagship_engine.dart';
 import '../bhajans/bhajan_player_screen.dart';
-import '../../app/app_state.dart';
 import '../../core/rituals/daily_rituals.dart';
 import '../common/deity_avatar.dart';
+import '../common/god_picker.dart';
 import '../elder/elder_mode.dart';
 import '../rituals/ritual_screen.dart';
 import '../rituals/rituals_card.dart';
@@ -445,40 +445,7 @@ class MyGodCard extends StatelessWidget {
     );
   }
 
-  void _pickGod(BuildContext context) {
-    final app = AppScope.read(context);
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: K.ivory,
-      showDragHandle: true,
-      builder: (ctx) => SafeArea(
-        child: ListView(shrinkWrap: true, children: [
-          ListTile(
-            key: const ValueKey('pick-day-god'),
-            leading: const CircleAvatar(radius: 20, backgroundColor: K.goldSoft, child: Icon(Icons.calendar_view_week, color: K.maroon)),
-            title: Text(ctx.l.chooseByDay),
-            subtitle: Text(ctx.l.chooseByDayDesc, maxLines: 2),
-            trailing: app.dayGodMode ? const Icon(Icons.check, color: K.maroon) : null,
-            onTap: () {
-              app.setProfile(deity: AppState.dayGodId);
-              Navigator.pop(ctx);
-            },
-          ),
-          for (final d in app.repo.deities.values.where((d) => !d.isLight))
-            ListTile(
-              leading: DeityAvatar(deity: d, size: 40),
-              title: Text(d.name.of(app.lang)),
-              subtitle: Text(d.name.of(app.lang == 'en' ? 'te' : 'en')),
-              trailing: app.deityId == d.id ? const Icon(Icons.check, color: K.maroon) : null,
-              onTap: () {
-                app.setProfile(deity: d.id);
-                Navigator.pop(ctx);
-              },
-            ),
-        ]),
-      ),
-    );
-  }
+  void _pickGod(BuildContext context) => showGodPicker(context);
 }
 
 // ------------------------------------------------------------------ today strip

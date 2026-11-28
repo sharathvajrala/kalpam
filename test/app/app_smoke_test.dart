@@ -15,43 +15,97 @@ Future<AppState> makeState(Map<String, Object> prefs) async {
 }
 
 void main() {
-  testWidgets('onboarding: language, god, city, about -> Today', (t) async {
+  testWidgets('onboarding defaults: Day God kept, name/gotram skipped -> generic Sankalpam', (t) async {
     t.view.physicalSize = const Size(1170, 2532);
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
     final state = await t.runAsync(() => makeState({}));
     await t.pumpWidget(KalpamApp(state: state!));
     await t.pumpAndSettle();
-    expect(state.hasCity, isFalse);
     await t.tap(find.text('English'));
+    await t.pumpAndSettle();
+    // God step: Day God is already selected; Next keeps it.
+    expect(state.dayGodMode, isTrue);
+    expect(find.byKey(const ValueKey('pick-day-god')), findsOneWidget);
+    expect(find.text('Choose my god instead'), findsOneWidget);
+    final next = find.byKey(const ValueKey('onboarding-next'));
+    await t.tap(next);
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('city-vijayawada')));
+    await t.pumpAndSettle();
+    // Name + gotram are optional: Next is enabled and Skip is offered.
+    expect(t.widget<FilledButton>(next).onPressed, isNotNull);
+    await t.tap(find.byKey(const ValueKey('onboarding-skip')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('remind-morning')), findsOneWidget);
+    expect(find.text('6:30 AM'), findsOneWidget);
+    expect(find.text('6:30 PM'), findsOneWidget);
+    await t.tap(find.text('Begin'));
+    await t.pumpAndSettle();
+    expect(state.onboarded, isTrue);
+    expect(state.profiles, isEmpty);
+    expect(state.dayGodMode, isTrue);
+    // Friday 27 Nov 2026: Lakshmi leads.
+    expect(state.deity.id, 'lakshmi');
+    final sk = state.sankalpam(deity: state.deity, vratam: null).full;
+    expect(sk, contains('I, your devotee,'));
+    expect(sk, contains('Mahalakshmi'));
+    expect(sk, isNot(contains(' ,')));
+    expect(state.morningReminder.hhmm, '06:30');
+    expect(state.eveningReminder.hhmm, '18:30');
+    expect(find.byKey(const ValueKey('flagship-hero')), findsOneWidget);
+  });
+
+  testWidgets('onboarding: choose my god instead, with name and gotram', (t) async {
+    t.view.physicalSize = const Size(1170, 2532);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    final state = await t.runAsync(() => makeState({}));
+    await t.pumpWidget(KalpamApp(state: state!));
+    await t.pumpAndSettle();
+    await t.tap(find.text('English'));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const ValueKey('god-ayyappa')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('god-ayyappa')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('city-vijayawada')));
     await t.pumpAndSettle();
     expect(state.cityId, 'vijayawada');
-    // name + gotram are required: Next stays disabled until both are filled
-    final next = find.byKey(const ValueKey('onboarding-next'));
-    expect(t.widget<FilledButton>(next).onPressed, isNull);
     await t.enterText(find.byKey(const ValueKey('field-name')), 'Sharath');
-    await t.pump();
-    expect(t.widget<FilledButton>(next).onPressed, isNull);
     await t.enterText(find.byKey(const ValueKey('field-gotra')), 'Bharadwaja');
     await t.pump();
-    await t.tap(next);
+    expect(find.byKey(const ValueKey('onboarding-skip')), findsNothing);
+    await t.tap(find.byKey(const ValueKey('onboarding-next')));
     await t.pumpAndSettle();
-    expect(find.byKey(const ValueKey('remind-morning')), findsOneWidget);
     await t.tap(find.text('Begin'));
     await t.pumpAndSettle();
     expect(state.devoteeName, 'Sharath');
     expect(state.gotra, 'Bharadwaja');
-    expect(state.morningReminder!.hhmm, '05:30');
-    expect(state.eveningReminder!.hhmm, '18:30');
-    expect(find.byKey(const ValueKey('flagship-hero')), findsOneWidget);
+    expect(state.dayGodMode, isFalse);
+    expect(state.deity.id, 'ayyappa');
     expect(find.byKey(const ValueKey('my-god'), skipOffstage: false), findsOneWidget);
     expect(find.textContaining('48 days to Makara Jyothi'), findsOneWidget);
     await t.scrollUntilVisible(find.byKey(const ValueKey('panchang-strip')), 300);
     expect(find.byKey(const ValueKey('panchang-strip')), findsOneWidget);
+  });
+
+  test('a god saved before the pin flag existed falls back to Day God', () async {
+    final s = await makeState({'onboarded': true, 'deity': 'ayyappa', 'city': 'hyderabad'});
+    expect(s.dayGodMode, isTrue);
+    final pinned = await makeState({'onboarded': true, 'deity': 'ayyappa', 'godPinned': true, 'city': 'hyderabad'});
+    expect(pinned.deity.id, 'ayyappa');
+  });
+
+  test('Sankalpam without name or gotram never leaves a blank (te and en)', () async {
+    final s = await makeState({'onboarded': true, 'city': 'hyderabad', 'lang': 'te'});
+    final te = s.sankalpam(deity: s.deity, vratam: null).lines;
+    expect(te, contains('భక్తుడనైన నేను,'));
+    expect(te.every((l) => l.trim().isNotEmpty && !l.contains('  ') && !l.startsWith(',')), isTrue);
+    await s.saveFamilyProfile(name: '', gotra: 'Kashyapa');
+    expect(s.sankalpam(deity: s.deity, vratam: null).full, contains('Kashyapa గోత్రోద్భవుడనైన'));
+    await s.setLang('en');
+    expect(s.sankalpam(deity: s.deity, vratam: null).full, contains('I, your devotee of Kashyapa gotra,'));
   });
 
   testWidgets('no city set: Hyderabad fallback and a Set-your-city prompt', (t) async {

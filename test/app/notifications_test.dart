@@ -22,7 +22,7 @@ void main() {
       'onboarded': true,
       'lang': 'en',
       'city': 'hyderabad',
-      'deity': 'ayyappa',
+      'deity': 'ayyappa', 'godPinned': true,
       'remindMorning': '06:30',
       'remindEvening': '18:30',
       ...prefs,

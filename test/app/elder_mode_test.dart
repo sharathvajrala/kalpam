@@ -66,7 +66,7 @@ void main() {
     addTearDown(t.view.reset);
     VoiceGuide.spokenLog = [];
     SharedPreferences.setMockInitialValues({
-      'onboarded': true, 'lang': lang, 'deity': deity, 'city': 'hyderabad', 'elder': true,
+      'onboarded': true, 'lang': lang, 'deity': deity, 'godPinned': deity != 'day', 'city': 'hyderabad', 'elder': true,
       'remindMorning': '05:30', 'remindEvening': '18:30',
       'profiles': '[{"id":"p1","name":"Lakshmi","gotra":"Kashyapa"}]', 'activeProfile': 'p1',
     });

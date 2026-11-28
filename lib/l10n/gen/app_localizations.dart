@@ -1208,6 +1208,84 @@ abstract class AppLocalizations {
   /// **'Tap or flick up to offer a flower'**
   String get hintArchana;
 
+  /// No description provided for @dayGodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Day God — a god for each day'**
+  String get dayGodTitle;
+
+  /// No description provided for @dayGodDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended. Daily pooja, chanting, archana and Sankalpam follow that day\'s god.'**
+  String get dayGodDefault;
+
+  /// No description provided for @chooseMyGod.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose my god instead'**
+  String get chooseMyGod;
+
+  /// No description provided for @yourGod.
+  ///
+  /// In en, this message translates to:
+  /// **'Your god'**
+  String get yourGod;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @aboutYouOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Both are optional. Without them the Sankalpam says \"I, your devotee\".'**
+  String get aboutYouOptional;
+
+  /// No description provided for @devoteeN.
+  ///
+  /// In en, this message translates to:
+  /// **'Devotee {n}'**
+  String devoteeN(int n);
+
+  /// No description provided for @reminderAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder {time}'**
+  String reminderAt(String time);
+
+  /// No description provided for @sankalpamForGod.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankalpam for {god}'**
+  String sankalpamForGod(String god);
+
+  /// No description provided for @speakSankalpam.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak the Sankalpam'**
+  String get speakSankalpam;
+
+  /// No description provided for @reciteArchana.
+  ///
+  /// In en, this message translates to:
+  /// **'Read all {n} names aloud'**
+  String reciteArchana(int n);
+
+  /// No description provided for @placeholderVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Placeholder voice (device TTS). Licensed recording coming.'**
+  String get placeholderVoice;
+
+  /// No description provided for @morningIncludes.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankalpam for {god} · Archana {n} names'**
+  String morningIncludes(String god, int n);
+
   /// No description provided for @chooseByDay.
   ///
   /// In en, this message translates to:
