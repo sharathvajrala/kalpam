@@ -53,6 +53,16 @@ jobs:
           set -e
           kill -INT $REC || true
           wait $REC || true
+          # Icon check: the home screen with the installed app, and what the
+          # compiled asset catalog holds.
+          xcrun simctl terminate "$UDID" com.kalpamapp.kalpam || true
+          sleep 6
+          xcrun simctl io "$UDID" screenshot captures/ios/zz-home-screen.png || true
+          APP=$(find build/ios -name Runner.app -maxdepth 4 | head -1)
+          echo "App bundle: $APP"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIcons' "$APP/Info.plist" || true
+          ls "$APP" | grep -i icon || true
+          xcrun assetutil --info "$APP/Assets.car" | grep -iE '"Name"|"RenditionName"' | grep -i icon | sort | uniq | head -20 || true
           ls -la captures/ios
           exit $STATUS
       - uses: actions/upload-artifact@v4
