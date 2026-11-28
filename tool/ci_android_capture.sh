@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Runs inside the Android emulator job: records the screen (screenrecord
+# stops at 3 minutes, so segments are chained) while the capture test runs.
+set -euo pipefail
+mkdir -p captures/android
+adb shell settings put global window_animation_scale 1
+adb shell 'for i in 1 2 3 4; do screenrecord --bit-rate 4000000 --time-limit 170 /sdcard/run-$i.mp4; done' &
+REC=$!
+sleep 2
+set +e
+CAPTURE_DIR=android flutter drive --driver test_driver/integration_test.dart --target integration_test/captures_test.dart
+STATUS=$?
+set -e
+adb shell pkill -INT screenrecord || true
+sleep 4
+kill $REC 2>/dev/null || true
+for i in 1 2 3 4; do adb pull /sdcard/run-$i.mp4 captures/android/ 2>/dev/null || true; done
+adb exec-out screencap -p > captures/android/zz-last-frame.png || true
+ls -la captures/android
+exit $STATUS
