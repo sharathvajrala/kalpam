@@ -74,6 +74,18 @@ jobs:
           flutter build appbundle --release --build-number=${{ github.run_number }}
           flutter build apk --release --build-number=${{ github.run_number }}
 
+      - name: Play download size (Google Play caps the base download at 200 MB)
+        continue-on-error: true
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/bundletool.jar" https://github.com/google/bundletool/releases/download/1.17.2/bundletool-all-1.17.2.jar
+          java -jar "$RUNNER_TEMP/bundletool.jar" build-apks --bundle=build/app/outputs/bundle/release/app-release.aab \
+            --output="$RUNNER_TEMP/app.apks" --overwrite
+          echo "AAB file: $(du -h build/app/outputs/bundle/release/app-release.aab | cut -f1)"
+          echo "Download size per device config, bytes (MIN,MAX):"
+          java -jar "$RUNNER_TEMP/bundletool.jar" get-size total --apks="$RUNNER_TEMP/app.apks"
+          echo "Largest assets in the bundle:"
+          unzip -l build/app/outputs/bundle/release/app-release.aab | sort -k1 -n -r | head -12
+
       - uses: actions/upload-artifact@v4
         with:
           name: kalpam-android-${{ github.run_number }}

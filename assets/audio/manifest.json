@@ -183,7 +183,8 @@
    "source_page": "https://www.youtube.com/watch?v=MC4cVGCizAk",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Tangirala Lakshmi Murty (YouTube; composed and sung by the artist per video description)",
-   "sha256_mp3_prefix": "43e79b0dbf32f3cc"
+   "sha256_mp3_prefix": "29d97633196de65b",
+   "encoding": "64 kbps mono (long track; re-encoded from the 128 kbps conversion to fit the Play download limit, 28 Nov 2026)"
   },
   {
    "id": "audio.cc.vishnu_sahasranamam_alt",
@@ -195,7 +196,8 @@
    "source_page": "https://www.youtube.com/watch?v=vhm256mN1rU",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Shubhakrith (YouTube)",
-   "sha256_mp3_prefix": "b7f48c9a7922db7c"
+   "sha256_mp3_prefix": "a220273949c52a3a",
+   "encoding": "64 kbps mono (long track; re-encoded from the 128 kbps conversion to fit the Play download limit, 28 Nov 2026)"
   },
   {
    "id": "audio.cc.lalitha_sahasranamam",
@@ -207,7 +209,8 @@
    "source_page": "https://www.youtube.com/watch?v=ZF-VZTR3Ds8",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Peaceful Aum (YouTube)",
-   "sha256_mp3_prefix": "da0299a9330ae87a"
+   "sha256_mp3_prefix": "79b53a41b150dd0e",
+   "encoding": "64 kbps mono (long track; re-encoded from the 128 kbps conversion to fit the Play download limit, 28 Nov 2026)"
   },
   {
    "id": "audio.cc.lalitha_sahasranamam_alt",
@@ -231,7 +234,8 @@
    "source_page": "https://www.youtube.com/watch?v=k_j2US37fdM",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Prasanna Rambhatla (YouTube)",
-   "sha256_mp3_prefix": "376a61a91c9813a4"
+   "sha256_mp3_prefix": "e7ef9308d89842c7",
+   "encoding": "64 kbps mono (long track; re-encoded from the 128 kbps conversion to fit the Play download limit, 28 Nov 2026)"
   },
   {
    "id": "audio.cc.sai_saranam",
@@ -255,7 +259,8 @@
    "source_page": "https://www.youtube.com/watch?v=uMMYWHcMalQ",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "my Devotional Life (YouTube)",
-   "sha256_mp3_prefix": "a6df85236f8f61bf"
+   "sha256_mp3_prefix": "0ed70829b88ffca5",
+   "encoding": "64 kbps mono (long track; re-encoded from the 128 kbps conversion to fit the Play download limit, 28 Nov 2026)"
   },
   {
    "id": "audio.cc.sai_telugu_songs",
@@ -267,7 +272,8 @@
    "source_page": "https://www.youtube.com/watch?v=ge3-d9DHfug",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Swansea Creations (YouTube)",
-   "sha256_mp3_prefix": "d93c5ec967d1a302"
+   "sha256_mp3_prefix": "f8da3cf1d2680fc6",
+   "encoding": "64 kbps mono (long track; re-encoded from the 128 kbps conversion to fit the Play download limit, 28 Nov 2026)"
   }
  ],
  "not_available_free": [

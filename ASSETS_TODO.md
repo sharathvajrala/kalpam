@@ -94,10 +94,10 @@ Recordings wired from assets/audio/manifest.json (play instead of TTS once the M
 All 22 manifest tracks are wired; the track-by-track list, with what is bundled, is
 captures/audio-wiring.md (regenerate: `python3 tool/audio_wiring_report.py`).
 - 11 Wikimedia / Internet Archive tracks: bundled and live.
-- 11 YouTube CC-BY tracks (audio.cc.*): wired, MP3 NOT bundled yet. GitHub Actions is refused by
-  YouTube ("Sign in to confirm you're not a bot"), so tool/fetch_audio.py must run from a normal
-  connection. It reads each video page's licence first and refuses anything not Creative Commons.
-  Until then these items keep the labelled placeholder voice (stotras) or stay hidden (recording-only songs).
+- 11 YouTube CC-BY tracks (audio.cc.*): bundled 28 Nov (fetched on a home connection; every page showed the CC-BY licence).
+  GitHub Actions is refused by YouTube ("Sign in to confirm you're not a bot"): re-run
+  tool/fetch_audio.py from a normal connection. It reads each page's licence first and refuses anything not CC.
+- App size (28 Nov, founder choice): the 6 tracks over 10 min are 64 kbps mono (manifest `encoding`), the rest 128 kbps. Bundled audio 174 MB; Play's base download cap is 200 MB, so any new long recording must be a download (or Play asset pack), not bundled.
 - Hanuman Chalisa (audio.cc.hanuman_chalisa) is from an AI-assisted channel: founder to approve the voice.
 - Stotra texts for Hanuman Chalisa, Vishnu / Lalitha Sahasranamam, Lingashtakam, Harivarasanam are still
   samples (opening portion). With a full recording the line highlight is spread over the sample lines by
