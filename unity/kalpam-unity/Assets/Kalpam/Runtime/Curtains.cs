@@ -15,6 +15,20 @@ namespace Kalpam.Sanctum
         public float Target;
         public float Speed = 0.22f;
 
+        // Painted plate curtains: two cards that slide in from the sides.
+        Transform _plateL, _plateR;
+        Vector3 _plateLHome, _plateRHome;
+        float _travel;
+
+        public void InitPlate(Transform left, Transform right, float travel)
+        {
+            _plateL = left;
+            _plateR = right;
+            if (left != null) _plateLHome = left.localPosition;
+            if (right != null) _plateRHome = right.localPosition;
+            _travel = travel;
+        }
+
         public void Init(float halfWidth, float height, Material mat, Color gold)
         {
             _halfW = halfWidth;
@@ -61,6 +75,16 @@ namespace Kalpam.Sanctum
 
         void Apply()
         {
+            if (_plateL != null || _plateR != null)
+            {
+                float k = Mathf.SmoothStep(0, 1, Closed);
+                // a slow breath in the cloth, stronger while it moves
+                float moving = Mathf.Abs(Target - Closed) > 0.001f ? 1f : 0.3f;
+                float sway = Mathf.Sin(Time.time * 0.7f) * 0.004f * moving;
+                if (_plateL != null) _plateL.localPosition = _plateLHome + _plateL.right * (k * _travel + sway);
+                if (_plateR != null) _plateR.localPosition = _plateRHome - _plateR.right * (k * _travel - sway);
+                return;
+            }
             if (_left == null) return;
             Shape(_left, _baseL, -1);
             Shape(_right, _baseR, 1);

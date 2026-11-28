@@ -117,8 +117,8 @@ namespace Kalpam.Sanctum.EditorTools
             PlayerSettings.colorSpace = ColorSpace.Gamma;
             PlayerSettings.SplashScreen.show = false;
             PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
-            PlayerSettings.defaultScreenWidth = 720;
-            PlayerSettings.defaultScreenHeight = 960;
+            PlayerSettings.defaultScreenWidth = 600;
+            PlayerSettings.defaultScreenHeight = 1200;
             PlayerSettings.resizableWindow = false;
             PlayerSettings.runInBackground = true;
             PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.StandaloneLinux64, false);

@@ -123,7 +123,7 @@ namespace Kalpam.Sanctum
             if (_rig != null) Destroy(_rig.Root.gameObject);
             if (_flowers != null) Destroy(_flowers.gameObject);
             LampField.Clear();
-            _rig = SanctumBuilder.Build(transform, d, _q.Detail);
+            _rig = PlateSanctum.Has(d.God) ? PlateSanctum.Build(transform, d, _q.Detail) : SanctumBuilder.Build(transform, d, _q.Detail);
             _closingType = d.ClosingType;
 
             if (_cam == null)
@@ -230,7 +230,7 @@ namespace Kalpam.Sanctum
             _pourLevel = _pourShown = 0;
             _pourAuto = false;
             ParticleKit.Rate(_droplets, 0);
-            _rig.Kindi.localPosition = new Vector3(-0.5f, _rig.PlatformY, 1.05f);
+            _rig.Kindi.localPosition = _rig.KindiHome;
             _rig.Kindi.localRotation = Quaternion.identity;
             if (_upachara == "abhishekam") SetLiquid(_option);
             _archanaIndex = -1;
@@ -243,7 +243,7 @@ namespace Kalpam.Sanctum
             _shankhHold = 0;
         }
 
-        Vector3 PlateRest() => new Vector3(0, _rig.IdolCenter.y - 0.18f, 0.8f);
+        Vector3 PlateRest() => _rig.PlateRest;
 
         // ---------------------------------------------------- bridge in/out
         /// Entry point for Flutter (flutter_embed_unity sendToUnity).
@@ -396,10 +396,20 @@ namespace Kalpam.Sanctum
         /// Live feedback while the devotee acts (from the Dart recognizers).
         void Effect(string e)
         {
-            if (_auto) return; // Watch Mode: the timeline performs, input is ignored
             int colon = e.IndexOf(':');
             string head = colon >= 0 ? e.Substring(0, colon) : e;
             string arg = colon >= 0 ? e.Substring(colon + 1) : "";
+            if (head == "look")
+            {
+                // parallax drag, in every mode
+                var lk = arg.Split(',');
+                if (lk.Length == 2 &&
+                    float.TryParse(lk[0], NumberStyles.Float, CultureInfo.InvariantCulture, out float lx) &&
+                    float.TryParse(lk[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float ly))
+                    _cam.Look(lx, ly);
+                return;
+            }
+            if (_auto) return; // Watch Mode: the timeline performs, input is ignored
             switch (head)
             {
                 case "plate":
@@ -482,12 +492,12 @@ namespace Kalpam.Sanctum
             _plateOrbiting = false;
             var cam = _cam.Cam;
             Ray ray = cam.ViewportPointToRay(new Vector3(Mathf.Clamp01(x), 1f - Mathf.Clamp01(y), 0));
-            var plane = new Plane(Vector3.back, new Vector3(0, 0, 0.8f));
+            var plane = new Plane(Vector3.back, new Vector3(0, 0, _rig.PlatePlaneZ));
             if (plane.Raycast(ray, out float dist))
             {
                 Vector3 p = ray.GetPoint(dist);
-                p.x = Mathf.Clamp(p.x, -0.85f, 0.85f);
-                p.y = Mathf.Clamp(p.y, _rig.PlatformY + 0.2f, _rig.IdolBaseY + 1.2f);
+                p.x = Mathf.Clamp(p.x, _rig.PlateMin.x, _rig.PlateMax.x);
+                p.y = Mathf.Clamp(p.y, _rig.PlateMin.y, _rig.PlateMax.y);
                 _plateGoal = p;
             }
         }
@@ -648,8 +658,8 @@ namespace Kalpam.Sanctum
                 {
                     _plateOrbitT += dt / 3.2f;
                     float a = Mathf.PI / 2f - _plateOrbitT * Mathf.PI * 2f; // clockwise as the devotee sees it
-                    Vector3 c = _rig.IdolCenter + new Vector3(0, -0.05f, -0.42f);
-                    _plateGoal = c + new Vector3(Mathf.Cos(a) * 0.36f, Mathf.Sin(a) * 0.4f, 0);
+                    Vector3 c = _rig.AartiCenter;
+                    _plateGoal = c + new Vector3(Mathf.Cos(a) * _rig.AartiRadius.x, Mathf.Sin(a) * _rig.AartiRadius.y, 0);
                     if (_plateOrbitT >= 1f) { _plateOrbiting = false; _plateGoal = PlateRest(); }
                 }
                 plate.position = Vector3.Lerp(plate.position, _plateGoal, 1f - Mathf.Exp(-dt * (_plateOrbiting ? 30f : 14f)));
@@ -671,8 +681,8 @@ namespace Kalpam.Sanctum
                 bool pouring = _pourAuto ? _pourShown < 1f : (time - _pourLastChange) < 0.25f;
                 if (_pourAuto) _pourShown = Mathf.MoveTowards(_pourShown, 1f, dt / 3.8f);
                 else _pourShown = Mathf.Max(_pourShown, _pourLevel);
-                Vector3 above = _rig.IdolCenter + new Vector3(0.05f, 0.75f, -0.12f);
-                Vector3 home = _rig.Root.TransformPoint(new Vector3(-0.5f, _rig.PlatformY, 1.05f));
+                Vector3 above = _rig.PourFrom;
+                Vector3 home = _rig.Root.TransformPoint(_rig.KindiHome);
                 float lift = Mathf.Clamp01(_pourShown * 4f + (pouring ? 1f : 0f));
                 _rig.Kindi.position = Vector3.Lerp(_rig.Kindi.position, Vector3.Lerp(home, above, lift), 1f - Mathf.Exp(-dt * 5f));
                 _rig.Kindi.rotation = Quaternion.Slerp(_rig.Kindi.rotation, Quaternion.Euler(pouring ? 62f : 15f * lift, 0, 0), 1f - Mathf.Exp(-dt * 4f));
@@ -701,15 +711,15 @@ namespace Kalpam.Sanctum
             if (_holding) _shankhHold = Mathf.MoveTowards(_shankhHold, 1f, dt / 0.8f);
             else _shankhHold = Mathf.MoveTowards(_shankhHold, 0f, dt * 2f);
             float raise = Mathf.Max(blow, _shankhHold * 0.8f);
-            _rig.Shankh.localPosition = new Vector3(-0.62f, _rig.PlatformY + 0.11f + raise * 0.22f, 0.45f - raise * 0.05f);
+            _rig.Shankh.localPosition = _rig.ShankhHome + new Vector3(0, raise * 0.22f, -raise * 0.05f);
             _rig.Shankh.localRotation = Quaternion.Euler(0, 25, 8 + raise * 40f);
 
             // tray and vastram
             if (_tray > 0) _tray = Mathf.MoveTowards(_tray, _trayTarget, dt / 1.6f);
             if (_rig.Tray.gameObject.activeSelf)
             {
-                Vector3 start = new Vector3(0, _rig.PlatformY + 0.02f, 0.35f);
-                Vector3 end = new Vector3(0, _rig.IdolBaseY - 0.36f + 0.02f, 0.95f);
+                Vector3 start = _rig.TrayStart;
+                Vector3 end = _rig.TrayEnd;
                 Vector3 p = Vector3.Lerp(start, end, Mathf.SmoothStep(0, 1, _tray)) + Vector3.up * Mathf.Sin(_tray * Mathf.PI) * 0.35f;
                 _rig.Tray.localPosition = p;
             }

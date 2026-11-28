@@ -15,6 +15,18 @@ namespace Kalpam.Sanctum
         public bool OrbitAuto;
         float _breath;
 
+        // Painted plate sanctum: the camera holds the plate's darshan view and
+        // gives depth by parallax: the devotee's drag, the phone's tilt, a
+        // slow breath, and the pradakshina as a gentle sway round the idol.
+        PlateView _plate;
+        Vector2 _look, _lookTarget, _tilt, _tiltRest;
+        bool _tiltInit;
+        Vector2 _pointerStart;
+        bool _pointerDown;
+
+        /// Flutter's touch layer: drag offset in screen fractions (0,0 = released).
+        public void Look(float dx, float dy) => _lookTarget = new Vector2(Mathf.Clamp(dx, -1, 1), Mathf.Clamp(dy, -1, 1));
+
         public void Init(SanctumRig rig)
         {
             if (Cam == null)
@@ -27,6 +39,15 @@ namespace Kalpam.Sanctum
                 Cam.allowHDR = false;
                 Cam.allowMSAA = true;
                 Cam.fieldOfView = 38f;
+            }
+            _plate = rig.Plate;
+            if (_plate != null)
+            {
+                Orbit = OrbitTarget = 0;
+                _focus = _focusTarget = 0;
+                Cam.farClipPlane = 60f;
+                Apply(0);
+                return;
             }
             float py = rig.PlatformY;
             float midY = 0.5f * (py + 1.5f) + 0.2f;
@@ -76,6 +97,12 @@ namespace Kalpam.Sanctum
 
         void LateUpdate()
         {
+            if (_plate != null)
+            {
+                FitPlate();
+                Apply(Time.deltaTime);
+                return;
+            }
             // Tall phone views: widen just enough that the two deepam stands
             // (about 0.8 m either side of the deity) stay in the frame.
             if (Cam != null && Cam.aspect > 0.01f)
@@ -87,8 +114,67 @@ namespace Kalpam.Sanctum
             Apply(Time.deltaTime);
         }
 
+        /// Fit the plate to the view: the whole plate width on tall phones
+        /// (the walls and floor run on above and below), the whole height on
+        /// wider screens; a little overscan leaves room for the parallax.
+        void FitPlate()
+        {
+            if (Cam == null || Cam.aspect < 0.01f) return;
+            float t = _plate.TanHalf, a = _plate.Aspect, over = 0.94f;
+            float tanV = Cam.aspect <= a ? t * over * a / Cam.aspect : t * over;
+            Cam.fieldOfView = 2f * Mathf.Atan(tanV) * Mathf.Rad2Deg;
+        }
+
+        void ApplyPlate(float dt)
+        {
+            if (OrbitAuto) Orbit = Mathf.MoveTowards(Orbit, OrbitTarget, dt * 0.2f);
+            _focus = Mathf.MoveTowards(_focus, _focusTarget, dt * 0.5f);
+            _breath += dt;
+
+            // pointer drag inside Unity (desktop showcase; the app sends Look from Flutter)
+            if (Input.GetMouseButtonDown(0)) { _pointerDown = true; _pointerStart = Input.mousePosition; }
+            if (Input.GetMouseButtonUp(0)) { _pointerDown = false; _lookTarget = Vector2.zero; }
+            if (_pointerDown && Screen.width > 0)
+            {
+                Vector2 d = ((Vector2)Input.mousePosition - _pointerStart) / Screen.width;
+                _lookTarget = new Vector2(Mathf.Clamp(d.x, -1, 1), Mathf.Clamp(-d.y, -1, 1));
+            }
+            _look = Vector2.Lerp(_look, _lookTarget, 1f - Mathf.Exp(-dt * 6f));
+
+            // phone tilt, relative to how it was first held, slowly re-centred
+            Vector3 acc = Input.acceleration;
+            if (acc.sqrMagnitude > 0.01f)
+            {
+                var a2 = new Vector2(acc.x, acc.y);
+                if (!_tiltInit) { _tiltRest = a2; _tiltInit = true; }
+                _tiltRest = Vector2.Lerp(_tiltRest, a2, 1f - Mathf.Exp(-dt * 0.25f));
+                _tilt = Vector2.Lerp(_tilt, Vector2.ClampMagnitude(a2 - _tiltRest, 0.4f), 1f - Mathf.Exp(-dt * 5f));
+            }
+
+            float turn = Orbit - Mathf.Floor(Orbit);
+            float walk = Mathf.SmoothStep(0, 1, turn);
+            // pradakshina: round to the right of the deity and back, as a sway
+            float sway = Mathf.Sin(walk * Mathf.PI * 2f);
+            float walkLift = Mathf.Sin(walk * Mathf.PI);
+
+            Vector3 r = _plate.Right, u = _plate.Up, f = _plate.Forward;
+            Vector3 offset =
+                r * (Mathf.Sin(_breath * 0.31f) * 0.025f + _look.x * -0.22f + _tilt.x * 0.35f + sway * 0.3f) +
+                u * (Mathf.Sin(_breath * 0.47f) * 0.012f + _look.y * 0.1f + _tilt.y * 0.15f + walkLift * 0.04f) +
+                f * (-walkLift * 0.12f + Mathf.SmoothStep(0, 1, _focus) * 0.7f);
+            Vector3 pos = _plate.CamPos + offset;
+            // keep the idol's chest where the plate puts it: turn by the
+            // change in direction to it (the cards stay put, so they slide
+            // past each other: parallax)
+            Vector3 homeDir = (_plate.LookPoint - _plate.CamPos).normalized;
+            Vector3 dir = (_plate.LookPoint - pos).normalized;
+            transform.position = pos;
+            transform.rotation = Quaternion.FromToRotation(homeDir, dir) * _plate.CamRot;
+        }
+
         void Apply(float dt)
         {
+            if (_plate != null) { ApplyPlate(dt); return; }
             if (OrbitAuto) Orbit = Mathf.MoveTowards(Orbit, OrbitTarget, dt * 0.2f);
             _focus = Mathf.MoveTowards(_focus, _focusTarget, dt * 0.5f);
             _breath += dt;

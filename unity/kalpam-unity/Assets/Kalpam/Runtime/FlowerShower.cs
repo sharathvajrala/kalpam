@@ -131,7 +131,7 @@ namespace Kalpam.Sanctum
         public void Toss(int n)
         {
             if (_rig == null) return;
-            Vector3 from = new Vector3(0, _rig.PlatformY + 0.35f, 0.35f);
+            Vector3 from = _rig.TossFrom;
             for (int i = 0; i < n; i++)
             {
                 var f = Get();

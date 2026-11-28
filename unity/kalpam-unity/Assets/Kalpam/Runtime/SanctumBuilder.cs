@@ -32,6 +32,18 @@ namespace Kalpam.Sanctum
         public Transform Yagnopavitam;
         public Curtains Curtains;
         public List<Collider> Colliders = new List<Collider>();
+
+        // Where the ritual items rest and move (local to Root unless noted).
+        // The procedural sanctum and the painted plate sanctum each fill these.
+        public PlateView Plate;               // null for the procedural sanctum
+        public Vector3 KindiHome, ShankhHome, TrayStart, TrayEnd;
+        public Vector3 PlateRest;              // world
+        public float PlatePlaneZ = 0.8f;
+        public Vector3 PlateMin = new Vector3(-0.85f, 0, 0), PlateMax = new Vector3(0.85f, 0, 0);
+        public Vector3 AartiCenter;            // world
+        public Vector2 AartiRadius = new Vector2(0.36f, 0.4f);
+        public Vector3 PourFrom;               // world
+        public Vector3 TossFrom;               // world
     }
 
     /// Generates the whole sanctum from primitives. One call, one dressing,
@@ -113,6 +125,17 @@ namespace Kalpam.Sanctum
             BuildIdol(rig, d, detail);
             BuildRitualItems(rig, d, detail);
             BuildColliders(rig, d);
+            rig.KindiHome = new Vector3(-0.5f, py, 1.05f);
+            rig.ShankhHome = new Vector3(-0.62f, py + 0.11f, 0.45f);
+            rig.TrayStart = new Vector3(0, py + 0.02f, 0.35f);
+            rig.TrayEnd = new Vector3(0, rig.IdolBaseY - 0.36f + 0.02f, 0.95f);
+            rig.PlateRest = new Vector3(0, rig.IdolCenter.y - 0.18f, 0.8f);
+            rig.PlatePlaneZ = 0.8f;
+            rig.PlateMin = new Vector3(-0.85f, py + 0.2f, 0);
+            rig.PlateMax = new Vector3(0.85f, rig.IdolBaseY + 1.2f, 0);
+            rig.AartiCenter = rig.IdolCenter + new Vector3(0, -0.05f, -0.42f);
+            rig.PourFrom = rig.IdolCenter + new Vector3(0.05f, 0.75f, -0.12f);
+            rig.TossFrom = new Vector3(0, py + 0.35f, 0.35f);
             return rig;
         }
 
@@ -507,7 +530,7 @@ namespace Kalpam.Sanctum
         }
 
         // ------------------------------------------------------- ritual items
-        static void BuildRitualItems(SanctumRig rig, SanctumDressing d, int detail)
+        internal static void BuildRitualItems(SanctumRig rig, SanctumDressing d, int detail)
         {
             float py = rig.PlatformY;
             Color brass = d.Brass, gold = d.Gold;

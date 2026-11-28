@@ -181,6 +181,21 @@ class _SanctumInputLayerState extends State<SanctumInputLayer> {
   UpacharaRecognizer? get _rec => _auto ? null : widget.recognizer?.call();
   Vec _n(Offset p, Size s) => Vec(p.dx / s.width, p.dy / s.height);
 
+  // Parallax: the painted sanctum's layers slide with the devotee's drag.
+  Offset? _dragStart;
+  double _lastLook = -1;
+
+  void _look(Offset? p, Size s, {bool force = false}) {
+    if (!force && _t - _lastLook < 1 / 30) return;
+    _lastLook = _t;
+    final d = (p == null || _dragStart == null) ? Offset.zero : (p - _dragStart!);
+    final dx = (d.dx / s.width).clamp(-1.0, 1.0), dy = (d.dy / s.height).clamp(-1.0, 1.0);
+    widget.bridge.send(SanctumCommand('effect', {
+      'upachara': _upachara,
+      'effect': 'look:${dx.toStringAsFixed(3)},${dy.toStringAsFixed(3)}',
+    }));
+  }
+
   void _hold(bool on) {
     if (_upachara == 'shankh' && !_auto) {
       widget.bridge.send(SanctumCommand('effect', {'upachara': _upachara, 'effect': on ? 'hold:1' : 'hold:0'}));
@@ -198,10 +213,20 @@ class _SanctumInputLayerState extends State<SanctumInputLayer> {
           _rec?.tap(_n(d.localPosition, size));
           HapticFeedback.selectionClick();
         },
-        onPanStart: (d) => _rec?.down(_n(d.localPosition, size), _t),
-        onPanUpdate: (d) => _rec?.move(_n(d.localPosition, size), _t),
-        onPanEnd: (d) => _rec?.up(_n(d.localPosition, size), _t,
-            velocity: Vec(d.velocity.pixelsPerSecond.dx / size.width, d.velocity.pixelsPerSecond.dy / size.height)),
+        onPanStart: (d) {
+          _dragStart = d.localPosition;
+          _rec?.down(_n(d.localPosition, size), _t);
+        },
+        onPanUpdate: (d) {
+          _rec?.move(_n(d.localPosition, size), _t);
+          _look(d.localPosition, size);
+        },
+        onPanEnd: (d) {
+          _rec?.up(_n(d.localPosition, size), _t,
+              velocity: Vec(d.velocity.pixelsPerSecond.dx / size.width, d.velocity.pixelsPerSecond.dy / size.height));
+          _dragStart = null;
+          _look(null, size, force: true);
+        },
         onLongPressStart: (_) {
           _rec?.holdStart(_t);
           _hold(true);
