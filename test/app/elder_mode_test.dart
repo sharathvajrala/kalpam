@@ -120,7 +120,9 @@ void main() {
     await frames(t);
     expect(find.byType(RitualScreen), findsOneWidget);
     expect(VoiceGuide.spokenLog, isNotEmpty, reason: 'the first step (Sankalpam) is read aloud');
-    expect(VoiceGuide.spokenLog!.first, contains('Lakshmi'));
+    // The Sankalpam is read phrase by phrase, a breath between phrases.
+    await t.pump(const Duration(seconds: 10));
+    expect(VoiceGuide.spokenLog!.join(' '), contains('Lakshmi'));
     final before = VoiceGuide.spokenLog!.length;
     await t.scrollUntilVisible(find.byKey(const Key('ritual-next')), 200, scrollable: find.descendant(of: find.byType(RitualScreen), matching: find.byType(Scrollable)).first);
     await t.drag(find.descendant(of: find.byType(RitualScreen), matching: find.byType(Scrollable)).first, const Offset(0, -150));

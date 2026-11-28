@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# iOS Simulator background-audio proof (see tool/ci_audio_capture.sh for
+# Android). Records the Simulator screen (simctl) and its sound (BlackHole
+# virtual output, ffmpeg), runs integration_test/audio_background_test.dart,
+# and on "KALPAM_CAPTURE lock-now" locks the simulated phone (Device > Lock,
+# Cmd+L), screenshots the lock screen, then returns to the app.
+# What a Simulator cannot do is logged plainly in actions.log.
+set -uo pipefail
+OUT=captures/ios
+mkdir -p "$OUT"
+LOG="$OUT/actions.log"
+: > "$LOG"
+act() { echo "$(date -u +%H:%M:%S) $*" | tee -a "$LOG"; }
+
+ffmpeg -hide_banner -loglevel error -f avfoundation -i ":BlackHole 2ch" -ac 2 -ar 44100 "$OUT/audio.wav" &
+AREC=$!
+AUDIO_T0=$(python3 -c 'import time; print(time.time())')
+act "audio recording started (BlackHole 2ch)"
+xcrun simctl io "$UDID" recordVideo --codec=h264 --force "$OUT/run.mp4" &
+VREC=$!
+VIDEO_T0=$(python3 -c 'import time; print(time.time())')
+sleep 2
+
+key() {  # $1 = keystroke, $2 = modifiers (AppleScript), to the Simulator window
+  osascript -e 'tell application "Simulator" to activate' \
+            -e "tell application \"System Events\" to keystroke \"$1\" using {$2}" 2>>"$LOG"
+}
+shot() { xcrun simctl io "$UDID" screenshot "$OUT/$1.png" >/dev/null 2>&1; act "screenshot $1"; }
+
+choreography() {
+  act "archana started: locking in 6 s"
+  sleep 6
+  if key l "command down"; then
+    act "PHONE LOCKED (Simulator Device > Lock, Cmd+L)"
+    LOCKED=1
+  else
+    act "Cmd+L refused (no Accessibility permission for System Events on this runner): sending the app to the background instead (Settings app opened)"
+    xcrun simctl launch "$UDID" com.apple.Preferences >/dev/null
+    LOCKED=0
+  fi
+  sleep 4
+  shot l1-lock-screen-playing
+  sleep 8
+  shot l2-lock-screen-still-playing
+  act "lock-screen buttons: the iOS Simulator offers no way to press Now Playing controls from a script; not exercised on iOS"
+  sleep 12
+  shot l3-lock-screen-later
+  if [ "$LOCKED" = 1 ]; then
+    key h "command down, shift down" && act "Home pressed (Cmd+Shift+H): unlocking"
+    sleep 2
+    key h "command down, shift down" || true
+  fi
+  xcrun simctl launch "$UDID" com.kalpamapp.kalpam >/dev/null && act "BACK IN THE APP"
+}
+
+DRIVE_LOG="$OUT/drive.log"
+flutter drive -d "$UDID" --driver test_driver/integration_test.dart --target integration_test/audio_background_test.dart \
+  --dart-define=KALPAM_LANG="${KALPAM_LANG:-te}" 2>&1 | tee "$DRIVE_LOG" | while IFS= read -r line; do
+    case "$line" in
+      *"KALPAM_CAPTURE lock-now"*) CAPTURE_DIR=ios choreography & ;;
+      *KALPAM_CAPTURE*|*KALPAM_REPORT*) act "app: ${line#*KALPAM_}" ;;
+    esac
+  done
+STATUS=${PIPESTATUS[0]}
+sleep 2
+kill -INT $VREC 2>/dev/null || true
+kill -INT $AREC 2>/dev/null || true
+sleep 4
+grep -E "KALPAM_(NOW_PLAYING|REPORT|VOICE|CAPTURE)" "$DRIVE_LOG" > "$OUT/app-log.txt" || true
+# Mux: the audio slice that played while the video was recording.
+OFF=$(python3 -c "print(max(0.0, $VIDEO_T0 - $AUDIO_T0))")
+if [ -s "$OUT/audio.wav" ] && [ -s "$OUT/run.mp4" ]; then
+  ffmpeg -loglevel error -y -i "$OUT/run.mp4" -ss "$OFF" -i "$OUT/audio.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -shortest "$OUT/archana-locked.mp4" \
+    && act "muxed archana-locked.mp4 (video + Simulator sound)"
+  python3 - "$OUT/audio.wav" <<'PY' | tee -a "$LOG"
+import sys, wave, struct, math
+w = wave.open(sys.argv[1]); n = w.getnframes(); ch = w.getnchannels(); sw = w.getsampwidth()
+step = w.getframerate()  # 1 s windows
+loud = 0; total = 0
+while True:
+    b = w.readframes(step)
+    if not b: break
+    total += 1
+    if sw == 2:
+        v = struct.unpack('<%dh' % (len(b) // 2), b)
+        rms = math.sqrt(sum(x * x for x in v[::ch * 8]) / max(1, len(v[::ch * 8])))
+        if rms > 150: loud += 1
+print(f"audio check: {total} s recorded, {loud} s with sound above the noise floor")
+PY
+else
+  act "no audio file recorded (ffmpeg could not open BlackHole: likely no microphone permission on this runner)"
+  cp "$OUT/run.mp4" "$OUT/archana-locked-video-only.mp4" 2>/dev/null || true
+fi
+ls -la "$OUT"
+exit $STATUS

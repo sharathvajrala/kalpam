@@ -17,7 +17,7 @@
  "verifiedBy": null,
  "complete": false,
  "audio": {
-  "sung": "placeholder://audio/stotra/lingashtakam/sung",
+  "sung": "manifest://audio.free.lingashtakam",
   "learn": "placeholder://audio/stotra/lingashtakam/learn"
  },
  "lines": [

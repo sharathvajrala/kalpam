@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The notification icon is looked up by name at runtime; keep it in release. -->
+<!-- The notification icon is looked up by name at runtime (reminders and the
+     pooja audio lock-screen notification); keep it in release. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/ic_stat_kalpam" />
+    tools:keep="@drawable/ic_stat_kalpam,@drawable/audio_service_*" />
