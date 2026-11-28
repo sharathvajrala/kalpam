@@ -1,0 +1,22 @@
+tts_default_synth: null
+package:com.google.android.tts
+16:23:46.726 audio recording started
+16:29:27.814 app: REPORT platform=android ui=te systemControls=true
+16:29:27.842 app: REPORT voice te: system default (te-IN) [te-IN] - no Indian voice installed: system default voice
+16:29:27.869 app: REPORT voice en: system default (en-IN) [en-IN] - no Indian voice installed: system default voice
+16:29:27.885 app: REPORT bundled recordings: audio.free.gayatri_mantra, audio.free.guru_stotram, audio.free.lakshmi_aarti, audio.free.aarti_sanskrit_female, audio.free.om_chanting, audio.free.om_namah_shivaya, audio.free.subrahmanya_chant, audio.free.maha_mrityunjaya, audio.free.lingashtakam, audio.free.shankh_conch, audio.free.om_single
+16:29:27.903 app: REPORT bed: drone 18% enabled=true
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x605065229fc0] moov atom not found
+[in#0 @ 0x605065229d00] Error opening input: Invalid data found when processing input
+Error opening input file captures/android/audio-4.mp4.
+Error opening input files: Invalid data found when processing input
+Traceback (most recent call last):
+  File "/home/runner/work/kalpam/kalpam/tool/mux_capture.py", line 23, in <module>
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(seg), "-ss", f"{offset:.2f}", "-i", str(out / "audio.wav"),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", str(part)], check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['ffmpeg', '-loglevel', 'error', '-y', '-i', 'captures/android/audio-4.mp4', '-ss', '356.16', '-i', 'captures/android/audio.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', 'captures/android/part-4.mp4']' returned non-zero exit status 183.

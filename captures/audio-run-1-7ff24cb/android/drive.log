@@ -1,0 +1,239 @@
+Resolving dependencies...
+Downloading packages...
+  cross_file 0.3.5+5 (0.4.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dbus 0.7.15 (0.8.1 available)
+  gsettings 0.2.8 (0.2.9 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.15 available)
+  vector_math 2.4.3 (2.4.4 available)
+Got dependencies!
+7 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleDebug'...                          
+Loading package information...                                                  
+Loading local repository...                                                     
+[                                       ] 3% Loading local repository...        
+[                                       ] 3% Fetch remote repository...         
+[=                                      ] 3% Fetch remote repository...         
+[=                                      ] 4% Fetch remote repository...         
+[=                                      ] 5% Fetch remote repository...         
+[==                                     ] 5% Fetch remote repository...         
+[==                                     ] 6% Fetch remote repository...         
+[==                                     ] 7% Fetch remote repository...         
+[==                                     ] 7% Computing updates...               
+[===                                    ] 8% Computing updates...               
+[===                                    ] 10% Computing updates...              
+[===                                    ] 10% Installing NDK (Side by side) 28.2
+[===                                    ] 10% Downloading android-ndk-r28c-linux
+[====                                   ] 10% Downloading android-ndk-r28c-linux
+[====                                   ] 11% Downloading android-ndk-r28c-linux
+[====                                   ] 12% Downloading android-ndk-r28c-linux
+[=====                                  ] 13% Downloading android-ndk-r28c-linux
+[=====                                  ] 14% Downloading android-ndk-r28c-linux
+[=====                                  ] 15% Downloading android-ndk-r28c-linux
+[======                                 ] 15% Downloading android-ndk-r28c-linux
+[======                                 ] 16% Downloading android-ndk-r28c-linux
+[======                                 ] 17% Downloading android-ndk-r28c-linux
+[=======                                ] 18% Downloading android-ndk-r28c-linux
+[=======                                ] 19% Downloading android-ndk-r28c-linux
+[=======                                ] 20% Downloading android-ndk-r28c-linux
+[========                               ] 20% Downloading android-ndk-r28c-linux
+[========                               ] 21% Downloading android-ndk-r28c-linux
+[========                               ] 22% Downloading android-ndk-r28c-linux
+[=========                              ] 23% Downloading android-ndk-r28c-linux
+[=========                              ] 24% Downloading android-ndk-r28c-linux
+[=========                              ] 25% Downloading android-ndk-r28c-linux
+[==========                             ] 25% Downloading android-ndk-r28c-linux
+[==========                             ] 26% Downloading android-ndk-r28c-linux
+[==========                             ] 27% Downloading android-ndk-r28c-linux
+[===========                            ] 28% Downloading android-ndk-r28c-linux
+[===========                            ] 29% Downloading android-ndk-r28c-linux
+[===========                            ] 30% Downloading android-ndk-r28c-linux
+[============                           ] 30% Downloading android-ndk-r28c-linux
+[============                           ] 31% Downloading android-ndk-r28c-linux
+[============                           ] 32% Downloading android-ndk-r28c-linux
+[============                           ] 33% Downloading android-ndk-r28c-linux
+[============                           ] 33% Unzipping...                      
+[============                           ] 33% Unzipping... android-ndk-r28c/    
+[============                           ] 33% Unzipping... android-ndk-r28c/READ
+[=============                          ] 33% Unzipping... android-ndk-r28c/READ
+[=============                          ] 33% Unzipping... android-ndk-r28c/meta
+[=============                          ] 33% Unzipping... android-ndk-r28c/shad
+[=============                          ] 33% Unzipping... android-ndk-r28c/ndk-
+[=============                          ] 33% Unzipping... android-ndk-r28c/wrap
+[=============                          ] 33% Unzipping... android-ndk-r28c/ndk-
+[=============                          ] 33% Unzipping... android-ndk-r28c/tool
+[=============                          ] 34% Unzipping... android-ndk-r28c/tool
+[=============                          ] 35% Unzipping... android-ndk-r28c/tool
+[==============                         ] 35% Unzipping... android-ndk-r28c/tool
+[==============                         ] 36% Unzipping... android-ndk-r28c/tool
+[==============                         ] 37% Unzipping... android-ndk-r28c/tool
+[===============                        ] 38% Unzipping... android-ndk-r28c/tool
+[===============                        ] 39% Unzipping... android-ndk-r28c/tool
+[===============                        ] 40% Unzipping... android-ndk-r28c/tool
+[================                       ] 40% Unzipping... android-ndk-r28c/tool
+[================                       ] 41% Unzipping... android-ndk-r28c/tool
+[================                       ] 42% Unzipping... android-ndk-r28c/tool
+[=================                      ] 43% Unzipping... android-ndk-r28c/tool
+[=================                      ] 44% Unzipping... android-ndk-r28c/tool
+[=================                      ] 45% Unzipping... android-ndk-r28c/tool
+[==================                     ] 45% Unzipping... android-ndk-r28c/tool
+[==================                     ] 46% Unzipping... android-ndk-r28c/tool
+[==================                     ] 47% Unzipping... android-ndk-r28c/tool
+[===================                    ] 48% Unzipping... android-ndk-r28c/tool
+[===================                    ] 49% Unzipping... android-ndk-r28c/tool
+[===================                    ] 50% Unzipping... android-ndk-r28c/tool
+[====================                   ] 50% Unzipping... android-ndk-r28c/tool
+[====================                   ] 51% Unzipping... android-ndk-r28c/tool
+[====================                   ] 52% Unzipping... android-ndk-r28c/tool
+[=====================                  ] 53% Unzipping... android-ndk-r28c/tool
+[=====================                  ] 54% Unzipping... android-ndk-r28c/tool
+[=====================                  ] 54% Unzipping... android-ndk-r28c/buil
+[=====================                  ] 54% Unzipping... android-ndk-r28c/sour
+[=====================                  ] 54% Unzipping... android-ndk-r28c/NOTI
+[=====================                  ] 54% Unzipping... android-ndk-r28c/ndk-
+[=====================                  ] 54% Unzipping... android-ndk-r28c/NOTI
+[=====================                  ] 54% Unzipping... android-ndk-r28c/pyth
+[=====================                  ] 54% Unzipping... android-ndk-r28c/preb
+[=====================                  ] 54% Unzipping... android-ndk-r28c/ndk-
+[=====================                  ] 54% Unzipping... android-ndk-r28c/sour
+[=====================                  ] 54% Unzipping... android-ndk-r28c/simp
+[=====================                  ] 55% Unzipping... android-ndk-r28c/simp
+[=====================                  ] 55% Unzipping... android-ndk-r28c/CHAN
+[=======================================] 100% Unzipping... android-ndk-r28c/CHA
+
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): flutter_tts
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Note: /home/runner/.pub-cache/hosted/pub.dev/geolocator_android-5.2.1/android/src/main/java/com/baseflow/geolocator/location/LocationMapper.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
+License for package CMake 3.22.1 accepted.
+Preparing "Install CMake 3.22.1 v.3.22.1".
+"Install CMake 3.22.1 v.3.22.1" ready.
+Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
+"Install CMake 3.22.1 v.3.22.1" complete.
+"Install CMake 3.22.1 v.3.22.1" finished.
+Running Gradle task 'assembleDebug'...                            323.3s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...        1,122ms
+D/FlutterGeolocator( 6838): Attaching Geolocator to activity
+D/FlutterRenderer( 6838): Width is zero. 0,0
+I/flutter ( 6838): 00:00 +0: background audio: archana locked mid-way with lock-screen controls
+D/FlutterRenderer( 6838): Width is zero. 0,0
+D/FlutterJNI( 6838): Sending viewport metrics to the engine.
+D/FlutterGeolocator( 6838): Creating service.
+D/FlutterGeolocator( 6838): Binding to location service.
+I/Choreographer( 6838): Skipped 51 frames!  The application may be doing too much work on its main thread.
+D/CompatibilityChangeReporter( 6838): Compat change id reported: 160794467; UID 10190; state: ENABLED
+I/System.out( 6838): flutterEngine warmed up
+D/FlutterGeolocator( 6838): Geolocator foreground service connected
+D/FlutterGeolocator( 6838): Initializing Geolocator services
+D/FlutterGeolocator( 6838): Flutter engine connected. Connected engine count 1
+D/FlutterJNI( 6838): Sending viewport metrics to the engine.
+I/Choreographer( 6838): Skipped 73 frames!  The application may be doing too much work on its main thread.
+D/FlutterJNI( 6838): Sending viewport metrics to the engine.
+I/Choreographer( 6838): Skipped 31 frames!  The application may be doing too much work on its main thread.
+D/EGL_emulation( 6838): app_time_stats: avg=420.54ms min=145.71ms max=561.27ms count=3
+I/alpamapp.kalpam( 6838): Background concurrent copying GC freed 259270(12MB) AllocSpace objects, 5(164KB) LOS objects, 49% free, 4107KB/8214KB, paused 45.947ms,21us total 635.395ms
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:39701/9eJR0TTxXtk=/
+I/flutter ( 6838): KALPAM_VOICE lang=te platform=android voices=421 chosen=system default (te-IN) [te-IN] - no Indian voice installed: system default voice
+I/flutter ( 6838): KALPAM_VOICES_IN kn-in-x-knm-network|kn-IN|-|high; en-in-x-end-network|en-IN|-|high; te-in-x-tem-network|te-IN|-|high; ml-IN-language|ml-IN|-|high; hi-in-x-hid-network|hi-IN|-|high; en-in-x-ene-local|en-IN|-|high; bn-in-x-bin-network|bn-IN|-|high; bn-IN-language|bn-IN|-|high; bn-in-x-bnx-network|bn-IN|-|high; pa-in-x-pac-local|pa-IN|-|high; en-in-x-ahp-network|en-IN|-|high; kn-in-x-knf-local|kn-IN|-|high; te-in-x-tef-local|te-IN|-|high; ml-in-x-mlm-local|ml-IN|-|high; gu-in-x-gum-network|gu-IN|-|high; hi-in-x-hie-local|hi-IN|-|high; bn-in-x-bnm-network|bn-IN|-|high; kn-in-x-knf-network|kn-IN|-|high; ta-IN-language|ta-IN|-|high; kn-in-x-knm-local|kn-IN|-|high; en-in-x-ahp-local|en-IN|-|high; en-in-x-end-local|en-IN|-|high; gu-in-x-guf-network|gu-IN|-|high; gu-IN-language|gu-IN|-|high; gu-in-x-guf-local|gu-IN|-|high; pa-in-x-pag-local|pa-IN|-|high; pa-IN-language|pa-IN|-|high; ml-in-x-mlf-local|ml-IN|-|high; hi-in-x-hia-local|hi-IN|-|high; mr-IN-language|mr-IN|-|high; te-in-x-tem-local|te-IN|-|high; en-in-x-en
+I/flutter ( 6838): KALPAM_VOICE lang=en platform=android voices=421 chosen=system default (en-IN) [en-IN] - no Indian voice installed: system default voice
+I/flutter ( 6838): KALPAM_VOICES_IN kn-in-x-knm-network|kn-IN|-|high; en-in-x-end-network|en-IN|-|high; te-in-x-tem-network|te-IN|-|high; ml-IN-language|ml-IN|-|high; hi-in-x-hid-network|hi-IN|-|high; en-in-x-ene-local|en-IN|-|high; bn-in-x-bin-network|bn-IN|-|high; bn-IN-language|bn-IN|-|high; bn-in-x-bnx-network|bn-IN|-|high; pa-in-x-pac-local|pa-IN|-|high; en-in-x-ahp-network|en-IN|-|high; kn-in-x-knf-local|kn-IN|-|high; te-in-x-tef-local|te-IN|-|high; ml-in-x-mlm-local|ml-IN|-|high; gu-in-x-gum-network|gu-IN|-|high; hi-in-x-hie-local|hi-IN|-|high; bn-in-x-bnm-network|bn-IN|-|high; kn-in-x-knf-network|kn-IN|-|high; ta-IN-language|ta-IN|-|high; kn-in-x-knm-local|kn-IN|-|high; en-in-x-ahp-local|en-IN|-|high; en-in-x-end-local|en-IN|-|high; gu-in-x-guf-network|gu-IN|-|high; gu-IN-language|gu-IN|-|high; gu-in-x-guf-local|gu-IN|-|high; pa-in-x-pag-local|pa-IN|-|high; pa-IN-language|pa-IN|-|high; ml-in-x-mlf-local|ml-IN|-|high; hi-in-x-hia-local|hi-IN|-|high; mr-IN-language|mr-IN|-|high; te-in-x-tem-local|te-IN|-|high; en-in-x-en
+I/flutter ( 6838): KALPAM_REPORT platform=android ui=te systemControls=true
+I/flutter ( 6838): KALPAM_REPORT voice te: system default (te-IN) [te-IN] - no Indian voice installed: system default voice
+I/flutter ( 6838): KALPAM_REPORT voice en: system default (en-IN) [en-IN] - no Indian voice installed: system default voice
+I/flutter ( 6838): KALPAM_REPORT bundled recordings: audio.free.gayatri_mantra, audio.free.guru_stotram, audio.free.lakshmi_aarti, audio.free.aarti_sanskrit_female, audio.free.om_chanting, audio.free.om_namah_shivaya, audio.free.subrahmanya_chant, audio.free.maha_mrityunjaya, audio.free.lingashtakam, audio.free.shankh_conch, audio.free.om_single
+I/flutter ( 6838): KALPAM_REPORT bed: drone 18% enabled=true
+VMServiceFlutterDriver: Isolate found with number: 6924462805144359
+VMServiceFlutterDriver: Isolate 6924462805144359 is runnable.
+VMServiceFlutterDriver: Isolate is not paused. Assuming application is ready.
+VMServiceFlutterDriver: Connected to Flutter application.
+D/ProfileInstaller( 6838): Installing profile for com.kalpamapp.kalpam
+W/WindowOnBackDispatcher( 6838): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 6838): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 6838): app_time_stats: avg=5347.51ms min=5347.51ms max=5347.51ms count=1
+D/EGL_emulation( 6838): app_time_stats: avg=142.68ms min=80.22ms max=203.34ms count=7
+D/EGL_emulation( 6838): app_time_stats: avg=139.42ms min=54.52ms max=265.84ms count=8
+D/CompatibilityChangeReporter( 6838): Compat change id reported: 236825255; UID 10190; state: ENABLED
+D/EGL_emulation( 6838): app_time_stats: avg=4248.49ms min=2218.22ms max=6278.77ms count=2
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/flutter ( 6838): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 6838): The following TestFailure was thrown running a test:
+I/flutter ( 6838): Expected: exactly one matching candidate
+I/flutter ( 6838):   Actual: _TypeWidgetFinder:<Found 0 widgets with type "CupertinoNavigationBarBackButton": []>
+I/flutter ( 6838):    Which: means none were found but one was expected
+I/flutter ( 6838): One back button expected on screen
+I/flutter ( 6838): 
+I/flutter ( 6838): When the exception was thrown, this was the stack:
+I/flutter ( 6838): #0      fail (package:matcher/src/expect/expect.dart:187:31)
+I/flutter ( 6838): #1      _expect (package:matcher/src/expect/expect.dart:182:3)
+I/flutter ( 6838): #2      expect (package:matcher/src/expect/expect.dart:65:3)
+I/flutter ( 6838): #3      expectSync (package:flutter_test/src/widget_tester.dart:486:18)
+I/flutter ( 6838): #4      WidgetTester.pageBack.<anonymous closure> (package:flutter_test/src/widget_tester.dart:1178:7)
+I/flutter ( 6838): #6      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+I/flutter ( 6838): #7      WidgetTester.pageBack (package:flutter_test/src/widget_tester.dart:1172:27)
+I/flutter ( 6838): #8      main.<anonymous closure> (file:///home/runner/work/kalpam/kalpam/integration_test/audio_background_test.dart:105:13)
+I/flutter ( 6838): <asynchronous suspension>
+I/flutter ( 6838): #9      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 6838): <asynchronous suspension>
+I/flutter ( 6838): #10     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 6838): <asynchronous suspension>
+I/flutter ( 6838): #11     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 6838): <asynchronous suspension>
+I/flutter ( 6838): (elided one frame from dart:async)
+I/flutter ( 6838): 
+I/flutter ( 6838): The test description was:
+I/flutter ( 6838):   background audio: archana locked mid-way with lock-screen controls
+I/flutter ( 6838): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 6838): 00:14 +0: background audio: archana locked mid-way with lock-screen controls [E]
+I/flutter ( 6838):   Test failed. See exception logs above.
+I/flutter ( 6838):   The test description was: background audio: archana locked mid-way with lock-screen controls
+I/flutter ( 6838):   
+I/flutter ( 6838): 00:14 +0 -1: (tearDownAll)
+I/flutter ( 6838): 00:14 +1 -1: Some tests failed.
+D/EGL_emulation( 6838): app_time_stats: avg=1131.63ms min=669.71ms max=1593.54ms count=2
+Failure Details:
+Failure in method: background audio: archana locked mid-way with lock-screen controls
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TypeWidgetFinder:<Found 0 widgets with type
+"CupertinoNavigationBarBackButton": []>
+   Which: means none were found but one was expected
+One back button expected on screen
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _expect (package:matcher/src/expect/expect.dart:182:3)
+#2      expect (package:matcher/src/expect/expect.dart:65:3)
+#3      expectSync (package:flutter_test/src/widget_tester.dart:486:18)
+#4      WidgetTester.pageBack.<anonymous closure> (package:flutter_test/src/widget_tester.dart:1178:7)
+#6      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#7      WidgetTester.pageBack (package:flutter_test/src/widget_tester.dart:1172:27)
+#8      main.<anonymous closure> (file:///home/runner/work/kalpam/kalpam/integration_test/audio_background_test.dart:105:13)
+<asynchronous suspension>
+#9      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#10     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#11     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+<asynchronous suspension>
+(elided one frame from dart:async)
+
+The test description was:
+  background audio: archana locked mid-way with lock-screen
+  controls
+═════════════════════════════════════════════════════════════════
+
+end of failure 1
+
+
+
