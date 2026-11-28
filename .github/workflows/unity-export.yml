@@ -48,6 +48,12 @@ jobs:
             echo "::error::Fix: GitHub repo > Settings > Secrets and variables > Actions > Repository secrets: add UNITY_LICENSE (Unity_lic.ulf contents), UNITY_EMAIL and UNITY_PASSWORD (the Unity ID password; set one at id.unity.com if you sign in with Google/Apple; 2-step verification must be off). See project-docs/UNITY.md."
             exit 1
           fi
+          # Shape check only (never the values): stray whitespace breaks Unity sign-in.
+          for v in UNITY_EMAIL UNITY_PASSWORD; do
+            val="${!v}"
+            trimmed="$(printf '%s' "$val" | tr -d '[:space:]')"
+            echo "$v: length ${#val}, whitespace characters $(( ${#val} - ${#trimmed} ))"
+          done
           grep -q "<License" <<< "$UNITY_LICENSE" || { echo "::error::UNITY_LICENSE does not look like a .ulf license file (expected XML with a <License> element)."; exit 1; }
           echo "Unity license secrets present."
 
