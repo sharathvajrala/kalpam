@@ -4,6 +4,13 @@
 set -euo pipefail
 mkdir -p captures/android
 adb shell settings put global window_animation_scale 1
+# The emulator's launcher often throws an "isn't responding" dialog on a cold
+# boot; hide system error dialogs so they never cover the recording.
+adb shell settings put global hide_error_dialogs 1 || true
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
+adb shell input keyevent KEYCODE_HOME || true
+sleep 5
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
 adb shell 'for i in 1 2 3 4; do screenrecord --bit-rate 4000000 --time-limit 170 /data/local/tmp/run-$i.mp4; done' &
 REC=$!
 sleep 2
