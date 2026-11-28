@@ -63,7 +63,7 @@ Every item below shows a "Sample" flag in the library and a "Sample text" chip i
 | text.{god}_ashtottaram | first 16 names each | full 108 per god, verified |
 | text.{god}_suprabhatam | Venkatesa opening only | others pending verification + licence check |
 | audio.stotra.*.sung / learn | none (placeholder) | commissioned recordings with per-line cue points (tSung / tLearn); the player already reads cue points |
-| player.background_playback | DONE 28 Nov 2026 (lib/core/audio): audio_service + just_audio, lock-screen controls, background chant sync + japa | per-line cue points for every recording (Lingashtakam's lines are spread across the recording by syllable count until cue points land) |
+| player.background_playback | DONE 28 Nov 2026 (lib/core/audio): audio_service + just_audio, lock-screen controls, background chant sync + japa | per-line cue points for every recording (Lingashtakam's lines are spread across the recording by syllable count until cue points land); proof recording of the Android emulator's SOUND is still missing (CI emulator audio never reached the capture sink; behaviour proven by logs + lock-screen screenshots only) |
 | player.offline_downloads | text packs are bundled (offline today) | audio pack download manager with the recordings |
 
 ## Bhajans core (added 27 Nov 2026)
