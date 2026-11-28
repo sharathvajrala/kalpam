@@ -68,3 +68,10 @@ if [ -n "${GITHUB_ENV:-}" ]; then
   echo "FLUTTER_XCODE_SWIFT_ENABLE_EXPLICIT_MODULES=NO" >> "$GITHUB_ENV"
   echo "FLUTTER_XCODE__EXPERIMENTAL_SWIFT_EXPLICIT_MODULES=NO" >> "$GITHUB_ENV"
 fi
+# CocoaPods only puts the vendored xcframework's slice on the plugin's search
+# path after its copy phase runs, which is too late for the Swift compile
+# ("No such module 'UnityFramework'"). Put the same framework on every
+# target's framework search path up front.
+if [ -n "${GITHUB_ENV:-}" ]; then
+  echo "FLUTTER_XCODE_FRAMEWORK_SEARCH_PATHS=$(dirname "$HYB") \$(inherited)" >> "$GITHUB_ENV"
+fi
