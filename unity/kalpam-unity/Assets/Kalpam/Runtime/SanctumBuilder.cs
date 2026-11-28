@@ -80,6 +80,7 @@ namespace Kalpam.Sanctum
 
             // Always-burning standing lamps (kuthuvilakku) and the halo glow.
             var glow = new MeshKit { Detail = detail };
+            var halo = new MeshKit();
             foreach (var lampTop in new[] { rig.LeftLampFlame, rig.RightLampFlame })
             {
                 for (int w = 0; w < 5; w++)
@@ -87,8 +88,11 @@ namespace Kalpam.Sanctum
                     float a = w * Mathf.PI * 2f / 5f;
                     glow.FlameCross(lampTop + new Vector3(Mathf.Cos(a) * 0.09f, 0, Mathf.Sin(a) * 0.09f), 0.05f, 0.11f, Color.white);
                 }
+                // Warm glow around the lamp head (every tier; bloom adds to it on tier 1-2).
+                halo.Quad(Matrix4x4.TRS(lampTop + new Vector3(0, -0.24f, -0.05f), Quaternion.identity, Vector3.one), 0.7f, 0.6f, new Color(1f, 0.58f, 0.22f, 0.55f));
             }
             MeshKit.Spawn("StandingLampFlames", root, glow.ToMesh("StandingLampFlames"), rig.GlowFlameMat).AddComponent<FlameFlicker>();
+            MeshKit.Spawn("StandingLampHalos", root, halo.ToMesh("StandingLampHalos"), rig.GlowDiscMat);
 
             if (d.StepLamps)
             {
@@ -117,13 +121,13 @@ namespace Kalpam.Sanctum
         {
             float py = d.PlatformY;
             Color gold = d.Gold, brass = d.Brass;
-            Color stone = MeshKit.Matte(SanctumDressing.Stone);
-            Color stoneDark = MeshKit.Matte(SanctumDressing.StoneDark);
+            Color stone = MeshKit.Stone(SanctumDressing.Stone);
+            Color stoneDark = MeshKit.Stone(SanctumDressing.StoneDark);
             Color maroon = MeshKit.Matte(SanctumDressing.Maroon);
             Color maroonDeep = MeshKit.Matte(SanctumDressing.MaroonDeep);
             // Warm ivory wall plaster (frozen samples): maroon stays on the
             // inset panels, pillars and step cheeks.
-            Color ivoryWall = MeshKit.Matte(MeshKit.Hex("#E6D7B8"));
+            Color ivoryWall = MeshKit.Stone(MeshKit.Hex("#EADCBF"));
             Color wood = MeshKit.Matte(SanctumDressing.Wood);
             var I = Matrix4x4.identity;
 
@@ -340,9 +344,13 @@ namespace Kalpam.Sanctum
             var k = new MeshKit { Detail = Mathf.Max(10, detail) };
             float y0 = rig.IdolBaseY;
             float z = PeethamZ + 0.02f;
-            Color skin = MeshKit.Matte(Color.Lerp(d.Skin, d.Primary, d.FullyBuilt ? 0.12f : 0.15f));
+            Color skinBase = Color.Lerp(d.Skin, d.Primary, d.FullyBuilt ? 0.12f : 0.15f);
+            // Dark stone / panchaloha deities are polished (oil-anointed), so
+            // the key light and lamps model the form instead of a silhouette.
+            bool darkIdol = skinBase.grayscale < 0.3f;
+            Color skin = darkIdol ? MeshKit.Polished(skinBase, 0.32f) : MeshKit.Matte(skinBase);
             Color gold = d.Gold;
-            Color cloth = MeshKit.Matte(d.Cloth);
+            Color cloth = MeshKit.Fabric(d.Cloth);
 
             Vector3 hip = new Vector3(0, y0 + 0.12f, z + 0.02f);
             Vector3 chest = new Vector3(0, y0 + 0.5f, z);
@@ -373,9 +381,27 @@ namespace Kalpam.Sanctum
             foreach (float sx in new[] { -0.105f, 0.105f })
                 k.Torus(Matrix4x4.TRS(head + new Vector3(sx, -0.05f, 0), Quaternion.Euler(0, 0, 90), Vector3.one), 0.025f, 0.008f, gold, 10, 4);
             k.Sphere(Matrix4x4.TRS(head + new Vector3(0, 0.04f, -0.105f), Quaternion.identity, new Vector3(1, 1.6f, 0.4f)), 0.012f, MeshKit.Matte(MeshKit.Hex("#E03A2E")), 4, 6);
-            // Serene half-closed eyes: two soft ivory slivers.
-            foreach (float sx in new[] { -0.038f, 0.038f })
-                k.Sphere(Matrix4x4.TRS(head + new Vector3(sx, 0.005f, -0.1f), Quaternion.identity, new Vector3(1.8f, 0.5f, 0.4f)), 0.012f, MeshKit.Matte(MeshKit.Hex("#E9DFC9")), 4, 6);
+            // Face. Jaw and cheeks shape the head; large almond eyes (silver-
+            // white, as on temple idols) with dark irises; brow ridge, nose,
+            // lips; sandal-paste namam above the kumkum dot.
+            Color eyeWhite = MeshKit.Polished(MeshKit.Hex("#F1EADB"), 0.5f);
+            Color iris = MeshKit.Matte(MeshKit.Hex("#140C08"));
+            Color lip = MeshKit.Matte(MeshKit.Hex("#8E3A2E"));
+            Color sandal = MeshKit.Matte(MeshKit.Hex("#F2E3BF"));
+            Color skinShade = darkIdol ? MeshKit.Polished(skinBase * 0.8f, 0.25f) : MeshKit.Matte(skinBase * 0.85f);
+            k.Sphere(Matrix4x4.TRS(head + new Vector3(0, -0.06f, -0.035f), Quaternion.identity, new Vector3(1.05f, 0.7f, 1.0f)), 0.075f, skin, 8, 10);
+            foreach (float sx in new[] { -1f, 1f })
+            {
+                k.Sphere(Matrix4x4.TRS(head + new Vector3(sx * 0.055f, -0.025f, -0.082f), Quaternion.identity, new Vector3(1f, 0.8f, 0.7f)), 0.035f, skin, 6, 8);
+                k.Sphere(Matrix4x4.TRS(head + new Vector3(sx * 0.04f, 0.008f, -0.104f), Quaternion.Euler(0, 0, sx * -8f), new Vector3(2.3f, 0.95f, 0.45f)), 0.0125f, eyeWhite, 6, 8);
+                k.Sphere(Matrix4x4.TRS(head + new Vector3(sx * 0.038f, 0.007f, -0.1095f), Quaternion.identity, new Vector3(1f, 1f, 0.4f)), 0.0085f, iris, 4, 6);
+                k.Limb(head + new Vector3(sx * 0.014f, 0.03f, -0.106f), head + new Vector3(sx * 0.068f, 0.026f, -0.09f), 0.0055f, 0.004f, skinShade, false);
+                k.Sphere(Matrix4x4.TRS(head + new Vector3(sx * 0.11f, -0.005f, -0.01f), Quaternion.identity, new Vector3(0.35f, 1f, 0.7f)), 0.03f, skin, 4, 6);
+            }
+            k.Limb(head + new Vector3(0, 0.02f, -0.108f), head + new Vector3(0, -0.022f, -0.121f), 0.009f, 0.014f, skin, false);
+            k.Sphere(Matrix4x4.TRS(head + new Vector3(0, -0.026f, -0.118f), Quaternion.identity, new Vector3(1.5f, 0.8f, 0.9f)), 0.011f, skin, 4, 6);
+            k.Sphere(Matrix4x4.TRS(head + new Vector3(0, -0.052f, -0.104f), Quaternion.identity, new Vector3(2.4f, 0.65f, 0.7f)), 0.012f, lip, 4, 6);
+            k.Limb(head + new Vector3(0, 0.05f, -0.106f), head + new Vector3(0, 0.1f, -0.094f), 0.007f, 0.0045f, sandal, false);
 
             // Ornaments: necklaces, kavacham band, armlets.
             k.Torus(Matrix4x4.TRS(neck + new Vector3(0, -0.05f, -0.01f), Quaternion.Euler(-12, 0, 0), new Vector3(1, 1, 0.8f)), 0.12f, 0.016f, gold, 0, 5);
@@ -477,6 +503,9 @@ namespace Kalpam.Sanctum
             fk.Quad(Matrix4x4.TRS(new Vector3(0, -0.06f, 0), Quaternion.identity, Vector3.one), 0.45f, 0.45f, new Color(1f, 0.55f, 0.2f, 0.35f));
             var flame = MeshKit.Spawn("DeepamFlame", rig.Root, fk.ToMesh("DeepamFlame"), rig.GlowFlameMat, rig.DeepamFlame);
             flame.AddComponent<FlameFlicker>();
+            var dh = new MeshKit();
+            dh.Quad(Matrix4x4.TRS(new Vector3(0, -0.36f, -0.02f), Quaternion.identity, Vector3.one), 0.9f, 0.8f, new Color(1f, 0.6f, 0.24f, 0.7f));
+            MeshKit.Spawn("DeepamHalo", flame.transform, dh.ToMesh("DeepamHalo"), rig.GlowDiscMat);
             flame.SetActive(false);
             rig.DeepamFlameObj = flame.transform;
 

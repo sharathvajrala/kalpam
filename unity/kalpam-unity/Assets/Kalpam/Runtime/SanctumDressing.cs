@@ -26,7 +26,7 @@ namespace Kalpam.Sanctum
         public IdolStyle Idol = IdolStyle.GenericSeated;
         public Headwear Crown = Headwear.Kireetam;
         /// Idol stone / skin tone, and the waist cloth.
-        public Color Skin = MeshKit.Hex("#2B2320");
+        public Color Skin = MeshKit.Hex("#4A3A30");
         public Color Cloth = MeshKit.Hex("#C2561E");
         /// Fully built sanctum (true only for Ayyappa today) vs re-dressed.
         public bool FullyBuilt;
@@ -72,7 +72,7 @@ namespace Kalpam.Sanctum
                 case "shiva":
                     d.Idol = IdolStyle.Lingam;
                     d.Crown = Headwear.None;
-                    d.Skin = MeshKit.Hex("#1F1D1F");
+                    d.Skin = MeshKit.Hex("#3A3536");
                     break;
                 case "ganapathy":
                     d.Skin = MeshKit.Hex("#C9663A"); // sindhura-coated
@@ -84,7 +84,7 @@ namespace Kalpam.Sanctum
                     break;
                 case "venkateswara":
                     d.Crown = Headwear.TallKireetam;
-                    d.Skin = MeshKit.Hex("#1C1A22");
+                    d.Skin = MeshKit.Hex("#3B3646");
                     d.Cloth = MeshKit.Hex("#E3B23C"); // pitambaram
                     break;
                 case "lakshmi":

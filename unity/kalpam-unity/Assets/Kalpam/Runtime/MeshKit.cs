@@ -24,6 +24,12 @@ namespace Kalpam.Sanctum
 
         public static Color Gold(Color c) { c.a = 1f; return c; }
         public static Color Matte(Color c) { c.a = 0f; return c; }
+        // Surface kinds the Kalpam/Baked shader reads from vertex alpha:
+        // 0 matte, 0.2 stone grain, 0.4 woven cloth, 0.5..1 metal/polish
+        // (gloss = (a - 0.5) * 2).
+        public static Color Stone(Color c) { c.a = 0.2f; return c; }
+        public static Color Fabric(Color c) { c.a = 0.4f; return c; }
+        public static Color Polished(Color c, float gloss = 0.35f) { c.a = 0.5f + 0.5f * Mathf.Clamp01(gloss); return c; }
 
         int AddVertex(Vector3 p, Vector3 n, Color c, Vector2 uv, float order = 0f)
         {

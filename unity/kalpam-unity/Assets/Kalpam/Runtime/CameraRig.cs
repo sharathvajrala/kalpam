@@ -8,7 +8,7 @@ namespace Kalpam.Sanctum
     public class CameraRig : MonoBehaviour
     {
         public Camera Cam;
-        Vector3 _homePos, _target, _pivot;
+        Vector3 _homePos, _target, _pivot, _orbitHome;
         float _focus, _focusTarget;
         public float Orbit;        // turns, 0..n (fractional = mid-round)
         public float OrbitTarget;
@@ -21,17 +21,22 @@ namespace Kalpam.Sanctum
             {
                 Cam = gameObject.AddComponent<Camera>();
                 Cam.clearFlags = CameraClearFlags.SolidColor;
-                Cam.backgroundColor = new Color(0.07f, 0.025f, 0.02f);
+                Cam.backgroundColor = new Color(0.16f, 0.07f, 0.04f);
                 Cam.nearClipPlane = 0.05f;
                 Cam.farClipPlane = 40f;
                 Cam.allowHDR = false;
                 Cam.allowMSAA = true;
-                Cam.fieldOfView = 36f;
+                Cam.fieldOfView = 38f;
             }
             float py = rig.PlatformY;
             float midY = 0.5f * (py + 1.5f) + 0.2f;
-            _target = new Vector3(0, midY, 0.6f);
-            _homePos = new Vector3(0, midY + 0.2f, -4.6f);
+            // Darshan view: in close and low, at the deity's chest height,
+            // standing at the top of the steps, so the idol fills the frame
+            // (above the step panel) with the prabhavali and both deepam
+            // stands around it.
+            _target = new Vector3(0, rig.IdolBaseY + 0.22f, 1.35f);
+            _homePos = new Vector3(0, rig.IdolBaseY + 0.42f, -1.05f);
+            _orbitHome = new Vector3(0, midY + 0.2f, -4.6f);
             _pivot = new Vector3(0, py + 0.9f, 1.25f);
             Orbit = OrbitTarget = 0;
             _focus = _focusTarget = 0;
@@ -69,7 +74,18 @@ namespace Kalpam.Sanctum
             _focusTarget = 0;
         }
 
-        void LateUpdate() => Apply(Time.deltaTime);
+        void LateUpdate()
+        {
+            // Tall phone views: widen just enough that the two deepam stands
+            // (about 0.8 m either side of the deity) stay in the frame.
+            if (Cam != null && Cam.aspect > 0.01f)
+            {
+                float hHalf = Mathf.Atan(0.82f / 2.45f);
+                float vFov = 2f * Mathf.Atan(Mathf.Tan(hHalf) / Cam.aspect) * Mathf.Rad2Deg;
+                Cam.fieldOfView = Mathf.Clamp(vFov, 38f, 60f);
+            }
+            Apply(Time.deltaTime);
+        }
 
         void Apply(float dt)
         {
@@ -84,9 +100,12 @@ namespace Kalpam.Sanctum
             Vector3 pos, look;
             if (walking)
             {
-                Vector3 off = Quaternion.Euler(0, angle, 0) * (home - _pivot);
+                // Pradakshina walks the wider path outside the sreekovil.
+                Vector3 off = Quaternion.Euler(0, angle, 0) * (_orbitHome - _pivot);
                 off *= 0.9f;
-                pos = _pivot + off + new Vector3(0, Mathf.Sin(turn * Mathf.PI) * 1.1f, 0);
+                Vector3 walk = _pivot + off + new Vector3(0, Mathf.Sin(turn * Mathf.PI) * 1.1f, 0);
+                float step = Mathf.SmoothStep(0, 1, Mathf.Clamp01(Mathf.Min(turn, 1f - turn) / 0.1f));
+                pos = Vector3.Lerp(home, walk, step);
                 look = Vector3.Lerp(_target, _pivot, Mathf.Sin(turn * Mathf.PI));
             }
             else

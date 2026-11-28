@@ -151,18 +151,15 @@ class _PoojaScreenState extends State<PoojaScreen> {
         body: ListenableBuilder(
           listenable: _session,
           builder: (context, _) => Stack(children: [
-            // The sanctum keeps a temple-like 3:4 frame above the HUD.
+            // The sanctum fills the screen below the top bar. During a
+            // hands-on gesture step the panel shrinks to a slim strip, so the
+            // devotee's swipe, pour or circle lands on the sanctum itself.
             Positioned(
               top: MediaQuery.paddingOf(context).top + 96,
               left: 0,
               right: 0,
-              bottom: 250,
-              child: Center(
-                child: AspectRatio(
-                  aspectRatio: 3 / 4,
-                  child: ClipRect(child: SanctumView(bridge: _bridge, deity: widget.deity, recognizer: () => _session.recognizer)),
-                ),
-              ),
+              bottom: 0,
+              child: ClipRect(child: SanctumView(bridge: _bridge, deity: widget.deity, recognizer: () => _session.recognizer)),
             ),
             Positioned(top: 0, left: 0, right: 0, child: SafeArea(child: _topBar(context))),
             Positioned(left: 0, right: 0, bottom: 0, child: _session.status == PoojaStatus.completed ? _complete(context) : _hud(context)),
@@ -226,6 +223,9 @@ class _PoojaScreenState extends State<PoojaScreen> {
     final archana = step.action == PoojaAction.archana && step.names.isNotEmpty;
     final mantra = step.mantra.of(context.app.lang);
     final onDark = tt.bodyMedium?.copyWith(color: Colors.white);
+    // Gesture steps: the slim strip (title, one-line mantra, hint, buttons).
+    final compact = !watching && step.action != PoojaAction.none && step.options.isEmpty;
+    if (compact) return _gestureStrip(context, s, archana, mantra);
 
     return Container(
       decoration: BoxDecoration(
@@ -315,6 +315,65 @@ class _PoojaScreenState extends State<PoojaScreen> {
             const SizedBox(width: 10),
             _ModeSwitch(session: s),
           ]),
+        ]),
+      ),
+    );
+  }
+
+  /// The step panel collapsed for a hands-on gesture step: only what the
+  /// devotee needs while their hand is on the sanctum. The mantra is also
+  /// spoken, so one line of it is enough here.
+  Widget _gestureStrip(BuildContext context, PoojaSession s, bool archana, String mantra) {
+    final tt = Theme.of(context).textTheme;
+    final step = s.step;
+    return Container(
+      key: const Key('gesture-strip'),
+      color: K.maroonDeep.withValues(alpha: 0.86),
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
+      child: SafeArea(
+        top: false,
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Expanded(child: BiL(step.title, style: tt.titleMedium?.copyWith(color: K.goldSoft), secondaryColor: Colors.white70)),
+            if (archana)
+              Text(context.l.nameOf(s.nameIndex + 1, step.names.length), style: tt.labelMedium?.copyWith(color: K.goldSoft))
+            else if (step.target > 1)
+              Text(context.l.countOf(s.actionsDone, step.target), style: tt.labelLarge?.copyWith(color: Colors.white)),
+          ]),
+          if (archana)
+            Text('${step.names[s.nameIndex].script}  ·  ${step.names[s.nameIndex].translit}',
+                key: const Key('archana-name'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: tt.titleMedium?.copyWith(color: Colors.white, fontFamily: K.teluguSerif))
+          else if (mantra.isNotEmpty)
+            Text(mantra, maxLines: 1, overflow: TextOverflow.ellipsis,
+                style: tt.bodyMedium?.copyWith(color: K.goldSoft, fontFamily: K.teluguSerif)),
+          const SizedBox(height: 6),
+          Row(children: [
+            const Icon(Icons.touch_app_outlined, color: K.goldBright, size: 18),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(_hint(step.action)(context.l),
+                  key: const Key('gesture-hint'), style: tt.labelLarge?.copyWith(color: K.goldBright)),
+            ),
+            TextButton(
+              key: const Key('do-for-me'),
+              onPressed: s.performForMe,
+              style: TextButton.styleFrom(foregroundColor: K.goldSoft, minimumSize: const Size(0, 44)),
+              child: Text(context.l.doItForMe),
+            ),
+            IconButton(
+              key: const Key('pause'),
+              tooltip: s.status == PoojaStatus.paused ? context.l.resume : context.l.pause,
+              onPressed: s.status == PoojaStatus.paused ? s.resume : s.pause,
+              icon: Icon(s.status == PoojaStatus.paused ? Icons.play_arrow : Icons.pause, color: Colors.white),
+            ),
+            _ModeSwitch(session: s),
+          ]),
+          if (s.stepProgress > 0)
+            LinearProgressIndicator(value: s.stepProgress, minHeight: 2, backgroundColor: Colors.white12,
+                valueColor: const AlwaysStoppedAnimation(K.saffron)),
         ]),
       ),
     );

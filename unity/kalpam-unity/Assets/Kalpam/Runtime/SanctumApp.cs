@@ -135,6 +135,7 @@ namespace Kalpam.Sanctum
                 camGo.AddComponent<AudioListener>();
             }
             _cam.Init(_rig);
+            PostFx.Apply(_cam.Cam, _q.Tier >= 1);
 
             var fl = new GameObject("Flowers");
             fl.transform.SetParent(transform, false);
@@ -622,6 +623,7 @@ namespace Kalpam.Sanctum
             _q = QualityTier.For(t);
             _q.Apply();
             if (_flowers != null) _flowers.Cap = _q.FlowerCap;
+            if (_cam != null) PostFx.Apply(_cam.Cam, _q.Tier >= 1);
         }
 
         // ------------------------------------------------------------ frame

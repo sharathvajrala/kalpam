@@ -20,6 +20,14 @@ namespace Kalpam.Sanctum
         static readonly int FogColId = Shader.PropertyToID("_KFogColor");
         static readonly int FogId = Shader.PropertyToID("_KFog");
 
+        static readonly int KeyDirId = Shader.PropertyToID("_KKeyDir");
+        static readonly int KeyColId = Shader.PropertyToID("_KKeyCol");
+
+        /// The sreekovil's warm key light: from above and in front of the
+        /// deity (towards the devotee), so the face and ornaments read.
+        public static Vector3 KeyDir = new Vector3(0.22f, 0.7f, -0.68f).normalized;
+        public static Color KeyColor = new Color(1f, 0.8f, 0.52f) * 0.5f;
+
         public static Color Ambient = new Color(0.36f, 0.27f, 0.22f);
         public static Color AmbientTarget = new Color(0.36f, 0.27f, 0.22f);
 
@@ -70,6 +78,8 @@ namespace Kalpam.Sanctum
             Shader.SetGlobalVectorArray(PosId, _shaderPos);
             Shader.SetGlobalVectorArray(ColId, _col);
             Shader.SetGlobalColor(AmbId, Ambient);
+            Shader.SetGlobalVector(KeyDirId, KeyDir);
+            Shader.SetGlobalColor(KeyColId, KeyColor);
         }
 
         static readonly Vector4[] _shaderPos = new Vector4[Slots];

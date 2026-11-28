@@ -30,8 +30,8 @@ namespace Kalpam.Sanctum
         Mesh Build(int side, Color gold, out Vector3[] baseVerts)
         {
             var k = new MeshKit();
-            Color maroon = MeshKit.Matte(SanctumDressing.Maroon);
-            Color g = MeshKit.Matte(gold);
+            Color maroon = MeshKit.Fabric(SanctumDressing.Maroon);
+            Color g = MeshKit.Fabric(gold);
             // one strip per column so the gold border bands stay crisp
             for (int c = 0; c < Cols; c++)
             {
