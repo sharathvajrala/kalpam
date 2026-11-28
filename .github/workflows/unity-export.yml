@@ -36,15 +36,15 @@ jobs:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         run: |
-          missing=""
-          for v in UNITY_LICENSE UNITY_EMAIL UNITY_PASSWORD; do
-            if [ -z "${!v}" ]; then missing="$missing $v"; fi
-          done
-          if [ -n "$missing" ]; then
-            echo "::error::Unity licensing is not set up, so no Unity export can be made. Missing repository secrets:$missing."
-            echo "::error::Fix: install Unity Hub, sign in, Settings > Licenses > Add > Get a free personal license, then add the contents of /Library/Application Support/Unity/Unity_lic.ulf as UNITY_LICENSE, plus UNITY_EMAIL and UNITY_PASSWORD (see project-docs/UNITY.md)."
+          # A Personal .ulf activates on its own (game-ci -manualLicenseFile);
+          # email + password are only needed for serial (Pro) activation.
+          if [ -z "$UNITY_LICENSE" ]; then
+            echo "::error::Unity licensing is not set up: repository secret UNITY_LICENSE (contents of Unity_lic.ulf) is missing or empty. See project-docs/UNITY.md."
             exit 1
           fi
+          for v in UNITY_EMAIL UNITY_PASSWORD; do
+            [ -n "${!v}" ] || echo "::warning::Secret $v is empty. Fine for a Personal .ulf; needed only for serial activation."
+          done
           grep -q "<License" <<< "$UNITY_LICENSE" || { echo "::error::UNITY_LICENSE does not look like a .ulf license file (expected XML with a <License> element)."; exit 1; }
           echo "Unity license secrets present."
 
