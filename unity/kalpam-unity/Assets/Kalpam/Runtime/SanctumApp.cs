@@ -92,7 +92,10 @@ namespace Kalpam.Sanctum
             // freezes on its first frame). Inside the app the plugin pauses
             // Unity with the widget, so this stays off there.
             if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-kalpamDemo") >= 0)
+            {
                 Application.runInBackground = true;
+                Cursor.visible = false;
+            }
             _audio = gameObject.AddComponent<SanctumAudio>();
             _q = QualityTier.For(QualityTier.AutoTier());
             _q.Apply();
@@ -196,7 +199,7 @@ namespace Kalpam.Sanctum
             LampField.Set(LampField.Deepam, _rig.DeepamFlame, new Color(1f, 0.7f, 0.35f), 0f, 0.12f);
             LampField.Set(LampField.Aarti, _rig.IdolCenter + Vector3.back * 0.4f, new Color(1f, 0.72f, 0.38f), 0f, 0.15f);
             LampField.Set(LampField.Steps, _rig.StepsLightCenter, new Color(1f, 0.6f, 0.28f), 0f, 0.05f);
-            LampField.AmbientTarget = new Color(0.55f, 0.42f, 0.36f);
+            LampField.AmbientTarget = new Color(0.68f, 0.54f, 0.44f);
             LampField.Ambient = LampField.AmbientTarget;
             _flowers.ClearAll();
             _rig.Curtains.Target = 0;
@@ -299,7 +302,7 @@ namespace Kalpam.Sanctum
                     break;
                 case "peakEvent":
                     // Makara Jyothi etc.: a brighter darshan for the event window.
-                    LampField.AmbientTarget = new Color(0.7f, 0.55f, 0.42f);
+                    LampField.AmbientTarget = new Color(0.86f, 0.7f, 0.52f);
                     break;
             }
         }
@@ -378,7 +381,7 @@ namespace Kalpam.Sanctum
                     break;
                 case "curtainsClose": _rig.Curtains.Target = 1; break;
                 case "playClosingAudio":
-                    LampField.AmbientTarget = new Color(0.45f, 0.33f, 0.28f);
+                    LampField.AmbientTarget = new Color(0.56f, 0.43f, 0.35f);
                     break;
                 case "focusIdol": _cam.Focus(); break;
             }
@@ -442,7 +445,7 @@ namespace Kalpam.Sanctum
                 _rig.DeepamFlameObj.gameObject.SetActive(true);
                 ParticleKit.Burst(_sparks, Mathf.RoundToInt(40 * _q.ParticleScale) + 8, _rig.DeepamFlame);
                 LampField.SetIntensity(LampField.Deepam, 1.5f);
-                LampField.AmbientTarget = new Color(0.78f, 0.6f, 0.46f);
+                LampField.AmbientTarget = new Color(0.92f, 0.74f, 0.56f);
                 if (_rig.Dressing.StepLamps)
                 {
                     _stepLampTarget = 1.01f;

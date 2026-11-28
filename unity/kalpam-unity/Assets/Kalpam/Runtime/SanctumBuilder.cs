@@ -121,6 +121,9 @@ namespace Kalpam.Sanctum
             Color stoneDark = MeshKit.Matte(SanctumDressing.StoneDark);
             Color maroon = MeshKit.Matte(SanctumDressing.Maroon);
             Color maroonDeep = MeshKit.Matte(SanctumDressing.MaroonDeep);
+            // Warm ivory wall plaster (frozen samples): maroon stays on the
+            // inset panels, pillars and step cheeks.
+            Color ivoryWall = MeshKit.Matte(MeshKit.Hex("#E6D7B8"));
             Color wood = MeshKit.Matte(SanctumDressing.Wood);
             var I = Matrix4x4.identity;
 
@@ -168,17 +171,17 @@ namespace Kalpam.Sanctum
             // Sreekovil walls: maroon with gold-framed panels.
             float wallTop = py + WallH;
             float backZ = PlatformCenterZ + PlatformDepth / 2f - 0.05f;
-            k.Box(new Vector3(0, py + WallH / 2f, backZ), new Vector3(PlatformHalfW * 2f, WallH, 0.1f), maroon);
+            k.Box(new Vector3(0, py + WallH / 2f, backZ), new Vector3(PlatformHalfW * 2f, WallH, 0.1f), ivoryWall);
             k.Box(new Vector3(0, py + 1.55f, backZ - 0.06f), new Vector3(2.2f, 2.3f, 0.02f), maroonDeep);
             Frame(k, new Vector3(0, py + 1.55f, backZ - 0.075f), 2.24f, 2.34f, 0.04f, gold);
             foreach (float sx in new[] { -1f, 1f })
             {
                 float sideLen = backZ - DoorZ;
-                k.Box(new Vector3(sx * (PlatformHalfW - 0.05f), py + WallH / 2f, DoorZ + sideLen / 2f), new Vector3(0.1f, WallH, sideLen), maroon);
+                k.Box(new Vector3(sx * (PlatformHalfW - 0.05f), py + WallH / 2f, DoorZ + sideLen / 2f), new Vector3(0.1f, WallH, sideLen), ivoryWall);
                 k.Box(new Vector3(sx * (PlatformHalfW - 0.11f), py + 1.5f, DoorZ + sideLen / 2f), new Vector3(0.02f, 1.9f, sideLen * 0.7f), maroonDeep);
                 // front wall pieces beside the door
                 float fw = PlatformHalfW - DoorHalfW - 0.06f;
-                k.Box(new Vector3(sx * (DoorHalfW + 0.06f + fw / 2f), py + WallH / 2f, DoorZ), new Vector3(fw, WallH, 0.12f), maroon);
+                k.Box(new Vector3(sx * (DoorHalfW + 0.06f + fw / 2f), py + WallH / 2f, DoorZ), new Vector3(fw, WallH, 0.12f), ivoryWall);
                 Frame(k, new Vector3(sx * (DoorHalfW + 0.06f + fw / 2f), py + 1.4f, DoorZ - 0.065f), fw * 0.7f, 1.7f, 0.03f, gold);
                 // door posts
                 k.Box(new Vector3(sx * DoorHalfW, py + DoorH / 2f, DoorZ - 0.01f), new Vector3(0.12f, DoorH, 0.16f), gold);
@@ -186,7 +189,7 @@ namespace Kalpam.Sanctum
                 k.Torus(Matrix4x4.TRS(new Vector3(sx * (DoorHalfW + 0.06f + fw / 2f), py + 0.6f, DoorZ - 0.08f), Quaternion.Euler(90, 0, 0), Vector3.one), 0.12f, 0.02f, brass);
             }
             k.Box(new Vector3(0, py + DoorH + 0.08f, DoorZ - 0.01f), new Vector3(DoorHalfW * 2f + 0.12f, 0.16f, 0.17f), gold);
-            k.Box(new Vector3(0, py + DoorH + 0.16f + (WallH - DoorH - 0.16f) / 2f, DoorZ), new Vector3(DoorHalfW * 2f, WallH - DoorH - 0.16f, 0.12f), maroon);
+            k.Box(new Vector3(0, py + DoorH + 0.16f + (WallH - DoorH - 0.16f) / 2f, DoorZ), new Vector3(DoorHalfW * 2f, WallH - DoorH - 0.16f, 0.12f), ivoryWall);
             // kirtimukha medallion above the door
             k.Torus(Matrix4x4.TRS(new Vector3(0, py + DoorH + 0.42f, DoorZ - 0.07f), Quaternion.Euler(90, 0, 0), Vector3.one), 0.13f, 0.025f, gold);
             k.Sphere(Matrix4x4.TRS(new Vector3(0, py + DoorH + 0.42f, DoorZ - 0.07f), Quaternion.identity, new Vector3(1, 1, 0.4f)), 0.09f, gold);
