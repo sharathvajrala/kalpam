@@ -144,7 +144,9 @@ void main() {
     KalpamApp.navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const AudioCreditsScreen()));
     await wait(t, 1500);
     await shot(t, 'audio-credits-top');
-    await t.scrollUntilVisible(find.textContaining('5W7WOMBWP0s'), 300, scrollable: find.byType(Scrollable).last);
+    final cc = find.byWidgetPredicate((w) => w is SelectableText && (w.data ?? '').contains('5W7WOMBWP0s'));
+    await t.scrollUntilVisible(cc, 300,
+        scrollable: find.descendant(of: find.byKey(const ValueKey('audio-credits-list')), matching: find.byType(Scrollable)).first);
     await wait(t, 500);
     await shot(t, 'audio-credits-youtube-cc-by');
     KalpamApp.navigatorKey.currentState!.pop();
