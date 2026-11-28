@@ -24,3 +24,10 @@ plugins {
 }
 
 include(":app")
+
+// Unity sanctum (Unity-as-a-Library, flutter_embed_unity). Present only when
+// CI has exported unity/kalpam-unity into android/unityLibrary; normal builds
+// do not see it.
+if (file("unityLibrary/build.gradle").exists()) {
+    include(":unityLibrary")
+}

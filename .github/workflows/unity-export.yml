@@ -1,0 +1,195 @@
+name: Unity sanctum export
+
+# Exports the code-first Unity project (unity/kalpam-unity) as
+# Unity-as-a-Library for Flutter (flutter_embed_unity 2.0.0 layout):
+#   ios-device  -> ios/unityLibrary (Unity-iPhone.xcodeproj, device SDK)
+#   ios-sim     -> ios/unityLibrary (Simulator SDK, arm64) for CI captures
+#   android     -> android/unityLibrary (arm64 + armv7)
+#   android-x86 -> android/unityLibrary (+ x86_64) for the CI emulator
+#   linux-demo  -> desktop player that replays a Watch Mode pooja (recording)
+# Called by ios.yml / sanctum-captures.yml, or run by hand.
+#
+# Needs a Unity Personal license as repository secrets (see
+# project-docs/UNITY.md): UNITY_LICENSE (contents of Unity_lic.ulf),
+# UNITY_EMAIL, UNITY_PASSWORD.
+on:
+  workflow_call:
+    inputs:
+      targets:
+        description: JSON list of export targets
+        type: string
+        default: '["ios-device","android"]'
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: JSON list of export targets
+        type: string
+        default: '["ios-device","ios-sim","android","linux-demo"]'
+
+jobs:
+  license:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Unity license secrets
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          missing=""
+          for v in UNITY_LICENSE UNITY_EMAIL UNITY_PASSWORD; do
+            if [ -z "${!v}" ]; then missing="$missing $v"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Unity licensing is not set up, so no Unity export can be made. Missing repository secrets:$missing."
+            echo "::error::Fix: install Unity Hub, sign in, Settings > Licenses > Add > Get a free personal license, then add the contents of /Library/Application Support/Unity/Unity_lic.ulf as UNITY_LICENSE, plus UNITY_EMAIL and UNITY_PASSWORD (see project-docs/UNITY.md)."
+            exit 1
+          fi
+          grep -q "<License" <<< "$UNITY_LICENSE" || { echo "::error::UNITY_LICENSE does not look like a .ulf license file (expected XML with a <License> element)."; exit 1; }
+          echo "Unity license secrets present."
+
+  export:
+    needs: license
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(inputs.targets) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          lfs: false
+
+      # Unity editor images are 10+ GB.
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          android: ${{ !startsWith(matrix.target, 'android') }}
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: true
+          swap-storage: true
+
+      - name: Target settings
+        id: t
+        run: |
+          case "${{ matrix.target }}" in
+            ios-device)  echo "platform=iOS" >> $GITHUB_OUTPUT;  echo "method=Kalpam.Sanctum.EditorTools.KalpamBuild.ExportForFlutter" >> $GITHUB_OUTPUT; echo "params=-exportPath /github/workspace/export/ios-device/ios/unityLibrary" >> $GITHUB_OUTPUT; echo "out=export/ios-device" >> $GITHUB_OUTPUT ;;
+            ios-sim)     echo "platform=iOS" >> $GITHUB_OUTPUT;  echo "method=Kalpam.Sanctum.EditorTools.KalpamBuild.ExportForFlutter" >> $GITHUB_OUTPUT; echo "params=-exportPath /github/workspace/export/ios-sim/ios/unityLibrary -kalpamSimulator" >> $GITHUB_OUTPUT; echo "out=export/ios-sim" >> $GITHUB_OUTPUT ;;
+            android)     echo "platform=Android" >> $GITHUB_OUTPUT; echo "method=Kalpam.Sanctum.EditorTools.KalpamBuild.ExportForFlutter" >> $GITHUB_OUTPUT; echo "params=-exportPath /github/workspace/export/android/android/unityLibrary" >> $GITHUB_OUTPUT; echo "out=export/android" >> $GITHUB_OUTPUT ;;
+            android-x86) echo "platform=Android" >> $GITHUB_OUTPUT; echo "method=Kalpam.Sanctum.EditorTools.KalpamBuild.ExportForFlutter" >> $GITHUB_OUTPUT; echo "params=-exportPath /github/workspace/export/android-x86/android/unityLibrary -kalpamX86" >> $GITHUB_OUTPUT; echo "out=export/android-x86" >> $GITHUB_OUTPUT ;;
+            linux-demo)  echo "platform=StandaloneLinux64" >> $GITHUB_OUTPUT; echo "method=Kalpam.Sanctum.EditorTools.KalpamBuild.BuildLinuxDemo" >> $GITHUB_OUTPUT; echo "params=-kalpamOutput /github/workspace/export/linux-demo/KalpamSanctum.x86_64" >> $GITHUB_OUTPUT; echo "out=export/linux-demo" >> $GITHUB_OUTPUT ;;
+            *) echo "::error::unknown target ${{ matrix.target }}"; exit 1 ;;
+          esac
+          mkdir -p export
+
+      - uses: actions/cache@v4
+        with:
+          path: unity/kalpam-unity/Library
+          key: unity-library-${{ steps.t.outputs.platform }}-${{ hashFiles('unity/kalpam-unity/Packages/**', 'unity/kalpam-unity/ProjectSettings/ProjectVersion.txt') }}
+          restore-keys: unity-library-${{ steps.t.outputs.platform }}-
+
+      - name: Unity export (${{ matrix.target }})
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: unity/kalpam-unity
+          unityVersion: 6000.3.23f1
+          targetPlatform: ${{ steps.t.outputs.platform }}
+          buildMethod: ${{ steps.t.outputs.method }}
+          customParameters: ${{ steps.t.outputs.params }}
+          versioning: None
+          allowDirtyBuild: true
+
+      - name: Check the export is real
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" export || true
+          OUT="${{ steps.t.outputs.out }}"
+          find "$OUT" -maxdepth 3 | head -40
+          case "${{ matrix.target }}" in
+            ios-*)
+              test -f "$OUT/ios/unityLibrary/Unity-iPhone.xcodeproj/project.pbxproj" || { echo "::error::No Unity-iPhone.xcodeproj in the export."; exit 1; }
+              test -d "$OUT/ios/unityLibrary/Data" || { echo "::error::No Data folder (scene + assets) in the export."; exit 1; }
+              du -sh "$OUT/ios/unityLibrary" "$OUT/ios/unityLibrary/Data" ;;
+            android*)
+              test -f "$OUT/android/unityLibrary/build.gradle" || { echo "::error::No unityLibrary/build.gradle in the export."; exit 1; }
+              ls "$OUT/android/unityLibrary/src/main/jniLibs" || true
+              du -sh "$OUT/android/unityLibrary"
+              cat "$OUT/android/unityLibrary/gradle.properties" 2>/dev/null || true ;;
+            linux-demo)
+              test -x "$OUT/KalpamSanctum.x86_64" || { echo "::error::No Linux player built."; exit 1; }
+              du -sh "$OUT" ;;
+          esac
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unity-${{ matrix.target }}
+          path: ${{ steps.t.outputs.out }}
+          retention-days: 7
+          include-hidden-files: true
+          if-no-files-found: error
+
+  # The desktop showcase: the same sanctum, driven by the same protocol,
+  # recorded on a virtual display (software GL). Independent of the phone
+  # embedding, so the scene itself is proven even if a mobile link step fails.
+  demo-recording:
+    needs: export
+    if: ${{ !cancelled() && needs.export.result != 'skipped' && contains(inputs.targets, 'linux-demo') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: unity-linux-demo
+          path: demo
+      - name: Record the sanctum (Watch Mode showcase)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb ffmpeg mesa-utils libgl1-mesa-dri > /dev/null
+          chmod +x demo/KalpamSanctum.x86_64
+          mkdir -p out
+          export DISPLAY=:99
+          Xvfb :99 -screen 0 720x960x24 &
+          sleep 2
+          glxinfo -B | head -12 || true
+          ./demo/KalpamSanctum.x86_64 -kalpamDemo -screen-width 720 -screen-height 960 -screen-fullscreen 0 -logFile out/player.log &
+          PID=$!
+          sleep 4
+          ffmpeg -y -loglevel error -f x11grab -framerate 24 -video_size 720x960 -i :99 -t 95 -c:v libx264 -pix_fmt yuv420p out/sanctum-demo.mp4
+          for s in 6 12 20 30 42 55 70 88; do ffmpeg -y -loglevel error -ss $s -i out/sanctum-demo.mp4 -frames:v 1 out/frame-$(printf %03d $s)s.png; done
+          kill $PID || true
+          grep -E "\[Kalpam\]|Exception|Error" out/player.log | head -40 || true
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unity-demo-recording
+          path: out
+          retention-days: 30
+      # Same place as the device captures (the captures branch), because
+      # artifact downloads are not reachable from every reviewer's tooling.
+      - name: Publish to the captures branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          git config --global user.name "kalpam-captures"
+          git config --global user.email "actions@users.noreply.github.com"
+          git clone --depth 1 --branch captures "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub 2>/dev/null || {
+            mkdir pub && cd pub && git init -q -b captures && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" && cd ..; }
+          DEST="pub/captures/unity-demo-${{ github.run_id }}-${GITHUB_SHA::7}"
+          mkdir -p "$DEST"
+          cp out/*.mp4 out/*.png out/player.log "$DEST"/ 2>/dev/null || true
+          cd pub
+          git add -A
+          git commit -qm "Unity sanctum demo recording (run ${{ github.run_id }}, ${GITHUB_SHA::7})" || echo "nothing to commit"
+          git push -q origin captures

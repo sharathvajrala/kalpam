@@ -42,6 +42,7 @@ S = {
  "poojaCompleteMsg": ("May {god} bless you and your family.", "{god} మీకు, మీ కుటుంబానికి ఆశీస్సులు అందించుగాక."),
  "yourSankalpam": ("Your Sankalpam", "మీ సంకల్పం"), "listen": ("Listen", "వినండి"), "stop": ("Stop", "ఆపు"),
  "placeholderSanctum": ("Preview sanctum — 3D idol coming soon", "నమూనా సన్నిధానం — 3D విగ్రహం త్వరలో"),
+ "placeholderIdol3d": ("3D sanctum — idol art is a placeholder", "3D సన్నిధానం — విగ్రహ రూపం తాత్కాలికం"),
  "recordingSoon": ("Recording coming soon", "రికార్డింగ్ త్వరలో"),
  "parayanamToday": ("Parayanam today", "నేటి పారాయణం"), "allStotras": ("All stotras", "అన్ని స్తోత్రాలు"), "poojaVidhanams": ("Pooja Vidhanams", "పూజా విధానాలు"),
  "sung": ("Sung", "గానం"), "learnMode": ("Learn", "నేర్చుకోండి"), "repeatLine": ("Repeat", "పునరావృతం"),

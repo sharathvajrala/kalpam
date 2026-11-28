@@ -8,8 +8,22 @@ name: iOS build (TestFlight)
 # Secrets: APPSTORE_API_KEY_ID, APPSTORE_API_ISSUER_ID, APPSTORE_API_PRIVATE_KEY
 # (full contents of AuthKey_<id>.p8). The key needs the App Manager or Admin
 # role so it can create the distribution certificate and profile.
+#
+# Unity sanctum: run with "unity: true" to export unity/kalpam-unity
+# (unity-export.yml, needs the UNITY_* license secrets), embed
+# UnityFramework.framework in Runner and build with KALPAM_UNITY=true.
+# Same workflow as the plain build so TestFlight build numbers stay in one
+# increasing sequence.
 on:
   workflow_dispatch:
+    inputs:
+      unity:
+        description: Embed the Unity 3D sanctum (needs the Unity license secrets)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
 
 concurrency:
   group: ios-${{ github.ref }}
@@ -21,9 +35,18 @@ env:
   APPLE_APP_ID: '6840183022'
 
 jobs:
+  unity:
+    if: ${{ inputs.unity }}
+    uses: ./.github/workflows/unity-export.yml
+    with:
+      targets: '["ios-device"]'
+    secrets: inherit
+
   build:
+    needs: unity
+    if: ${{ !cancelled() && (needs.unity.result == 'success' || needs.unity.result == 'skipped') }}
     runs-on: macos-26
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
 
@@ -69,12 +92,27 @@ jobs:
           echo "ASC_ISSUER_ID=$APPSTORE_API_ISSUER_ID" >> "$GITHUB_ENV"
           echo "API key written for key id $APPSTORE_API_KEY_ID."
 
+      - name: Unity export (from the unity job)
+        if: ${{ inputs.unity }}
+        uses: actions/download-artifact@v4
+        with:
+          name: unity-ios-device
+          path: unity-export
+
+      - name: Build UnityFramework and embed it in Runner
+        if: ${{ inputs.unity }}
+        run: |
+          rm -rf ios/unityLibrary
+          mv unity-export/ios/unityLibrary ios/unityLibrary
+          ./tool/unity/link_ios.sh iphoneos
+          echo "DART_DEFINES=--dart-define=KALPAM_UNITY=true" >> "$GITHUB_ENV"
+
       # flutter build ipa runs xcodebuild itself and has no way to pass the
       # API key, so on a runner with no Apple account signed in its automatic
       # signing cannot reach Apple. Flutter prepares the release build
       # (config-only), then xcodebuild archives and exports with the key.
       - name: Flutter release config
-        run: flutter build ios --release --config-only --build-number=${{ github.run_number }}
+        run: flutter build ios --release --config-only --build-number=${{ github.run_number }} $DART_DEFINES
 
       # The archive is built unsigned: automatic signing at archive time
       # wants an *Development* profile, which Apple only issues once the team
@@ -125,6 +163,16 @@ jobs:
           echo "Path: $IPA"
           echo "Size: $(du -h "$IPA" | cut -f1) ($(stat -f%z "$IPA") bytes)"
           echo "Version: $(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$RUNNER_TEMP"/ipa-check/Payload/*.app/Info.plist) build $(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$RUNNER_TEMP"/ipa-check/Payload/*.app/Info.plist)"
+          echo "== Unity sanctum"
+          UF="$(ls -d "$RUNNER_TEMP"/ipa-check/Payload/*.app/Frameworks/UnityFramework.framework 2>/dev/null || true)"
+          if [ -n "$UF" ]; then
+            echo "UnityFramework.framework embedded: $(du -sh "$UF" | cut -f1)"
+            codesign -dvv "$UF" 2>&1 | grep -E "^(Identifier|Authority|TeamIdentifier)=" || true
+            ls "$UF/Data" | head -10 || true
+          else
+            echo "No UnityFramework.framework in this IPA (Flutter stand-in sanctum)."
+            if [ "${{ inputs.unity }}" = "true" ]; then echo "::error::Unity build requested but the IPA has no UnityFramework."; exit 1; fi
+          fi
 
       # altool ships with Xcode, so the private key never goes to a
       # third-party action. Apple's full response is printed.

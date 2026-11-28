@@ -11,6 +11,17 @@ Every item below has a working placeholder in the app (`placeholder://…` Media
 | 3d.props | Deepam (oil lamp, live flame shader), aarti plate, bell, shankh, coconut (break anim), abhishekam vessels (water/milk/panchamrutam/ghee), flower particles, naivedyam plates, curtains | A | Shared across all sanctums. |
 | 3d.{ganapathy,shiva,venkateswara,lakshmi,durga,hanuman,subrahmanya} | 7 idols + sanctum themes + festival alankarams (Navratri 9-day Devi, Karthika 365-wick deepam, Shivratri 4-jaama) | B | |
 
+### Status of the code-first Unity sanctum (unity/kalpam-unity, added 28 Nov 2026)
+Everything in the Unity scene is generated in code from primitives (no textures, no external models).
+That makes it real and running, but the art is still a stand-in for the commissioned items above:
+| slot | what ships now | status |
+|---|---|---|
+| 3d.ayyappa.idol | Primitive-built Ayyappa (lathe/box/sphere limbs, yogapatta, chin mudra, crown, garland) | PLACEHOLDER: no face detail, no sculpt, needs commissioned idol + priest review |
+| 3d.ayyappa.sanctum | Procedural sreekovil, pyramid roof, 18 steps with lamps, peetham, prabhavali | Stand-in geometry, vertex-colour "baked" lighting, no textures or atlas |
+| 3d.props | Procedural deepam, kuthuvilakku, bell, shankh, coconut, kindi, aarti plate, flowers, curtains | Stand-in geometry; flame/smoke/flower physics are real |
+| sfx.sanctum.bell / .shankh / .crack | Synthesised in code (SanctumAudio.cs) | PLACEHOLDER: replace with licensed recordings |
+| 3d.textures | None (gamma vertex colour only) | TODO: 1×2048² atlas when real art lands |
+
 ## Licensed / commissioned audio (NEVER scraped; each needs a license block in the pack)
 | id | item | needed by |
 |---|---|---|

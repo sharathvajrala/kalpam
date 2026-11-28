@@ -53,6 +53,8 @@ class PoojaSession extends ChangeNotifier {
     required this.bridge,
     required this.lang,
     this.sankalpamText = '',
+    this.devoteeName = '',
+    this.gotram = '',
     VoicePort? voice,
     this.timeScale = 1.0,
     this.choreography = const WatchChoreography(),
@@ -68,6 +70,9 @@ class PoojaSession extends ChangeNotifier {
 
   /// Generated for the active family profile, city and day.
   final String sankalpamText;
+
+  /// Active family profile (optional, may be empty). Sent to the 3D sanctum.
+  final String devoteeName, gotram;
   final VoicePort voice;
 
   /// Watch Mode timing multiplier (tests use small values).
@@ -93,9 +98,11 @@ class PoojaSession extends ChangeNotifier {
   int get nameIndex => step.names.isEmpty ? 0 : actionsDone.clamp(0, step.names.length - 1);
 
   Future<void> start() async {
+    if (status != PoojaStatus.notStarted) return;
     status = PoojaStatus.running;
     NotificationGate.poojaActive.value = true;
-    bridge.send(SanctumCommand.loadSanctum(deity.sceneId, alankaram: 'daily'));
+    bridge.send(SanctumCommand.loadSanctum(deity.sceneId,
+        alankaram: 'daily', extra: sanctumStateFor(deity, vidhanam, devoteeName: devoteeName, gotram: gotram)));
     _enterStep();
     notifyListeners();
   }

@@ -1,0 +1,7 @@
+<linker>
+  <!-- QualityTier sets URP asset properties by reflection. -->
+  <assembly fullname="Unity.RenderPipelines.Universal.Runtime">
+    <type fullname="UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset" preserve="all"/>
+  </assembly>
+  <assembly fullname="Kalpam.Sanctum" preserve="all"/>
+</linker>

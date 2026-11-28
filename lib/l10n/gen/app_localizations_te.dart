@@ -257,6 +257,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get placeholderSanctum => 'నమూనా సన్నిధానం — 3D విగ్రహం త్వరలో';
 
   @override
+  String get placeholderIdol3d => '3D సన్నిధానం — విగ్రహ రూపం తాత్కాలికం';
+
+  @override
   String get recordingSoon => 'రికార్డింగ్ త్వరలో';
 
   @override

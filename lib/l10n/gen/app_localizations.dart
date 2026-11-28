@@ -554,6 +554,12 @@ abstract class AppLocalizations {
   /// **'Preview sanctum — 3D idol coming soon'**
   String get placeholderSanctum;
 
+  /// No description provided for @placeholderIdol3d.
+  ///
+  /// In en, this message translates to:
+  /// **'3D sanctum — idol art is a placeholder'**
+  String get placeholderIdol3d;
+
   /// No description provided for @recordingSoon.
   ///
   /// In en, this message translates to:

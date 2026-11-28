@@ -259,6 +259,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get placeholderSanctum => 'Preview sanctum — 3D idol coming soon';
 
   @override
+  String get placeholderIdol3d => '3D sanctum — idol art is a placeholder';
+
+  @override
   String get recordingSoon => 'Recording coming soon';
 
   @override

@@ -7,6 +7,9 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Unity sanctum present (CI exported unity/kalpam-unity into android/unityLibrary).
+val hasUnity = rootProject.file("unityLibrary/build.gradle").exists()
+
 // Upload-key signing. android/key.properties and the keystore it points to
 // live only on the release machine (or in CI secrets) and are never
 // committed: see project-docs/SIGNING.md. Without them, release builds fall back to
@@ -21,7 +24,8 @@ android {
     namespace = "com.kalpamapp.kalpam"
     // flutter_local_notifications and androidx.core need API 37 to compile against.
     compileSdk = 37
-    ndkVersion = flutter.ndkVersion
+    // Unity 6000.3 is built against NDK r27c.
+    ndkVersion = if (hasUnity) "27.2.12479018" else flutter.ndkVersion
 
     compileOptions {
         // flutter_local_notifications needs core library desugaring.
@@ -35,7 +39,8 @@ android {
         applicationId = "com.kalpamapp.kalpam"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        // Unity 6000.3 needs API 25+.
+        minSdk = if (hasUnity) maxOf(flutter.minSdkVersion, 25) else flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
@@ -80,4 +85,19 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    if (hasUnity) {
+        implementation(project(":unityLibrary"))
+    }
+}
+
+if (hasUnity) {
+    android {
+        // Unity's data is already compressed; do not compress it again.
+        androidResources {
+            val unityStreamingAssets = (project.findProperty("unityStreamingAssets") as? String)
+                ?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() } ?: emptyList()
+            noCompress += listOf(".unity3d", ".ress", ".resource", ".obb", ".bundle", ".unityexp") + unityStreamingAssets
+            ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~"
+        }
+    }
 }

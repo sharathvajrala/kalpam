@@ -12,3 +12,6 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# Unity-as-a-Library export (generated in CI from unity/kalpam-unity)
+/unityLibrary/

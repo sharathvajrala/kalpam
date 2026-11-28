@@ -10,7 +10,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../pooja_engine/pooja_session.dart';
 import '../../pooja_engine/sanctum_bridge.dart';
 import '../../pooja_engine/tts_voice.dart';
-import 'placeholder_sanctum.dart';
+import 'sanctum_view.dart';
 
 /// The pooja itself: the sanctum fills the screen, a calm HUD below shows
 /// the step, its mantra and what to do. No points, no streaks, no
@@ -35,6 +35,10 @@ class PoojaScreen extends StatefulWidget {
   static double debugTimeScale = 1;
   static bool debugUseSensors = true;
 
+  /// Test hook: the session of the pooja on screen (device capture tests
+  /// drive the gestures step by step).
+  static final ValueNotifier<PoojaSession?> debugSession = ValueNotifier(null);
+
   final DeityPack deity;
   final PoojaVidhanam vidhanam;
   final PoojaMode mode;
@@ -53,11 +57,15 @@ class _PoojaScreenState extends State<PoojaScreen> {
   StreamSubscription<AccelerometerEvent>? _accel;
   final _clock = Stopwatch()..start();
   bool _reported = false;
+  final bool _unity = SanctumView.willUseUnity;
+  StreamSubscription<SanctumEvent>? _readySub;
 
   @override
   void initState() {
     super.initState();
-    final lang = AppScope.read(context).lang;
+    final app = AppScope.read(context);
+    final lang = app.lang;
+    final profile = app.activeProfile;
     _session = PoojaSession(
       deity: widget.deity,
       vidhanam: widget.vidhanam,
@@ -65,9 +73,12 @@ class _PoojaScreenState extends State<PoojaScreen> {
       bridge: _bridge,
       lang: lang,
       sankalpamText: widget.sankalpamText,
+      devoteeName: profile?.name ?? '',
+      gotram: profile?.gotra ?? '',
       voice: widget.voice ?? TtsVoice(lang),
       timeScale: widget.timeScale ?? PoojaScreen.debugTimeScale,
     );
+    PoojaScreen.debugSession.value = _session;
     if (widget.useSensors ?? PoojaScreen.debugUseSensors) {
       try {
         _accel = accelerometerEventStream(samplingPeriod: SensorInterval.gameInterval).listen(
@@ -83,13 +94,23 @@ class _PoojaScreenState extends State<PoojaScreen> {
         widget.onCompleted?.call();
       }
     });
-    // let the sanctum subscribe first, then begin
-    WidgetsBinding.instance.addPostFrameCallback((_) => _session.start());
+    if (_unity) {
+      // The 3D sanctum takes a moment to load: begin once it says ready (or
+      // once the stand-in has taken over, which also says ready).
+      _readySub = _bridge.events.listen((e) {
+        if (e.type == SanctumEventType.ready) _session.start();
+      });
+    } else {
+      // let the sanctum subscribe first, then begin
+      WidgetsBinding.instance.addPostFrameCallback((_) => _session.start());
+    }
   }
 
   @override
   void dispose() {
     _accel?.cancel();
+    _readySub?.cancel();
+    if (PoojaScreen.debugSession.value == _session) PoojaScreen.debugSession.value = null;
     _reported = true; // leaving early is not completing
     _session.end();
     _session.dispose();
@@ -135,7 +156,7 @@ class _PoojaScreenState extends State<PoojaScreen> {
               child: Center(
                 child: AspectRatio(
                   aspectRatio: 3 / 4,
-                  child: ClipRect(child: PlaceholderSanctum(bridge: _bridge, deity: widget.deity, recognizer: () => _session.recognizer)),
+                  child: ClipRect(child: SanctumView(bridge: _bridge, deity: widget.deity, recognizer: () => _session.recognizer)),
                 ),
               ),
             ),
@@ -182,7 +203,7 @@ class _PoojaScreenState extends State<PoojaScreen> {
         Padding(
           padding: const EdgeInsets.only(left: 12, top: 8),
           child: Wrap(spacing: 6, runSpacing: 4, children: [
-            PlaceholderChip(context.l.placeholderSanctum),
+            PlaceholderChip(_unity && !SanctumView.unityFailed ? context.l.placeholderIdol3d : context.l.placeholderSanctum),
             // Step guidance and archana names are read by device TTS until
             // the licensed voice-guide recordings land (ASSETS_TODO).
             if (widget.vidhanam.steps.any((s) => s.voice.isPlaceholder)) PlaceholderChip(context.l.placeholderVoice),
