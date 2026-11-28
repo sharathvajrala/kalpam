@@ -140,134 +140,134 @@
    "id": "audio.cc.hanuman_chalisa",
    "title": "Hanuman Chalisa (Soothing & Meditative)",
    "file": "assets/audio/hanuman-chalisa.mp3",
-   "duration_sec": null,
+   "duration_sec": 377,
    "usage": "Hanuman pack chanting; Tue + Sat parayanam rotation.",
    "source_url": "https://www.youtube.com/watch?v=5W7WOMBWP0s",
    "source_page": "https://www.youtube.com/watch?v=5W7WOMBWP0s",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Sanatan Ai Cinematics (YouTube)",
-   "sha256_mp3_prefix": null,
+   "sha256_mp3_prefix": "62b28efe4b346d42",
    "note": "Produced rendition from an AI-assisted channel; founder to approve voice after hearing. If rejected, slot stays placeholder."
   },
   {
    "id": "audio.cc.harivarasanam_sailaja",
    "title": "Harivarasanam (Telugu, home recording)",
    "file": "assets/audio/harivarasanam.mp3",
-   "duration_sec": null,
+   "duration_sec": 306,
    "usage": "Ayyappa pack: pooja closing as the nada closes; evening ritual during Mandala season.",
    "source_url": "https://www.youtube.com/watch?v=AbUKtKzCpk8",
    "source_page": "https://www.youtube.com/watch?v=AbUKtKzCpk8",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "sailaja dhoolipala (YouTube)",
-   "sha256_mp3_prefix": null
+   "sha256_mp3_prefix": "7e5ee08a1a9d44df"
   },
   {
    "id": "audio.cc.harivarasanam_alt",
    "title": "Harivarasanam | Makara Jyothi",
    "file": "assets/audio/harivarasanam-alt.mp3",
-   "duration_sec": null,
+   "duration_sec": 320,
    "usage": "Alternate Harivarasanam rendition (Ayyappa pack).",
    "source_url": "https://www.youtube.com/watch?v=BWYvMr7OnZo",
    "source_page": "https://www.youtube.com/watch?v=BWYvMr7OnZo",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Rhythm and Blues (YouTube)",
-   "sha256_mp3_prefix": null
+   "sha256_mp3_prefix": "64eea67f817befb3"
   },
   {
    "id": "audio.cc.vishnu_sahasranamam",
    "title": "Sri Vishnu Sahasranamam Stotram",
    "file": "assets/audio/vishnu-sahasranamam.mp3",
-   "duration_sec": null,
+   "duration_sec": 3376,
    "usage": "Venkateswara/Vishnu pack; Thu + Sat parayanam rotation.",
    "source_url": "https://www.youtube.com/watch?v=MC4cVGCizAk",
    "source_page": "https://www.youtube.com/watch?v=MC4cVGCizAk",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Tangirala Lakshmi Murty (YouTube; composed and sung by the artist per video description)",
-   "sha256_mp3_prefix": null
+   "sha256_mp3_prefix": "43e79b0dbf32f3cc"
   },
   {
    "id": "audio.cc.vishnu_sahasranamam_alt",
    "title": "Sri Vishnu Sahasranamam",
    "file": "assets/audio/vishnu-sahasranamam-alt.mp3",
-   "duration_sec": null,
+   "duration_sec": 1411,
    "usage": "Alternate Vishnu Sahasranamam rendition.",
    "source_url": "https://www.youtube.com/watch?v=vhm256mN1rU",
    "source_page": "https://www.youtube.com/watch?v=vhm256mN1rU",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Shubhakrith (YouTube)",
-   "sha256_mp3_prefix": null
+   "sha256_mp3_prefix": "b7f48c9a7922db7c"
   },
   {
    "id": "audio.cc.lalitha_sahasranamam",
    "title": "Sri Lalitha Sahasranamam (with lyrics)",
    "file": "assets/audio/lalitha-sahasranamam.mp3",
-   "duration_sec": null,
+   "duration_sec": 1953,
    "usage": "Devi/Lakshmi pack; Fri parayanam + after-Archana Friday song.",
    "source_url": "https://www.youtube.com/watch?v=ZF-VZTR3Ds8",
    "source_page": "https://www.youtube.com/watch?v=ZF-VZTR3Ds8",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Peaceful Aum (YouTube)",
-   "sha256_mp3_prefix": null
+   "sha256_mp3_prefix": "da0299a9330ae87a"
   },
   {
    "id": "audio.cc.lalitha_sahasranamam_alt",
    "title": "Lalitha Sahasranamam",
    "file": "assets/audio/lalitha-sahasranamam-alt.mp3",
-   "duration_sec": null,
+   "duration_sec": 267,
    "usage": "Alternate Lalitha Sahasranamam rendition.",
    "source_url": "https://www.youtube.com/watch?v=bEnI2qJB3sA",
    "source_page": "https://www.youtube.com/watch?v=bEnI2qJB3sA",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "E - Bhakthi (YouTube)",
-   "sha256_mp3_prefix": null
+   "sha256_mp3_prefix": "a32dbcfe12db1f32"
   },
   {
    "id": "audio.cc.lalitha_sahasranamam_peetika",
    "title": "Sree Lalitha Sahasranama - Peetika and Dhyana Slokas",
    "file": "assets/audio/lalitha-sahasranamam-peetika.mp3",
-   "duration_sec": null,
+   "duration_sec": 4698,
    "usage": "Lalitha Sahasranamam introductory sections; verify completeness on download - may not be the full 1000 names.",
    "source_url": "https://www.youtube.com/watch?v=k_j2US37fdM",
    "source_page": "https://www.youtube.com/watch?v=k_j2US37fdM",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Prasanna Rambhatla (YouTube)",
-   "sha256_mp3_prefix": null
+   "sha256_mp3_prefix": "376a61a91c9813a4"
   },
   {
    "id": "audio.cc.sai_saranam",
    "title": "Sai Saranam (Telugu Sai Baba bhajan)",
    "file": "assets/audio/sai-saranam.mp3",
-   "duration_sec": null,
+   "duration_sec": 281,
    "usage": "Sai Baba pack; Thu after-Archana song (after Guru Stotram). Channel's own original production.",
    "source_url": "https://www.youtube.com/watch?v=MfxsA460LiE",
    "source_page": "https://www.youtube.com/watch?v=MfxsA460LiE",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Jignaasa (YouTube) - Jignasa Originals",
-   "sha256_mp3_prefix": null
+   "sha256_mp3_prefix": "62522ffdcee6f010"
   },
   {
    "id": "audio.cc.sai_baba_chalisa_telugu",
    "title": "Sai Baba Chalisa (Telugu)",
    "file": "assets/audio/sai-baba-chalisa.mp3",
-   "duration_sec": null,
+   "duration_sec": 835,
    "usage": "Sai Baba pack chanting; Thu rotation.",
    "source_url": "https://www.youtube.com/watch?v=uMMYWHcMalQ",
    "source_page": "https://www.youtube.com/watch?v=uMMYWHcMalQ",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "my Devotional Life (YouTube)",
-   "sha256_mp3_prefix": null
+   "sha256_mp3_prefix": "a6df85236f8f61bf"
   },
   {
    "id": "audio.cc.sai_telugu_songs",
    "title": "Lord Sai Baba Telugu Devotional Songs (compilation)",
    "file": "assets/audio/sai-telugu-songs.mp3",
-   "duration_sec": null,
+   "duration_sec": 3840,
    "usage": "Sai Baba pack Thursday playlist source; compilation - builder may split into individual songs.",
    "source_url": "https://www.youtube.com/watch?v=ge3-d9DHfug",
    "source_page": "https://www.youtube.com/watch?v=ge3-d9DHfug",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Swansea Creations (YouTube)",
-   "sha256_mp3_prefix": null
+   "sha256_mp3_prefix": "d93c5ec967d1a302"
   }
  ],
  "not_available_free": [

@@ -102,77 +102,165 @@
   "id": "audio.cc.hanuman_chalisa",
   "file": "assets/audio/hanuman-chalisa.mp3",
   "source": "https://www.youtube.com/watch?v=5W7WOMBWP0s",
-  "status": "FAIL",
-  "error": "ERROR: [youtube] 5W7WOMBWP0s: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  "status": "fetched",
+  "page": {
+   "title": "Hanuman Chalisa (Soothing & Meditative) 🕉️ | Calm Mind, Peace & Positive Energy | Meditation",
+   "channel": "Sanatan Ai Cinematics",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 377
+  },
+  "sha": "62b28efe4b346d42",
+  "duration_sec": 377,
+  "kb": 5895
  },
  {
   "id": "audio.cc.harivarasanam_sailaja",
   "file": "assets/audio/harivarasanam.mp3",
   "source": "https://www.youtube.com/watch?v=AbUKtKzCpk8",
-  "status": "FAIL",
-  "error": "ERROR: [youtube] AbUKtKzCpk8: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  "status": "fetched",
+  "page": {
+   "title": "HARIVARASANAM Song /// హరివారసనం",
+   "channel": "sailaja dhoolipala",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 306
+  },
+  "sha": "7e5ee08a1a9d44df",
+  "duration_sec": 306,
+  "kb": 4780
  },
  {
   "id": "audio.cc.harivarasanam_alt",
   "file": "assets/audio/harivarasanam-alt.mp3",
   "source": "https://www.youtube.com/watch?v=BWYvMr7OnZo",
-  "status": "FAIL",
-  "error": "ERROR: [youtube] BWYvMr7OnZo: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  "status": "fetched",
+  "page": {
+   "title": "Harivarasanam | Makara Jyothi",
+   "channel": "Rhythm and Blues",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 320
+  },
+  "sha": "64eea67f817befb3",
+  "duration_sec": 320,
+  "kb": 5000
  },
  {
   "id": "audio.cc.vishnu_sahasranamam",
   "file": "assets/audio/vishnu-sahasranamam.mp3",
   "source": "https://www.youtube.com/watch?v=MC4cVGCizAk",
-  "status": "FAIL",
-  "error": "ERROR: [youtube] MC4cVGCizAk: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  "status": "fetched",
+  "page": {
+   "title": "Sri Vishnu Sahasranamam Stotram  (Classical, Devotional, Sanskrit)",
+   "channel": "Tangirala Lakshmi Murty",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 3376
+  },
+  "sha": "43e79b0dbf32f3cc",
+  "duration_sec": 3376,
+  "kb": 52751
  },
  {
   "id": "audio.cc.vishnu_sahasranamam_alt",
   "file": "assets/audio/vishnu-sahasranamam-alt.mp3",
   "source": "https://www.youtube.com/watch?v=vhm256mN1rU",
-  "status": "FAIL",
-  "error": "ERROR: [youtube] vhm256mN1rU: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  "status": "fetched",
+  "page": {
+   "title": "Sri Vishnu Sahasranamam",
+   "channel": "Shubhakrith",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 1411
+  },
+  "sha": "b7f48c9a7922db7c",
+  "duration_sec": 1411,
+  "kb": 22049
  },
  {
   "id": "audio.cc.lalitha_sahasranamam",
   "file": "assets/audio/lalitha-sahasranamam.mp3",
   "source": "https://www.youtube.com/watch?v=ZF-VZTR3Ds8",
-  "status": "FAIL",
-  "error": "ERROR: [youtube] ZF-VZTR3Ds8: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  "status": "fetched",
+  "page": {
+   "title": "Sri Lalitha Sahasranamam With Lyrics - Lalita Devi Stotram - Devotional",
+   "channel": "Peaceful Aum",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 1953
+  },
+  "sha": "da0299a9330ae87a",
+  "duration_sec": 1953,
+  "kb": 30518
  },
  {
   "id": "audio.cc.lalitha_sahasranamam_alt",
   "file": "assets/audio/lalitha-sahasranamam-alt.mp3",
   "source": "https://www.youtube.com/watch?v=bEnI2qJB3sA",
-  "status": "FAIL",
-  "error": "ERROR: [youtube] bEnI2qJB3sA: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  "status": "fetched",
+  "page": {
+   "title": "|| LALITHA SAHASRANAMAM-997// SRIMAT TRIPURASUNDARIE-Bhakthi",
+   "channel": "E - Bhakthi",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 267
+  },
+  "sha": "a32dbcfe12db1f32",
+  "duration_sec": 267,
+  "kb": 4178
  },
  {
   "id": "audio.cc.lalitha_sahasranamam_peetika",
   "file": "assets/audio/lalitha-sahasranamam-peetika.mp3",
   "source": "https://www.youtube.com/watch?v=k_j2US37fdM",
-  "status": "FAIL",
-  "error": "ERROR: [youtube] k_j2US37fdM: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  "status": "fetched",
+  "page": {
+   "title": "Sree Lalitha Sahasranama - Pura Peetika and Dhyana Slokas",
+   "channel": "Prasanna Rambhatla",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 4698
+  },
+  "sha": "376a61a91c9813a4",
+  "duration_sec": 4698,
+  "kb": 73402
  },
  {
   "id": "audio.cc.sai_saranam",
   "file": "assets/audio/sai-saranam.mp3",
   "source": "https://www.youtube.com/watch?v=MfxsA460LiE",
-  "status": "FAIL",
-  "error": "ERROR: [youtube] MfxsA460LiE: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  "status": "fetched",
+  "page": {
+   "title": "Sai Saranam (సాయి శరణం) | Telugu Devotional Song | | Sai Baba Bhajan | Jignasa Originals",
+   "channel": "Jignaasa జిజ్ఞాస",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 281
+  },
+  "sha": "62522ffdcee6f010",
+  "duration_sec": 281,
+  "kb": 4389
  },
  {
   "id": "audio.cc.sai_baba_chalisa_telugu",
   "file": "assets/audio/sai-baba-chalisa.mp3",
   "source": "https://www.youtube.com/watch?v=uMMYWHcMalQ",
-  "status": "FAIL",
-  "error": "ERROR: [youtube] uMMYWHcMalQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  "status": "fetched",
+  "page": {
+   "title": "Sai Baba Chalisa 2023 | Shirdi Saibaba | Telugu Bhakti Songs | myDevotionalLife",
+   "channel": "my Devotional Life",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 835
+  },
+  "sha": "a6df85236f8f61bf",
+  "duration_sec": 835,
+  "kb": 13049
  },
  {
   "id": "audio.cc.sai_telugu_songs",
   "file": "assets/audio/sai-telugu-songs.mp3",
   "source": "https://www.youtube.com/watch?v=ge3-d9DHfug",
-  "status": "FAIL",
-  "error": "ERROR: [youtube] ge3-d9DHfug: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+  "status": "fetched",
+  "page": {
+   "title": "LORD SAI BABA TELUGU DEVOTIONAL SONGS | SRI SHIRDI SAI BABA TELUG SONGS 2021|THURSDAY SAI BABA SONGS",
+   "channel": "Swansea Creations",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 3840
+  },
+  "sha": "d93c5ec967d1a302",
+  "duration_sec": 3840,
+  "kb": 60006
  }
 ]
