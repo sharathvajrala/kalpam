@@ -1,0 +1,42 @@
+tts_default_synth: null
+package:com.google.android.tts
+pulse client: 0	module-systemd-login.c	(null)
+pulse client: 6	protocol-native.c	pactl
+17:06:40.917 audio recording started
+17:13:08.185 app: REPORT platform=android ui=te systemControls=true
+17:13:08.206 app: REPORT voice te: te-in-x-tem-network [te-IN] - Telugu UI: te-IN voice; gender: not reported by Android; quality: high; 5 candidate(s) (none downloaded yet)
+17:13:08.223 app: REPORT voice en: en-in-x-ena-network [en-IN] - English UI: en-IN voice; gender: not reported by Android; quality: high; 11 candidate(s) (none downloaded yet)
+17:13:08.239 app: REPORT bundled recordings: audio.free.gayatri_mantra, audio.free.guru_stotram, audio.free.lakshmi_aarti, audio.free.aarti_sanskrit_female, audio.free.om_chanting, audio.free.om_namah_shivaya, audio.free.subrahmanya_chant, audio.free.maha_mrityunjaya, audio.free.lingashtakam, audio.free.shankh_conch, audio.free.om_single
+17:13:09.424 app: REPORT bed: drone 18% enabled=true
+17:13:17.485 app: CAPTURE ritual-open t=2026-11-28T17:13:17.288770
+17:14:29.303 app: CAPTURE sankalpam-done t=2026-11-28T17:14:29.102833
+17:14:36.252 app: REPORT archana: 16 names (full)
+17:14:38.154 app: CAPTURE archana-start t=2026-11-28T17:14:37.956796
+17:14:43.116 archana started: locking in 3 s
+17:14:46.197 PHONE LOCKED (screen off)
+17:14:50.254 screen woken: lock screen showing
+17:15:01.082 screenshot l1-lock-screen-playing
+17:15:16.375 lock-screen button 'pause' not found in UI dump; sent media key 'pause' to the media session instead
+17:15:19.316 screenshot l2-lock-screen-paused
+17:15:24.537 LOCK SCREEN BUTTON tapped: 'Play' at 933,828
+17:15:34.975 screenshot l3-lock-screen-resumed
+17:15:48.223 LOCK SCREEN BUTTON tapped: 'Next track' at 975,996
+17:15:56.462 screenshot l4-lock-screen-next-name
+17:15:56.828 screen off again (still locked)
+17:16:00.356 UNLOCKED: back in the app
+17:16:03.974 app: REPORT back in app: program on name 15/16, screen shows "ఓం మాధవాయ నమః", expected "ఓం మాధవాయ నమః", match=true
+17:16:04.386 INCOMING CALL (simulated)
+17:16:05.198 app: CAPTURE back-in-app t=2026-11-28T17:16:04.999196
+17:16:07.330 screenshot l5-during-call
+17:16:11.349 CALL ENDED
+17:16:15.196 screenshot l6-after-call
+17:16:21.114 app: REPORT archana finished=true wentBackground=true repeat=Repeat.none
+17:16:21.142 app: CAPTURE archana-done t=2026-11-28T17:16:20.939390
+17:16:27.618 app: CAPTURE end t=2026-11-28T17:16:27.419537
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x5d151a8cafc0] moov atom not found
+[in#0 @ 0x5d151a8cad00] Error opening input: Invalid data found when processing input
+Error opening input file captures/android/audio-5.mp4.
+Error opening input files: Invalid data found when processing input
+skipped unreadable segment audio-5.mp4
+wrote captures/android/archana-locked.mp4
+audio check: 596 s recorded, 0 s with sound above the noise floor

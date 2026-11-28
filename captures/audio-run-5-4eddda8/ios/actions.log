@@ -1,0 +1,26 @@
+17:10:37 audio recording started (BlackHole 2ch)
+17:22:07 app: REPORT platform=ios ui=te systemControls=true
+17:22:07 app: REPORT voice te: Geeta [te-IN] - Telugu UI: te-IN voice; gender: female; quality: default; 1 candidate(s)
+17:22:07 app: REPORT voice en: Rishi [en-IN] - English UI: en-IN voice; gender: male; quality: default; 1 candidate(s)
+17:22:07 app: REPORT bundled recordings: audio.free.gayatri_mantra, audio.free.guru_stotram, audio.free.lakshmi_aarti, audio.free.aarti_sanskrit_female, audio.free.om_chanting, audio.free.om_namah_shivaya, audio.free.subrahmanya_chant, audio.free.maha_mrityunjaya, audio.free.lingashtakam, audio.free.shankh_conch, audio.free.om_single
+17:22:07 app: REPORT bed: drone 18% enabled=true
+17:22:21 app: CAPTURE ritual-open t=2026-11-28T17:22:14.320212
+17:23:21 app: CAPTURE sankalpam-done t=2026-11-28T17:23:20.278952
+17:23:28 app: REPORT archana: 16 names (full)
+17:23:31 app: CAPTURE archana-start t=2026-11-28T17:23:31.519602
+17:23:37 app: CAPTURE lock-now t=2026-11-28T17:23:36.493171
+17:23:37 archana started: locking in 3 s
+17:23:47 PHONE LOCKED (Simulator Device > Lock, Cmd+L)
+17:23:55 app: REPORT back in app: program on name 7/16, screen shows "ఓం గోవిందాయ నమః", expected "ఓం గోవిందాయ నమః", match=true
+17:24:13 screenshot l1-lock-screen-playing
+17:24:35 screenshot l2-lock-screen-still-playing
+17:24:35 lock-screen buttons: the iOS Simulator offers no way to press Now Playing controls from a script; not exercised on iOS
+17:24:43 screenshot l3-lock-screen-later
+17:24:45 Home pressed (Cmd+Shift+H): unlocking
+17:24:49 app: CAPTURE back-in-app t=2026-11-28T17:24:48.460736
+17:24:49 app: REPORT archana finished=true wentBackground=true repeat=Repeat.none
+17:24:49 app: CAPTURE archana-done t=2026-11-28T17:24:48.715320
+17:24:51 BACK IN THE APP
+17:24:56 app: CAPTURE end t=2026-11-28T17:24:55.559680
+17:25:14 muxed archana-locked.mp4 (video + Simulator sound)
+audio check: 131 s recorded, 25 s with sound above the noise floor

@@ -1,0 +1,22 @@
+KALPAM_REPORT platform=ios ui=te systemControls=true
+KALPAM_REPORT voice te: Geeta [te-IN] - Telugu UI: te-IN voice; gender: female; quality: default; 1 candidate(s)
+KALPAM_REPORT voice en: Rishi [en-IN] - English UI: en-IN voice; gender: male; quality: default; 1 candidate(s)
+KALPAM_REPORT bundled recordings: audio.free.gayatri_mantra, audio.free.guru_stotram, audio.free.lakshmi_aarti, audio.free.aarti_sanskrit_female, audio.free.om_chanting, audio.free.om_namah_shivaya, audio.free.subrahmanya_chant, audio.free.maha_mrityunjaya, audio.free.lingashtakam, audio.free.shankh_conch, audio.free.om_single
+KALPAM_REPORT bed: drone 18% enabled=true
+KALPAM_CAPTURE ritual-open t=2026-11-28T17:22:14.320212
+KALPAM_CAPTURE sankalpam-done t=2026-11-28T17:23:20.278952
+KALPAM_REPORT archana: 16 names (full)
+KALPAM_CAPTURE archana-start t=2026-11-28T17:23:31.519602
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Srinivasaya Namaha | 2/16 | playing | 4s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Lakshmipataye Namaha | 3/16 | playing | 6s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Lakshmipataye Namaha | 3/16 | playing | 8s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Anamayaya Namaha | 4/16 | playing | 9s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Anamayaya Namaha | 4/16 | playing | 11s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Amrutamshaya Namaha | 5/16 | playing | 13s/43s | bed 18%
+KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Jagadvandyaya Namaha | 6/16 | playing | 15s/43s | bed 18%
+KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Jagadvandyaya Namaha | 6/16 | playing | 17s/43s | bed 18%
+KALPAM_REPORT back in app: program on name 7/16, screen shows "ఓం గోవిందాయ నమః", expected "ఓం గోవిందాయ నమః", match=true
+KALPAM_CAPTURE back-in-app t=2026-11-28T17:24:48.460736
+KALPAM_REPORT archana finished=true wentBackground=true repeat=Repeat.none
+KALPAM_CAPTURE archana-done t=2026-11-28T17:24:48.715320
+KALPAM_CAPTURE end t=2026-11-28T17:24:55.559680
