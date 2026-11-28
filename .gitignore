@@ -53,3 +53,4 @@ app.*.map.json
 *.p12
 android/key.properties
 key.properties
+tool/out/
