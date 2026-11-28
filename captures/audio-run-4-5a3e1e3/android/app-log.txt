@@ -1,0 +1,45 @@
+I/flutter ( 6498): KALPAM_VOICE lang=te platform=android voices=421 chosen=system default (te-IN) [te-IN] - no Indian voice installed: system default voice
+I/flutter ( 6498): KALPAM_VOICES_IN kn-in-x-knm-network|kn-IN|-|high; en-in-x-end-network|en-IN|-|high; te-in-x-tem-network|te-IN|-|high; ml-IN-language|ml-IN|-|high; hi-in-x-hid-network|hi-IN|-|high; en-in-x-ene-local|en-IN|-|high; bn-in-x-bin-network|bn-IN|-|high; bn-IN-language|bn-IN|-|high; bn-in-x-bnx-network|bn-IN|-|high; pa-in-x-pac-local|pa-IN|-|high; en-in-x-ahp-network|en-IN|-|high; kn-in-x-knf-local|kn-IN|-|high; te-in-x-tef-local|te-IN|-|high; ml-in-x-mlm-local|ml-IN|-|high; gu-in-x-gum-network|gu-IN|-|high; hi-in-x-hie-local|hi-IN|-|high; bn-in-x-bnm-network|bn-IN|-|high; kn-in-x-knf-network|kn-IN|-|high; ta-IN-language|ta-IN|-|high; kn-in-x-knm-local|kn-IN|-|high; en-in-x-ahp-local|en-IN|-|high; en-in-x-end-local|en-IN|-|high; gu-in-x-guf-network|gu-IN|-|high; gu-IN-language|gu-IN|-|high; gu-in-x-guf-local|gu-IN|-|high; pa-in-x-pag-local|pa-IN|-|high; pa-IN-language|pa-IN|-|high; ml-in-x-mlf-local|ml-IN|-|high; hi-in-x-hia-local|hi-IN|-|high; mr-IN-language|mr-IN|-|high; te-in-x-tem-local|te-IN|-|high; en-in-x-en
+I/flutter ( 6498): KALPAM_VOICE lang=en platform=android voices=421 chosen=system default (en-IN) [en-IN] - no Indian voice installed: system default voice
+I/flutter ( 6498): KALPAM_VOICES_IN kn-in-x-knm-network|kn-IN|-|high; en-in-x-end-network|en-IN|-|high; te-in-x-tem-network|te-IN|-|high; ml-IN-language|ml-IN|-|high; hi-in-x-hid-network|hi-IN|-|high; en-in-x-ene-local|en-IN|-|high; bn-in-x-bin-network|bn-IN|-|high; bn-IN-language|bn-IN|-|high; bn-in-x-bnx-network|bn-IN|-|high; pa-in-x-pac-local|pa-IN|-|high; en-in-x-ahp-network|en-IN|-|high; kn-in-x-knf-local|kn-IN|-|high; te-in-x-tef-local|te-IN|-|high; ml-in-x-mlm-local|ml-IN|-|high; gu-in-x-gum-network|gu-IN|-|high; hi-in-x-hie-local|hi-IN|-|high; bn-in-x-bnm-network|bn-IN|-|high; kn-in-x-knf-network|kn-IN|-|high; ta-IN-language|ta-IN|-|high; kn-in-x-knm-local|kn-IN|-|high; en-in-x-ahp-local|en-IN|-|high; en-in-x-end-local|en-IN|-|high; gu-in-x-guf-network|gu-IN|-|high; gu-IN-language|gu-IN|-|high; gu-in-x-guf-local|gu-IN|-|high; pa-in-x-pag-local|pa-IN|-|high; pa-IN-language|pa-IN|-|high; ml-in-x-mlf-local|ml-IN|-|high; hi-in-x-hia-local|hi-IN|-|high; mr-IN-language|mr-IN|-|high; te-in-x-tem-local|te-IN|-|high; en-in-x-en
+I/flutter ( 6498): KALPAM_REPORT platform=android ui=te systemControls=true
+I/flutter ( 6498): KALPAM_REPORT voice te: system default (te-IN) [te-IN] - no Indian voice installed: system default voice
+I/flutter ( 6498): KALPAM_REPORT voice en: system default (en-IN) [en-IN] - no Indian voice installed: system default voice
+I/flutter ( 6498): KALPAM_REPORT bundled recordings: audio.free.gayatri_mantra, audio.free.guru_stotram, audio.free.lakshmi_aarti, audio.free.aarti_sanskrit_female, audio.free.om_chanting, audio.free.om_namah_shivaya, audio.free.subrahmanya_chant, audio.free.maha_mrityunjaya, audio.free.lingashtakam, audio.free.shankh_conch, audio.free.om_single
+I/flutter ( 6498): KALPAM_REPORT bed: drone 18% enabled=true
+I/flutter ( 6498): KALPAM_REPORT settings capture skipped: Expected: exactly one matching candidate
+I/flutter ( 6498): KALPAM_CAPTURE ritual-open t=2026-11-28T16:59:22.784717
+I/flutter ( 6498): KALPAM_CAPTURE sankalpam-done t=2026-11-28T17:00:23.988455
+I/flutter ( 6498): KALPAM_REPORT archana: 16 names (full)
+I/flutter ( 6498): KALPAM_CAPTURE archana-start t=2026-11-28T17:00:32.710972
+I/flutter ( 6498): KALPAM_CAPTURE lock-now t=2026-11-28T17:00:37.647300
+I/flutter ( 6498): KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Srinivasaya Namaha | 2/16 | playing | 5s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Lakshmipataye Namaha | 3/16 | playing | 8s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING fg అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Anamayaya Namaha | 4/16 | playing | 10s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Amrutamshaya Namaha | 5/16 | playing | 12s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Jagadvandyaya Namaha | 6/16 | playing | 15s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Jagadvandyaya Namaha | 6/16 | playing | 17s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Govindaya Namaha | 7/16 | playing | 17s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Govindaya Namaha | 7/16 | playing | 19s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Shashvataya Namaha | 8/16 | playing | 20s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Shashvataya Namaha | 8/16 | playing | 23s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Prabhave Namaha | 9/16 | playing | 24s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Sheshadrinilayaya Namaha | 10/16 | playing | 25s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Sheshadrinilayaya Namaha | 10/16 | playing | 27s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Devaya Namaha | 11/16 | playing | 28s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Devaya Namaha | 11/16 | playing | 30s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Devaya Namaha | 11/16 | paused | 28s/43s | bed 0%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Devaya Namaha | 11/16 | paused | 28s/43s | bed 0%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Devaya Namaha | 11/16 | paused | 28s/43s | bed 0%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Devaya Namaha | 11/16 | playing | 28s/43s | bed 0%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Devaya Namaha | 11/16 | playing | 30s/43s | bed 9%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Keshavaya Namaha | 12/16 | playing | 32s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Madhusudanaya Namaha | 13/16 | playing | 33s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Madhusudanaya Namaha | 13/16 | playing | 35s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Amrutaya Namaha | 14/16 | playing | 37s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Amrutaya Namaha | 14/16 | playing | 39s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Madhavaya Namaha | 15/16 | playing | 40s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Krishnaya Namaha | 16/16 | playing | 42s/43s | bed 18%
+I/flutter ( 6498): KALPAM_NOW_PLAYING BACKGROUND అర్చన · 16 | శ్రీ వేంకటేశ్వరుడు | Om Krishnaya Namaha | 16/16 | playing | 44s/43s | bed 18%
+I/flutter ( 6498): KALPAM_REPORT archana finished=true wentBackground=true repeat=Repeat.none
+I/flutter ( 6498): KALPAM_CAPTURE archana-done t=2026-11-28T17:01:35.196344

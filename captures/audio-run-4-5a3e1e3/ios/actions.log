@@ -1,0 +1,24 @@
+16:55:31 audio recording started (BlackHole 2ch)
+17:03:03 app: REPORT platform=ios ui=te systemControls=true
+17:03:03 app: REPORT voice te: Geeta [te-IN] - Telugu UI: te-IN voice; gender: female; quality: default; 1 candidate(s)
+17:03:03 app: REPORT voice en: Rishi [en-IN] - English UI: en-IN voice; gender: male; quality: default; 1 candidate(s)
+17:03:03 app: REPORT bundled recordings: audio.free.gayatri_mantra, audio.free.guru_stotram, audio.free.lakshmi_aarti, audio.free.aarti_sanskrit_female, audio.free.om_chanting, audio.free.om_namah_shivaya, audio.free.subrahmanya_chant, audio.free.maha_mrityunjaya, audio.free.lingashtakam, audio.free.shankh_conch, audio.free.om_single
+17:03:03 app: REPORT bed: drone 18% enabled=true
+17:03:07 app: REPORT settings capture skipped: Expected: exactly one matching candidate
+17:03:09 app: CAPTURE ritual-open t=2026-11-28T17:03:09.029597
+17:04:12 app: CAPTURE sankalpam-done t=2026-11-28T17:04:12.824186
+17:04:21 app: REPORT archana: 16 names (full)
+17:04:26 app: CAPTURE archana-start t=2026-11-28T17:04:21.666797
+17:04:28 app: CAPTURE lock-now t=2026-11-28T17:04:26.660893
+17:04:28 archana started: locking in 3 s
+17:04:45 PHONE LOCKED (Simulator Device > Lock, Cmd+L)
+17:04:53 screenshot l1-lock-screen-playing
+17:05:01 screenshot l2-lock-screen-still-playing
+17:05:01 lock-screen buttons: the iOS Simulator offers no way to press Now Playing controls from a script; not exercised on iOS
+17:05:10 screenshot l3-lock-screen-later
+17:05:11 Home pressed (Cmd+Shift+H): unlocking
+17:05:16 app: REPORT archana finished=true wentBackground=true repeat=Repeat.none
+17:05:16 app: CAPTURE archana-done t=2026-11-28T17:05:13.769047
+17:05:24 BACK IN THE APP
+17:05:42 muxed archana-locked.mp4 (video + Simulator sound)
+audio check: 88 s recorded, 20 s with sound above the noise floor

@@ -1,0 +1,37 @@
+tts_default_synth: null
+package:com.google.android.tts
+16:53:44.704 audio recording started
+16:59:14.265 app: REPORT platform=android ui=te systemControls=true
+16:59:14.356 app: REPORT voice te: system default (te-IN) [te-IN] - no Indian voice installed: system default voice
+16:59:14.443 app: REPORT voice en: system default (en-IN) [en-IN] - no Indian voice installed: system default voice
+16:59:14.518 app: REPORT bundled recordings: audio.free.gayatri_mantra, audio.free.guru_stotram, audio.free.lakshmi_aarti, audio.free.aarti_sanskrit_female, audio.free.om_chanting, audio.free.om_namah_shivaya, audio.free.subrahmanya_chant, audio.free.maha_mrityunjaya, audio.free.lingashtakam, audio.free.shankh_conch, audio.free.om_single
+16:59:14.619 app: REPORT bed: drone 18% enabled=true
+16:59:20.877 app: REPORT settings capture skipped: Expected: exactly one matching candidate
+16:59:22.995 app: CAPTURE ritual-open t=2026-11-28T16:59:22.784717
+17:00:24.201 app: CAPTURE sankalpam-done t=2026-11-28T17:00:23.988455
+17:00:31.086 app: REPORT archana: 16 names (full)
+17:00:32.920 app: CAPTURE archana-start t=2026-11-28T17:00:32.710972
+17:00:37.855 archana started: locking in 3 s
+17:00:40.941 PHONE LOCKED (screen off)
+17:00:45.063 screen woken: lock screen showing
+17:00:52.308 screenshot l1-lock-screen-playing
+17:01:07.816 lock-screen button 'pause' not found in UI dump; sent media key 'pause' to the media session instead
+17:01:10.481 screenshot l2-lock-screen-paused
+17:01:15.581 LOCK SCREEN BUTTON tapped: 'Play' at 933,828
+17:01:24.549 screenshot l3-lock-screen-resumed
+17:01:35.361 app: REPORT archana finished=true wentBackground=true repeat=Repeat.none
+17:01:37.324 LOCK SCREEN BUTTON tapped: 'Next track' at 975,996
+17:01:39.777 screenshot l4-lock-screen-next-name
+17:01:39.816 screen off again (still locked)
+17:01:43.077 UNLOCKED: back in the app
+17:01:47.127 INCOMING CALL (simulated)
+17:01:51.474 screenshot l5-during-call
+17:01:55.501 CALL ENDED
+17:02:01.468 screenshot l6-after-call
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x63f388049fc0] moov atom not found
+[in#0 @ 0x63f388049d00] Error opening input: Invalid data found when processing input
+Error opening input file captures/android/audio-4.mp4.
+Error opening input files: Invalid data found when processing input
+skipped unreadable segment audio-4.mp4
+wrote captures/android/archana-locked.mp4
+audio check: 489 s recorded, 0 s with sound above the noise floor
