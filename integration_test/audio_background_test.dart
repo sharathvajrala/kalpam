@@ -28,6 +28,18 @@ import 'package:kalpam/features/sannidhanam/pooja_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// Markers go to the log AND to a file in the app's tmp dir: on iOS
+/// `flutter drive` does not forward app logs, so the CI script reads the
+/// file from the Simulator's app container.
+final _captureLog = File('${Directory.systemTemp.path}/kalpam-capture.log');
+
+void _log(String line) {
+  debugPrint(line);
+  try {
+    _captureLog.writeAsStringSync('$line\n', mode: FileMode.append, flush: true);
+  } catch (_) {}
+}
+
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   var n = 0;
@@ -66,7 +78,7 @@ void main() {
     await wait(t, 600);
   }
 
-  void mark(String what) => debugPrint('KALPAM_CAPTURE $what t=${DateTime.now().toIso8601String()}');
+  void mark(String what) => _log('KALPAM_CAPTURE $what t=${DateTime.now().toIso8601String()}');
 
   testWidgets('background audio: archana locked mid-way with lock-screen controls', (t) async {
     // Saturday 28 Nov 2026, 6:35 AM IST: Day God = Venkateswara.
@@ -79,6 +91,9 @@ void main() {
       'remindMorning': '06:30',
       'remindEvening': '18:30',
     });
+    try {
+      _captureLog.writeAsStringSync('');
+    } catch (_) {}
     final repo = await PackRepository.load(rootBundle.loadString);
     await AudioManifest.load(rootBundle);
     if (AudioManifest.instance.bundled.contains(MusicBed.assets[BedTrack.om])) MusicBed.instance.available.add(BedTrack.om);
@@ -90,11 +105,11 @@ void main() {
 
     final te = await VoiceGuide.instance.choiceFor('te');
     final en = await VoiceGuide.instance.choiceFor('en');
-    debugPrint('KALPAM_REPORT platform=${Platform.operatingSystem} ui=$lang systemControls=${KalpamAudio.systemControls}');
-    debugPrint('KALPAM_REPORT voice te: $te');
-    debugPrint('KALPAM_REPORT voice en: $en');
-    debugPrint('KALPAM_REPORT bundled recordings: ${AudioManifest.instance.bundledTracks.map((x) => x.id).join(', ')}');
-    debugPrint('KALPAM_REPORT bed: ${MusicBed.instance.track.name} ${(MusicBed.instance.volume * 100).round()}% enabled=${MusicBed.instance.enabled}');
+    _log('KALPAM_REPORT platform=${Platform.operatingSystem} ui=$lang systemControls=${KalpamAudio.systemControls}');
+    _log('KALPAM_REPORT voice te: $te');
+    _log('KALPAM_REPORT voice en: $en');
+    _log('KALPAM_REPORT bundled recordings: ${AudioManifest.instance.bundledTracks.map((x) => x.id).join(', ')}');
+    _log('KALPAM_REPORT bed: ${MusicBed.instance.track.name} ${(MusicBed.instance.volume * 100).round()}% enabled=${MusicBed.instance.enabled}');
 
     // Settings: the new audio card (toggle, volume, voice, credits).
     try {
@@ -108,7 +123,7 @@ void main() {
       await t.pageBack();
       await wait(t, 1000);
     } catch (e) {
-      debugPrint('KALPAM_REPORT settings capture skipped: $e');
+      _log('KALPAM_REPORT settings capture skipped: $e');
       while (KalpamApp.navigatorKey.currentState?.canPop() ?? false) {
         KalpamApp.navigatorKey.currentState!.pop();
         await wait(t, 600);
@@ -132,7 +147,7 @@ void main() {
       await wait(t, 1200);
     }
     final names = state.ritualPlan(RitualSlot.morning).archana!.names;
-    debugPrint('KALPAM_REPORT archana: ${names.length} names (${state.archanaFormFor(state.today).name})');
+    _log('KALPAM_REPORT archana: ${names.length} names (${state.archanaFormFor(state.today).name})');
     await shot(t, 'archana-before-start');
     await tapKey(t, const Key('recite-archana'));
     final program = KalpamAudio.instance.program!;
@@ -149,20 +164,20 @@ void main() {
       if (!foreground()) wentBackground = true;
       if (DateTime.now().difference(lastLog) > const Duration(seconds: 2)) {
         lastLog = DateTime.now();
-        debugPrint('KALPAM_NOW_PLAYING ${foreground() ? 'fg' : 'BACKGROUND'} ${KalpamAudio.instance.debugNowPlaying()}');
+        _log('KALPAM_NOW_PLAYING ${foreground() ? 'fg' : 'BACKGROUND'} ${KalpamAudio.instance.debugNowPlaying()}');
       }
       if (wentBackground && foreground() && !_backChecked) {
         _backChecked = true;
         await wait(t, 1200);
         final shown = (t.widget<Text>(find.byKey(const Key('ritual-name')))).data;
         final expected = names[program.queueIndex].script;
-        debugPrint('KALPAM_REPORT back in app: program on name ${program.queueIndex + 1}/${names.length}, screen shows "$shown", expected "$expected", match=${shown == expected}');
+        _log('KALPAM_REPORT back in app: program on name ${program.queueIndex + 1}/${names.length}, screen shows "$shown", expected "$expected", match=${shown == expected}');
         await shot(t, 'back-in-app-on-current-name');
         mark('back-in-app');
       }
       await wait(t, 200);
     }
-    debugPrint('KALPAM_REPORT archana finished=${program.finished} wentBackground=$wentBackground repeat=${program.repeat}');
+    _log('KALPAM_REPORT archana finished=${program.finished} wentBackground=$wentBackground repeat=${program.repeat}');
     expect(program.finished, isTrue, reason: 'the archana ran to the end');
     mark('archana-done');
     await wait(t, 2500);

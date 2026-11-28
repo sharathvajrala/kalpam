@@ -65,6 +65,9 @@ jobs:
       - name: Virtual audio device (to record what the Simulator plays)
         run: |
           brew install --quiet blackhole-2ch switchaudio-osx ffmpeg || true
+          # Microphone (to record BlackHole) and Accessibility (Cmd+L = lock)
+          # for the tools this job runs. Runner images allow TCC.db edits.
+          python3 tool/ci_grant_tcc.py || true
           sudo launchctl kickstart -kp system/com.apple.audio.coreaudiod || sudo killall coreaudiod || true
           sleep 5
           SwitchAudioSource -a -t output || true

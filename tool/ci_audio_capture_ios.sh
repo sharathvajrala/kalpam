@@ -54,19 +54,43 @@ choreography() {
 }
 
 DRIVE_LOG="$OUT/drive.log"
-flutter drive -d "$UDID" --driver test_driver/integration_test.dart --target integration_test/audio_background_test.dart \
-  --dart-define=KALPAM_LANG="${KALPAM_LANG:-te}" 2>&1 | tee "$DRIVE_LOG" | while IFS= read -r line; do
-    case "$line" in
-      *"KALPAM_CAPTURE lock-now"*) CAPTURE_DIR=ios choreography & ;;
-      *KALPAM_CAPTURE*|*KALPAM_REPORT*) act "app: ${line#*KALPAM_}" ;;
-    esac
+# flutter drive does not forward the app's logs on iOS: the test also writes
+# its markers to tmp/kalpam-capture.log inside the app's data container.
+watch_markers() {
+  local f="" seen=0
+  for _ in $(seq 1 900); do
+    if [ -z "$f" ]; then
+      local c; c=$(xcrun simctl get_app_container "$UDID" com.kalpamapp.kalpam data 2>/dev/null) && f="$c/tmp/kalpam-capture.log"
+    fi
+    if [ -n "$f" ] && [ -f "$f" ]; then
+      local n; n=$(wc -l < "$f")
+      if [ "$n" -gt "$seen" ]; then
+        tail -n +"$((seen + 1))" "$f" | head -n "$((n - seen))" | while IFS= read -r line; do
+          case "$line" in
+            *"KALPAM_CAPTURE lock-now"*) act "app: ${line#*KALPAM_}"; choreography & ;;
+            *KALPAM_NOW_PLAYING*) echo "$line" >> "$OUT/app-log.txt" ;;
+            *KALPAM_*) act "app: ${line#*KALPAM_}"; echo "$line" >> "$OUT/app-log.txt" ;;
+          esac
+        done
+        seen=$n
+      fi
+      grep -q "KALPAM_CAPTURE end" "$f" && break
+    fi
+    sleep 1
   done
-STATUS=${PIPESTATUS[0]}
+}
+: > "$OUT/app-log.txt"
+watch_markers &
+WATCH=$!
+flutter drive -d "$UDID" --driver test_driver/integration_test.dart --target integration_test/audio_background_test.dart \
+  --dart-define=KALPAM_LANG="${KALPAM_LANG:-te}" > "$DRIVE_LOG" 2>&1
+STATUS=$?
+sleep 3
+kill $WATCH 2>/dev/null || true
 sleep 2
 kill -INT $VREC 2>/dev/null || true
 kill -INT $AREC 2>/dev/null || true
 sleep 4
-grep -E "KALPAM_(NOW_PLAYING|REPORT|VOICE|CAPTURE)" "$DRIVE_LOG" > "$OUT/app-log.txt" || true
 # Mux: the audio slice that played while the video was recording.
 OFF=$(python3 -c "print(max(0.0, $VIDEO_T0 - $AUDIO_T0))")
 if [ -s "$OUT/audio.wav" ] && [ -s "$OUT/run.mp4" ]; then
