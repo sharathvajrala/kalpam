@@ -8,6 +8,9 @@ import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
 
 import 'audio_program.dart';
+import 'sequence_program.dart';
+
+export 'sequence_program.dart' show SequencePlayer, debugSequencePlayer;
 
 /// The one audio service for all app audio (bhajans, chant-along, spoken
 /// chanting, ritual audio). Built on audio_service + just_audio:
@@ -254,3 +257,40 @@ TrackPlayer Function()? debugRecordingPlayer;
 /// Recording players for programs (null on web previews).
 TrackPlayer Function()? get recordingPlayer => debugRecordingPlayer ?? (kIsWeb ? null : JustAudioTrack.new);
 
+
+/// just_audio's gapless playlist for a [SequenceProgram]: every segment is
+/// prepared up front, so each join is preloaded; loop and shuffle are off.
+class JustAudioSequence implements SequencePlayer {
+  final _p = AudioPlayer(handleInterruptions: false);
+  @override
+  Future<void> load(List<String> assets) async {
+    await _p.setLoopMode(LoopMode.off);
+    await _p.setShuffleModeEnabled(false);
+    await _p.setAudioSources([for (final a in assets) AudioSource.asset(a)], preload: true);
+  }
+
+  @override
+  Future<void> play() async => unawaited(_p.play());
+  @override
+  Future<void> pause() => _p.pause();
+  @override
+  Future<void> seek(Duration position, {int? index}) => _p.seek(position, index: index);
+  @override
+  int get index => _p.currentIndex ?? 0;
+  @override
+  Duration get position => _p.position;
+  @override
+  Duration? durationOf(int i) {
+    final s = _p.sequence;
+    if (i < 0 || i >= s.length) return null;
+    return s[i].duration ?? (i == index ? _p.duration : null);
+  }
+
+  @override
+  bool get completed => _p.processingState == ProcessingState.completed;
+  @override
+  Future<void> dispose() => _p.dispose();
+}
+
+/// The gapless player for sequences (null on web previews).
+SequencePlayer Function()? get sequencePlayer => debugSequencePlayer ?? (kIsWeb ? null : JustAudioSequence.new);

@@ -67,7 +67,9 @@ void main() {
     expect(full.steps.length, 36);
     expect(full.steps.first.voice.uri, 'manifest://audio.gs.ayyappa.step_01');
     expect(full.steps.last.upachara, 'closing');
-    expect(repo.stotras['ayyappa_saranam_108']!.sung.uri, 'manifest://audio.gs.ayyappa.archana_108');
+    // The 108-name file is step 24's audio; it is never its own track.
+    expect(repo.stotras['ayyappa_saranam_108']!.sung.uri, isNot(contains('archana_108')));
+    expect(repo.stotras['ayyappa_saranam_108']!.shortSung.uri, 'manifest://audio.gs.ayyappa.archana_16');
   });
 
   test('hands-on: a finished step waits for Guruswamy to finish speaking it', () async {
@@ -139,12 +141,59 @@ void main() {
     s.dispose();
   });
 
+  test('Guruswamy Nitya Pooja plays steps 01-36 once each, in order, by itself; icons answer but never hold it', () async {
+    final d = repo.deities['ayyappa']!;
+    final voice = _RecordedVoice();
+    final bridge = SanctumBridge();
+    final cues = <String>[];
+    bridge.commands.listen((c) {
+      if (c.type == 'cue') cues.add(c.payload['cue'] as String);
+    });
+    final s = PoojaSession(
+      deity: d, vidhanam: d.pooja('guruswamy_nitya')!, mode: PoojaMode.handsOn,
+      bridge: bridge, lang: 'te', devoteeName: 'రాము', gotra: 'భారద్వాజ', voice: voice,
+      timeScale: 0.001, namePauseSeconds: 5,
+    );
+    expect(s.guided, isTrue);
+    expect(s.showsIconBar, isTrue);
+    await s.start();
+    var guard = 0;
+    while (s.status != PoojaStatus.completed && guard++ < 400) {
+      if (s.step.upachara == 'archana' || s.stepIndex == 23) {
+        // Every icon answers during the Archana step (step 24) and does not move it.
+        final at = s.stepIndex;
+        for (final i in PoojaSession.icons) {
+          expect(s.offer(i), isFalse);
+          expect(s.lastFreeEffect, i);
+        }
+        expect(s.stepIndex, at);
+      }
+      voice.finish();
+      await Future<void>.delayed(const Duration(milliseconds: 2));
+    }
+    expect(s.status, PoojaStatus.completed, reason: 'no tap, no Resume: it runs to the end');
+    final steps = [for (final u in voice.played) u.split('.').last];
+    expect(steps.where((x) => x.startsWith('step_')).toList(), [
+      'step_01', 'step_02', 'step_03', 'step_04', 'step_05a', 'step_05_prompt', 'step_05b',
+      for (var n = 6; n <= 36; n++) 'step_${n.toString().padLeft(2, '0')}',
+    ], reason: 'each step once, in order (step 5 as 05a, prompt, 05b)');
+    expect(voice.played.where((u) => u.contains('archana_16') || u.contains('archana_108')), isEmpty);
+    expect(cues, isNot(contains('playClosingAudio')), reason: 'nothing plays underneath the steps');
+    final log = s.playLog.join('\n');
+    expect(log, contains('name pause start (5.0 s)'));
+    expect(s.playLog.where((l) => l.contains(' start step ')).length, 36);
+    s.dispose();
+  });
+
   test('bundled Guruswamy files are exactly the manifest set, no stale copies, all the 0.17 re-mix', () {
     final manifest = jsonDecode(File('assets/audio/manifest.json').readAsStringSync()) as Map<String, dynamic>;
     final gs = [
       for (final t in (manifest['tracks'] as List).cast<Map<String, dynamic>>())
-        if ((t['id'] as String).startsWith('audio.gs.')) t,
+        if ((t['id'] as String).startsWith('audio.gs.') && t['pending'] != true) t,
     ];
+    // Slots waiting for Guruswamy's file (shown as text until it lands).
+    final pending = [for (final t in (manifest['tracks'] as List).cast<Map<String, dynamic>>()) if (t['pending'] == true) t['id']];
+    expect(pending, ['audio.gs.ayyappa.archana_closing']);
     final onDisk = Directory('assets/audio/guruswamy').listSync().whereType<File>().map((f) => f.path).toSet();
     expect(onDisk, {for (final t in gs) t['file'] as String});
     expect(gs.length, 41);

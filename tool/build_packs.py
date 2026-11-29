@@ -266,7 +266,10 @@ def lic(tid):
 # Recordings that ARE the stotra (primary first, then alternate renditions).
 RECORDED = {
  "lingashtakam": ["audio.free.lingashtakam"],
- "ayyappa_saranam_108": ["audio.gs.ayyappa.archana_108"],
+ # ayyappa_saranam_108: no whole-stotra recording on purpose. Guruswamy's
+ # 108-name file is the same audio as Nitya Pooja step 24 and is never
+ # queued as a separate track (founder's sequence contract, 29 Nov 2026);
+ # the daily Archana is the 16-name recording below.
  "hanuman_chalisa": ["audio.cc.hanuman_chalisa"],
  "harivarasanam": ["audio.cc.harivarasanam_sailaja", "audio.cc.harivarasanam_alt"],
  "vishnu_sahasranamam": ["audio.cc.vishnu_sahasranamam", "audio.cc.vishnu_sahasranamam_alt"],
@@ -333,7 +336,7 @@ def stotra(sid, title, deities, cat, days, source, lines, complete=False):
         "audio": {"sung": rec(RECORDED[sid][0]) if sid in RECORDED else f"placeholder://audio/stotra/{sid}/sung",
                   **({"short": rec(SHORT_RECORDING[sid])} if sid in SHORT_RECORDING else {}),
                   "alternates": [rec(x) for x in RECORDED.get(sid, [])[1:]], "learn": f"placeholder://audio/stotra/{sid}/learn"},
-        **({"license": [lic(x) for x in RECORDED[sid]]} if sid in RECORDED else {}),
+        **({"license": [lic(x) for x in RECORDED[sid]]} if sid in RECORDED else ({"license": [lic(SHORT_RECORDING[sid])]} if sid in SHORT_RECORDING else {})),
         "lines": [{"id": f"l{i+1}", "te": te, "translit": tr, "meaning": m} for i, (te, tr, m) in enumerate(lines)]})
 
 SAR = [

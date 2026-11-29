@@ -7,6 +7,7 @@ import '../../app/app_state.dart';
 import '../../app/theme.dart';
 import '../../core/audio/audio_program.dart';
 import '../../core/audio/kalpam_audio.dart';
+import '../../core/audio/sequence_program.dart';
 import '../../core/audio/voice_select.dart';
 import '../../core/chant/chant_engine.dart';
 import '../../core/rituals/daily_rituals.dart';
@@ -45,6 +46,41 @@ class RitualScreen extends StatefulWidget {
     return whole;
   }
 
+  /// The morning ritual as ONE queue (founder's sequence contract, 29 Nov
+  /// 2026): 05a, Guruswamy's prompt, the exact 5.0 s name pause, 05b, the
+  /// 16-name Archana, the closing slot, then the day god's song. Nothing
+  /// else enters it. Null when the god has no split recorded Sankalpam.
+  static List<Segment>? morningQueue(RitualPlan plan, AppLocalizations l) {
+    if (plan.slot != RitualSlot.morning) return null;
+    final st = recordedSankalpam(plan.deity);
+    final a = st == null ? null : Recitation.recordingFor(st.voiceBeforeName);
+    final b = st == null ? null : Recitation.recordingFor(st.voiceAfterName);
+    if (a == null || b == null) return null;
+    final prompt = Recitation.recordingFor(st!.voiceNamePrompt);
+    final archana = plan.archana;
+    final archanaRec = archana == null ? null : Recitation.recordingFor(archana.stotra?.shortSung ?? MediaRef.none);
+    final closing = Recitation.recordingFor(closingRef(plan.deity));
+    return [
+      Segment(id: 'sankalpam-05a', title: l.sankalpam, asset: a),
+      if (prompt != null) Segment(id: 'sankalpam-prompt', title: l.sankalpam, asset: prompt),
+      Segment(id: 'name-pause', title: l.sankalpam, asset: pauseAsset),
+      Segment(id: 'sankalpam-05b', title: l.sankalpam, asset: b),
+      if (archanaRec != null) Segment(id: 'archana-16', title: l.archana, asset: archanaRec),
+      if (closing != null) Segment(id: 'archana-closing', title: l.archana, asset: closing),
+      for (final st in plan.steps)
+        if (st.kind == RitualStepKind.song)
+          for (final x in _bundled(st.songs)) Segment(id: 'song:${x.id}', title: x.title.of(l.localeName), asset: Recitation.recordingFor(x.audio)!),
+    ];
+  }
+
+  /// Guruswamy's Archana closing (Sarve Jana Sukhino Bhavantu and the
+  /// completion announcement), once it is bundled.
+  static MediaRef closingRef(DeityPack d) => MediaRef('manifest://audio.gs.${d.id}.archana_closing');
+
+  /// Recordings of [songs] that are in this build.
+  static List<RitualSong> _bundled(List<RitualSong> songs) =>
+      [for (final x in songs) if (Recitation.recordingFor(x.audio) != null) x];
+
   @override
   State<RitualScreen> createState() => _RitualScreenState();
 }
@@ -68,6 +104,13 @@ class _RitualScreenState extends State<RitualScreen> {
   Completer<void>? _resumeName;
   int _sankalpamRun = 0;
 
+  /// The whole morning ritual as one gapless queue ([RitualScreen.morningQueue]).
+  SequenceProgram? _seq;
+  Timer? _seqTicker;
+
+  /// The completion line on screen (Sankalpam / Archana finished).
+  String? _banner;
+
   /// The day's song after the Archana (or the god's aarti): real
   /// recordings, played in order through the audio service.
   PlaylistProgram? _songs;
@@ -84,6 +127,7 @@ class _RitualScreenState extends State<RitualScreen> {
 
   @override
   void dispose() {
+    _endSequence();
     _sankalpamRun++;
     if (!(_resumeName?.isCompleted ?? true)) _resumeName!.complete();
     _endVoice();
@@ -118,9 +162,7 @@ class _RitualScreenState extends State<RitualScreen> {
     if (mounted) setState(() {});
   }
 
-  /// Recordings of [songs] that are in this build.
-  static List<RitualSong> _bundled(List<RitualSong> songs) =>
-      [for (final x in songs) if (Recitation.recordingFor(x.audio) != null) x];
+  static List<RitualSong> _bundled(List<RitualSong> songs) => RitualScreen._bundled(songs);
 
   /// The god's own aarti recording for the aarti step (not when the day's
   /// song already played it, e.g. Friday's Lakshmi Aarti).
@@ -198,6 +240,110 @@ class _RitualScreenState extends State<RitualScreen> {
     return done.future;
   }
 
+  /// Plays the whole morning ritual by itself: no tap at any point once it
+  /// has started (founder's sequence contract, 29 Nov 2026).
+  Future<void> _startSequence(RitualPlan plan, List<Segment> queue) async {
+    final make = sequencePlayer;
+    if (make == null) return;
+    final app = AppScope.read(context);
+    _endVoice();
+    _endSongs();
+    _endSequence();
+    final p = SequenceProgram(
+      id: 'ritual:${plan.deity.id}',
+      segments: queue,
+      title: lookupAppLocalizations(Locale(app.lang)).morningRitual,
+      artist: plan.deity.name.of(app.lang),
+      player: make,
+    );
+    p.onSegment = (i) => _onSegment(plan, p, i);
+    p.onFinished = () {
+      if (!mounted || !identical(_seq, p)) return;
+      _seqTicker?.cancel();
+      setState(() {
+        _complete = true;
+        _namePause = false;
+        _sankalpamOn = false;
+      });
+      AppScope.read(context).setRitualDone(widget.slot, true);
+    };
+    p.addListener(_onSeq);
+    _seq = p;
+    setState(() => _sankalpamOn = true);
+    _seqTicker = Timer.periodic(const Duration(milliseconds: 250), (_) {
+      if (mounted && (_seq?.playing ?? false) && _seq!.segment.id == 'archana-16') _syncArchanaName(plan);
+    });
+    await KalpamAudio.instance.attach(p);
+    await KalpamAudio.instance.play();
+  }
+
+  void _onSeq() {
+    if (mounted) setState(() {});
+  }
+
+  void _endSequence() {
+    _seqTicker?.cancel();
+    _seqTicker = null;
+    final p = _seq;
+    _seq = null;
+    if (p == null) return;
+    p.onFinished = null;
+    p.onSegment = null;
+    p.removeListener(_onSeq);
+    KalpamAudio.instance.detach(p).whenComplete(p.dispose);
+  }
+
+  int _stepOf(RitualPlan plan, RitualStepKind k) {
+    final i = plan.steps.indexWhere((s) => s.kind == k);
+    return i < 0 ? _step : i;
+  }
+
+  /// Follows the queue on screen: the Sankalpam card, the name line during
+  /// the pause, the Archana name by name, the completion lines, the song.
+  void _onSegment(RitualPlan plan, SequenceProgram p, int i) {
+    if (!mounted || !identical(_seq, p)) return;
+    final app = AppScope.read(context);
+    final l = lookupAppLocalizations(Locale(app.lang));
+    final id = p.segments[i].id;
+    final prev = i > 0 ? p.segments[i - 1].id : '';
+    setState(() {
+      _namePause = id == 'name-pause';
+      if (id.startsWith('sankalpam') || id == 'name-pause') {
+        _step = _stepOf(plan, RitualStepKind.sankalpam);
+      } else if (id == 'archana-16') {
+        _step = _stepOf(plan, RitualStepKind.archana);
+        _offered = 0;
+      } else if (id == 'archana-closing') {
+        _step = _stepOf(plan, RitualStepKind.archana);
+      } else if (id.startsWith('song:')) {
+        _step = _stepOf(plan, RitualStepKind.song);
+      }
+      if (prev == 'sankalpam-05b') _banner = l.sankalpamCompleted;
+      // The closing slot: Guruswamy's file when bundled, else the line on
+      // screen as the Archana's last name ends.
+      if (id == 'archana-closing') _banner = l.archanaCompletedClosing;
+      if (prev == 'archana-16' && id != 'archana-closing') _banner = l.archanaCompletedClosing;
+    });
+    if (id == 'name-pause') {
+      debugPrint('KALPAM_SANKALPAM name pause: ${_nameLine(app)} (5.0 s)');
+      if (_hasName(app)) unawaited(VoiceGuide.instance.speakSankalpamName(_nameLine(app)));
+    }
+  }
+
+  /// The Archana recording's name on screen, from its position (its ~1 s
+  /// tanpura lead-in first).
+  void _syncArchanaName(RitualPlan plan) {
+    final p = _seq;
+    final a = plan.archana;
+    if (p == null || a == null || a.names.isEmpty) return;
+    final total = p.segmentDuration?.inMilliseconds ?? 0;
+    if (total <= 0) return;
+    const lead = 1000;
+    final t = (p.segmentPosition.inMilliseconds - lead).clamp(0, total);
+    final n = ((t / (total - lead)) * a.names.length).floor().clamp(0, a.names.length - 1);
+    if (n != _offered) setState(() => _offered = n);
+  }
+
   /// The Sankalpam play button: Guruswamy end to end, 05a, his prompt, the
   /// pause for the devotee's gotram and name (shown in Telugu with its
   /// transliteration; on Android a male Telugu device voice says it, on iOS
@@ -263,6 +409,7 @@ class _RitualScreenState extends State<RitualScreen> {
       : 'Mee gotram, mee peru cheppandi';
 
   void _stopSankalpam() {
+    _endSequence();
     _sankalpamRun++;
     if (!(_resumeName?.isCompleted ?? true)) _resumeName!.complete();
     _endVoice();
@@ -414,6 +561,29 @@ class _RitualScreenState extends State<RitualScreen> {
             Expanded(child: BiL(plan.deity.name, style: tt.titleMedium?.copyWith(color: K.maroon))),
             if (app.dayGodMode) Bi((l) => l.godByDay, style: tt.labelSmall?.copyWith(color: K.gold), align: CrossAxisAlignment.end),
           ]),
+          if (_banner != null) ...[
+            const SizedBox(height: 12),
+            GoldCard(
+              key: const Key('ritual-banner'),
+              color: K.card,
+              padding: const EdgeInsets.all(12),
+              child: Row(children: [
+                const Icon(Icons.check_circle, color: K.success),
+                const SizedBox(width: 10),
+                Expanded(child: Text(_banner!, style: tt.titleMedium?.copyWith(color: K.maroon, fontFamily: K.teluguSerif))),
+              ]),
+            ),
+          ],
+          if (_seq != null && !_complete) ...[
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              key: const Key('ritual-stop'),
+              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+              onPressed: _stopSankalpam,
+              icon: const Icon(Icons.stop),
+              label: Text(context.l.stop),
+            ),
+          ],
           if (sanctumOpen) ...[
             const SizedBox(height: 12),
             OutlinedButton.icon(
@@ -504,13 +674,16 @@ class _RitualScreenState extends State<RitualScreen> {
               label: Text(context.l.stop),
             )
           else
-            FilledButton.icon(
-              key: const Key('speak-sankalpam'),
-              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52), backgroundColor: K.saffron),
-              onPressed: () => _speakSankalpam(plan),
-              icon: const Icon(Icons.record_voice_over),
-              label: Text(context.l.speakSankalpam),
-            ),
+            Builder(builder: (context) {
+              final queue = RitualScreen.morningQueue(plan, context.l);
+              return FilledButton.icon(
+                key: const Key('speak-sankalpam'),
+                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52), backgroundColor: K.saffron),
+                onPressed: () => queue != null ? _startSequence(plan, queue) : _speakSankalpam(plan),
+                icon: Icon(queue != null ? Icons.play_arrow : Icons.record_voice_over),
+                label: Text(queue != null ? context.l.playRitual : context.l.speakSankalpam),
+              );
+            }),
           _actions(context, plan),
         ]);
       case RitualStepKind.suprabhatam || RitualStepKind.chant:
@@ -541,7 +714,9 @@ class _RitualScreenState extends State<RitualScreen> {
                 valueColor: const AlwaysStoppedAnimation(K.saffron)),
           ),
           const SizedBox(height: 12),
-          if (!_reciting || !(_voice?.playing ?? false))
+          if (_seq != null)
+            const SizedBox.shrink()
+          else if (!_reciting || !(_voice?.playing ?? false))
             FilledButton.icon(
               key: const Key('recite-archana'),
               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52), backgroundColor: K.saffron),
@@ -558,9 +733,10 @@ class _RitualScreenState extends State<RitualScreen> {
               onPressed: _stopRecite,
             ),
           const SizedBox(height: 6),
-          if (Recitation.usesPlaceholder(s.stotra?.sung ?? MediaRef.none)) PlaceholderChip(context.l.placeholderVoice),
+          if (Recitation.recordingFor(s.stotra?.shortSung ?? MediaRef.none) == null && Recitation.usesPlaceholder(s.stotra?.sung ?? MediaRef.none))
+            PlaceholderChip(context.l.placeholderVoice),
           const SizedBox(height: 10),
-          FilledButton.icon(
+          if (_seq == null) FilledButton.icon(
             key: const Key('offer-flower'),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
             icon: const Icon(Icons.local_florist),
@@ -648,6 +824,8 @@ class _RitualScreenState extends State<RitualScreen> {
   }
 
   Widget _actions(BuildContext context, RitualPlan plan, {String? listen}) {
+    // The ritual plays by itself once started: no "mark done" taps.
+    if (_seq != null) return const SizedBox.shrink();
     final listenButton = listen == null
         ? null
         : OutlinedButton.icon(

@@ -55,7 +55,9 @@ class SanctumSounds {
     final p = c.payload;
     switch (c.type) {
       case 'loadSanctum':
-        _play('om', manifest.assetFor(om), volume: 0.9);
+        // The Guruswamy Nitya Pooja has nothing underneath its steps
+        // (founder contract, 29 Nov 2026): no Om layer at the start.
+        if (p['guided'] != true) _play('om', manifest.assetFor(om), volume: 0.9);
       case 'cue':
         switch (p['cue']) {
           case 'shankh':

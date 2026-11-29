@@ -117,6 +117,8 @@ class _PoojaScreenState extends State<PoojaScreen> {
     if (PoojaScreen.debugSession.value == _session) PoojaScreen.debugSession.value = null;
     _reported = true; // leaving early is not completing
     _session.end();
+    final v = _session.voice;
+    if (v is TtsVoice) v.dispose();
     _session.dispose();
     unawaited(_sounds.dispose());
     super.dispose();
@@ -227,8 +229,10 @@ class _PoojaScreenState extends State<PoojaScreen> {
     final archana = step.action == PoojaAction.archana && step.names.isNotEmpty;
     final mantra = step.mantra.of(context.app.lang);
     final onDark = tt.bodyMedium?.copyWith(color: Colors.white);
-    // Hands-on action steps: the slim strip with the upachara icon bar.
-    if (!watching && !s.namePause) return _iconStrip(context, s, archana, mantra);
+    // Hands-on and the Guruswamy Nitya Pooja: the slim strip with the
+    // upachara icon bar on EVERY step, also while a step is only recited
+    // and during the name pause (founder contract, 29 Nov 2026).
+    if (s.showsIconBar) return _iconStrip(context, s, archana, mantra);
 
     return Container(
       decoration: BoxDecoration(
@@ -360,7 +364,14 @@ class _PoojaScreenState extends State<PoojaScreen> {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: archana
+            child: s.namePause
+                ? Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                    Text(s.sankalpamNameLine,
+                        key: const Key('sankalpam-name-line'),
+                        style: tt.titleMedium?.copyWith(color: K.goldSoft, fontFamily: K.teluguSerif, height: 1.3)),
+                    Text(s.sankalpamNameTranslit, style: tt.bodySmall?.copyWith(color: Colors.white70)),
+                  ])
+                : archana
                 ? Text('${step.names[s.nameIndex].script}  ·  ${step.names[s.nameIndex].translit}',
                     key: const Key('archana-name'), maxLines: 1, overflow: TextOverflow.ellipsis,
                     style: tt.titleMedium?.copyWith(color: Colors.white, fontFamily: K.teluguSerif))

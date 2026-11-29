@@ -258,6 +258,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hintTapIcon => 'Tap the glowing icon';
 
   @override
+  String get playRitual => 'Play the morning ritual';
+
+  @override
+  String get sankalpamCompleted => 'Sankalpam completed';
+
+  @override
+  String get archanaCompletedClosing =>
+      'Sarve Jana Sukhino Bhavantu — Archana completed';
+
+  @override
+  String get archanaCompleted => 'Archana completed';
+
+  @override
   String get hintAartiArmed => 'Move the aarti plate in circles around Swamy';
 
   @override

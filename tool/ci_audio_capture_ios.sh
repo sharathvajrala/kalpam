@@ -62,7 +62,7 @@ DRIVE_LOG="$OUT/drive.log"
 # its markers to tmp/kalpam-capture.log inside the app's data container.
 watch_markers() {
   local f="" seen=0
-  for _ in $(seq 1 900); do
+  for _ in $(seq 1 "${KALPAM_WATCH_SECONDS:-1500}"); do
     if [ -z "$f" ]; then
       local c; c=$(xcrun simctl get_app_container "$UDID" com.kalpamapp.kalpam data 2>/dev/null) && f="$c/tmp/kalpam-capture.log"
     fi

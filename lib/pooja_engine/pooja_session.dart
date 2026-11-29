@@ -35,6 +35,12 @@ class NotificationGate {
 /// recording (decision of 28 Nov 2026: every male voice is a Guruswamy MP3,
 /// the device TTS no longer speaks). [speak] remains for lines that have no
 /// recording yet; the app's port keeps those silent.
+/// A voice that can get the next recording ready while the current one
+/// plays, so steps join with no dead air.
+abstract class PreloadingVoice {
+  void preload(MediaRef ref);
+}
+
 abstract class VoicePort {
   void speak(String text);
 
@@ -131,6 +137,23 @@ class PoojaSession extends ChangeNotifier {
   bool namePause = false;
   Completer<void>? _resumeName;
 
+  /// Guruswamy Nitya Pooja (founder's sequence contract, 29 Nov 2026): the
+  /// 36 recorded steps play in order, each once, and the pooja runs to the
+  /// end by itself. The icon bar stays live but never holds a step, every
+  /// step keeps its voice, and nothing plays underneath the steps.
+  bool get guided => vidhanam.id == guidedPoojaId;
+  static const guidedPoojaId = 'guruswamy_nitya';
+
+  /// Timestamped playback log (`KALPAM_SEQ`): each step's start, the pause.
+  final List<String> playLog = [];
+  final _since = Stopwatch();
+  void _logPlay(String line) {
+    if (!_since.isRunning) _since.start();
+    final s = 'KALPAM_SEQ pooja:${vidhanam.id} +${_since.elapsedMilliseconds}ms $line';
+    playLog.add(s);
+    debugPrint(s);
+  }
+
   bool get hasNameAndGotra => devoteeName.trim().isNotEmpty && gotra.trim().isNotEmpty;
 
   /// The line shown in the pause: the saved gotram and name, or the prompt
@@ -170,7 +193,12 @@ class PoojaSession extends ChangeNotifier {
     status = PoojaStatus.running;
     NotificationGate.poojaActive.value = true;
     bridge.send(SanctumCommand.loadSanctum(deity.sceneId,
-        alankaram: 'daily', extra: {...sanctumStateFor(deity, vidhanam, devoteeName: devoteeName, gotram: gotra), ...sanctumExtra}));
+        alankaram: 'daily',
+        extra: {...sanctumStateFor(deity, vidhanam, devoteeName: devoteeName, gotram: gotra), ...sanctumExtra, if (guided) 'guided': true}));
+    if (guided) {
+      debugPrint('KALPAM_QUEUE pooja:${vidhanam.id} repeat=off ${vidhanam.steps.length} steps: '
+          '${[for (final (i, st) in vidhanam.steps.indexed) '${i + 1}.${st.upachara}=${st.voice.uri.split('.').last}'].join(' ')}');
+    }
     _enterStep();
     notifyListeners();
   }
@@ -202,6 +230,11 @@ class PoojaSession extends ChangeNotifier {
     if (step.upachara == 'closing') status = PoojaStatus.closing;
     _startVoice();
 
+    if (guided) {
+      recognizer = NoopRecognizer(GestureSink(onAction: () {}));
+      _playTimeline();
+      return;
+    }
     if (mode == PoojaMode.watch || step.action == PoojaAction.none) {
       recognizer = NoopRecognizer(GestureSink(onAction: () {}));
       _playTimeline();
@@ -229,16 +262,21 @@ class PoojaSession extends ChangeNotifier {
     if (s.voiceBeforeName.isPlaceholder || s.voiceAfterName.isPlaceholder) return null;
     final a = voice.play(s.voiceBeforeName);
     if (a == null) return null;
+    final pv = voice;
+    if (pv is PreloadingVoice) (pv as PreloadingVoice).preload(s.voiceNamePrompt);
     final at = stepIndex;
     bool stale() => at != stepIndex || !isActive;
     return () async {
       await a;
       if (stale()) return;
       // Guruswamy's own prompt ("say your gotram and name"), when bundled.
+      final v = voice;
+      if (v is PreloadingVoice) (v as PreloadingVoice).preload(s.voiceAfterName);
       final prompt = voice.play(s.voiceNamePrompt);
       if (prompt != null) await prompt;
       if (stale()) return;
       namePause = true;
+      _logPlay('name pause start (${namePauseSeconds.toStringAsFixed(1)} s)');
       final r = _resumeName = Completer<void>();
       notifyListeners();
       // Exactly [namePauseSeconds] from the moment the line appears; the
@@ -250,6 +288,7 @@ class PoojaSession extends ChangeNotifier {
       await r.future;
       _namePauseTimer?.cancel();
       _namePauseTimer = null;
+      _logPlay('name pause end');
       namePause = false;
       _resumeName = null;
       if (stale()) return;
@@ -263,7 +302,7 @@ class PoojaSession extends ChangeNotifier {
   /// only the action's own sound, the step text stays on screen. The
   /// Sankalpam and the recited steps (no action) keep Guruswamy's voice;
   /// Watch Mode keeps its guided voice throughout.
-  bool get silentStep => mode == PoojaMode.handsOn && step.action != PoojaAction.none && step.upachara != 'sankalpam';
+  bool get silentStep => !guided && mode == PoojaMode.handsOn && step.action != PoojaAction.none && step.upachara != 'sankalpam';
 
   void _startVoice() {
     _pendingComplete = false;
@@ -272,7 +311,10 @@ class PoojaSession extends ChangeNotifier {
     _releaseNamePause();
     voice.stop();
     if (silentStep) return;
+    _logPlay('start step ${stepIndex + 1}/$stepCount ${step.upachara} ${step.voice.uri}');
     final f = (step.upachara == 'sankalpam' ? _splitSankalpam() : null) ?? voice.play(step.voice);
+    final v = voice;
+    if (v is PreloadingVoice && !isLastStep) (v as PreloadingVoice).preload(vidhanam.steps[stepIndex + 1].voice);
     if (f == null) {
       voice.speak(_spokenFor(step));
       return;
@@ -282,6 +324,12 @@ class PoojaSession extends ChangeNotifier {
     f.whenComplete(() {
       if (!identical(_voiceDone, f)) return;
       _voiceDone = null;
+      if (guided && at == stepIndex && isActive) {
+        // The next step starts the moment this one's recording ends.
+        _logPlay('end step ${at + 1} ${vidhanam.steps[at].upachara}');
+        _complete();
+        return;
+      }
       if (_pendingComplete && at == stepIndex && isActive) {
         _pendingComplete = false;
         _complete();
@@ -305,6 +353,8 @@ class PoojaSession extends ChangeNotifier {
     bridge.send(SanctumCommand.autoPerform(step.upachara, option: chosenOption));
     final tl = choreography.forStep(step, closingType: deity.closingType, option: chosenOption);
     for (final c in tl.cues) {
+      // Guided: nothing plays underneath the steps (no closing chant layer).
+      if (guided && c.type == CueType.playClosingAudio) continue;
       _after(c.at, () {
         bridge.send(SanctumCommand('cue', {'upachara': step.upachara, 'cue': c.type.name, 'arg': c.arg}));
         if (c.type == CueType.highlightName) {
@@ -313,6 +363,9 @@ class PoojaSession extends ChangeNotifier {
         }
       });
     }
+    // Guided: the step ends when its recording ends; a step with no
+    // recording shows its instruction and moves on by itself.
+    if (guided && _voiceDone != null) return;
     _after(tl.duration, () {
       _iconBusy = false;
       _completeWhenHeard();
@@ -368,7 +421,10 @@ class PoojaSession extends ChangeNotifier {
   }
 
   /// The icon the current step waits for (Hands-on only).
-  String? get expectedIcon => mode == PoojaMode.handsOn && isActive && !_iconBusy ? iconFor(step) : null;
+  String? get expectedIcon => (mode == PoojaMode.handsOn || guided) && isActive && !_iconBusy ? iconFor(step) : null;
+
+  /// The icon bar shows in Hands-on and throughout the Guruswamy Nitya Pooja.
+  bool get showsIconBar => mode == PoojaMode.handsOn || guided;
 
   /// Aarathi: the icon arms the plate; the devotee then circles it by
   /// dragging. The only time a touch on the scene does anything.
@@ -395,11 +451,12 @@ class PoojaSession extends ChangeNotifier {
   /// A tap on an icon. Returns true when it performed the current step.
   /// The bell and shankham sound whenever tapped.
   bool offer(String icon) {
-    if (!isActive || mode != PoojaMode.handsOn) return false;
-    if (namePause) return false; // the pause runs its 5 seconds; taps do nothing
-    if (icon != expectedIcon) {
-      if (icon == 'bell') _cue(CueType.bell.name);
-      if (icon == 'shankh') _cue(CueType.shankh.name);
+    if (!isActive || !showsIconBar) return false;
+    // Every icon answers every time (founder contract, 29 Nov 2026): off
+    // its step, during the name pause or in the guided Nitya Pooja it
+    // performs its effect without moving the pooja on.
+    if (guided || namePause || icon != expectedIcon) {
+      _freeEffect(icon);
       return false;
     }
     switch (step.upachara) {
@@ -449,6 +506,38 @@ class PoojaSession extends ChangeNotifier {
     }
     return true;
   }
+
+  /// An icon's own effect, outside its step (never changes the step).
+  void _freeEffect(String icon) {
+    lastFreeEffect = icon;
+    switch (icon) {
+      case 'deepam':
+        _cue(CueType.lightLamp.name);
+      case 'pushpam':
+        _cue(CueType.flowers.name, step.upachara == 'archana' ? 1 : 12);
+      case 'abhishekam':
+        _cue(CueType.pour.name, 'milk');
+      case 'dhoopam':
+        _cue(CueType.dhoopCircle.name);
+        _cue(CueType.bell.name);
+      case 'aarti':
+        _cue(CueType.aartiCircle.name);
+      case 'bell':
+        _cue(CueType.bell.name);
+      case 'shankh':
+        _cue(CueType.shankh.name);
+      case 'coconut':
+        _cue(CueType.coconut.name);
+      case 'naivedyam':
+        _cue(CueType.offerTray.name, 'naivedyam');
+      default:
+        _cue(CueType.flowers.name, 6);
+    }
+    notifyListeners();
+  }
+
+  /// Last icon effect fired outside its step (tests, captures log).
+  String? lastFreeEffect;
 
   void _onEvent(SanctumEvent e) {
     if (!isActive) return;

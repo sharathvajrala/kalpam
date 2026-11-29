@@ -807,6 +807,20 @@
    "artist": "Guruswamy (Kalpam voice)",
    "sha256_mp3_prefix": "a102ec677e27a1c5",
    "encoding": "48 kbps mono 24 kHz; tanpura bed at 0.17 gain (re-mix approved 28 Nov 2026, VOICE-SPEC.md)"
+  },
+  {
+   "id": "audio.gs.ayyappa.archana_closing",
+   "pending": true,
+   "title": "Ayyappa Archana closing: Sarve Jana Sukhino Bhavantu and completion (Guruswamy)",
+   "file": "assets/audio/guruswamy/archana-closing-guruswamy.mp3",
+   "duration_sec": 0,
+   "usage": "Closing slot after the daily Archana (founder's sequence contract, 29 Nov 2026). Being rendered; until it lands the slot shows the text on screen.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "",
+   "encoding": "48 kbps mono 24 kHz; tanpura bed at 0.17 gain (re-mix approved 28 Nov 2026, VOICE-SPEC.md)"
   }
  ],
  "not_available_free": [

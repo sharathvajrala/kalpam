@@ -560,6 +560,30 @@ abstract class AppLocalizations {
   /// **'Tap the glowing icon'**
   String get hintTapIcon;
 
+  /// No description provided for @playRitual.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the morning ritual'**
+  String get playRitual;
+
+  /// No description provided for @sankalpamCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankalpam completed'**
+  String get sankalpamCompleted;
+
+  /// No description provided for @archanaCompletedClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sarve Jana Sukhino Bhavantu — Archana completed'**
+  String get archanaCompletedClosing;
+
+  /// No description provided for @archanaCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Archana completed'**
+  String get archanaCompleted;
+
   /// No description provided for @hintAartiArmed.
   ///
   /// In en, this message translates to:

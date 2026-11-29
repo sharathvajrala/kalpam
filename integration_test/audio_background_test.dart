@@ -24,6 +24,7 @@ import 'package:kalpam/core/content/pack_repository.dart';
 import 'package:kalpam/core/rituals/daily_rituals.dart';
 import 'package:kalpam/core/voice/voice_guide.dart';
 import 'package:kalpam/features/sannidhanam/pooja_screen.dart';
+import 'package:kalpam/l10n/gen/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -144,9 +145,12 @@ void main() {
     _log('KALPAM_REPORT on open (before any tap): ${KalpamAudio.instance.debugNowPlaying()}');
     await tapKey(t, const Key('speak-sankalpam'));
     mark('sankalpam-play');
+    // One tap plays the whole morning ritual as one queue (founder's
+    // sequence contract, 29 Nov 2026); lock the phone once the Archana starts.
+    final program = KalpamAudio.instance.program!;
     var lastNow = '';
     var pauseShot = false;
-    for (var i = 0; i < 400 && find.byKey(const Key('stop-sankalpam')).evaluate().isNotEmpty; i++) {
+    for (var i = 0; i < 400 && !program.detail.contains(lookupAppLocalizations(Locale(lang)).archana); i++) {
       final now = KalpamAudio.instance.debugNowPlaying();
       if (now != lastNow && i % 4 == 0) {
         _log('KALPAM_NOW_PLAYING sankalpam ${now.split(' | ').take(5).join(' | ')}');
@@ -154,23 +158,15 @@ void main() {
       }
       if (!pauseShot && find.byKey(const Key('ritual-sankalpam-name-line')).evaluate().isNotEmpty) {
         pauseShot = true;
-        _log('KALPAM_REPORT sankalpam name pause shown');
+        _log('KALPAM_REPORT sankalpam name pause shown (no tap; 05b follows by itself)');
         await shot(t, 'sankalpam-name-pause');
       }
       await wait(t, 500);
     }
-    _log('KALPAM_REPORT sankalpam finished (pause shown=$pauseShot)');
+    _log('KALPAM_REPORT sankalpam finished (pause shown=$pauseShot), Archana playing by itself');
     mark('sankalpam-done');
-
-    for (var guard = 0; guard < 10 && find.byKey(const Key('recite-archana')).evaluate().isEmpty; guard++) {
-      await tapKey(t, const Key('ritual-next'));
-      await wait(t, 1200);
-    }
     final names = state.ritualPlan(RitualSlot.morning).archana!.names;
     _log('KALPAM_REPORT archana: ${names.length} names (${state.archanaFormFor(state.today).name})');
-    await shot(t, 'archana-before-start');
-    await tapKey(t, const Key('recite-archana'));
-    final program = KalpamAudio.instance.program!;
     mark('archana-start');
     await wait(t, 4000);
     await shot(t, 'archana-reciting');
@@ -179,7 +175,7 @@ void main() {
     // Locked: only wait and log what the lock screen shows.
     var wentBackground = false;
     var lastLog = DateTime(0);
-    final deadline = DateTime.now().add(const Duration(minutes: 6));
+    final deadline = DateTime.now().add(const Duration(minutes: 10));
     while (!program.finished && DateTime.now().isBefore(deadline)) {
       if (!foreground()) wentBackground = true;
       if (DateTime.now().difference(lastLog) > const Duration(seconds: 2)) {
@@ -189,23 +185,23 @@ void main() {
       if (wentBackground && foreground() && !_backChecked) {
         _backChecked = true;
         await wait(t, 1200);
-        final shown = (t.widget<Text>(find.byKey(const Key('ritual-name')))).data;
-        final expected = names[program.queueIndex].script;
-        _log('KALPAM_REPORT back in app: program on name ${program.queueIndex + 1}/${names.length}, screen shows "$shown", expected "$expected", match=${shown == expected}');
+        final f = find.byKey(const Key('ritual-name'));
+        final shown = f.evaluate().isEmpty ? '(Archana over)' : t.widget<Text>(f).data;
+        _log('KALPAM_REPORT back in app: queue on ${program.queueIndex + 1}/${program.queueTitles.length} (${program.detail}), screen shows "$shown"');
         await shot(t, 'back-in-app-on-current-name');
         mark('back-in-app');
       }
       await wait(t, 200);
     }
-    _log('KALPAM_REPORT archana finished=${program.finished} wentBackground=$wentBackground repeat=${program.repeat}');
-    expect(program.finished, isTrue, reason: 'the archana ran to the end');
+    _log('KALPAM_REPORT ritual queue finished=${program.finished} wentBackground=$wentBackground repeat=${program.repeat}');
+    expect(program.finished, isTrue, reason: 'the ritual ran to the end');
     mark('archana-done');
     await wait(t, 2500);
     await shot(t, 'after-archana-next-step');
     KalpamApp.navigatorKey.currentState?.maybePop();
     await wait(t, 3000);
     mark('end');
-  }, timeout: const Timeout(Duration(minutes: 15)));
+  }, timeout: const Timeout(Duration(minutes: 22)));
 }
 
 bool _backChecked = false;

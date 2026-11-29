@@ -256,6 +256,19 @@ class AppLocalizationsTe extends AppLocalizations {
   String get hintTapIcon => 'వెలుగుతున్న చిహ్నాన్ని తాకండి';
 
   @override
+  String get playRitual => 'ఉదయ పూజ వినిపించు';
+
+  @override
+  String get sankalpamCompleted => 'సంకల్పం పూర్తయింది';
+
+  @override
+  String get archanaCompletedClosing =>
+      'సర్వే జనాః సుఖినో భవంతు — అర్చన పూర్తయింది';
+
+  @override
+  String get archanaCompleted => 'అర్చన పూర్తయింది';
+
+  @override
   String get hintAartiArmed =>
       'హారతి పళ్ళెం స్వామి చుట్టూ వృత్తాకారంలో తిప్పండి';
 
