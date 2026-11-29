@@ -52,8 +52,15 @@ HYB="$PWD/ios/UnityFrameworkHybrid/UnityFramework.framework"
 rm -rf "$(dirname "$HYB")" && mkdir -p "$(dirname "$HYB")"
 cp -R "$OUT/UnityFramework.framework" "$HYB"
 rm -rf "$HYB/Headers" "$HYB/Modules"
-cp -R "$STUB/$SLICE/UnityFramework.framework/Headers" "$HYB/Headers"
-cp -R "$STUB/$SLICE/UnityFramework.framework/Modules" "$HYB/Modules"
+# The pub cache is restored between runs, so the slot may already hold a
+# hybrid from an earlier run (other slice name): take the stub headers from
+# whichever slice is there; they are the same two small headers.
+SRC="$STUB/$SLICE/UnityFramework.framework"
+[ -d "$SRC/Headers" ] || SRC=$(dirname "$(find "$STUB" -type d -path '*UnityFramework.framework/Headers' | head -1)")
+[ -d "$SRC/Headers" ] || { echo "::error::No UnityFramework stub headers under $STUB"; exit 1; }
+echo "== Stub headers from $SRC"
+cp -R "$SRC/Headers" "$HYB/Headers"
+cp -R "$SRC/Modules" "$HYB/Modules"
 rm -rf "$STUB"
 xcodebuild -create-xcframework -framework "$HYB" -output "$STUB"
 echo "== Plugin now vendors the real UnityFramework: $(du -sh "$STUB" | cut -f1)"
