@@ -294,16 +294,18 @@
   },
   {
    "id": "audio.gs.ayyappa.archana_108",
-   "title": "Ayyappa Archana, 108 names (Guruswamy)",
+   "title": "RETIRED: duplicate of Nitya Pooja step 24 (108 names)",
    "file": "assets/audio/guruswamy/archana-108-names-guruswamy.mp3",
    "duration_sec": 207,
-   "usage": "Daily ritual Archana for Ayyappa (stotra ayyappa_saranam_108 sung).",
+   "usage": "RETIRED 29 Nov 2026 (founder repetition guard): byte-for-byte the same recording as audio.gs.ayyappa.step_24, which plays ONLY inside the Guruswamy Nitya Pooja. Never queue this entry; not bundled. The daily Archana is audio.gs.ayyappa.archana_16 only.",
    "source_url": "",
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
    "sha256_mp3_prefix": "fc9b250818355207",
-   "encoding": "48 kbps mono 24 kHz; tanpura bed at 0.17 gain (re-mix approved 28 Nov 2026, VOICE-SPEC.md)"
+   "encoding": "48 kbps mono 24 kHz; tanpura bed at 0.17 gain (re-mix approved 28 Nov 2026, VOICE-SPEC.md)",
+   "bundle": false,
+   "retired": true
   },
   {
    "id": "audio.gs.ayyappa.step_01",

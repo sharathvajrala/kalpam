@@ -5,6 +5,7 @@ import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:just_audio/just_audio.dart';
 
 import 'audio_program.dart';
@@ -59,7 +60,7 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
           usage: AndroidAudioUsage.media,
         ),
         androidAudioFocusGainType: AndroidAudioFocusGainType.gain,
-        androidWillPauseWhenDucked: true,
+        androidWillPauseWhenDucked: false,
       ));
       instance._listenSession(session);
       instance = await AudioService.init(
@@ -83,20 +84,109 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
     }
   }
 
+  // ------------------------------------------------------ interruptions
+  //
+  // Founder's interruption fix (29 Nov 2026): a call pauses whatever plays
+  // (ritual, pooja, bhajans) and it comes back BY ITSELF when the call ends;
+  // a notification ping pauses for a breath and continues. Playback never
+  // stays silent after an interruption: if the system gives no resume hint
+  // it resumes anyway, because the devotee started this audio.
+
+  /// Players outside [program] that must pause and resume with it (the
+  /// pooja's Guruswamy voice).
+  static final Set<Interruptible> interruptibles = {};
+
+  /// Timestamped interruption log (`KALPAM_INTERRUPT`, playback proof).
+  static final List<String> interruptLog = [];
+  static final _iclock = Stopwatch()..start();
+  static void _ilog(String line) {
+    final s = 'KALPAM_INTERRUPT +${_iclock.elapsedMilliseconds}ms t=${DateTime.now().toIso8601String()} $line';
+    interruptLog.add(s);
+    debugPrint(s);
+  }
+
+  bool _resumeProgram = false;
+  List<Interruptible> _resumeVoices = const [];
+  Timer? _watchdog;
+  Timer? _retry;
+
+  /// True while Kalpam is paused by a call or a ping (not by the devotee).
+  bool get interrupted => _interrupted;
+
   void _listenSession(AudioSession session) {
-    _subs.add(session.interruptionEventStream.listen((e) {
-      if (e.begin) {
-        if (e.type == AudioInterruptionType.duck) return; // brief duck: keep going
-        if (_program?.playing ?? false) {
-          _interrupted = true;
-          unawaited(pause());
-        }
-      } else {
-        if (_interrupted && e.type != AudioInterruptionType.unknown) unawaited(play());
-        _interrupted = false;
-      }
-    }));
+    _subs.add(session.interruptionEventStream.listen((e) => onInterruption(begin: e.begin, type: e.type.name, source: 'system')));
     _subs.add(session.becomingNoisyEventStream.listen((_) => unawaited(pause())));
+    WidgetsBinding.instance.addObserver(_LifecycleResume(this));
+  }
+
+  /// One interruption event. [type] is `pause` (a call or another app),
+  /// `duck` (a notification ping) or `unknown` (no hint from the system).
+  /// Public so the playback proof can simulate a call and a ping.
+  void onInterruption({required bool begin, required String type, String source = 'simulated'}) {
+    if (begin) {
+      final program = _program?.playing ?? false;
+      final voices = [for (final v in interruptibles) if (v.playingNow) v];
+      if (_interrupted) {
+        _ilog('begin $type ($source): already paused');
+        return;
+      }
+      if (!program && voices.isEmpty) {
+        _ilog('begin $type ($source): nothing playing');
+        return;
+      }
+      _interrupted = true;
+      _resumeProgram = program;
+      _resumeVoices = voices;
+      _ilog('begin $type ($source): PAUSED ${program ? _program!.id : ''}${voices.isEmpty ? '' : ' +pooja voice'} '
+          'at ${(_program?.position ?? Duration.zero).inMilliseconds}ms');
+      if (program) unawaited(_program!.pause());
+      for (final v in voices) {
+        unawaited(v.pauseForInterruption());
+      }
+      _watchdog?.cancel();
+      // A ping never holds the audio for more than a few seconds, even if
+      // the system forgets to say it is over.
+      if (type == 'duck') _watchdog = Timer(const Duration(seconds: 4), () => _resumeAfter('ping over (no end signal)'));
+    } else {
+      _resumeAfter('end $type ($source)');
+    }
+  }
+
+  void _resumeAfter(String why) {
+    if (!_interrupted) return;
+    _watchdog?.cancel();
+    _retry?.cancel();
+    // A breath before the voice comes back.
+    _retry = Timer(const Duration(milliseconds: 600), () => unawaited(_resume(why, 0)));
+  }
+
+  Future<void> _resume(String why, int attempt) async {
+    if (!_interrupted) return;
+    var active = true;
+    try {
+      if (!kIsWeb && systemControls) active = await (await AudioSession.instance).setActive(true);
+    } catch (_) {
+      active = false;
+    }
+    if (!active) {
+      // Still in the call (the system refuses the audio): try again shortly.
+      if (attempt < 600) _retry = Timer(const Duration(seconds: 1), () => unawaited(_resume(why, attempt + 1)));
+      if (attempt == 0) _ilog('resume waiting: audio still held by the system ($why)');
+      return;
+    }
+    _interrupted = false;
+    if (_resumeProgram) await _program?.play();
+    for (final v in _resumeVoices) {
+      await v.resumeAfterInterruption();
+    }
+    _ilog('RESUMED automatically ($why) at ${(_program?.position ?? Duration.zero).inMilliseconds}ms');
+    _resumeProgram = false;
+    _resumeVoices = const [];
+  }
+
+  /// Back in the app after an interruption with no end signal: resume.
+  void _onAppResumed() {
+    if (_interrupted) _resumeAfter('app back in front (no end signal)');
   }
 
   /// The app icon for the lock screen / notification art.
@@ -164,7 +254,7 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
         if (p.playing) MediaControl.pause else MediaControl.play,
         MediaControl.skipToNext,
       ],
-      systemActions: const {MediaAction.seek, MediaAction.skipToQueueItem, MediaAction.setRepeatMode},
+      systemActions: const {MediaAction.seek, MediaAction.skipToQueueItem},
       androidCompactActionIndices: const [0, 1, 2],
       processingState: p.finished ? AudioProcessingState.completed : AudioProcessingState.ready,
       playing: p.playing,
@@ -184,6 +274,9 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
 
   @override
   Future<void> play() async {
+    _interrupted = false;
+    _watchdog?.cancel();
+    _retry?.cancel();
     await _program?.play();
   }
 
@@ -211,17 +304,9 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
     _broadcast(force: true);
   }
 
+  /// The lock screen cannot turn on a repeat mode (repetition guard).
   @override
-  Future<void> setRepeatMode(AudioServiceRepeatMode repeatMode) async {
-    final p = _program;
-    if (p == null) return;
-    p.repeat = switch (repeatMode) {
-      AudioServiceRepeatMode.none => Repeat.none,
-      AudioServiceRepeatMode.one => Repeat.one,
-      AudioServiceRepeatMode.all || AudioServiceRepeatMode.group => Repeat.all,
-    };
-    _broadcast(force: true);
-  }
+  Future<void> setRepeatMode(AudioServiceRepeatMode repeatMode) async => _broadcast(force: true);
 
   /// Test / capture hook: what the lock screen shows now.
   String debugNowPlaying() {
@@ -229,6 +314,23 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
     if (p == null) return 'idle';
     return '${p.title} | ${p.artist} | ${p.detail} | ${p.queueIndex + 1}/${p.queueTitles.length} | '
         '${p.playing ? 'playing' : 'paused'} | ${p.position.inSeconds}s/${p.duration.inSeconds}s';
+  }
+}
+
+/// Something that plays outside the current program and must pause for a
+/// call and resume after it (the pooja's Guruswamy voice).
+abstract class Interruptible {
+  bool get playingNow;
+  Future<void> pauseForInterruption();
+  Future<void> resumeAfterInterruption();
+}
+
+class _LifecycleResume with WidgetsBindingObserver {
+  _LifecycleResume(this.audio);
+  final KalpamAudio audio;
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) audio._onAppResumed();
   }
 }
 

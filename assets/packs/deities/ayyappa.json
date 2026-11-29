@@ -171,7 +171,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — pushpaih pujayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః పుష్పైః పూజయామి"
      },
-     "voice": "manifest://audio.gs.ayyappa.step_24",
+     "voice": "placeholder://audio/voiceguide/pushpam",
      "action": "shower",
      "target": 3,
      "autoDurationSec": 12
@@ -382,7 +382,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — pushpaih pujayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః పుష్పైః పూజయామి"
      },
-     "voice": "manifest://audio.gs.ayyappa.step_24",
+     "voice": "placeholder://audio/voiceguide/pushpam",
      "action": "shower",
      "target": 3,
      "autoDurationSec": 12
@@ -821,7 +821,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — pushpaih pujayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః పుష్పైః పూజయామి"
      },
-     "voice": "manifest://audio.gs.ayyappa.step_24",
+     "voice": "placeholder://audio/voiceguide/pushpam",
      "action": "shower",
      "target": 3,
      "autoDurationSec": 12

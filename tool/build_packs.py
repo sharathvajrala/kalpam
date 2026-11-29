@@ -106,8 +106,15 @@ GS_STEPS = [  # (n, file slug, app upachara or None, title en, title te, action)
 ]
 GS_BY_UPACHARA = {"ayyappa": {u: n for (n, _, u, *_r) in GS_STEPS if u}}
 
+# Step 24 (Pushpam, the 108-name Archana) plays ONLY inside the Guruswamy
+# Nitya Pooja (founder's repetition guard, 29 Nov 2026); the short poojas
+# use the 16-name Archana instead.
+NITYA_ONLY = {24}
+
 def gs_voice(did, u):
     n = GS_BY_UPACHARA.get(did, {}).get(u)
+    if n in NITYA_ONLY:
+        n = None
     return rec(f"audio.gs.{did}.step_{n:02d}") if n else f"placeholder://audio/voiceguide/{u}"
 
 def add_split(did, st):

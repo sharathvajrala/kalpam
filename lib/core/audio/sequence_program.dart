@@ -58,12 +58,13 @@ SequencePlayer Function()? debugSequencePlayer;
 class SequenceProgram extends AudioProgram {
   SequenceProgram({
     required this.id,
-    required this.segments,
+    required List<Segment> segments,
     required this.title,
     required this.artist,
     required SequencePlayer Function() player,
     this.tick = const Duration(milliseconds: 50),
-  }) : _player = player();
+  })  : segments = QueueGuard.once(id, segments, (s) => s.asset),
+        _player = player();
 
   @override
   final String id;

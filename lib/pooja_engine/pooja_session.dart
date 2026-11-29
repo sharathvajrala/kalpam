@@ -15,6 +15,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../core/audio/audio_program.dart' show QueueGuard;
 import '../core/content/models.dart';
 import 'choreography.dart';
 import 'gestures.dart';
@@ -147,6 +148,28 @@ class PoojaSession extends ChangeNotifier {
   /// Timestamped playback log (`KALPAM_SEQ`): each step's start, the pause.
   final List<String> playLog = [];
   final _since = Stopwatch();
+  /// Repetition guard (founder, 29 Nov 2026): each recording plays at
+  /// most once in this pooja. A resumed or re-entered step may restart its
+  /// own recording; any other second attempt is refused and logged.
+  late final QueueGuard _guard = QueueGuard('pooja:${vidhanam.id}');
+
+  /// The recordings step [st] would queue in this mode.
+  List<String> _filesOf(PoojaStep st) {
+    if (!guided && mode == PoojaMode.handsOn && st.action != PoojaAction.none && st.upachara != 'sankalpam') return const [];
+    if (st.upachara == 'sankalpam' && !st.voiceBeforeName.isPlaceholder && !st.voiceAfterName.isPlaceholder) {
+      return [st.voiceBeforeName.uri, if (!st.voiceNamePrompt.isPlaceholder) st.voiceNamePrompt.uri, st.voiceAfterName.uri];
+    }
+    return st.voice.isPlaceholder ? const [] : [st.voice.uri];
+  }
+
+  Future<void>? _play(MediaRef ref) {
+    if (!ref.isPlaceholder && !_guard.admit(ref.uri, slot: stepIndex)) {
+      _logPlay('blocked repeat ${ref.uri}');
+      return null;
+    }
+    return voice.play(ref);
+  }
+
   void _logPlay(String line) {
     if (!_since.isRunning) _since.start();
     final s = 'KALPAM_SEQ pooja:${vidhanam.id} +${_since.elapsedMilliseconds}ms $line';
@@ -195,10 +218,18 @@ class PoojaSession extends ChangeNotifier {
     bridge.send(SanctumCommand.loadSanctum(deity.sceneId,
         alankaram: 'daily',
         extra: {...sanctumStateFor(deity, vidhanam, devoteeName: devoteeName, gotram: gotra), ...sanctumExtra, if (guided) 'guided': true}));
-    if (guided) {
-      debugPrint('KALPAM_QUEUE pooja:${vidhanam.id} repeat=off ${vidhanam.steps.length} steps: '
-          '${[for (final (i, st) in vidhanam.steps.indexed) '${i + 1}.${st.upachara}=${st.voice.uri.split('.').last}'].join(' ')}');
-    }
+    // The constructed queue, every pooja (repetition guard: any file listed
+    // twice would show here before a build ships).
+    final files = [
+      for (final (i, st) in vidhanam.steps.indexed)
+        for (final f in _filesOf(st)) '${i + 1}.${st.upachara}=${f.split('.').last}',
+    ];
+    final dupes = files.map((f) => f.split('=').last).toList();
+    final repeated = {for (final f in dupes) if (dupes.where((x) => x == f).length > 1) f};
+    final q = 'KALPAM_QUEUE pooja:${vidhanam.id} mode=${mode.name} repeat=off ${vidhanam.steps.length} steps, '
+        '${files.length} recordings, repeated=${repeated.isEmpty ? 'none' : repeated.join(',')}: ${files.join(' ')}';
+    playLog.add(q);
+    debugPrint(q);
     _enterStep();
     notifyListeners();
   }
@@ -260,7 +291,7 @@ class PoojaSession extends ChangeNotifier {
   Future<void>? _splitSankalpam() {
     final s = step;
     if (s.voiceBeforeName.isPlaceholder || s.voiceAfterName.isPlaceholder) return null;
-    final a = voice.play(s.voiceBeforeName);
+    final a = _play(s.voiceBeforeName);
     if (a == null) return null;
     final pv = voice;
     if (pv is PreloadingVoice) (pv as PreloadingVoice).preload(s.voiceNamePrompt);
@@ -272,7 +303,7 @@ class PoojaSession extends ChangeNotifier {
       // Guruswamy's own prompt ("say your gotram and name"), when bundled.
       final v = voice;
       if (v is PreloadingVoice) (v as PreloadingVoice).preload(s.voiceAfterName);
-      final prompt = voice.play(s.voiceNamePrompt);
+      final prompt = _play(s.voiceNamePrompt);
       if (prompt != null) await prompt;
       if (stale()) return;
       namePause = true;
@@ -293,7 +324,7 @@ class PoojaSession extends ChangeNotifier {
       _resumeName = null;
       if (stale()) return;
       notifyListeners();
-      final b = voice.play(s.voiceAfterName);
+      final b = _play(s.voiceAfterName);
       if (b != null) await b;
     }();
   }
@@ -312,7 +343,7 @@ class PoojaSession extends ChangeNotifier {
     voice.stop();
     if (silentStep) return;
     _logPlay('start step ${stepIndex + 1}/$stepCount ${step.upachara} ${step.voice.uri}');
-    final f = (step.upachara == 'sankalpam' ? _splitSankalpam() : null) ?? voice.play(step.voice);
+    final f = (step.upachara == 'sankalpam' ? _splitSankalpam() : null) ?? _play(step.voice);
     final v = voice;
     if (v is PreloadingVoice && !isLastStep) (v as PreloadingVoice).preload(vidhanam.steps[stepIndex + 1].voice);
     if (f == null) {

@@ -79,12 +79,6 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> {
 
   void _toggle() => _list.playing ? KalpamAudio.instance.pause() : KalpamAudio.instance.play();
 
-  /// Off → loop the playlist → repeat this bhajan → off.
-  void _cycleRepeat() => _list.repeat = switch (_list.repeat) {
-        Repeat.none => Repeat.all,
-        Repeat.all => Repeat.one,
-        Repeat.one => Repeat.none,
-      };
 
   @override
   void dispose() {
@@ -199,13 +193,9 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> {
           ),
           const SizedBox(height: 8),
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            IconButton(
-              key: const ValueKey('bhajan-loop'),
-              tooltip: context.l.loopPlaylist,
-              onPressed: _cycleRepeat,
-              icon: Icon(_list.repeat == Repeat.one ? Icons.repeat_one : Icons.repeat,
-                  color: _list.repeat == Repeat.none ? Colors.white38 : K.goldBright),
-            ),
+            // No repeat button: a recording never plays twice by itself
+            // (founder's repetition guard, 29 Nov 2026).
+            const SizedBox(width: 48),
             const Spacer(),
             IconButton(onPressed: _items.length > 1 ? _list.previous : null, icon: const Icon(Icons.skip_previous, color: K.goldSoft, size: 32)),
             const SizedBox(width: 8),

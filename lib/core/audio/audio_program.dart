@@ -24,6 +24,40 @@ import 'voice_select.dart';
 
 enum Repeat { none, one, all }
 
+/// The founder's repetition guard (29 Nov 2026), enforced in code: an audio
+/// file enters a session's queue AT MOST ONCE. Every refused attempt is
+/// logged (`KALPAM_REPEAT_BLOCKED`), so a repeat shows up in the playback
+/// proof before a build ships.
+class QueueGuard {
+  QueueGuard(this.session);
+  final String session;
+  final Map<String, Object?> _seen = {};
+
+  /// Every refusal in this app run (playback proof).
+  static final List<String> log = [];
+
+  /// True the first time [file] is queued in this session. [slot] lets the
+  /// same queue entry restart (a resumed or re-entered step) without
+  /// counting as a second entry; any other second attempt is refused.
+  bool admit(String file, {Object? slot}) {
+    if (!_seen.containsKey(file)) {
+      _seen[file] = slot;
+      return true;
+    }
+    if (slot != null && _seen[file] == slot) return true;
+    final s = 'KALPAM_REPEAT_BLOCKED $session $file (already queued${_seen[file] == null ? '' : ' at ${_seen[file]}'})';
+    log.add(s);
+    debugPrint(s);
+    return false;
+  }
+
+  /// [items] with every later duplicate (same [fileOf]) dropped and logged.
+  static List<T> once<T>(String session, List<T> items, String Function(T) fileOf) {
+    final g = QueueGuard(session);
+    return [for (final x in items) if (g.admit(fileOf(x))) x];
+  }
+}
+
 /// Spoken placeholder voice (VoiceGuide in the app, a fake in tests).
 abstract class Speaker {
   Future<void> line(TextLine line, {required String lang});
@@ -123,7 +157,7 @@ class ChantProgram extends AudioProgram {
   Timer? _clock;
   final _watch = Stopwatch();
   int _token = 0;
-  Repeat _repeat = Repeat.none;
+  final Repeat _repeat = Repeat.none;
   bool _finishedReported = false;
   bool _disposed = false;
 
@@ -142,13 +176,12 @@ class ChantProgram extends AudioProgram {
   @override
   bool get finished => engine.finished;
 
+  /// Repeat modes are gone (repetition guard, 29 Nov 2026): a recording
+  /// never plays again by itself. Setting it does nothing.
   @override
   Repeat get repeat => _repeat;
   @override
-  set repeat(Repeat r) {
-    _repeat = r;
-    notifyListeners();
-  }
+  set repeat(Repeat r) {}
 
   // ------------------------------------------------------------ timeline
 
@@ -418,7 +451,7 @@ class PlaylistProgram extends AudioProgram {
 
   int _index;
   late ChantProgram current;
-  Repeat _repeat = Repeat.none;
+  final Repeat _repeat = Repeat.none;
   bool _finished = false;
 
   void _load(int i) {
@@ -441,12 +474,23 @@ class PlaylistProgram extends AudioProgram {
     if (autoplay) await current.play();
   }
 
+  late final QueueGuard _guard = QueueGuard('playlist:$id');
+
   void _itemFinished() {
     // Outside the engine's own notification, so the old engine can go.
+    // Auto-advance only to an item whose file has not played in this
+    // session (repetition guard): a duplicate is skipped and logged.
     scheduleMicrotask(() async {
-      if (_repeat == Repeat.one) return _goTo(_index, autoplay: true);
-      if (_index + 1 < titles.length) return _goTo(_index + 1, autoplay: true);
-      if (_repeat == Repeat.all) return _goTo(0, autoplay: true);
+      _guard.admit(current.recordingAsset ?? 'line:${titles[_index]}', slot: _index);
+      var n = _index + 1;
+      while (n < titles.length) {
+        final next = build(n);
+        final file = next.recordingAsset ?? 'line:${titles[n]}';
+        next.dispose();
+        if (_guard.admit(file, slot: n)) break;
+        n++;
+      }
+      if (n < titles.length) return _goTo(n, autoplay: true);
       _finished = true;
       notifyListeners();
       onFinished?.call();
@@ -472,13 +516,11 @@ class PlaylistProgram extends AudioProgram {
   @override
   Duration get duration => current.duration;
 
+  /// No repeat modes (repetition guard, 29 Nov 2026).
   @override
   Repeat get repeat => _repeat;
   @override
-  set repeat(Repeat r) {
-    _repeat = r;
-    notifyListeners();
-  }
+  set repeat(Repeat r) {}
 
   @override
   Future<void> play() async {

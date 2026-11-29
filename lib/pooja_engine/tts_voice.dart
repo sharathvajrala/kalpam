@@ -12,8 +12,34 @@ import 'pooja_session.dart';
 /// The Sannidhanam's voice: each step plays its Guruswamy recording. Lines
 /// without a recording go to [VoiceGuide], which stays silent while the
 /// device TTS is off (decision of 28 Nov 2026); the text is on screen.
-class TtsVoice implements VoicePort, PreloadingVoice {
-  TtsVoice(this.lang);
+class TtsVoice implements VoicePort, PreloadingVoice, Interruptible {
+  TtsVoice(this.lang) {
+    KalpamAudio.interruptibles.add(this);
+  }
+
+  bool _held = false;
+
+  /// A call or a ping: hold the recording where it is.
+  @override
+  bool get playingNow => _track != null && !_track!.completed && !_held;
+  @override
+  Future<void> pauseForInterruption() async {
+    final t = _track;
+    if (t == null) return;
+    _held = true;
+    _log('held for interruption at ${t.position.inMilliseconds}ms');
+    await t.pause();
+  }
+
+  /// The call is over: carry on from the same word, by itself.
+  @override
+  Future<void> resumeAfterInterruption() async {
+    final t = _track;
+    _held = false;
+    if (t == null) return;
+    _log('resumed after interruption at ${t.position.inMilliseconds}ms');
+    await t.play();
+  }
 
   /// Timestamped voice log (`KALPAM_VOICE`, playback proof): when each
   /// recording really starts and when it has played out.
@@ -92,6 +118,7 @@ class TtsVoice implements VoicePort, PreloadingVoice {
   void _release() {
     final t = _track;
     _track = null;
+    _held = false;
     if (t != null) unawaited(t.dispose());
   }
 
@@ -104,6 +131,7 @@ class TtsVoice implements VoicePort, PreloadingVoice {
 
   /// Screen closed: drop the preloaded recordings too.
   void dispose() {
+    KalpamAudio.interruptibles.remove(this);
     stop();
     for (final f in _ready.values) {
       unawaited(f.then((t) => t.dispose()));

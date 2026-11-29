@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kalpam/core/audio/audio_program.dart' show QueueGuard;
 import 'package:kalpam/core/content/models.dart';
 import 'package:kalpam/core/content/pack_repository.dart';
 import 'package:kalpam/core/voice/voice_guide.dart';
@@ -58,7 +59,10 @@ void main() {
     };
     for (final p in d.poojas) {
       for (final s in p.steps) {
-        final silent = {'bell', 'coconut', 'shankh'}.contains(s.upachara);
+        // Pushpam outside the Nitya Pooja has no recording: step 24 (the
+        // 108-name Archana) plays only inside the Guruswamy Nitya Pooja.
+        final silent = {'bell', 'coconut', 'shankh'}.contains(s.upachara) || (p.id != 'guruswamy_nitya' && s.upachara == 'pushpam');
+        if (p.id != 'guruswamy_nitya') expect(s.voice.uri, isNot(contains('step_24')), reason: '${p.id}/${s.upachara}');
         expect(s.voice.uri.startsWith('manifest://audio.gs.ayyappa.step_'), !silent, reason: '${p.id}/${s.upachara}');
         if (!silent) expect(File(files[s.voice.uri.substring(11)]!).existsSync(), isTrue);
       }
@@ -189,16 +193,34 @@ void main() {
     final manifest = jsonDecode(File('assets/audio/manifest.json').readAsStringSync()) as Map<String, dynamic>;
     final gs = [
       for (final t in (manifest['tracks'] as List).cast<Map<String, dynamic>>())
-        if ((t['id'] as String).startsWith('audio.gs.') && t['pending'] != true) t,
+        if ((t['id'] as String).startsWith('audio.gs.') && t['pending'] != true && t['retired'] != true) t,
     ];
     // Slots waiting for Guruswamy's file (shown as text until it lands).
     final pending = [for (final t in (manifest['tracks'] as List).cast<Map<String, dynamic>>()) if (t['pending'] == true) t['id']];
     expect(pending, ['audio.gs.ayyappa.archana_closing']);
     final onDisk = Directory('assets/audio/guruswamy').listSync().whereType<File>().map((f) => f.path).toSet();
     expect(onDisk, {for (final t in gs) t['file'] as String});
-    expect(gs.length, 41);
+    expect(gs.length, 40, reason: 'archana_108 is retired (same file as step 24)');
     for (final t in gs) {
       expect((t['encoding'] as String), contains('0.17'), reason: t['id'] as String);
     }
+  });
+
+  test('repetition guard: a recording plays at most once in a pooja; the 5-minute Archana queue has no step 24', () async {
+    final d = repo.deities['ayyappa']!;
+    final gs = d.pooja('guruswamy_nitya')!;
+    final v = PoojaVidhanam(id: 'dupe', name: gs.name, lengthMin: 1, steps: [gs.steps[0], gs.steps[1], gs.steps[0]]);
+    final voice = _RecordedVoice();
+    QueueGuard.log.clear();
+    final s = PoojaSession(deity: d, vidhanam: v, mode: PoojaMode.watch, bridge: SanctumBridge(), lang: 'te', voice: voice, timeScale: 0.001);
+    await s.start();
+    expect(s.playLog.first, contains('repeated=step_01'), reason: 'the queue log shows the repeat before a build ships');
+    for (var i = 0; i < 200 && s.status != PoojaStatus.completed; i++) {
+      voice.finish();
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
+    expect(voice.played, ['manifest://audio.gs.ayyappa.step_01', 'manifest://audio.gs.ayyappa.step_02']);
+    expect(QueueGuard.log.single, contains('KALPAM_REPEAT_BLOCKED pooja:dupe manifest://audio.gs.ayyappa.step_01'));
+    s.dispose();
   });
 }
