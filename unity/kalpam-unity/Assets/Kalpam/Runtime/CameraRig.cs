@@ -120,9 +120,27 @@ namespace Kalpam.Sanctum
         void FitPlate()
         {
             if (Cam == null || Cam.aspect < 0.01f) return;
-            float t = _plate.TanHalf, a = _plate.Aspect, over = 0.94f;
-            float tanV = Cam.aspect <= a ? t * over * a / Cam.aspect : t * over;
+            // The app draws its title chips over the top of the sanctum and the
+            // step strip over the bottom: keep the whole plate (floor, deepam,
+            // prabhavali flames) inside the band between them.
+            float t = _plate.TanHalf, a = _plate.Aspect, over = 0.96f;
+            float band = Mathf.Clamp(1f - InsetTop - InsetBottom, 0.4f, 1f);
+            float tanFitH = t * a * over / Cam.aspect;   // plate width fills the view
+            float tanFitV = t / band;                    // plate height fills the band
+            float tanV = Mathf.Max(tanFitH, tanFitV);
             Cam.fieldOfView = 2f * Mathf.Atan(tanV) * Mathf.Rad2Deg;
+            Cam.ResetProjectionMatrix();
+            var m = Cam.projectionMatrix;
+            m.m12 = -(InsetBottom - InsetTop);           // centre the plate in the band
+            Cam.projectionMatrix = m;
+        }
+
+        /// Screen fractions covered by the app's overlays (top chips, bottom strip).
+        public float InsetTop, InsetBottom;
+        public void SetInsets(float top, float bottom)
+        {
+            InsetTop = Mathf.Clamp(top, 0f, 0.3f);
+            InsetBottom = Mathf.Clamp(bottom, 0f, 0.4f);
         }
 
         void ApplyPlate(float dt)

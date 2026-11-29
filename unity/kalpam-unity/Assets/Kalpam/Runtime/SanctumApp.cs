@@ -133,6 +133,10 @@ namespace Kalpam.Sanctum
                 camGo.tag = "MainCamera";
                 _cam = camGo.AddComponent<CameraRig>();
                 camGo.AddComponent<AudioListener>();
+                // In the app the title chips and the step strip sit over the
+                // sanctum (Flutter can send exact values with setInsets).
+                bool demoRun = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-kalpamDemo") >= 0;
+                if (!demoRun && !Application.isEditor) _cam.SetInsets(0.06f, 0.15f);
             }
             _cam.Init(_rig);
             PostFx.Apply(_cam.Cam, _q.Tier >= 1);
@@ -292,6 +296,9 @@ namespace Kalpam.Sanctum
                     break;
                 case "effect":
                     Effect(MiniJson.Str(m, "effect", ""));
+                    break;
+                case "setInsets":
+                    _cam.SetInsets((float)MiniJson.Num(m, "top", 0.06), (float)MiniJson.Num(m, "bottom", 0.15));
                     break;
                 case "setQuality":
                     _tierLocked = true;
