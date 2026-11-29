@@ -1,0 +1,21 @@
+03:06:30 audio recording started (BlackHole 2ch)
+03:16:48 app: REPORT platform=ios ui=te systemControls=true
+03:16:48 app: REPORT voice te: Geeta [te-IN] - Telugu UI: te-IN voice; gender: female; quality: default; 1 candidate(s)
+03:16:48 app: REPORT voice en: Rishi [en-IN] - English UI: en-IN voice; gender: male; quality: default; 1 candidate(s)
+03:16:48 app: REPORT bundled recordings: audio.free.gayatri_mantra, audio.free.guru_stotram, audio.free.lakshmi_aarti, audio.free.aarti_sanskrit_female, audio.free.om_chanting, audio.free.om_namah_shivaya, audio.free.subrahmanya_chant, audio.free.maha_mrityunjaya, audio.free.lingashtakam, audio.free.shankh_conch, audio.free.om_single, audio.cc.hanuman_chalisa, audio.cc.harivarasanam_sailaja, audio.cc.harivarasanam_alt, audio.cc.vishnu_sahasranamam, audio.cc.vishnu_sahasranamam_alt, audio.cc.lalitha_sahasranamam, audio.cc.lalitha_sahasranamam_alt, audio.cc.lalitha_sahasranamam_peetika, audio.cc.sai_saranam, audio.cc.sai_baba_chalisa_telugu, audio.cc.sai_telugu_songs, audio.gs.ayyappa.archana_108, audio.gs.ayyappa.step_01, audio.gs.ayyappa.step_02, audio.gs.ayyappa.step_03, audio.gs.ayyappa.step_04, audio.gs.ayyappa.step_05, audio.gs.ayyappa.step_06, audio.gs.ayyappa.step_07, audio.gs.ayyappa.step_08, audio.gs.ayyappa.step_09, audio.gs.ayyappa.step_10, audio.gs.ayyappa.step_11, audio.gs.ayyappa.step_12, audio.gs.ayyappa.step_13, audio.gs.ayyappa.step_14, audio.gs.ayyappa.step_15, audio.gs.ayyappa.step_16, audio.gs.ayyappa.step_17, audio.gs.ayyappa.step_18, audio.gs.ayyappa.step_19, audio.gs.ayyappa.step_20, audio.gs.ayyappa.step_21, audio.gs.ayyappa.step_22, audio.gs.ayyappa.step_23, audio.gs.ayyappa.step_24, audio.gs.ayyappa.step_25, audio.gs.ayyappa.step_26, audio.gs.ayyappa.step_27, audio.gs.ayyappa.step_28, audio.gs.ayyappa.step_29, audio.gs.ayyappa.step_30, audio.gs.ayyappa.step_31, audio.gs.ayyappa.step_32, audio.gs.ayyappa.step_33, audio.gs.ayyappa.step_34, audio.gs.ayyappa.step_35, audio.gs.ayyappa.step_36, audio.gs.ayyappa.step_05a, audio.gs.ayyappa.step_05b, audio.gs.ayyappa.step_05_prompt, audio.gs.ayyappa.archana_16
+03:16:49 app: REPORT bed: drone 18% enabled=true
+03:17:01 app: CAPTURE ritual-open t=2026-11-29T03:16:55.200002
+03:17:02 app: CAPTURE sankalpam-done t=2026-11-29T03:17:00.444174
+03:17:08 app: REPORT archana: 16 names (full)
+03:17:10 app: CAPTURE archana-start t=2026-11-29T03:17:09.775662
+03:17:15 app: CAPTURE lock-now t=2026-11-29T03:17:14.888179
+03:17:15 archana started: locking in 3 s
+03:17:29 app: REPORT archana finished=true wentBackground=false repeat=Repeat.none
+03:17:29 app: CAPTURE archana-done t=2026-11-29T03:17:24.504696
+03:17:32 app: CAPTURE end t=2026-11-29T03:17:31.164
+03:17:40 PHONE LOCKED (Simulator Device > Lock, Cmd+L)
+03:18:13 screenshot l1-lock-screen-playing
+03:18:22 muxed archana-locked.mp4 (video + Simulator sound)
+audio check: 96 s recorded, 3 s with sound above the noise floor
+03:18:24 screenshot l2-lock-screen-still-playing
+03:18:24 lock-screen buttons: the iOS Simulator offers no way to press Now Playing controls from a script; not exercised on iOS

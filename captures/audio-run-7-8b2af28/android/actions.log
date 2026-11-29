@@ -1,0 +1,40 @@
+tts_default_synth: null
+package:com.google.android.tts
+pulse client: 0	module-systemd-login.c	(null)
+pulse client: 6	protocol-native.c	pactl
+03:06:10.730 audio recording started
+03:11:51.917 app: REPORT platform=android ui=te systemControls=true
+03:11:51.997 app: REPORT voice te: te-in-x-tem-network [te-IN] - Telugu UI: te-IN voice; gender: not reported by Android; quality: high; 5 candidate(s) (none downloaded yet)
+03:11:52.018 app: REPORT voice en: en-in-x-ena-network [en-IN] - English UI: en-IN voice; gender: not reported by Android; quality: high; 11 candidate(s) (none downloaded yet)
+03:11:52.030 app: REPORT bundled recordings: audio.free.gayatri_mantra, audio.free.guru_stotram, audio.free.lakshmi_aarti, audio.free.aarti_sanskrit_female, audio.free.om_chanting, audio.free.om_namah_shivaya, audio.free.subrahmanya_chant, audio.free.maha_mrityunjaya, audio.free.lingashtakam, audio.free.shankh_conch, audio.free.om_single, audio.cc.hanuman_chalisa, audio.cc.harivarasanam_sailaja, audio.cc.harivarasanam_alt, audio.cc.vishnu_sahasranamam, audio.cc.vishnu_sahasranamam_alt, audio.cc.lalitha_sahasranamam, audio.cc.lalitha_sahasranamam_alt, audio.cc.lalitha_sahasranamam_peetika, audio.cc.sai_saranam, audio.cc.sai_baba_chalisa_telugu, audio.cc.sai_telugu_songs, audio.gs.ayyappa.archana_108, audio.gs.ayyappa.step_01, audio.gs.ayyappa.step_02, audio.gs.ayyappa.step_03, audio.gs.ayyappa.step_04, audio.gs.ayyappa.step_05, audio.gs.ayyappa.step_06, audio.gs.ayyappa.step_07, audio.gs.ayyappa.step_08, audio.gs.ayyappa.step_09, audio.gs.ayyappa.step_10, audio.gs.ayyappa.step_11, audio.gs.ayyappa.step_12, audio.gs.ayya
+03:11:53.531 app: REPORT bed: drone 18% enabled=true
+03:12:00.188 app: CAPTURE ritual-open t=2026-11-29T03:11:59.975941
+03:12:05.258 app: CAPTURE sankalpam-done t=2026-11-29T03:12:05.045430
+03:12:12.196 app: REPORT archana: 16 names (full)
+03:12:14.080 app: CAPTURE archana-start t=2026-11-29T03:12:13.870885
+03:12:19.032 archana started: locking in 3 s
+03:12:22.165 PHONE LOCKED (screen off)
+03:12:26.213 screen woken: lock screen showing
+03:12:28.508 app: REPORT archana finished=true wentBackground=true repeat=Repeat.none
+03:12:28.535 app: CAPTURE archana-done t=2026-11-29T03:12:28.323299
+03:12:31.888 screenshot l1-lock-screen-playing
+03:12:45.836 lock-screen button 'pause' not found in UI dump; sent media key 'pause' to the media session instead
+03:12:48.103 screenshot l2-lock-screen-paused
+03:12:53.171 LOCK SCREEN BUTTON tapped: 'Play' at 933,828
+03:13:01.736 screenshot l3-lock-screen-resumed
+03:13:14.408 LOCK SCREEN BUTTON tapped: 'Next track' at 975,996
+03:13:20.235 screenshot l4-lock-screen-next-name
+03:13:20.909 screen off again (still locked)
+03:13:24.175 UNLOCKED: back in the app
+03:13:28.203 INCOMING CALL (simulated)
+03:13:30.850 screenshot l5-during-call
+03:13:30.890 app: CAPTURE end t=2026-11-29T03:13:30.679157
+03:13:34.868 CALL ENDED
+03:13:39.593 screenshot l6-after-call
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x5efda9e02fc0] moov atom not found
+[in#0 @ 0x5efda9e02d00] Error opening input: Invalid data found when processing input
+Error opening input file captures/android/audio-4.mp4.
+Error opening input files: Invalid data found when processing input
+skipped unreadable segment audio-4.mp4
+wrote captures/android/archana-locked.mp4
+audio check: 449 s recorded, 0 s with sound above the noise floor
