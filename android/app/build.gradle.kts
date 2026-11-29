@@ -87,6 +87,16 @@ dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     if (hasUnity) {
         implementation(project(":unityLibrary"))
+    } else {
+        // Stand-in sanctum (no Unity export): flutter_embed_unity's plugin
+        // still touches its UnityPlayer subclass when the activity attaches,
+        // so without Unity's classes the app dies at launch
+        // (NoClassDefFoundError). Ship the plugin's own Unity class jar; the
+        // stand-in never creates a Unity view, so no native code is loaded.
+        val unityPlugin = rootProject.findProject(":flutter_embed_unity_6000_0_android")
+        if (unityPlugin != null) {
+            implementation(fileTree(unityPlugin.projectDir.resolve("libs")) { include("*.jar") })
+        }
     }
 }
 
