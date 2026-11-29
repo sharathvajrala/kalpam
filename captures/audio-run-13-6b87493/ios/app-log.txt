@@ -1,0 +1,64 @@
+KALPAM_REPORT platform=ios ui=te systemControls=true
+KALPAM_REPORT voice te: Geeta [te-IN] - Telugu UI: te-IN voice; gender: female; quality: default; 1 candidate(s)
+KALPAM_REPORT voice en: Rishi [en-IN] - English UI: en-IN voice; gender: male; quality: default; 1 candidate(s)
+KALPAM_REPORT bundled recordings: audio.free.gayatri_mantra, audio.free.guru_stotram, audio.free.lakshmi_aarti, audio.free.aarti_sanskrit_female, audio.free.om_chanting, audio.free.om_namah_shivaya, audio.free.subrahmanya_chant, audio.free.maha_mrityunjaya, audio.free.lingashtakam, audio.free.shankh_conch, audio.free.om_single, audio.cc.hanuman_chalisa, audio.cc.harivarasanam_sailaja, audio.cc.harivarasanam_alt, audio.cc.vishnu_sahasranamam, audio.cc.vishnu_sahasranamam_alt, audio.cc.lalitha_sahasranamam, audio.cc.lalitha_sahasranamam_alt, audio.cc.lalitha_sahasranamam_peetika, audio.cc.sai_saranam, audio.cc.sai_baba_chalisa_telugu, audio.cc.sai_telugu_songs, audio.gs.ayyappa.archana_108, audio.gs.ayyappa.step_01, audio.gs.ayyappa.step_02, audio.gs.ayyappa.step_03, audio.gs.ayyappa.step_04, audio.gs.ayyappa.step_05, audio.gs.ayyappa.step_06, audio.gs.ayyappa.step_07, audio.gs.ayyappa.step_08, audio.gs.ayyappa.step_09, audio.gs.ayyappa.step_10, audio.gs.ayyappa.step_11, audio.gs.ayyappa.step_12, audio.gs.ayyappa.step_13, audio.gs.ayyappa.step_14, audio.gs.ayyappa.step_15, audio.gs.ayyappa.step_16, audio.gs.ayyappa.step_17, audio.gs.ayyappa.step_18, audio.gs.ayyappa.step_19, audio.gs.ayyappa.step_20, audio.gs.ayyappa.step_21, audio.gs.ayyappa.step_22, audio.gs.ayyappa.step_23, audio.gs.ayyappa.step_24, audio.gs.ayyappa.step_25, audio.gs.ayyappa.step_26, audio.gs.ayyappa.step_27, audio.gs.ayyappa.step_28, audio.gs.ayyappa.step_29, audio.gs.ayyappa.step_30, audio.gs.ayyappa.step_31, audio.gs.ayyappa.step_32, audio.gs.ayyappa.step_33, audio.gs.ayyappa.step_34, audio.gs.ayyappa.step_35, audio.gs.ayyappa.step_36, audio.gs.ayyappa.step_05a, audio.gs.ayyappa.step_05b, audio.gs.ayyappa.step_05_prompt, audio.gs.ayyappa.archana_16
+KALPAM_CAPTURE ritual-open t=2026-11-29T05:15:23.631269
+KALPAM_REPORT on open (before any tap): idle
+KALPAM_CAPTURE sankalpam-play t=2026-11-29T05:15:27.697764
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | paused
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_REPORT sankalpam name pause shown
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | paused
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_NOW_PLAYING sankalpam సంకల్పం | స్వామి అయ్యప్ప | సంకల్పం | 1/1 | playing
+KALPAM_REPORT sankalpam finished (pause shown=true)
+KALPAM_CAPTURE sankalpam-done t=2026-11-29T05:17:05.649378
+KALPAM_REPORT archana: 12 names (short)
+KALPAM_CAPTURE archana-start t=2026-11-29T05:17:12.292418
+KALPAM_NOW_PLAYING fg అయ్యప్ప 108 శరణాలు | స్వామి అయ్యప్ప | అయ్యప్ప 108 శరణాలు | 1/1 | playing | 5s/36s
+KALPAM_NOW_PLAYING fg అయ్యప్ప 108 శరణాలు | స్వామి అయ్యప్ప | అయ్యప్ప 108 శరణాలు | 1/1 | playing | 7s/36s
+KALPAM_NOW_PLAYING fg అయ్యప్ప 108 శరణాలు | స్వామి అయ్యప్ప | అయ్యప్ప 108 శరణాలు | 1/1 | playing | 9s/36s
+KALPAM_NOW_PLAYING fg అయ్యప్ప 108 శరణాలు | స్వామి అయ్యప్ప | అయ్యప్ప 108 శరణాలు | 1/1 | playing | 11s/36s
+KALPAM_NOW_PLAYING fg అయ్యప్ప 108 శరణాలు | స్వామి అయ్యప్ప | అయ్యప్ప 108 శరణాలు | 1/1 | playing | 13s/36s
+KALPAM_NOW_PLAYING BACKGROUND అయ్యప్ప 108 శరణాలు | స్వామి అయ్యప్ప | అయ్యప్ప 108 శరణాలు | 1/1 | playing | 16s/36s
+KALPAM_REPORT back in app: program on name 1/12, screen shows "స్వామియే శరణం అయ్యప్ప", expected "స్వామియే శరణం అయ్యప్ప", match=true
+KALPAM_CAPTURE back-in-app t=2026-11-29T05:17:55.707021
+KALPAM_REPORT archana finished=true wentBackground=true repeat=Repeat.none
+KALPAM_CAPTURE archana-done t=2026-11-29T05:17:55.968399
+KALPAM_CAPTURE end t=2026-11-29T05:18:02.813979
