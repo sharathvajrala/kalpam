@@ -1,0 +1,398 @@
+16:12:19 audio recording started (BlackHole 2ch)
+16:20:44 app: PROOF platform=ios god=ayyappa
+16:20:48 app: PROOF ritual screen open=true
+16:20:50 app: INPUT tap Play (the only input of the ritual)
+16:20:50 app: QUEUE ritual 1.sankalpam-05a 2.sankalpam-prompt 3.name-pause 4.sankalpam-05b 5.archana-16 6.song:harivarasanam repeat=none
+16:21:49 app: SHOT q01-ritual-name-pause
+16:22:33 app: SHOT q02-ritual-archana-names
+16:23:03 app: SHOT q03-ritual-archana-completed-banner
+16:28:10 app: SHOT q04-ritual-complete
+16:28:11 app: SEQ ritual:ayyappa +0ms start #1 sankalpam-05a
+16:28:11 app: SEQ ritual:ayyappa +373ms audible #1 at=47ms
+16:28:12 app: SEQ ritual:ayyappa +53261ms start #2 sankalpam-prompt at=53197ms
+16:28:12 app: SEQ ritual:ayyappa +57770ms start #3 name-pause at=57768ms
+16:28:12 app: SEQ ritual:ayyappa +62918ms start #4 sankalpam-05b at=62907ms
+16:28:12 app: SEQ ritual:ayyappa +97065ms start #5 archana-16 at=62906ms
+16:28:12 app: SEQ ritual:ayyappa +133106ms start #6 song:harivarasanam at=133082ms
+16:28:12 app: SEQ banner shown
+16:28:12 app: SEQ ritual:ayyappa +439191ms end of queue
+16:28:12 app: PROOF ritual start-up (Play tap to first sound) 47ms
+16:28:12 app: JOIN ritual sankalpam-05a→sankalpam-prompt 62ms (tick 50 ms)
+16:28:12 app: JOIN ritual sankalpam-prompt→name-pause 59ms (tick 50 ms)
+16:28:12 app: JOIN ritual name-pause→sankalpam-05b 139ms (tick 50 ms)
+16:28:12 app: JOIN ritual sankalpam-05b→archana-16 -34057ms (tick 50 ms)
+16:28:12 app: JOIN ritual archana-16→song:harivarasanam 34152ms (tick 50 ms)
+16:28:12 app: PROOF ritual segments=6/6 each-once=true pause=5.14s (file 5000ms) maxJoin=34152ms inputs=1
+16:28:17 app: INPUT tap Begin (the only input of the pooja)
+16:28:17 app: PROOF pooja guided=true iconBar=true
+16:28:17 app: SHOT q05-nitya-step-01-icon-bar
+16:31:37 app: SHOT q06-nitya-sankalpam-name-pause
+16:39:54 app: INPUT icon deepam during step 24 (optional; effect=deepam, step still 24)
+16:39:55 app: SHOT q07-nitya-archana-icon-deepam
+16:39:55 app: INPUT icon bell during step 24 (optional; effect=bell, step still 24)
+16:39:56 app: INPUT icon dhoopam during step 24 (optional; effect=bell, step still 24)
+16:39:57 app: INPUT icon naivedyam during step 24 (optional; effect=naivedyam, step still 24)
+16:51:24 app: SHOT q08-nitya-complete
+16:51:25 app: QUEUE pooja:guruswamy_nitya mode=handsOn repeat=off 36 steps, 38 recordings, repeated=none: 1.prarthana=step_01 2.achamanam=step_02 3.deepam=step_03 4.pranayamam=step_04 5.sankalpam=step_05a 5.sankalpam=step_05_prompt 5.sankalpam=step_05b 6.ganapathi_dhyanam=step_06 7.punah_sankalpam=step_07 8.dhyanam=step_08 9.avahanam=step_09 10.asanam=step_10 11.padyam=step_11 12.arghyam=step_12 13.achamaniyam=step_13 14.madhuparkam=step_14 15.abhishekam=step_15 16.shuddhodaka_snanam=step_16 17.vastram=step_17 18.yagnopavitam=step_18 19.gandham=step_19 20.akshatalu=step_20 21.anga_pooja=step_21 22.moolamantram=step_22 23.namaskaram=step_23 24.pushpam=step_24 25.dhoopam=step_25 26.deepam=step_26 27.naivedyam=step_27 28.tambulam=step_28 29.aarti=step_29 30.pancharatna_namaskaram=step_30 31.mantrapushpam=step_31 32.pradakshina=step_32 33.kshama_prarthana=step_33 34.sharanu_ghosha=step_34 35.udvasanam=step_35 36.closing=step_36
+16:51:25 app: SEQ pooja:guruswamy_nitya +0ms start step 1/36 prarthana manifest://audio.gs.ayyappa.step_01
+16:51:25 app: SEQ pooja:guruswamy_nitya +18089ms end step 1 prarthana
+16:51:25 app: SEQ pooja:guruswamy_nitya +18093ms start step 2/36 achamanam manifest://audio.gs.ayyappa.step_02
+16:51:25 app: SEQ pooja:guruswamy_nitya +92771ms end step 2 achamanam
+16:51:25 app: SEQ pooja:guruswamy_nitya +92773ms start step 3/36 deepam manifest://audio.gs.ayyappa.step_03
+16:51:25 app: SEQ pooja:guruswamy_nitya +113966ms end step 3 deepam
+16:51:25 app: SEQ pooja:guruswamy_nitya +113970ms start step 4/36 pranayamam manifest://audio.gs.ayyappa.step_04
+16:51:25 app: SEQ pooja:guruswamy_nitya +141405ms end step 4 pranayamam
+16:51:25 app: SEQ pooja:guruswamy_nitya +141407ms start step 5/36 sankalpam manifest://audio.gs.ayyappa.step_05
+16:51:25 app: SEQ pooja:guruswamy_nitya +199604ms name pause start (5.0 s)
+16:51:25 app: SEQ pooja:guruswamy_nitya +204609ms name pause end
+16:51:25 app: SEQ pooja:guruswamy_nitya +238833ms end step 5 sankalpam
+16:51:25 app: SEQ pooja:guruswamy_nitya +238836ms start step 6/36 ganapathi_dhyanam manifest://audio.gs.ayyappa.step_06
+16:51:25 app: SEQ pooja:guruswamy_nitya +257161ms end step 6 ganapathi_dhyanam
+16:51:25 app: SEQ pooja:guruswamy_nitya +257163ms start step 7/36 punah_sankalpam manifest://audio.gs.ayyappa.step_07
+16:51:25 app: SEQ pooja:guruswamy_nitya +277798ms end step 7 punah_sankalpam
+16:51:25 app: SEQ pooja:guruswamy_nitya +277800ms start step 8/36 dhyanam manifest://audio.gs.ayyappa.step_08
+16:51:25 app: SEQ pooja:guruswamy_nitya +303322ms end step 8 dhyanam
+16:51:25 app: SEQ pooja:guruswamy_nitya +303328ms start step 9/36 avahanam manifest://audio.gs.ayyappa.step_09
+16:51:25 app: SEQ pooja:guruswamy_nitya +310655ms end step 9 avahanam
+16:51:25 app: SEQ pooja:guruswamy_nitya +310656ms start step 10/36 asanam manifest://audio.gs.ayyappa.step_10
+16:51:25 app: SEQ pooja:guruswamy_nitya +318773ms end step 10 asanam
+16:51:25 app: SEQ pooja:guruswamy_nitya +318776ms start step 11/36 padyam manifest://audio.gs.ayyappa.step_11
+16:51:25 app: SEQ pooja:guruswamy_nitya +328009ms end step 11 padyam
+16:51:25 app: SEQ pooja:guruswamy_nitya +328011ms start step 12/36 arghyam manifest://audio.gs.ayyappa.step_12
+16:51:25 app: SEQ pooja:guruswamy_nitya +337037ms end step 12 arghyam
+16:51:25 app: SEQ pooja:guruswamy_nitya +337039ms start step 13/36 achamaniyam manifest://audio.gs.ayyappa.step_13
+16:51:26 app: SEQ pooja:guruswamy_nitya +345662ms end step 13 achamaniyam
+16:51:26 app: SEQ pooja:guruswamy_nitya +345663ms start step 14/36 madhuparkam manifest://audio.gs.ayyappa.step_14
+16:51:26 app: SEQ pooja:guruswamy_nitya +354452ms end step 14 madhuparkam
+16:51:26 app: SEQ pooja:guruswamy_nitya +354456ms start step 15/36 abhishekam manifest://audio.gs.ayyappa.step_15
+16:51:26 app: SEQ pooja:guruswamy_nitya +429364ms end step 15 abhishekam
+16:51:26 app: SEQ pooja:guruswamy_nitya +429367ms start step 16/36 shuddhodaka_snanam manifest://audio.gs.ayyappa.step_16
+16:51:26 app: SEQ pooja:guruswamy_nitya +439677ms end step 16 shuddhodaka_snanam
+16:51:26 app: SEQ pooja:guruswamy_nitya +439679ms start step 17/36 vastram manifest://audio.gs.ayyappa.step_17
+16:51:26 app: SEQ pooja:guruswamy_nitya +447995ms end step 17 vastram
+16:51:26 app: SEQ pooja:guruswamy_nitya +448000ms start step 18/36 yagnopavitam manifest://audio.gs.ayyappa.step_18
+16:51:26 app: SEQ pooja:guruswamy_nitya +457296ms end step 18 yagnopavitam
+16:51:26 app: SEQ pooja:guruswamy_nitya +457298ms start step 19/36 gandham manifest://audio.gs.ayyappa.step_19
+16:51:26 app: SEQ pooja:guruswamy_nitya +520563ms end step 19 gandham
+16:51:26 app: SEQ pooja:guruswamy_nitya +520569ms start step 20/36 akshatalu manifest://audio.gs.ayyappa.step_20
+16:51:26 app: SEQ pooja:guruswamy_nitya +529729ms end step 20 akshatalu
+16:51:26 app: SEQ pooja:guruswamy_nitya +529739ms start step 21/36 anga_pooja manifest://audio.gs.ayyappa.step_21
+16:51:26 app: SEQ pooja:guruswamy_nitya +653659ms end step 21 anga_pooja
+16:51:26 app: SEQ pooja:guruswamy_nitya +653700ms start step 22/36 moolamantram manifest://audio.gs.ayyappa.step_22
+16:51:26 app: SEQ pooja:guruswamy_nitya +672807ms end step 22 moolamantram
+16:51:26 app: SEQ pooja:guruswamy_nitya +672810ms start step 23/36 namaskaram manifest://audio.gs.ayyappa.step_23
+16:51:26 app: SEQ pooja:guruswamy_nitya +693627ms end step 23 namaskaram
+16:51:26 app: SEQ pooja:guruswamy_nitya +693630ms start step 24/36 pushpam manifest://audio.gs.ayyappa.step_24
+16:51:26 app: INPUT icon deepam step 24 pushpam -> effect
+16:51:26 app: SEQ pooja:guruswamy_nitya +697175ms action start deepam 2.0 s
+16:51:26 app: INPUT icon bell step 24 pushpam -> sound
+16:51:26 app: SEQ pooja:guruswamy_nitya +699180ms action end deepam
+16:51:26 app: INPUT icon naivedyam step 24 pushpam -> effect
+16:51:26 app: SEQ pooja:guruswamy_nitya +701175ms action start naivedyam 3.0 s
+16:51:26 app: SEQ pooja:guruswamy_nitya +704177ms action end naivedyam
+16:51:26 app: SEQ pooja:guruswamy_nitya +901049ms end step 24 pushpam
+16:51:26 app: SEQ pooja:guruswamy_nitya +901059ms start step 25/36 dhoopam manifest://audio.gs.ayyappa.step_25
+16:51:26 app: SEQ pooja:guruswamy_nitya +915375ms end step 25 dhoopam
+16:51:26 app: SEQ pooja:guruswamy_nitya +915377ms start step 26/36 deepam manifest://audio.gs.ayyappa.step_26
+16:51:26 app: SEQ pooja:guruswamy_nitya +932326ms end step 26 deepam
+16:51:26 app: SEQ pooja:guruswamy_nitya +932328ms start step 27/36 naivedyam manifest://audio.gs.ayyappa.step_27
+16:51:26 app: SEQ pooja:guruswamy_nitya +977844ms end step 27 naivedyam
+16:51:26 app: SEQ pooja:guruswamy_nitya +977846ms start step 28/36 tambulam manifest://audio.gs.ayyappa.step_28
+16:51:26 app: SEQ pooja:guruswamy_nitya +991208ms end step 28 tambulam
+16:51:26 app: SEQ pooja:guruswamy_nitya +991211ms start step 29/36 aarti manifest://audio.gs.ayyappa.step_29
+16:51:26 app: SEQ pooja:guruswamy_nitya +1012206ms end step 29 aarti
+16:51:26 app: SEQ pooja:guruswamy_nitya +1012210ms start step 30/36 pancharatna_namaskaram manifest://audio.gs.ayyappa.step_30
+16:51:26 app: SEQ pooja:guruswamy_nitya +1114659ms end step 30 pancharatna_namaskaram
+16:51:26 app: SEQ pooja:guruswamy_nitya +1114663ms start step 31/36 mantrapushpam manifest://audio.gs.ayyappa.step_31
+16:51:26 app: SEQ pooja:guruswamy_nitya +1132425ms end step 31 mantrapushpam
+16:51:26 app: SEQ pooja:guruswamy_nitya +1132428ms start step 32/36 pradakshina manifest://audio.gs.ayyappa.step_32
+16:51:26 app: SEQ pooja:guruswamy_nitya +1162414ms end step 32 pradakshina
+16:51:27 app: SEQ pooja:guruswamy_nitya +1162417ms start step 33/36 kshama_prarthana manifest://audio.gs.ayyappa.step_33
+16:51:27 app: SEQ pooja:guruswamy_nitya +1281815ms end step 33 kshama_prarthana
+16:51:27 app: SEQ pooja:guruswamy_nitya +1281818ms start step 34/36 sharanu_ghosha manifest://audio.gs.ayyappa.step_34
+16:51:27 app: SEQ pooja:guruswamy_nitya +1357572ms end step 34 sharanu_ghosha
+16:51:27 app: SEQ pooja:guruswamy_nitya +1357574ms start step 35/36 udvasanam manifest://audio.gs.ayyappa.step_35
+16:51:27 app: SEQ pooja:guruswamy_nitya +1378136ms end step 35 udvasanam
+16:51:27 app: SEQ pooja:guruswamy_nitya +1378138ms start step 36/36 closing manifest://audio.gs.ayyappa.step_36
+16:51:27 app: SEQ pooja:guruswamy_nitya +1386833ms end step 36 closing
+16:51:27 app: VOICE +0ms play assets/audio/guruswamy/step-01-prarthana.mp3 preloaded=false
+16:51:27 app: VOICE +17163ms done assets/audio/guruswamy/step-01-prarthana.mp3
+16:51:27 app: VOICE +17176ms play assets/audio/guruswamy/step-02-achamanam.mp3 preloaded=true
+16:51:27 app: VOICE +91845ms done assets/audio/guruswamy/step-02-achamanam.mp3
+16:51:27 app: VOICE +91854ms play assets/audio/guruswamy/step-03-deeparadhana.mp3 preloaded=true
+16:51:27 app: VOICE +113040ms done assets/audio/guruswamy/step-03-deeparadhana.mp3
+16:51:27 app: VOICE +113052ms play assets/audio/guruswamy/step-04-pranayamam.mp3 preloaded=true
+16:51:27 app: VOICE +140478ms done assets/audio/guruswamy/step-04-pranayamam.mp3
+16:51:27 app: VOICE +140731ms play assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 preloaded=false
+16:51:27 app: VOICE +193962ms done assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3
+16:51:27 app: VOICE +193978ms play assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 preloaded=true
+16:51:27 app: VOICE +198677ms done assets/audio/guruswamy/step-05-prompt-guruswamy.mp3
+16:51:27 app: VOICE +203690ms play assets/audio/guruswamy/step-05b-sankalpam-after-name.mp3 preloaded=true
+16:51:27 app: VOICE +237907ms done assets/audio/guruswamy/step-05b-sankalpam-after-name.mp3
+16:51:27 app: VOICE +237918ms play assets/audio/guruswamy/step-06-ganapathi-dhyanam.mp3 preloaded=true
+16:51:27 app: VOICE +256234ms done assets/audio/guruswamy/step-06-ganapathi-dhyanam.mp3
+16:51:27 app: VOICE +256246ms play assets/audio/guruswamy/step-07-punah-sankalpam.mp3 preloaded=true
+16:51:27 app: VOICE +276872ms done assets/audio/guruswamy/step-07-punah-sankalpam.mp3
+16:51:27 app: VOICE +276882ms play assets/audio/guruswamy/step-08-dhyanam.mp3 preloaded=true
+16:51:27 app: VOICE +302396ms done assets/audio/guruswamy/step-08-dhyanam.mp3
+16:51:27 app: VOICE +302410ms play assets/audio/guruswamy/step-09-avahanam.mp3 preloaded=true
+16:51:27 app: VOICE +309729ms done assets/audio/guruswamy/step-09-avahanam.mp3
+16:51:27 app: VOICE +309744ms play assets/audio/guruswamy/step-10-asanam.mp3 preloaded=true
+16:51:27 app: VOICE +317846ms done assets/audio/guruswamy/step-10-asanam.mp3
+16:51:27 app: VOICE +317856ms play assets/audio/guruswamy/step-11-padyam.mp3 preloaded=true
+16:51:27 app: VOICE +327083ms done assets/audio/guruswamy/step-11-padyam.mp3
+16:51:27 app: VOICE +327090ms play assets/audio/guruswamy/step-12-arghyam.mp3 preloaded=true
+16:51:27 app: VOICE +336112ms done assets/audio/guruswamy/step-12-arghyam.mp3
+16:51:27 app: VOICE +336119ms play assets/audio/guruswamy/step-13-achamaniyam.mp3 preloaded=true
+16:51:27 app: VOICE +344736ms done assets/audio/guruswamy/step-13-achamaniyam.mp3
+16:51:27 app: VOICE +344747ms play assets/audio/guruswamy/step-14-madhuparkam.mp3 preloaded=true
+16:51:27 app: VOICE +353526ms done assets/audio/guruswamy/step-14-madhuparkam.mp3
+16:51:27 app: VOICE +353540ms play assets/audio/guruswamy/step-15-panchamruta-snanam.mp3 preloaded=true
+16:51:27 app: VOICE +428436ms done assets/audio/guruswamy/step-15-panchamruta-snanam.mp3
+16:51:27 app: VOICE +428453ms play assets/audio/guruswamy/step-16-shuddhodaka-snanam.mp3 preloaded=true
+16:51:27 app: VOICE +438751ms done assets/audio/guruswamy/step-16-shuddhodaka-snanam.mp3
+16:51:28 app: VOICE +438760ms play assets/audio/guruswamy/step-17-vastram.mp3 preloaded=true
+16:51:28 app: VOICE +447066ms done assets/audio/guruswamy/step-17-vastram.mp3
+16:51:28 app: VOICE +447085ms play assets/audio/guruswamy/step-18-yajnopaveetam.mp3 preloaded=true
+16:51:28 app: VOICE +456370ms done assets/audio/guruswamy/step-18-yajnopaveetam.mp3
+16:51:28 app: VOICE +456383ms play assets/audio/guruswamy/step-19-parimala-dravyani.mp3 preloaded=true
+16:51:28 app: VOICE +519632ms done assets/audio/guruswamy/step-19-parimala-dravyani.mp3
+16:51:28 app: VOICE +519656ms play assets/audio/guruswamy/step-20-akshatalu.mp3 preloaded=true
+16:51:28 app: VOICE +528795ms done assets/audio/guruswamy/step-20-akshatalu.mp3
+16:51:28 app: VOICE +528830ms play assets/audio/guruswamy/step-21-anga-pooja.mp3 preloaded=true
+16:51:28 app: VOICE +652730ms done assets/audio/guruswamy/step-21-anga-pooja.mp3
+16:51:28 app: VOICE +652808ms play assets/audio/guruswamy/step-22-moolamantram.mp3 preloaded=true
+16:51:28 app: VOICE +671881ms done assets/audio/guruswamy/step-22-moolamantram.mp3
+16:51:28 app: VOICE +671890ms play assets/audio/guruswamy/step-23-namaskaram.mp3 preloaded=true
+16:51:28 app: VOICE +692700ms done assets/audio/guruswamy/step-23-namaskaram.mp3
+16:51:28 app: VOICE +692723ms play assets/audio/guruswamy/step-24-pushpam-archana.mp3 preloaded=true
+16:51:28 app: VOICE +900118ms done assets/audio/guruswamy/step-24-pushpam-archana.mp3
+16:51:28 app: VOICE +900156ms play assets/audio/guruswamy/step-25-dhoopam.mp3 preloaded=true
+16:51:28 app: VOICE +914449ms done assets/audio/guruswamy/step-25-dhoopam.mp3
+16:51:28 app: VOICE +914458ms play assets/audio/guruswamy/step-26-deepam.mp3 preloaded=true
+16:51:28 app: VOICE +931399ms done assets/audio/guruswamy/step-26-deepam.mp3
+16:51:28 app: VOICE +931407ms play assets/audio/guruswamy/step-27-naivedyam.mp3 preloaded=true
+16:51:28 app: VOICE +976917ms done assets/audio/guruswamy/step-27-naivedyam.mp3
+16:51:28 app: VOICE +976945ms play assets/audio/guruswamy/step-28-tambulam.mp3 preloaded=true
+16:51:28 app: VOICE +990280ms done assets/audio/guruswamy/step-28-tambulam.mp3
+16:51:28 app: VOICE +990293ms play assets/audio/guruswamy/step-29-neerajanam.mp3 preloaded=true
+16:51:28 app: VOICE +1011278ms done assets/audio/guruswamy/step-29-neerajanam.mp3
+16:51:28 app: VOICE +1011299ms play assets/audio/guruswamy/step-30-pancharatna-namaskaram.mp3 preloaded=true
+16:51:28 app: VOICE +1113731ms done assets/audio/guruswamy/step-30-pancharatna-namaskaram.mp3
+16:51:28 app: VOICE +1113756ms play assets/audio/guruswamy/step-31-mantrapushpam.mp3 preloaded=true
+16:51:28 app: VOICE +1131498ms done assets/audio/guruswamy/step-31-mantrapushpam.mp3
+16:51:28 app: VOICE +1131515ms play assets/audio/guruswamy/step-32-pradakshina.mp3 preloaded=true
+16:51:28 app: VOICE +1161487ms done assets/audio/guruswamy/step-32-pradakshina.mp3
+16:51:28 app: VOICE +1161499ms play assets/audio/guruswamy/step-33-kshama-prarthana.mp3 preloaded=true
+16:51:28 app: VOICE +1280888ms done assets/audio/guruswamy/step-33-kshama-prarthana.mp3
+16:51:28 app: VOICE +1280901ms play assets/audio/guruswamy/step-34-sharanu-ghosha.mp3 preloaded=true
+16:51:28 app: VOICE +1356645ms done assets/audio/guruswamy/step-34-sharanu-ghosha.mp3
+16:51:28 app: VOICE +1356665ms play assets/audio/guruswamy/step-35-udvasanam.mp3 preloaded=true
+16:51:28 app: VOICE +1377210ms done assets/audio/guruswamy/step-35-udvasanam.mp3
+16:51:28 app: VOICE +1377215ms play assets/audio/guruswamy/step-36-ending.mp3 preloaded=true
+16:51:28 app: VOICE +1385907ms done assets/audio/guruswamy/step-36-ending.mp3
+16:51:29 app: JOIN pooja step-01-prarthana.mp3→step-02-achamanam.mp3 13ms
+16:51:29 app: JOIN pooja step-02-achamanam.mp3→step-03-deeparadhana.mp3 9ms
+16:51:29 app: JOIN pooja step-03-deeparadhana.mp3→step-04-pranayamam.mp3 12ms
+16:51:29 app: JOIN pooja step-04-pranayamam.mp3→step-05a-sankalpam-before-name.mp3 253ms
+16:51:29 app: JOIN pooja step-05a-sankalpam-before-name.mp3→step-05-prompt-guruswamy.mp3 16ms
+16:51:29 app: JOIN pooja step-05-prompt-guruswamy.mp3→step-05b-sankalpam-after-name.mp3 5013ms (the name pause)
+16:51:29 app: JOIN pooja step-05b-sankalpam-after-name.mp3→step-06-ganapathi-dhyanam.mp3 11ms
+16:51:29 app: JOIN pooja step-06-ganapathi-dhyanam.mp3→step-07-punah-sankalpam.mp3 12ms
+16:51:29 app: JOIN pooja step-07-punah-sankalpam.mp3→step-08-dhyanam.mp3 10ms
+16:51:29 app: JOIN pooja step-08-dhyanam.mp3→step-09-avahanam.mp3 14ms
+16:51:29 app: JOIN pooja step-09-avahanam.mp3→step-10-asanam.mp3 15ms
+16:51:29 app: JOIN pooja step-10-asanam.mp3→step-11-padyam.mp3 10ms
+16:51:29 app: JOIN pooja step-11-padyam.mp3→step-12-arghyam.mp3 7ms
+16:51:29 app: JOIN pooja step-12-arghyam.mp3→step-13-achamaniyam.mp3 7ms
+16:51:29 app: JOIN pooja step-13-achamaniyam.mp3→step-14-madhuparkam.mp3 11ms
+16:51:29 app: JOIN pooja step-14-madhuparkam.mp3→step-15-panchamruta-snanam.mp3 14ms
+16:51:29 app: JOIN pooja step-15-panchamruta-snanam.mp3→step-16-shuddhodaka-snanam.mp3 17ms
+16:51:29 app: JOIN pooja step-16-shuddhodaka-snanam.mp3→step-17-vastram.mp3 9ms
+16:51:29 app: JOIN pooja step-17-vastram.mp3→step-18-yajnopaveetam.mp3 19ms
+16:51:29 app: JOIN pooja step-18-yajnopaveetam.mp3→step-19-parimala-dravyani.mp3 13ms
+16:51:29 app: JOIN pooja step-19-parimala-dravyani.mp3→step-20-akshatalu.mp3 24ms
+16:51:29 app: JOIN pooja step-20-akshatalu.mp3→step-21-anga-pooja.mp3 35ms
+16:51:29 app: JOIN pooja step-21-anga-pooja.mp3→step-22-moolamantram.mp3 78ms
+16:51:29 app: JOIN pooja step-22-moolamantram.mp3→step-23-namaskaram.mp3 9ms
+16:51:29 app: JOIN pooja step-23-namaskaram.mp3→step-24-pushpam-archana.mp3 23ms
+16:51:29 app: JOIN pooja step-24-pushpam-archana.mp3→step-25-dhoopam.mp3 38ms
+16:51:29 app: JOIN pooja step-25-dhoopam.mp3→step-26-deepam.mp3 9ms
+16:51:29 app: JOIN pooja step-26-deepam.mp3→step-27-naivedyam.mp3 8ms
+16:51:29 app: JOIN pooja step-27-naivedyam.mp3→step-28-tambulam.mp3 28ms
+16:51:29 app: JOIN pooja step-28-tambulam.mp3→step-29-neerajanam.mp3 13ms
+16:51:29 app: JOIN pooja step-29-neerajanam.mp3→step-30-pancharatna-namaskaram.mp3 21ms
+16:51:29 app: JOIN pooja step-30-pancharatna-namaskaram.mp3→step-31-mantrapushpam.mp3 25ms
+16:51:29 app: JOIN pooja step-31-mantrapushpam.mp3→step-32-pradakshina.mp3 17ms
+16:51:29 app: JOIN pooja step-32-pradakshina.mp3→step-33-kshama-prarthana.mp3 12ms
+16:51:29 app: JOIN pooja step-33-kshama-prarthana.mp3→step-34-sharanu-ghosha.mp3 13ms
+16:51:29 app: JOIN pooja step-34-sharanu-ghosha.mp3→step-35-udvasanam.mp3 20ms
+16:51:29 app: JOIN pooja step-35-udvasanam.mp3→step-36-ending.mp3 5ms
+16:51:29 app: PROOF pooja completed=true recordings=38 unique=38 archana16=false archana108=false pause=5.00s maxJoin=253ms
+16:51:30 app: SHOT q09-today-tile
+16:51:30 app: SHOT q10-setup-three-choices
+16:51:32 app: INPUT tap Begin (the only input of the Daily Pooja)
+16:51:32 app: PROOF daily sequenced=true segments=39
+16:54:50 app: SHOT q11-daily-name-pause
+17:03:05 app: SHOT q12-daily-archana-icon-bar
+17:11:40 app: PROOF daily runtime 1208.2s
+17:11:40 app: SHOT q13-daily-complete
+17:11:40 app: SEQ pooja:guruswamy_daily +0ms start #1 1.prarthana
+17:11:40 app: SEQ pooja:guruswamy_daily +73ms audible #1 at=60ms
+17:11:40 app: SEQ pooja:guruswamy_daily +17162ms start #2 2.achamanam at=60ms
+17:11:40 app: SEQ pooja:guruswamy_daily +91604ms start #3 3.deepam at=91564ms
+17:11:40 app: SEQ pooja:guruswamy_daily +112605ms start #4 4.pranayamam at=112575ms
+17:11:40 app: SEQ pooja:guruswamy_daily +139863ms start #5 sankalpam-05a at=112575ms
+17:11:40 app: SEQ pooja:guruswamy_daily +192957ms start #6 sankalpam-prompt at=192949ms
+17:11:40 app: SEQ pooja:guruswamy_daily +197512ms start #7 name-pause at=197481ms
+17:11:40 app: SEQ pooja:guruswamy_daily +202563ms start #8 sankalpam-05b at=202560ms
+17:11:40 app: SEQ pooja:guruswamy_daily +236705ms start #9 6.ganapathi_dhyanam at=236662ms
+17:11:40 app: SEQ pooja:guruswamy_daily +254858ms start #10 7.punah_sankalpam at=254813ms
+17:11:40 app: SEQ pooja:guruswamy_daily +275329ms start #11 8.dhyanam at=275280ms
+17:11:40 app: SEQ pooja:guruswamy_daily +300666ms start #12 9.avahanam at=293489ms
+17:11:40 app: SEQ pooja:guruswamy_daily +307856ms start #13 10.asanam at=307826ms
+17:11:40 app: SEQ pooja:guruswamy_daily +315812ms start #14 11.padyam at=315789ms
+17:11:40 app: SEQ pooja:guruswamy_daily +324859ms start #15 12.arghyam at=324845ms
+17:11:40 app: SEQ pooja:guruswamy_daily +333717ms start #16 13.achamaniyam at=333693ms
+17:11:40 app: SEQ pooja:guruswamy_daily +342166ms start #17 14.madhuparkam at=342150ms
+17:11:40 app: SEQ pooja:guruswamy_daily +350803ms start #18 15.abhishekam at=350767ms
+17:11:40 app: SEQ pooja:guruswamy_daily +425508ms start #19 16.shuddhodaka_snanam at=425471ms
+17:11:40 app: SEQ pooja:guruswamy_daily +435664ms start #20 17.vastram at=435622ms
+17:11:40 app: SEQ pooja:guruswamy_daily +443829ms start #21 18.yagnopavitam at=443762ms
+17:11:41 app: SEQ pooja:guruswamy_daily +452804ms start #22 19.gandham at=452782ms
+17:11:41 app: SEQ pooja:guruswamy_daily +515855ms start #23 20.akshatalu at=515829ms
+17:11:41 app: SEQ pooja:guruswamy_daily +524805ms start #24 21.anga_pooja at=524782ms
+17:11:41 app: SEQ pooja:guruswamy_daily +648406ms start #25 22.moolamantram at=648368ms
+17:11:41 app: SEQ pooja:guruswamy_daily +667206ms start #26 23.namaskaram at=667196ms
+17:11:41 app: SEQ pooja:guruswamy_daily +687903ms start #27 24.archana at=687856ms
+17:11:41 app: SEQ pooja:guruswamy_daily +723904ms start #28 25.dhoopam at=723882ms
+17:11:41 app: SEQ pooja:guruswamy_daily +738010ms start #29 26.deepam at=738001ms
+17:11:41 app: SEQ pooja:guruswamy_daily +755154ms start #30 27.naivedyam at=754809ms
+17:11:41 app: SEQ pooja:guruswamy_daily +800219ms start #31 28.tambulam at=787138ms
+17:11:41 app: SEQ pooja:guruswamy_daily +813405ms start #32 29.aarti at=813355ms
+17:11:41 app: SEQ pooja:guruswamy_daily +834208ms start #33 30.pancharatna_namaskaram at=834163ms
+17:11:41 app: SEQ pooja:guruswamy_daily +936506ms start #34 31.mantrapushpam at=936471ms
+17:11:41 app: SEQ pooja:guruswamy_daily +954105ms start #35 32.pradakshina at=954067ms
+17:11:41 app: SEQ pooja:guruswamy_daily +983911ms start #36 33.kshama_prarthana at=954066ms
+17:11:41 app: SEQ pooja:guruswamy_daily +1103205ms start #37 34.sharanu_ghosha at=1103151ms
+17:11:41 app: SEQ pooja:guruswamy_daily +1178754ms start #38 35.udvasanam at=1178734ms
+17:11:41 app: SEQ pooja:guruswamy_daily +1199107ms start #39 36.closing at=1199061ms
+17:11:41 app: SEQ pooja:guruswamy_daily +1207652ms end of queue
+17:11:41 app: JOIN daily 1.prarthana→2.achamanam -17016ms
+17:11:41 app: JOIN daily 2.achamanam→3.deepam 17080ms
+17:11:41 app: JOIN daily 3.deepam→4.pranayamam 11ms
+17:11:41 app: JOIN daily 4.pranayamam→sankalpam-05a -27264ms
+17:11:41 app: JOIN daily sankalpam-05a→sankalpam-prompt 27286ms
+17:11:41 app: JOIN daily sankalpam-prompt→name-pause 20ms
+17:11:41 app: JOIN daily name-pause→sankalpam-05b 79ms
+17:11:41 app: JOIN daily sankalpam-05b→6.ganapathi_dhyanam 46ms
+17:11:41 app: JOIN daily 6.ganapathi_dhyanam→7.punah_sankalpam 7ms
+17:11:41 app: JOIN daily 7.punah_sankalpam→8.dhyanam -5ms
+17:11:42 app: JOIN daily 8.dhyanam→9.avahanam -7159ms
+17:11:42 app: JOIN daily 9.avahanam→10.asanam 7161ms
+17:11:42 app: JOIN daily 10.asanam→11.padyam -5ms
+17:11:42 app: JOIN daily 11.padyam→12.arghyam 8ms
+17:11:42 app: JOIN daily 12.arghyam→13.achamaniyam -8ms
+17:11:42 app: JOIN daily 13.achamaniyam→14.madhuparkam 9ms
+17:11:42 app: JOIN daily 14.madhuparkam→15.abhishekam 1ms
+17:11:42 app: JOIN daily 15.abhishekam→16.shuddhodaka_snanam -8ms
+17:11:42 app: JOIN daily 16.shuddhodaka_snanam→17.vastram -1ms
+17:11:42 app: JOIN daily 17.vastram→18.yagnopavitam 5ms
+17:11:42 app: JOIN daily 18.yagnopavitam→19.gandham -4ms
+17:11:42 app: JOIN daily 19.gandham→20.akshatalu -1ms
+17:11:42 app: JOIN daily 20.akshatalu→21.anga_pooja 1ms
+17:11:42 app: JOIN daily 21.anga_pooja→22.moolamantram 10ms
+17:11:42 app: JOIN daily 22.moolamantram→23.namaskaram 12ms
+17:11:42 app: JOIN daily 23.namaskaram→24.archana -4ms
+17:11:42 app: JOIN daily 24.archana→25.dhoopam 2ms
+17:11:42 app: JOIN daily 25.dhoopam→26.deepam 7ms
+17:11:42 app: JOIN daily 26.deepam→27.naivedyam 8ms
+17:11:42 app: JOIN daily 27.naivedyam→28.tambulam -13055ms
+17:11:42 app: JOIN daily 28.tambulam→29.aarti 13137ms
+17:11:42 app: JOIN daily 29.aarti→30.pancharatna_namaskaram 0ms
+17:11:42 app: JOIN daily 30.pancharatna_namaskaram→31.mantrapushpam 20ms
+17:11:42 app: JOIN daily 31.mantrapushpam→32.pradakshina 4ms
+17:11:42 app: JOIN daily 32.pradakshina→33.kshama_prarthana -29833ms
+17:11:42 app: JOIN daily 33.kshama_prarthana→34.sharanu_ghosha 29829ms
+17:11:42 app: JOIN daily 34.sharanu_ghosha→35.udvasanam 7ms
+17:11:42 app: JOIN daily 35.udvasanam→36.closing -1ms
+17:11:42 app: PROOF daily segments=39/39 unique-files=39/39 pause=5.08s maxJoin=-29833ms watchdog=0
+17:11:42 app: SEQ pooja:guruswamy_daily +0ms start step 1/36 prarthana (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +17416ms start step 2/36 achamanam (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +91859ms start step 3/36 deepam (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +112858ms start step 4/36 pranayamam (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +140119ms start step 5/36 sankalpam (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +197764ms name pause start (5.0 s WAV)
+17:11:42 app: SEQ pooja:guruswamy_daily +202815ms name pause end
+17:11:42 app: SEQ pooja:guruswamy_daily +236959ms start step 6/36 ganapathi_dhyanam (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +255117ms start step 7/36 punah_sankalpam (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +275583ms start step 8/36 dhyanam (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +300924ms start step 9/36 avahanam (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +308108ms start step 10/36 asanam (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +316066ms start step 11/36 padyam (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +325119ms start step 12/36 arghyam (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +333970ms start step 13/36 achamaniyam (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +342421ms start step 14/36 madhuparkam (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +351056ms start step 15/36 abhishekam (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +425768ms start step 16/36 shuddhodaka_snanam (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +435917ms start step 17/36 vastram (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +444083ms start step 18/36 yagnopavitam (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +453057ms start step 19/36 gandham (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +516109ms start step 20/36 akshatalu (queue)
+17:11:42 app: SEQ pooja:guruswamy_daily +525056ms start step 21/36 anga_pooja (queue)
+17:11:43 app: SEQ pooja:guruswamy_daily +648660ms start step 22/36 moolamantram (queue)
+17:11:43 app: SEQ pooja:guruswamy_daily +667461ms start step 23/36 namaskaram (queue)
+17:11:43 app: SEQ pooja:guruswamy_daily +688155ms start step 24/36 archana (queue)
+17:11:43 app: SEQ pooja:guruswamy_daily +724158ms start step 25/36 dhoopam (queue)
+17:11:43 app: SEQ pooja:guruswamy_daily +738262ms start step 26/36 deepam (queue)
+17:11:43 app: SEQ pooja:guruswamy_daily +755408ms start step 27/36 naivedyam (queue)
+17:11:43 app: SEQ pooja:guruswamy_daily +800486ms start step 28/36 tambulam (queue)
+17:11:43 app: SEQ pooja:guruswamy_daily +813657ms start step 29/36 aarti (queue)
+17:11:43 app: SEQ pooja:guruswamy_daily +834461ms start step 30/36 pancharatna_namaskaram (queue)
+17:11:43 app: SEQ pooja:guruswamy_daily +936760ms start step 31/36 mantrapushpam (queue)
+17:11:43 app: SEQ pooja:guruswamy_daily +954363ms start step 32/36 pradakshina (queue)
+17:11:43 app: SEQ pooja:guruswamy_daily +984168ms start step 33/36 kshama_prarthana (queue)
+17:11:43 app: SEQ pooja:guruswamy_daily +1103457ms start step 34/36 sharanu_ghosha (queue)
+17:11:43 app: SEQ pooja:guruswamy_daily +1179011ms start step 35/36 udvasanam (queue)
+17:11:43 app: SEQ pooja:guruswamy_daily +1199363ms start step 36/36 closing (queue)
+17:11:43 app: SEQ pooja:guruswamy_daily +1207905ms end of queue
+17:13:29 app: PROOF ritual in the Archana: segment=archana-16
+17:13:29 app: PROOF ritual-archana call: begin at 4456ms
+17:13:34 app: PROOF ritual-archana call: paused=true held=true at 4473ms
+17:13:37 app: PROOF ritual-archana call end (no resume hint): resumed=true at 6880ms (no tap)
+17:13:39 app: PROOF ritual-archana ping: still playing=true dipped=true at 7946ms
+17:13:43 app: PROOF ritual-archana ping over (no end signal): volume back=true playing=true
+17:13:54 app: PROOF ritual-archana lock (app in background 10 s): before 12517ms, after 22635ms, playing=true, back in front playing=true lockscreen="ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 23s/36s"
+17:13:55 app: PROOF ritual +10 s: 23648ms → 34346ms, segment still archana-16
+17:13:55 app: PROOF ritual −10 s: → 24963ms, segment still archana-16
+17:13:56 app: STOP ritual during the Archana: silent=true within 1012ms, marked done=true (must be false)
+17:14:06 app: PROOF pooja step 1 prarthana voice playing=true
+17:14:06 app: PROOF pooja-step call: begin at 6452ms
+17:14:11 app: PROOF pooja-step call: paused=true held=true at 6368ms
+17:14:15 app: PROOF pooja-step call end (no resume hint): resumed=true at 8749ms (no tap)
+17:14:16 app: PROOF pooja-step ping: still playing=true dipped=true at 9797ms
+17:14:20 app: PROOF pooja-step ping over (no end signal): volume back=true playing=true
+17:14:32 app: PROOF pooja-step lock (app in background 10 s): before 14365ms, after 7378ms, playing=true, back in front playing=true lockscreen="idle"
+17:14:32 app: PROOF pooja +10 s: 8441ms → 19095ms, step still 2 (was 2)
+17:14:33 app: PROOF pooja −10 s: → 9756ms, step still 2
+17:14:33 app: PROOF second tap: deepam -> effect, running=deepam
+17:14:33 app: PROOF second tap: pushpam while deepam runs -> busy (inert, hint "please wait / Stop")
+17:14:33 app: PROOF second tap: bell while deepam runs -> sound (sounds)
+17:14:33 app: STOP action: running=null stopAll sent=true in 136ms, step still 2
+17:14:35 app: STOP pooja: status=stopped voice playing=false step=2 (was 2, not marked done)
+17:14:35 app: SHOT q14-pooja-stopped
+17:14:38 app: PROOF pooja Resume: status=running step=2 voice playing=true
+17:14:44 app: PROOF bhajan guru_stotram: one tap (opened) playing=true repeat=one lyrics shown=false
+17:14:44 app: SHOT q15-bhajan-player-looping
+17:14:45 app: STOP bhajan: silent=true within 1080ms at 0ms
+17:14:46 app: INTERRUPT +0ms t=2026-11-29T17:13:28.618734 begin pause (simulated): PAUSED ritual:ayyappa at 4461ms
+17:14:46 app: INTERRUPT +5767ms t=2026-11-29T17:13:34.386703 RESUMED automatically (end unknown (simulated)) at 4473ms
+17:14:46 app: INTERRUPT +8211ms t=2026-11-29T17:13:36.830126 begin duck (simulated): DIPPED to 0.3, still playing at 6883ms
+17:14:47 app: INTERRUPT +12214ms t=2026-11-29T17:13:40.833410 end duck (no end signal): volume back to 1.0, playing=true
+17:14:47 app: INTERRUPT +37436ms t=2026-11-29T17:14:06.055402 begin pause (simulated): PAUSED  +pooja voice at 0ms
+17:14:47 app: INTERRUPT +43194ms t=2026-11-29T17:14:11.813013 RESUMED automatically (end unknown (simulated)) at 0ms
+17:14:47 app: INTERRUPT +45615ms t=2026-11-29T17:14:14.234017 begin duck (simulated): DIPPED to 0.3, still playing at 0ms
+17:14:47 app: INTERRUPT +49620ms t=2026-11-29T17:14:18.238812 end duck (no end signal): volume back to 1.0, playing=false
+17:14:47 app: CAPTURE end t=2026-11-29T17:14:46.201432
+17:16:13 muxed archana-locked.mp4 (video + Simulator sound)
+audio check: 586 s recorded, 485 s with sound above the noise floor
