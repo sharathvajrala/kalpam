@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_embed_unity/flutter_embed_unity.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/app_scope.dart';
 import '../../app/theme.dart';
 import '../../core/content/models.dart';
 import '../../pooja_engine/gestures.dart';
@@ -50,6 +51,10 @@ class _SanctumViewState extends State<SanctumView> {
   StreamSubscription<SanctumCommand>? _sub;
   Timer? _hello;
   Timer? _timeout;
+  Timer? _slowTimer;
+
+  /// D12: after 4 s without `ready`, one calm line under the spinner.
+  bool _slow = false;
 
   @override
   void initState() {
@@ -60,6 +65,9 @@ class _SanctumViewState extends State<SanctumView> {
       // will not announce itself again: ask until it answers.
       _hello = Timer.periodic(const Duration(milliseconds: 800), (_) => _post(SanctumCommand.hello().encode(widget.bridge.sessionId, -1)));
       _timeout = Timer(SanctumView.unityTimeout, _fallBack);
+      _slowTimer = Timer(const Duration(seconds: 4), () {
+        if (mounted && !_ready) setState(() => _slow = true);
+      });
     }
   }
 
@@ -68,6 +76,7 @@ class _SanctumViewState extends State<SanctumView> {
     _sub?.cancel();
     _hello?.cancel();
     _timeout?.cancel();
+    _slowTimer?.cancel();
     super.dispose();
   }
 
@@ -130,9 +139,19 @@ class _SanctumViewState extends State<SanctumView> {
       EmbedUnity(key: const Key('unity-sanctum'), onMessageFromUnity: _onUnity),
       SanctumInputLayer(bridge: widget.bridge, recognizer: widget.recognizer),
       if (!_ready)
-        const ColoredBox(
-          color: Color(0xFF1A0A06),
-          child: Center(child: CircularProgressIndicator(color: K.goldBright, strokeWidth: 2)),
+        ColoredBox(
+          color: const Color(0xFF1A0A06),
+          child: Center(
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              const CircularProgressIndicator(color: K.goldBright, strokeWidth: 2),
+              if (_slow) ...[
+                const SizedBox(height: 16),
+                Text(context.l.preparingSanctum,
+                    key: const Key('sanctum-preparing'),
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: K.goldSoft)),
+              ],
+            ]),
+          ),
         ),
     ]);
   }

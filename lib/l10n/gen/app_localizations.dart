@@ -602,6 +602,12 @@ abstract class AppLocalizations {
   /// **'Stop pooja'**
   String get stopPooja;
 
+  /// No description provided for @preparingSanctum.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your Sannidhanam…'**
+  String get preparingSanctum;
+
   /// No description provided for @poojaStopped.
   ///
   /// In en, this message translates to:

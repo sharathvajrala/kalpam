@@ -50,6 +50,7 @@ S = {
  "seekBack10": ("Back 10 seconds", "10 సెకన్లు వెనక్కి"),
  "seekForward10": ("Forward 10 seconds", "10 సెకన్లు ముందుకు"),
  "stopPooja": ("Stop pooja", "పూజ ఆపండి"),
+ "preparingSanctum": ("Preparing your Sannidhanam…", "మీ సన్నిధానం సిద్ధమవుతోంది…"),
  "poojaStopped": ("Stopped. Press play to continue from this step.", "ఆపబడింది. ఈ ఉపచారం నుండి కొనసాగించడానికి ప్లే నొక్కండి."),
  "playRitual": ("Play the morning ritual", "ఉదయ పూజ వినిపించు"),
  "sankalpamCompleted": ("Sankalpam completed", "సంకల్పం పూర్తయింది"),

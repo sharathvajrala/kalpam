@@ -281,6 +281,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stopPooja => 'Stop pooja';
 
   @override
+  String get preparingSanctum => 'Preparing your Sannidhanam…';
+
+  @override
   String get poojaStopped => 'Stopped. Press play to continue from this step.';
 
   @override

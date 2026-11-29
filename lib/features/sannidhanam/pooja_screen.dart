@@ -148,6 +148,23 @@ class _PoojaScreenState extends State<PoojaScreen> {
     _ => id,
   };
 
+  final _sanctumKey = GlobalKey();
+  final _panelKey = GlobalKey();
+  double _sentBottom = -1;
+
+  /// D11: Unity fits the plate above the bottom panel. Measured after each
+  /// layout; sent when the panel's share of the view changes (mode switch,
+  /// name pause, completion).
+  void _sendInsets() {
+    final view = _sanctumKey.currentContext?.findRenderObject() as RenderBox?;
+    final panel = _panelKey.currentContext?.findRenderObject() as RenderBox?;
+    if (view == null || panel == null || !view.hasSize || !panel.hasSize || view.size.height <= 0) return;
+    final bottom = (panel.size.height / view.size.height).clamp(0.0, 0.4);
+    if ((bottom - _sentBottom).abs() < 0.02) return;
+    _sentBottom = bottom;
+    _bridge.send(SanctumCommand.setInsets(top: 0.04, bottom: double.parse(bottom.toStringAsFixed(3))));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Theme(
@@ -156,31 +173,37 @@ class _PoojaScreenState extends State<PoojaScreen> {
         backgroundColor: const Color(0xFF1A0A06),
         body: ListenableBuilder(
           listenable: _session,
-          builder: (context, _) => Stack(
-            children: [
-              // The sanctum fills the screen below the top bar. During a
-              // hands-on gesture step the panel shrinks to a slim strip, so the
-              // devotee's swipe, pour or circle lands on the sanctum itself.
-              Positioned(
-                top: MediaQuery.paddingOf(context).top + 96,
-                left: 0,
-                right: 0,
-                bottom: 0,
-                // Touching the scene performs nothing (actions fire only from the
-                // icon bar); only the armed aarti plate follows the finger.
-                child: ClipRect(
-                  child: SanctumView(bridge: _bridge, deity: widget.deity, recognizer: () => _session.sceneRecognizer),
+          builder: (context, _) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) _sendInsets();
+            });
+            return Stack(
+              children: [
+                // The sanctum fills the screen below the top bar. During a
+                // hands-on gesture step the panel shrinks to a slim strip, so the
+                // devotee's swipe, pour or circle lands on the sanctum itself.
+                Positioned(
+                  top: MediaQuery.paddingOf(context).top + 96,
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  // Touching the scene performs nothing (actions fire only from the
+                  // icon bar); only the armed aarti plate follows the finger.
+                  child: ClipRect(
+                    key: _sanctumKey,
+                    child: SanctumView(bridge: _bridge, deity: widget.deity, recognizer: () => _session.sceneRecognizer),
+                  ),
                 ),
-              ),
-              Positioned(top: 0, left: 0, right: 0, child: SafeArea(child: _topBar(context))),
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: _session.status == PoojaStatus.completed ? _complete(context) : _hud(context),
-              ),
-            ],
-          ),
+                Positioned(top: 0, left: 0, right: 0, child: SafeArea(child: _topBar(context))),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: KeyedSubtree(key: _panelKey, child: _session.status == PoojaStatus.completed ? _complete(context) : _hud(context)),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );

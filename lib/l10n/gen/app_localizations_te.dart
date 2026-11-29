@@ -279,6 +279,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get stopPooja => 'పూజ ఆపండి';
 
   @override
+  String get preparingSanctum => 'మీ సన్నిధానం సిద్ధమవుతోంది…';
+
+  @override
   String get poojaStopped =>
       'ఆపబడింది. ఈ ఉపచారం నుండి కొనసాగించడానికి ప్లే నొక్కండి.';
 

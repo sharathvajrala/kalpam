@@ -29,6 +29,10 @@ class SanctumCommand {
   /// Stop: every running Unity effect (orbit, smoke, pour, sounds) ends at
   /// once and the scene returns to idle. Nothing is marked done.
   factory SanctumCommand.stopAll() => const SanctumCommand('stopAll', {});
+  /// D11: the share of the sanctum view hidden under the top bar and the
+  /// bottom panel, so Unity fits the plate (floor, deepam) above the panel.
+  factory SanctumCommand.setInsets({required double top, required double bottom}) =>
+      SanctumCommand('setInsets', {'top': top, 'bottom': bottom});
   factory SanctumCommand.setQuality(int tier) => SanctumCommand('setQuality', {'tier': tier});
 
   /// Asks a (possibly already running) Unity sanctum to answer `ready`.
