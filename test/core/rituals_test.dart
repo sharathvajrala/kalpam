@@ -107,8 +107,13 @@ void main() {
     for (final id in [...g.chantings, ?g.rituals.eveningChant]) {
       expect(repo.stotras[id]!.deityIds, contains('ganapathy'), reason: id);
     }
-    // No other god's recording after the Wednesday Archana.
-    expect(DailyRitualPlanner(repo).daySongs(g), isEmpty);
+    // Wednesday's song (founder, 29 Nov): Om Gam Ganapataye Namah, his own,
+    // a silent-text slot until Puppy's Guruswamy render lands; never
+    // another god's recording.
+    final songs = DailyRitualPlanner(repo).daySongs(g);
+    expect(songs.map((x) => x.id), ['om_gam_ganapataye']);
+    expect(songs.single.title.en, 'Om Gam Ganapataye Namah');
+    expect(songs.single.audio.uri, startsWith('placeholder://'));
     // Shiva's signature (Lingashtakam) leads his Today chanting.
     expect(repo.deities['shiva']!.chantings.first, 'lingashtakam');
   });

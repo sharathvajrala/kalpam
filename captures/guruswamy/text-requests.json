@@ -2259,6 +2259,15 @@
   "en": ""
  },
  {
+  "id": "audio.gs.stotra.om_gam_ganapataye.001",
+  "file": "assets/audio/guruswamy/stotra-om_gam_ganapataye-001.mp3",
+  "section": "Chant-along stotras",
+  "where": "Om Gam Ganapataye Namah · line 1 of 1",
+  "te": "ఓం గం గణపతయే నమః",
+  "translit": "Om Gam Ganapataye Namah",
+  "en": ""
+ },
+ {
   "id": "audio.gs.stotra.sai_baba_ashtottaram.001",
   "file": "assets/audio/guruswamy/stotra-sai_baba_ashtottaram-001.mp3",
   "section": "Archana names (ashtottaram / namavali)",

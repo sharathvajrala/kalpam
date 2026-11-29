@@ -57,5 +57,7 @@ A single 16-name file (like `archana-16-names-guruswamy.mp3` for Ayyappa) also w
 
 ## 4. After-Archana song
 
-The Ganapathy signature song is `om_gam_ganapataye` ("Om Gam Ganapataye Namaha"). It needs a licensed recording
-(not Guruswamy); the Wednesday song step stays hidden until one is bundled, the same rule as every other day song.
+Founder-confirmed (29 Nov 2026): Wednesday's after-Archana song is **Om Gam Ganapataye Namah**
+(ఓం గం గణపతయే నమః). Puppy renders it in the Guruswamy voice; no licensed recording is to be sourced.
+Until the file lands, the Wednesday ritual's song step shows the line as silent text ("recording pending").
+File name: `stotra-om_gam_ganapataye-001.mp3` (slot `om_gam_ganapataye`, on the text request list).

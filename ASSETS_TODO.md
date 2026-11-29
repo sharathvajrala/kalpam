@@ -43,7 +43,7 @@ Archana show the text silently (see `project-docs/plates/GANESHA-GURUSWAMY-TEXT.
 | id | item | status |
 |---|---|---|
 | audio.gs.ganapathy.* | Ganesha Sankalpam, 5-minute pooja steps and 16-name Archana in Guruswamy's voice | PENDING Guruswamy render |
-| audio.*.om_gam_ganapataye | Ganapathy signature song after the Wednesday Archana (`afterArchana`) | PENDING licensed recording; the song step appears only once it is bundled |
+| stotra-om_gam_ganapataye-001.mp3 | Wednesday after-Archana song, founder-confirmed "Om Gam Ganapataye Namah" (29 Nov) | PENDING Guruswamy render by Puppy (no licence to source); shown as silent text until then |
 
 ## Everyday flow audio (audit 29 Nov 2026, Puppy's content debts; not invented by the builder)
 Founder decision G (29 Nov): where no Guruswamy or licensed recording exists the text is shown silently;
@@ -118,7 +118,7 @@ Every item below shows a "Sample" flag in the library and a "Sample text" chip i
 | Slot | Bundled now | Needed |
 |---|---|---|
 | audio.bhajan.* (all 10) | none (placeholder) | commissioned recordings + license block per pack (the loader rejects real audio without one) and per-line cue points |
-| lyrics: ayyappa_saranaghosham, ayyappa_padi_ghosham, ayyappa_swamy_namavali, govinda_namalu, shiva_panchakshari, sri_rama_jaya_rama, om_gam_ganapataye, haro_hara | short traditional chant lines, flagged "Sample" | verified full lyrics |
+| lyrics: ayyappa_saranaghosham, ayyappa_padi_ghosham, ayyappa_swamy_namavali, govinda_namalu, shiva_panchakshari, sri_rama_jaya_rama, haro_hara | short traditional chant lines, flagged "Sample" | verified full lyrics |
 | lyrics: sai_namo_namah | 2 lines, flagged | verification + licence check |
 | lyrics: hare_rama_maha_mantra | complete (Kali-Santarana Upanishad) | recording only |
 | bhajans for Lakshmi, Durga, Surya | none | Phase B packs |

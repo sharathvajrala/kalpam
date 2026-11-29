@@ -127,7 +127,17 @@ void main() {
 
       // ------------------------------------------------ Hands-on
       final s = await begin(t, 'handsOn');
-      await wait(t, 2500);
+      // The sanctum shot waits until Unity has said `ready` (the loading
+      // cover is gone), then lets the plate settle. On the first day Unity
+      // cold-starts, so it gets longer (run 41's Android Shiva frame was
+      // taken while Unity was still loading and came out black).
+      final loading = find.descendant(of: find.byType(SanctumView), matching: find.byType(CircularProgressIndicator));
+      for (var i = 0; i < 60 && loading.evaluate().isNotEmpty; i++) {
+        await wait(t, 500);
+      }
+      // ignore: avoid_print
+      print('KALPAM_INFO $god sanctum ready=${loading.evaluate().isEmpty}');
+      await wait(t, day == 0 ? 6000 : 2500);
       await shot(t, '$tag-1-sanctum');
       // Pushpam: three handfuls over 1.2 s; the shot catches them falling.
       await tapIcon(t, 'pushpam');
