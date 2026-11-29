@@ -17,9 +17,18 @@
  "verifiedBy": null,
  "complete": false,
  "audio": {
-  "sung": "placeholder://audio/stotra/lingashtakam/sung",
+  "sung": "manifest://audio.free.lingashtakam",
+  "alternates": [],
   "learn": "placeholder://audio/stotra/lingashtakam/learn"
  },
+ "license": [
+  {
+   "holder": "Vaish@26 (Wikimedia Commons)",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%B2%E0%A4%BF%E0%A4%99%E0%A5%8D%E0%A4%97%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A4%95%E0%A4%AE%E0%A5%8D.ogg",
+   "track": "audio.free.lingashtakam"
+  }
+ ],
  "lines": [
   {
    "id": "l1",

@@ -10,14 +10,19 @@
   "shiva"
  ],
  "language": "te",
- "artist": "commissioned",
- "audio": "placeholder://audio/bhajan/shiva_panchakshari",
- "license": null,
- "durationSec": 300,
+ "artist": "Wikimedia Commons contributor (see source page)",
+ "audio": "manifest://audio.free.om_namah_shivaya",
+ "license": {
+  "holder": "Wikimedia Commons contributor (see source page)",
+  "license": "CC-BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Om_Namah_Shivaya_audio.wav",
+  "track": "audio.free.om_namah_shivaya"
+ },
+ "durationSec": 5,
  "seasons": [
   "shiva_shivratri_2027"
  ],
- "source": "Traditional chant (public domain). Lyrics pending verification; recording to be commissioned.",
+ "source": "Om Namah Shivaya (public domain mantra). Recording: see Audio credits; it is short, so it loops under the japa counter.",
  "lyricsVerified": false,
  "lyrics": [
   {

@@ -1,0 +1,26 @@
+{
+ "schema": "kalpam.bhajan/1",
+ "id": "guru_stotram",
+ "version": 1,
+ "title": {
+  "en": "Guru Stotram",
+  "te": "గురు స్తోత్రం"
+ },
+ "deityIds": [
+  "sai_baba"
+ ],
+ "language": "te",
+ "artist": "Swami Atmananda",
+ "audio": "manifest://audio.free.guru_stotram",
+ "license": {
+  "holder": "Swami Atmananda",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sanskrit_Chanting_Guru_Stotram.ogg",
+  "track": "audio.free.guru_stotram"
+ },
+ "durationSec": 295,
+ "seasons": [],
+ "source": "Recording only: lyrics to follow after verification. See Audio credits for the recording's licence.",
+ "lyricsVerified": false,
+ "lyrics": []
+}

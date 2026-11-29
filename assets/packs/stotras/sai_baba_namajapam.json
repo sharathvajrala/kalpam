@@ -18,6 +18,7 @@
  "complete": true,
  "audio": {
   "sung": "placeholder://audio/stotra/sai_baba_namajapam/sung",
+  "alternates": [],
   "learn": "placeholder://audio/stotra/sai_baba_namajapam/learn"
  },
  "lines": [

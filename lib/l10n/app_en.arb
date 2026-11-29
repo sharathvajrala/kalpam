@@ -409,7 +409,17 @@
    }
   }
  },
- "placeholderVoice": "Placeholder voice (device TTS). Licensed recording coming.",
+ "bgMusic": "Background music during chanting",
+ "bgMusicDesc": "A soft tanpura drone under the voice. Keeps playing when the phone is locked.",
+ "bgVolume": "Music volume",
+ "bedDrone": "Tanpura drone",
+ "bedOm": "Om chanting",
+ "chantingVoice": "Chanting voice",
+ "chantingVoiceDesc": "Used only until each recording arrives.",
+ "audioCredits": "Audio credits",
+ "droneCredit": "Tanpura drone: synthesised for Kalpam (original, no samples)",
+ "placeholderVoice": "Guruswamy's voice for this is coming. Follow the text on screen.",
+ "guruswamyFinishing": "Guruswamy is finishing this step…",
  "morningIncludes": "Sankalpam for {god} · Archana {n} names",
  "@morningIncludes": {
   "placeholders": {
@@ -842,5 +852,21 @@
   }
  },
  "digestAllDone": "Today's rituals are complete. Blessings.",
+ "daySong": "Today's song",
+ "daySongDesc": "A real recording plays after the Archana.",
+ "recordingPending": "Recording to come. Mark done to continue.",
+ "lyricsToFollow": "Lyrics to follow after verification. The recording plays in full.",
+ "recordingLabel": "Recording",
+ "recordingN": "Version {n}",
+ "@recordingN": {
+  "placeholders": {
+   "n": {
+    "type": "int"
+   }
+  }
+ },
+ "nextSong": "Next song",
+ "aboutKalpam": "About Kalpam",
+ "audioCreditsDesc": "Every recording, its artist and licence",
  "elderModeOnboard": "Larger text and voice guidance?"
 }

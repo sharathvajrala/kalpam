@@ -1,0 +1,266 @@
+[
+ {
+  "id": "audio.free.gayatri_mantra",
+  "file": "assets/audio/gayatri-mantra.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/1/11/Gayatri_mantra.ogg",
+  "status": "have",
+  "sha": "0ae9a99a1de0439c",
+  "duration_sec": 21,
+  "kb": 327
+ },
+ {
+  "id": "audio.free.guru_stotram",
+  "file": "assets/audio/guru-stotram.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Sanskrit_Chanting_Guru_Stotram.ogg",
+  "status": "have",
+  "sha": "ee1b3b70ec440430",
+  "duration_sec": 295,
+  "kb": 4604
+ },
+ {
+  "id": "audio.free.lakshmi_aarti",
+  "file": "assets/audio/lakshmi-aarti.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Aarti_Puja%2C_Lakshmi_Laxmi.ogg",
+  "status": "have",
+  "sha": "89c864b82419a807",
+  "duration_sec": 301,
+  "kb": 4700
+ },
+ {
+  "id": "audio.free.aarti_sanskrit_female",
+  "file": "assets/audio/aarti-sanskrit-female-voice.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Sanskrit_chanting_for_Aarti_Puja_Prayer_-_Female_Voice.ogg",
+  "status": "have",
+  "sha": "3f3093c4a98d062b",
+  "duration_sec": 132,
+  "kb": 2057
+ },
+ {
+  "id": "audio.free.om_chanting",
+  "file": "assets/audio/om-chanting.mp3",
+  "source": "https://archive.org/download/OmMantraChantingSoothingVoice.mp3/OmMantraChantingSoothingVoice.mp3",
+  "status": "have",
+  "sha": "c6a8cc4d1c547cd2",
+  "duration_sec": 571,
+  "kb": 8926
+ },
+ {
+  "id": "audio.free.om_namah_shivaya",
+  "file": "assets/audio/om-namah-shivaya.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/1/11/Om_Namah_Shivaya_audio.wav",
+  "status": "have",
+  "sha": "1ae4b54e6bcfb1a7",
+  "duration_sec": 5,
+  "kb": 80
+ },
+ {
+  "id": "audio.free.subrahmanya_chant",
+  "file": "assets/audio/subrahmanya-chant.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/5/5b/%E0%A4%B8%E0%A5%81%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A5%8D%E0%A4%AE%E0%A4%A3%E0%A5%8D%E0%A4%AF%E0%A4%BE_%E0%A4%86%E0%A4%B9%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%A8%E0%A4%AE%E0%A5%8D_Subrahmanya_chant.ogg",
+  "status": "have",
+  "sha": "9edc67e77815b03e",
+  "duration_sec": 97,
+  "kb": 1518
+ },
+ {
+  "id": "audio.free.maha_mrityunjaya",
+  "file": "assets/audio/maha-mrityunjaya-mantra.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/4/45/Mrityunjaya.ogg",
+  "status": "have",
+  "sha": "cfba30e5cc57a79a",
+  "duration_sec": 18,
+  "kb": 281
+ },
+ {
+  "id": "audio.free.lingashtakam",
+  "file": "assets/audio/lingashtakam.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/c/c8/%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%B2%E0%A4%BF%E0%A4%99%E0%A5%8D%E0%A4%97%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A4%95%E0%A4%AE%E0%A5%8D.ogg",
+  "status": "have",
+  "sha": "35b1f2c4683e78fa",
+  "duration_sec": 199,
+  "kb": 3106
+ },
+ {
+  "id": "audio.free.shankh_conch",
+  "file": "assets/audio/shankh-conch.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/2/24/Conch_shell.ogg",
+  "status": "have",
+  "sha": "48fd2638bbafd939",
+  "duration_sec": 7,
+  "kb": 102
+ },
+ {
+  "id": "audio.free.om_single",
+  "file": "assets/audio/om-single.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/3/31/Om.ogg",
+  "status": "have",
+  "sha": "5de459b0bc973113",
+  "duration_sec": 1,
+  "kb": 20
+ },
+ {
+  "id": "audio.cc.hanuman_chalisa",
+  "file": "assets/audio/hanuman-chalisa.mp3",
+  "source": "https://www.youtube.com/watch?v=5W7WOMBWP0s",
+  "status": "fetched",
+  "page": {
+   "title": "Hanuman Chalisa (Soothing & Meditative) 🕉️ | Calm Mind, Peace & Positive Energy | Meditation",
+   "channel": "Sanatan Ai Cinematics",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 377
+  },
+  "sha": "62b28efe4b346d42",
+  "duration_sec": 377,
+  "kb": 5895
+ },
+ {
+  "id": "audio.cc.harivarasanam_sailaja",
+  "file": "assets/audio/harivarasanam.mp3",
+  "source": "https://www.youtube.com/watch?v=AbUKtKzCpk8",
+  "status": "fetched",
+  "page": {
+   "title": "HARIVARASANAM Song /// హరివారసనం",
+   "channel": "sailaja dhoolipala",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 306
+  },
+  "sha": "7e5ee08a1a9d44df",
+  "duration_sec": 306,
+  "kb": 4780
+ },
+ {
+  "id": "audio.cc.harivarasanam_alt",
+  "file": "assets/audio/harivarasanam-alt.mp3",
+  "source": "https://www.youtube.com/watch?v=BWYvMr7OnZo",
+  "status": "fetched",
+  "page": {
+   "title": "Harivarasanam | Makara Jyothi",
+   "channel": "Rhythm and Blues",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 320
+  },
+  "sha": "64eea67f817befb3",
+  "duration_sec": 320,
+  "kb": 5000
+ },
+ {
+  "id": "audio.cc.vishnu_sahasranamam",
+  "file": "assets/audio/vishnu-sahasranamam.mp3",
+  "source": "https://www.youtube.com/watch?v=MC4cVGCizAk",
+  "status": "fetched",
+  "page": {
+   "title": "Sri Vishnu Sahasranamam Stotram  (Classical, Devotional, Sanskrit)",
+   "channel": "Tangirala Lakshmi Murty",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 3376
+  },
+  "sha": "43e79b0dbf32f3cc",
+  "duration_sec": 3376,
+  "kb": 52751
+ },
+ {
+  "id": "audio.cc.vishnu_sahasranamam_alt",
+  "file": "assets/audio/vishnu-sahasranamam-alt.mp3",
+  "source": "https://www.youtube.com/watch?v=vhm256mN1rU",
+  "status": "fetched",
+  "page": {
+   "title": "Sri Vishnu Sahasranamam",
+   "channel": "Shubhakrith",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 1411
+  },
+  "sha": "b7f48c9a7922db7c",
+  "duration_sec": 1411,
+  "kb": 22049
+ },
+ {
+  "id": "audio.cc.lalitha_sahasranamam",
+  "file": "assets/audio/lalitha-sahasranamam.mp3",
+  "source": "https://www.youtube.com/watch?v=ZF-VZTR3Ds8",
+  "status": "fetched",
+  "page": {
+   "title": "Sri Lalitha Sahasranamam With Lyrics - Lalita Devi Stotram - Devotional",
+   "channel": "Peaceful Aum",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 1953
+  },
+  "sha": "da0299a9330ae87a",
+  "duration_sec": 1953,
+  "kb": 30518
+ },
+ {
+  "id": "audio.cc.lalitha_sahasranamam_alt",
+  "file": "assets/audio/lalitha-sahasranamam-alt.mp3",
+  "source": "https://www.youtube.com/watch?v=bEnI2qJB3sA",
+  "status": "fetched",
+  "page": {
+   "title": "|| LALITHA SAHASRANAMAM-997// SRIMAT TRIPURASUNDARIE-Bhakthi",
+   "channel": "E - Bhakthi",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 267
+  },
+  "sha": "a32dbcfe12db1f32",
+  "duration_sec": 267,
+  "kb": 4178
+ },
+ {
+  "id": "audio.cc.lalitha_sahasranamam_peetika",
+  "file": "assets/audio/lalitha-sahasranamam-peetika.mp3",
+  "source": "https://www.youtube.com/watch?v=k_j2US37fdM",
+  "status": "fetched",
+  "page": {
+   "title": "Sree Lalitha Sahasranama - Pura Peetika and Dhyana Slokas",
+   "channel": "Prasanna Rambhatla",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 4698
+  },
+  "sha": "376a61a91c9813a4",
+  "duration_sec": 4698,
+  "kb": 73402
+ },
+ {
+  "id": "audio.cc.sai_saranam",
+  "file": "assets/audio/sai-saranam.mp3",
+  "source": "https://www.youtube.com/watch?v=MfxsA460LiE",
+  "status": "fetched",
+  "page": {
+   "title": "Sai Saranam (సాయి శరణం) | Telugu Devotional Song | | Sai Baba Bhajan | Jignasa Originals",
+   "channel": "Jignaasa జిజ్ఞాస",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 281
+  },
+  "sha": "62522ffdcee6f010",
+  "duration_sec": 281,
+  "kb": 4389
+ },
+ {
+  "id": "audio.cc.sai_baba_chalisa_telugu",
+  "file": "assets/audio/sai-baba-chalisa.mp3",
+  "source": "https://www.youtube.com/watch?v=uMMYWHcMalQ",
+  "status": "fetched",
+  "page": {
+   "title": "Sai Baba Chalisa 2023 | Shirdi Saibaba | Telugu Bhakti Songs | myDevotionalLife",
+   "channel": "my Devotional Life",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 835
+  },
+  "sha": "a6df85236f8f61bf",
+  "duration_sec": 835,
+  "kb": 13049
+ },
+ {
+  "id": "audio.cc.sai_telugu_songs",
+  "file": "assets/audio/sai-telugu-songs.mp3",
+  "source": "https://www.youtube.com/watch?v=ge3-d9DHfug",
+  "status": "fetched",
+  "page": {
+   "title": "LORD SAI BABA TELUGU DEVOTIONAL SONGS | SRI SHIRDI SAI BABA TELUG SONGS 2021|THURSDAY SAI BABA SONGS",
+   "channel": "Swansea Creations",
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "duration": 3840
+  },
+  "sha": "d93c5ec967d1a302",
+  "duration_sec": 3840,
+  "kb": 60006
+ }
+]

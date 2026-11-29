@@ -7,6 +7,7 @@ import '../../app/app_scope.dart';
 import '../../app/theme.dart';
 import '../../core/content/models.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../core/voice/recitation.dart';
 import '../../pooja_engine/pooja_session.dart';
 import '../../pooja_engine/sanctum_bridge.dart';
 import '../../pooja_engine/tts_voice.dart';
@@ -57,7 +58,8 @@ class _PoojaScreenState extends State<PoojaScreen> {
   @override
   void initState() {
     super.initState();
-    final lang = AppScope.read(context).lang;
+    final app = AppScope.read(context);
+    final lang = app.lang;
     _session = PoojaSession(
       deity: widget.deity,
       vidhanam: widget.vidhanam,
@@ -65,6 +67,8 @@ class _PoojaScreenState extends State<PoojaScreen> {
       bridge: _bridge,
       lang: lang,
       sankalpamText: widget.sankalpamText,
+      devoteeName: app.devoteeName,
+      gotra: app.gotra,
       voice: widget.voice ?? TtsVoice(lang),
       timeScale: widget.timeScale ?? PoojaScreen.debugTimeScale,
     );
@@ -183,9 +187,10 @@ class _PoojaScreenState extends State<PoojaScreen> {
           padding: const EdgeInsets.only(left: 12, top: 8),
           child: Wrap(spacing: 6, runSpacing: 4, children: [
             PlaceholderChip(context.l.placeholderSanctum),
-            // Step guidance and archana names are read by device TTS until
-            // the licensed voice-guide recordings land (ASSETS_TODO).
-            if (widget.vidhanam.steps.any((s) => s.voice.isPlaceholder)) PlaceholderChip(context.l.placeholderVoice),
+            // Steps without a Guruswamy recording are shown, not spoken
+            // (device TTS is off; ASSETS_TODO lists the missing files).
+            if (widget.vidhanam.steps.any((s) => Recitation.usesPlaceholder(s.voice))) PlaceholderChip(context.l.placeholderVoice),
+            if (_session.waitingForVoice) PlaceholderChip(context.l.guruswamyFinishing),
           ]),
         ),
       ]),
@@ -224,6 +229,20 @@ class _PoojaScreenState extends State<PoojaScreen> {
                 key: const Key('archana-name'),
                 style: tt.headlineSmall?.copyWith(color: Colors.white, fontFamily: K.teluguSerif)),
             Text(step.names[s.nameIndex].translit, style: tt.bodySmall?.copyWith(color: Colors.white70)),
+          ] else if (s.namePause) ...[
+            // Founder decision (28 Nov 2026): Guruswamy pauses here for the
+            // devotee's own gotram and name; a tap resumes.
+            Text(s.sankalpamNameLine,
+                key: const Key('sankalpam-name-line'),
+                style: tt.headlineSmall?.copyWith(color: K.goldSoft, fontFamily: K.teluguSerif, height: 1.4)),
+            Text(s.sankalpamNameTranslit, style: tt.bodyMedium?.copyWith(color: Colors.white70)),
+            const SizedBox(height: 8),
+            OutlinedButton(
+              key: const Key('sankalpam-resume'),
+              onPressed: s.resumeSankalpam,
+              style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: Colors.white54)),
+              child: Text(context.l.next),
+            ),
           ] else if (step.upachara == 'sankalpam' && widget.sankalpamText.isNotEmpty)
             ConstrainedBox(
               constraints: const BoxConstraints(maxHeight: 120),

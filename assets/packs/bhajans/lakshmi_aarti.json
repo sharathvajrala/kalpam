@@ -1,0 +1,27 @@
+{
+ "schema": "kalpam.bhajan/1",
+ "id": "lakshmi_aarti",
+ "version": 1,
+ "title": {
+  "en": "Lakshmi Aarti",
+  "te": "లక్ష్మీ హారతి"
+ },
+ "deityIds": [
+  "lakshmi",
+  "durga"
+ ],
+ "language": "te",
+ "artist": "Shri Hari Om Sharan ji",
+ "audio": "manifest://audio.free.lakshmi_aarti",
+ "license": {
+  "holder": "Shri Hari Om Sharan ji",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aarti_Puja,_Lakshmi_Laxmi.ogg",
+  "track": "audio.free.lakshmi_aarti"
+ },
+ "durationSec": 301,
+ "seasons": [],
+ "source": "Recording only: lyrics to follow after verification. See Audio credits for the recording's licence.",
+ "lyricsVerified": false,
+ "lyrics": []
+}

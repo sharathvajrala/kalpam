@@ -1274,11 +1274,71 @@ abstract class AppLocalizations {
   /// **'Read all {n} names aloud'**
   String reciteArchana(int n);
 
+  /// No description provided for @bgMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Background music during chanting'**
+  String get bgMusic;
+
+  /// No description provided for @bgMusicDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A soft tanpura drone under the voice. Keeps playing when the phone is locked.'**
+  String get bgMusicDesc;
+
+  /// No description provided for @bgVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Music volume'**
+  String get bgVolume;
+
+  /// No description provided for @bedDrone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tanpura drone'**
+  String get bedDrone;
+
+  /// No description provided for @bedOm.
+  ///
+  /// In en, this message translates to:
+  /// **'Om chanting'**
+  String get bedOm;
+
+  /// No description provided for @chantingVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Chanting voice'**
+  String get chantingVoice;
+
+  /// No description provided for @chantingVoiceDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Used only until each recording arrives.'**
+  String get chantingVoiceDesc;
+
+  /// No description provided for @audioCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio credits'**
+  String get audioCredits;
+
+  /// No description provided for @droneCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Tanpura drone: synthesised for Kalpam (original, no samples)'**
+  String get droneCredit;
+
   /// No description provided for @placeholderVoice.
   ///
   /// In en, this message translates to:
-  /// **'Placeholder voice (device TTS). Licensed recording coming.'**
+  /// **'Guruswamy\'s voice for this is coming. Follow the text on screen.'**
   String get placeholderVoice;
+
+  /// No description provided for @guruswamyFinishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Guruswamy is finishing this step…'**
+  String get guruswamyFinishing;
 
   /// No description provided for @morningIncludes.
   ///
@@ -2023,6 +2083,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today\'s rituals are complete. Blessings.'**
   String get digestAllDone;
+
+  /// No description provided for @daySong.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s song'**
+  String get daySong;
+
+  /// No description provided for @daySongDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A real recording plays after the Archana.'**
+  String get daySongDesc;
+
+  /// No description provided for @recordingPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording to come. Mark done to continue.'**
+  String get recordingPending;
+
+  /// No description provided for @lyricsToFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyrics to follow after verification. The recording plays in full.'**
+  String get lyricsToFollow;
+
+  /// No description provided for @recordingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording'**
+  String get recordingLabel;
+
+  /// No description provided for @recordingN.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {n}'**
+  String recordingN(int n);
+
+  /// No description provided for @nextSong.
+  ///
+  /// In en, this message translates to:
+  /// **'Next song'**
+  String get nextSong;
+
+  /// No description provided for @aboutKalpam.
+  ///
+  /// In en, this message translates to:
+  /// **'About Kalpam'**
+  String get aboutKalpam;
+
+  /// No description provided for @audioCreditsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Every recording, its artist and licence'**
+  String get audioCreditsDesc;
 
   /// No description provided for @elderModeOnboard.
   ///

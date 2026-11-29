@@ -18,6 +18,7 @@
  "complete": false,
  "audio": {
   "sung": "placeholder://audio/stotra/aditya_hridayam/sung",
+  "alternates": [],
   "learn": "placeholder://audio/stotra/aditya_hridayam/learn"
  },
  "lines": [

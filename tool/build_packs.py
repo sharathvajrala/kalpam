@@ -61,6 +61,85 @@ LENGTHS = {
               "namaskaram", "closing"]),
 }
 
+# ------------------------------------------------- Guruswamy voice (28 Nov 2026)
+# Every male voice in the app is a pre-rendered Guruswamy MP3 (VOICE-SPEC.md);
+# the device TTS no longer speaks. First delivery: the Ayyappa nitya pooja
+# vidhanam (36 steps) and the Ayyappa Archana. Each app upachara plays the
+# matching step; upacharas with no step (bell, coconut, shankh) have no voice.
+GS_STEPS = [  # (n, file slug, app upachara or None, title en, title te, action)
+ (1, "prarthana", None, "Prarthana", "ప్రార్థన", "none"),
+ (2, "achamanam", None, "Achamanam", "ఆచమనం", "none"),
+ (3, "deeparadhana", "deepam", "Deeparadhana", "దీపారాధన", "tap"),
+ (4, "pranayamam", None, "Pranayamam", "ప్రాణాయామం", "none"),
+ (5, "sankalpam", "sankalpam", "Sankalpam", "సంకల్పం", "tap"),
+ (6, "ganapathi-dhyanam", None, "Ganapathi Dhyanam", "గణపతి ధ్యానం", "none"),
+ (7, "punah-sankalpam", None, "Punah Sankalpam", "పునః సంకల్పం", "none"),
+ (8, "dhyanam", "dhyanam", "Dhyanam", "ధ్యానం", "tap"),
+ (9, "avahanam", "avahanam", "Avahanam", "ఆవాహనం", "tap"),
+ (10, "asanam", "asanam", "Asanam", "ఆసనం", "tap"),
+ (11, "padyam", "padyam", "Padyam", "పాద్యం", "tap"),
+ (12, "arghyam", "arghyam", "Arghyam", "అర్ఘ్యం", "tap"),
+ (13, "achamaniyam", "achamaniyam", "Achamaniyam", "ఆచమనీయం", "tap"),
+ (14, "madhuparkam", None, "Madhuparkam", "మధుపర్కం", "none"),
+ (15, "panchamruta-snanam", "abhishekam", "Panchamruta Snanam", "పంచామృత స్నానం", "pour"),
+ (16, "shuddhodaka-snanam", None, "Shuddhodaka Snanam", "శుద్ధోదక స్నానం", "none"),
+ (17, "vastram", "vastram", "Vastram", "వస్త్రం", "tap"),
+ (18, "yajnopaveetam", "yagnopavitam", "Yajnopaveetam", "యజ్ఞోపవీతం", "tap"),
+ (19, "parimala-dravyani", "gandham", "Parimala Dravyani", "పరిమళ ద్రవ్యాణి", "tap"),
+ (20, "akshatalu", None, "Akshatalu", "అక్షతలు", "none"),
+ (21, "anga-pooja", None, "Anga Pooja", "అంగ పూజ", "none"),
+ (22, "moolamantram", None, "Moola Mantram", "మూల మంత్రం", "none"),
+ (23, "namaskaram", "namaskaram", "Namaskaram", "నమస్కారం", "tap"),
+ (24, "pushpam-archana", "pushpam", "Pushpam, Archana", "పుష్పం, అర్చన", "shower"),
+ (25, "dhoopam", "dhoopam", "Dhoopam", "ధూపం", "drag_circle"),
+ (26, "deepam", None, "Deepam", "దీపం", "none"),
+ (27, "naivedyam", "naivedyam", "Naivedyam", "నైవేద్యం", "tap"),
+ (28, "tambulam", "tambulam", "Tambulam", "తాంబూలం", "tap"),
+ (29, "neerajanam", "aarti", "Neerajanam", "నీరాజనం", "drag_circle"),
+ (30, "pancharatna-namaskaram", None, "Pancharatna Namaskaram", "పంచరత్న నమస్కారం", "none"),
+ (31, "mantrapushpam", "mantrapushpam", "Mantrapushpam", "మంత్రపుష్పం", "shower"),
+ (32, "pradakshina", "pradakshina", "Pradakshina", "ప్రదక్షిణ", "walk_around"),
+ (33, "kshama-prarthana", None, "Kshama Prarthana", "క్షమా ప్రార్థన", "none"),
+ (34, "sharanu-ghosha", None, "Sharanu Ghosha", "శరణు ఘోష", "none"),
+ (35, "udvasanam", None, "Udvasanam", "ఉద్వాసనం", "none"),
+ (36, "ending", "closing", "Closing", "ముగింపు", "none"),
+]
+GS_BY_UPACHARA = {"ayyappa": {u: n for (n, _, u, *_r) in GS_STEPS if u}}
+
+def gs_voice(did, u):
+    n = GS_BY_UPACHARA.get(did, {}).get(u)
+    return rec(f"audio.gs.{did}.step_{n:02d}") if n else f"placeholder://audio/voiceguide/{u}"
+
+def add_split(did, st):
+    """Sankalpam: 05a, the gotram-and-name pause, 05b (founder decision,
+    28 Nov 2026). The app falls back to the whole step 05 until both halves
+    are bundled."""
+    a, b = f"audio.gs.{did}.step_05a", f"audio.gs.{did}.step_05b"
+    pr = f"audio.gs.{did}.step_05_prompt"
+    if st["upachara"] == "sankalpam" and a in MANIFEST and b in MANIFEST:
+        st["voiceSplit"] = {"beforeName": rec(a), "afterName": rec(b)}
+        if pr in MANIFEST:
+            st["voiceSplit"]["prompt"] = rec(pr)
+
+LISTEN = L("Listen to Guruswamy and follow along.", "గురుస్వామి చెప్పినట్లు అనుసరించండి.")
+
+def guruswamy_pooja(deity):
+    steps = []
+    for n, slug, u, en, te, action in GS_STEPS:
+        tid = f"audio.gs.{deity['id']}.step_{n:02d}"
+        known = u in U
+        st = {"upachara": u if known else slug.replace("-", "_"), "title": L(en, te),
+              "instruction": U[u][1] if known else LISTEN, "mantra": {"en": "", "te": ""},
+              "voice": rec(tid), "action": action, "target": U[u][4] if known and action != "none" else 1,
+              "autoDurationSec": max(5, MANIFEST[tid]["duration_sec"])}
+        if u == "abhishekam":
+            st["options"] = deity["liquids"]
+        add_split(deity["id"], st)
+        steps.append(st)
+    mins = round(sum(s["autoDurationSec"] for s in steps) / 60)
+    return {"id": "guruswamy_nitya", "name": L(f"Nitya Pooja with Guruswamy ({mins} min)", f"గురుస్వామితో నిత్య పూజ ({mins} నిమిషాలు)"),
+            "lengthMin": mins, "steps": steps}
+
 def pooja(deity, pid):
     name, mins, ids = LENGTHS[pid]
     steps = []
@@ -72,10 +151,11 @@ def pooja(deity, pid):
         elif suffix:
             mantra = {"en": f'{deity["mantra"]["en"]} — {suffix["en"]}', "te": f'{deity["mantra"]["te"]} {suffix["te"]}'}
         st = {"upachara": u, "title": title, "instruction": instr, "mantra": mantra,
-              "voice": f"placeholder://audio/voiceguide/{u}", "action": action, "target": target,
+              "voice": gs_voice(deity["id"], u), "action": action, "target": target,
               "autoDurationSec": auto}
         if u == "abhishekam":
             st["options"] = deity["liquids"]
+        add_split(deity["id"], st)
         steps.append(st)
     return {"id": pid, "name": name, "lengthMin": mins, "steps": steps}
 
@@ -108,7 +188,7 @@ DEITIES = [
       dhyana=L("Dhyayen nityam mahesham rajatagiri nibham charu chandravatamsam",
                "ధ్యాయేన్నిత్యం మహేశం రజతగిరినిభం చారుచంద్రావతంసం"),
       liquids=["water", "milk", "panchamrutam", "bilva_water"], closing={"type": "aarti", "audio": "placeholder://audio/shiva/aarti", "name": L("Mangala Aarti", "మంగళ హారతి")},
-      alankarams=[{"id": "daily", "name": L("Daily", "నిత్య")}], peaks=[], chantings=[], stotras=[], bhajans=[]),
+      alankarams=[{"id": "daily", "name": L("Daily", "నిత్య")}], peaks=[], chantings=["maha_mrityunjaya"], stotras=["maha_mrityunjaya"], bhajans=[]),
  dict(id="venkateswara", name=L("Sri Venkateswara", "శ్రీ వేంకటేశ్వరుడు"), epithet=L("Srinivasa, Govinda", "శ్రీనివాసుడు, గోవిందుడు"),
       greeting=L("Om Namo Venkatesaya", "ఓం నమో వేంకటేశాయ"), weekdays=[6], colors={"primary": "#3B1E54", "accent": "#D4AF37"}, glyph="వేం",
       mantra=L("Om Namo Venkatesaya", "ఓం నమో వేంకటేశాయ"),
@@ -147,30 +227,77 @@ DEITIES = [
 # Suprabhatam, archana names (full + short count), evening chant.
 RITUALS = {
  "ayyappa": {"purpose": L("for the strength to keep my vows and the well-being of my family", "మమ వ్రత నియమ పాలన శక్తి సిద్ధ్యర్థం, సకుటుంబస్య క్షేమ స్థైర్య సిద్ధ్యర్థం"),
-             "suprabhatam": None, "archana": "ayyappa_saranam_108", "shortCount": 16, "eveningChant": "harivarasanam"},
+             "suprabhatam": None, "archana": "ayyappa_saranam_108", "shortCount": 16, "eveningChant": "harivarasanam", "afterArchana": ["harivarasanam"]},
  "ganapathy": {"purpose": L("for the removal of all obstacles and success in every good undertaking", "సర్వ విఘ్న నివారణార్థం, సర్వ కార్య సిద్ధ్యర్థం"),
                "suprabhatam": None, "archana": "ganapathy_ashtottaram", "shortCount": 16, "eveningChant": None},
  "shiva": {"purpose": L("for peace of mind and freedom from sorrow", "మనశ్శాంతి సిద్ధ్యర్థం, సర్వ దుఃఖ నివారణార్థం"),
-           "suprabhatam": None, "archana": "shiva_ashtottaram", "shortCount": 16, "eveningChant": "lingashtakam"},
+           "suprabhatam": None, "archana": "shiva_ashtottaram", "shortCount": 16, "eveningChant": "lingashtakam", "afterArchana": ["lingashtakam"]},
  "venkateswara": {"purpose": L("for prosperity and the protection of my family", "సకుటుంబస్య ఐశ్వర్యాభివృద్ధ్యర్థం, రక్షణ సిద్ధ్యర్థం"),
-                  "suprabhatam": "venkateswara_suprabhatam", "archana": "venkateswara_ashtottaram", "shortCount": 16, "eveningChant": "vishnu_sahasranamam"},
+                  "suprabhatam": "venkateswara_suprabhatam", "archana": "venkateswara_ashtottaram", "shortCount": 16, "eveningChant": "vishnu_sahasranamam", "afterArchana": ["vishnu_sahasranamam"]},
  "lakshmi": {"purpose": L("for prosperity and auspiciousness in my home", "గృహే ఐశ్వర్య మంగళాభివృద్ధ్యర్థం"),
-             "suprabhatam": None, "archana": "lakshmi_ashtottaram", "shortCount": 16, "eveningChant": "lalitha_sahasranamam"},
+             "suprabhatam": None, "archana": "lakshmi_ashtottaram", "shortCount": 16, "eveningChant": "lalitha_sahasranamam", "afterArchana": ["lakshmi_aarti", "lalitha_sahasranamam"]},
  "durga": {"purpose": L("for protection from all dangers and courage in every difficulty", "సర్వాపన్నివారణార్థం, ధైర్య సిద్ధ్యర్థం"),
-           "suprabhatam": None, "archana": "durga_ashtottaram", "shortCount": 16, "eveningChant": "lalitha_sahasranamam"},
+           "suprabhatam": None, "archana": "durga_ashtottaram", "shortCount": 16, "eveningChant": "lalitha_sahasranamam", "afterArchana": ["lakshmi_aarti", "lalitha_sahasranamam"]},
  "hanuman": {"purpose": L("for strength, courage and freedom from fear", "బల ధైర్య సిద్ధ్యర్థం, సర్వ భయ నివారణార్థం"),
-             "suprabhatam": None, "archana": "hanuman_ashtottaram", "shortCount": 16, "eveningChant": "hanuman_chalisa"},
+             "suprabhatam": None, "archana": "hanuman_ashtottaram", "shortCount": 16, "eveningChant": "hanuman_chalisa", "afterArchana": ["hanuman_chalisa"]},
  "subrahmanya": {"purpose": L("for good health and victory over difficulties", "ఆరోగ్య సిద్ధ్యర్థం, సర్వ కష్ట నివారణార్థం"),
                  "suprabhatam": None, "archana": "subrahmanya_ashtottaram", "shortCount": 16, "eveningChant": None},
  "sai_baba": {"purpose": L("for faith and patience (shraddha and saburi)", "శ్రద్ధా సబూరీ సిద్ధ్యర్థం"),
-              "suprabhatam": None, "archana": "sai_baba_ashtottaram", "shortCount": 16, "eveningChant": "sai_baba_namajapam"},
+              "suprabhatam": None, "archana": "sai_baba_ashtottaram", "shortCount": 16, "eveningChant": "sai_baba_namajapam", "afterArchana": ["guru_stotram", "sai_saranam"]},
  "surya": {"purpose": L("for long life, good health and a bright mind", "ఆయురారోగ్య తేజస్సిద్ధ్యర్థం"),
            "suprabhatam": None, "morningChant": "aditya_hridayam", "morningOffering": "arghyam",
            "archana": "surya_dwadasa_namavali", "shortCount": 12, "eveningChant": "surya_dwadasa_namavali"},
 }
 
+# ------------------------------------------------- recordings (assets/audio/manifest.json)
+# Every free-licensed / CC-BY recording in the manifest is wired here. The app
+# plays one only when its MP3 is bundled; otherwise the item stays on the
+# flagged TTS placeholder (recording-only songs are hidden until then).
+MANIFEST = {t["id"]: t for t in json.loads((ROOT.parent / "audio/manifest.json").read_text(encoding="utf-8"))["tracks"]}
+
+def rec(tid):
+    assert tid in MANIFEST, tid
+    return f"manifest://{tid}"
+
+def lic(tid):
+    t = MANIFEST[tid]
+    return {"holder": t["artist"], "license": t["license"], "source": t.get("source_page") or t["source_url"], "track": tid}
+
+# Recordings that ARE the stotra (primary first, then alternate renditions).
+RECORDED = {
+ "lingashtakam": ["audio.free.lingashtakam"],
+ "ayyappa_saranam_108": ["audio.gs.ayyappa.archana_108"],
+ "hanuman_chalisa": ["audio.cc.hanuman_chalisa"],
+ "harivarasanam": ["audio.cc.harivarasanam_sailaja", "audio.cc.harivarasanam_alt"],
+ "vishnu_sahasranamam": ["audio.cc.vishnu_sahasranamam", "audio.cc.vishnu_sahasranamam_alt"],
+ "lalitha_sahasranamam": ["audio.cc.lalitha_sahasranamam", "audio.cc.lalitha_sahasranamam_alt", "audio.cc.lalitha_sahasranamam_peetika"],
+ "gayatri_mantra": ["audio.free.gayatri_mantra"],
+ "maha_mrityunjaya": ["audio.free.maha_mrityunjaya"],
+}
+
+# Short-form archana recordings (the ritual's Short 16), Guruswamy.
+SHORT_RECORDING = {"ayyappa_saranam_108": "audio.gs.ayyappa.archana_16"}
+
+# Closing chant / aarti per god (the pooja closing and the ritual's aarti
+# step). The Sanskrit aarti is a Govinda aarti, so it goes to Venkateswara
+# only; other gods keep their placeholder until their aarti is recorded.
+CLOSING = {
+ "ayyappa": "audio.cc.harivarasanam_sailaja",
+ "lakshmi": "audio.free.lakshmi_aarti",
+ "durga": "audio.free.lakshmi_aarti",
+ "venkateswara": "audio.free.aarti_sanskrit_female",
+}
+
+def closing(d):
+    c = dict(d["closing"])
+    if d["id"] in CLOSING:
+        c["audio"] = rec(CLOSING[d["id"]])
+    return c
+
+
 EXTRA_BHAJANS = {"venkateswara": ["govinda_namalu", "hare_rama_maha_mantra"], "shiva": ["shiva_panchakshari"],
-                 "hanuman": ["sri_rama_jaya_rama"], "ganapathy": ["om_gam_ganapataye"], "subrahmanya": ["haro_hara"]}
+                 "hanuman": ["sri_rama_jaya_rama"], "ganapathy": ["om_gam_ganapataye"],
+                 "subrahmanya": ["haro_hara", "subrahmanya_ahvanam"], "lakshmi": ["lakshmi_aarti"], "durga": ["lakshmi_aarti"]}
 
 for d in DEITIES:
     write(f"deities/{d['id']}.json", {
@@ -179,21 +306,25 @@ for d in DEITIES:
         "colors": d["colors"], "idolGlyph": d["glyph"],
         "art": {"icon": f"placeholder://art/{d['id']}/icon", "hero": f"placeholder://art/{d['id']}/hero"},
         "sanctum": {"sceneId": f"sanctum_{d['id']}", "defaultAlankaram": "daily", "alankarams": d["alankarams"],
-                    "closing": d["closing"], "abhishekamLiquids": d["liquids"], "peakEvents": d["peaks"]},
-        "poojas": [pooja(d, p) for p in LENGTHS],
+                    "closing": closing(d), "abhishekamLiquids": d["liquids"], "peakEvents": d["peaks"]},
+        "poojas": [pooja(d, p) for p in LENGTHS] + ([guruswamy_pooja(d)] if d["id"] in GS_BY_UPACHARA else []),
         "chantings": d["chantings"],
-        "stotras": list(dict.fromkeys(d["stotras"] + [x for x in (RITUALS[d["id"]].get(k) for k in ("archana", "suprabhatam", "eveningChant")) if x])),
+        "stotras": list(dict.fromkeys(d["stotras"] + [x for x in (RITUALS[d["id"]].get(k) for k in ("archana", "suprabhatam", "eveningChant")) if x] + [x for x in RITUALS[d["id"]].get("afterArchana", []) if x in RECORDED])),
         "bhajans": d["bhajans"] + EXTRA_BHAJANS.get(d["id"], []),
         "rituals": RITUALS[d["id"]],
         "status": "complete" if d["id"] == "ayyappa" else "phase_a_minimum",
     })
 
 # --------------------------------------------------------------- stotras
+
 def stotra(sid, title, deities, cat, days, source, lines, complete=False):
     write(f"stotras/{sid}.json", {"schema": "kalpam.stotra/1", "id": sid, "version": 1, "title": title,
         "deityIds": deities, "category": cat, "parayanamDays": days, "source": source, "verifiedBy": None,
         "complete": complete,
-        "audio": {"sung": f"placeholder://audio/stotra/{sid}/sung", "learn": f"placeholder://audio/stotra/{sid}/learn"},
+        "audio": {"sung": rec(RECORDED[sid][0]) if sid in RECORDED else f"placeholder://audio/stotra/{sid}/sung",
+                  **({"short": rec(SHORT_RECORDING[sid])} if sid in SHORT_RECORDING else {}),
+                  "alternates": [rec(x) for x in RECORDED.get(sid, [])[1:]], "learn": f"placeholder://audio/stotra/{sid}/learn"},
+        **({"license": [lic(x) for x in RECORDED[sid]]} if sid in RECORDED else {}),
         "lines": [{"id": f"l{i+1}", "te": te, "translit": tr, "meaning": m} for i, (te, tr, m) in enumerate(lines)]})
 
 SAR = [
@@ -258,10 +389,12 @@ stotra("hanuman_chalisa", L("Hanuman Chalisa", "హనుమాన్ చాల�
 ])
 
 # --------------------------------------------------------------- bhajans (traditional chants; audio to be commissioned)
-def bhajan(bid, title, deities, lines, seasons, dur, source="Traditional chant (public domain). Lyrics pending verification; recording to be commissioned.", verified=False):
+def bhajan(bid, title, deities, lines, seasons, dur, source="Traditional chant (public domain). Lyrics pending verification; recording to be commissioned.", verified=False, track=None):
+    t = MANIFEST[track] if track else None
     write(f"bhajans/{bid}.json", {"schema": "kalpam.bhajan/1", "id": bid, "version": 1, "title": title, "deityIds": deities,
-        "language": "te", "artist": "commissioned", "audio": f"placeholder://audio/bhajan/{bid}", "license": None,
-        "durationSec": dur, "seasons": seasons, "source": source, "lyricsVerified": verified,
+        "language": "te", "artist": t["artist"] if t else "commissioned", "audio": rec(track) if track else f"placeholder://audio/bhajan/{bid}",
+        "license": lic(track) if track else None,
+        "durationSec": (t.get("duration_sec") or dur) if t else dur, "seasons": seasons, "source": source, "lyricsVerified": verified,
         "lyrics": [{"te": te, "translit": tr} for te, tr in lines]})
 
 bhajan("ayyappa_saranaghosham", L("Saranaghosham (call and response)", "శరణఘోష"), ["ayyappa"], [
@@ -300,7 +433,8 @@ bhajan("shiva_panchakshari", L("Om Namah Shivaya", "ఓం నమః శివ�
  ("ఓం నమః శివాయ ఓం నమః శివాయ", "Om Namah Shivaya Om Namah Shivaya"),
  ("హర హర మహాదేవ శంభో శంకర", "Hara Hara Mahadeva Shambho Shankara"),
  ("శివాయ నమః ఓం శివాయ నమః", "Shivaya Namah Om Shivaya Namah"),
-], ["shiva_shivratri_2027"], 300)
+], ["shiva_shivratri_2027"], 300, track="audio.free.om_namah_shivaya",
+   source="Om Namah Shivaya (public domain mantra). Recording: see Audio credits; it is short, so it loops under the japa counter.")
 bhajan("sri_rama_jaya_rama", L("Sri Rama Jaya Rama", "శ్రీ రామ జయ రామ"), ["hanuman"], [
  ("శ్రీ రామ జయ రామ జయ జయ రామ", "Sri Rama Jaya Rama Jaya Jaya Rama"),
  ("సీతా రామ జయ సీతా రామ", "Sita Rama Jaya Sita Rama"),
@@ -563,6 +697,31 @@ stotra("sai_baba_namajapam", L("Om Sai Ram Namajapam", "ఓం సాయి ర�
  ("సద్గురు సాయినాథ మహారాజ్ కీ జై", "Sadguru Sainath Maharaj ki jai", L("Glory to the true Guru, Sainath Maharaj", "సద్గురు సాయినాథ మహారాజుకు జయం")),
 ], complete=True)
 
+
+# Recording-only songs (no lyrics bundled yet; the recording carries them).
+REC_ONLY = "Recording only: lyrics to follow after verification. See Audio credits for the recording's licence."
+bhajan("guru_stotram", L("Guru Stotram", "గురు స్తోత్రం"), ["sai_baba"], [], [], 240, source=REC_ONLY, track="audio.free.guru_stotram")
+bhajan("sai_saranam", L("Sai Saranam", "సాయి శరణం"), ["sai_baba"], [], [], 300, source=REC_ONLY, track="audio.cc.sai_saranam")
+bhajan("sai_baba_chalisa", L("Sai Baba Chalisa (Telugu)", "సాయిబాబా చాలీసా"), ["sai_baba"], [], [], 600, source=REC_ONLY, track="audio.cc.sai_baba_chalisa_telugu")
+bhajan("sai_telugu_songs", L("Sai Baba Telugu devotional songs", "సాయిబాబా తెలుగు భక్తి గీతాలు"), ["sai_baba"], [], [], 1800, source=REC_ONLY, track="audio.cc.sai_telugu_songs")
+bhajan("lakshmi_aarti", L("Lakshmi Aarti", "లక్ష్మీ హారతి"), ["lakshmi", "durga"], [], [], 240, source=REC_ONLY, track="audio.free.lakshmi_aarti")
+bhajan("subrahmanya_ahvanam", L("Subrahmanya Ahvanam", "సుబ్రహ్మణ్య ఆవాహనం"), ["subrahmanya"], [], [], 120, source=REC_ONLY, track="audio.free.subrahmanya_chant")
+
+stotra("gayatri_mantra", L("Gayatri Mantram", "గాయత్రీ మంత్రం"), ["surya"], "mantram", [7],
+       "Rig Veda 3.62.10 (public domain). Full mantra; pending pandit verification.", [
+ ("ఓం భూర్భువస్సువః", "Om bhur bhuvas suvah", L("Om. Earth, sky and heaven", "ఓం. భూమి, అంతరిక్షం, స్వర్గం")),
+ ("తత్సవితుర్వరేణ్యం", "Tat savitur varenyam", L("That most excellent light of the Sun", "ఆ శ్రేష్ఠమైన సవితృ తేజస్సును")),
+ ("భర్గో దేవస్య ధీమహి", "Bhargo devasya dhimahi", L("We meditate on the radiance of the divine", "ఆ దేవుని ప్రకాశాన్ని ధ్యానిస్తున్నాము")),
+ ("ధియో యో నః ప్రచోదయాత్", "Dhiyo yo nah prachodayat", L("May it inspire our minds", "అది మా బుద్ధులను ప్రేరేపించుగాక")),
+], complete=True)
+stotra("maha_mrityunjaya", L("Maha Mrityunjaya Mantram", "మహా మృత్యుంజయ మంత్రం"), ["shiva"], "mantram", [1],
+       "Rig Veda 7.59.12 (public domain). Full mantra; pending pandit verification.", [
+ ("ఓం త్ర్యంబకం యజామహే", "Om tryambakam yajamahe", L("We worship the three-eyed Lord", "ముక్కంటి స్వామిని పూజిస్తున్నాము")),
+ ("సుగంధిం పుష్టివర్ధనం", "Sugandhim pushtivardhanam", L("Fragrant, who nourishes all", "సుగంధుడు, అందరినీ పోషించువాడు")),
+ ("ఉర్వారుకమివ బంధనాత్", "Urvarukamiva bandhanat", L("As the ripe cucumber is freed from its vine", "పండిన దోసపండు తీగ నుండి విడినట్లు")),
+ ("మృత్యోర్ముక్షీయ మాఽమృతాత్", "Mrityor mukshiya mamritat", L("Free us from death, not from immortality", "మృత్యువు నుండి విముక్తి, అమృతత్వం నుండి కాదు")),
+], complete=True)
+
 # Light packs: Day God mode only (aarti, signature chant, archana names).
 for d in [
  dict(id="sai_baba", name=L("Sri Shirdi Sai Baba", "శ్రీ షిర్డీ సాయిబాబా"), epithet=L("Sainath, Sadguru", "సాయినాథుడు, సద్గురువు"),
@@ -572,15 +731,15 @@ for d in [
  dict(id="surya", name=L("Sri Surya Narayana", "శ్రీ సూర్యనారాయణుడు"), epithet=L("Aditya, Bhaskara", "ఆదిత్యుడు, భాస్కరుడు"),
       greeting=L("Om Suryaya Namaha", "ఓం సూర్యాయ నమః"), weekdays=[7], colors={"primary": "#8A3A05", "accent": "#F2A33A"}, glyph="సూ",
       closing={"type": "aarti", "audio": "placeholder://audio/surya/aarti", "name": L("Surya Aarti", "సూర్య హారతి")},
-      chantings=["aditya_hridayam"], stotras=["aditya_hridayam", "surya_dwadasa_namavali"]),
+      chantings=["aditya_hridayam", "gayatri_mantra"], stotras=["aditya_hridayam", "surya_dwadasa_namavali", "gayatri_mantra"]),
 ]:
     write(f"deities/{d['id']}.json", {
         "schema": "kalpam.deity/1", "id": d["id"], "version": 1, "updatedAt": DATE, "minAppVersion": "1.0.0",
         "name": d["name"], "epithet": d["epithet"], "greeting": d["greeting"], "weekdays": d["weekdays"],
         "colors": d["colors"], "idolGlyph": d["glyph"],
         "art": {"icon": f"placeholder://art/{d['id']}/icon", "hero": f"placeholder://art/{d['id']}/hero"},
-        "sanctum": {"closing": d["closing"]},
-        "poojas": [], "chantings": d["chantings"], "stotras": d["stotras"], "bhajans": ["sai_namo_namah"] if d["id"] == "sai_baba" else [],
+        "sanctum": {"closing": closing(d)},
+        "poojas": [], "chantings": d["chantings"], "stotras": d["stotras"], "bhajans": ["sai_namo_namah", "sai_saranam", "sai_baba_chalisa", "sai_telugu_songs", "guru_stotram"] if d["id"] == "sai_baba" else [],
         "rituals": RITUALS[d["id"]], "status": "light",
     })
 

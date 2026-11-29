@@ -1,5 +1,7 @@
 package com.kalpamapp.kalpam
 
-import io.flutter.embedding.android.FlutterActivity
+import com.ryanheise.audioservice.AudioServiceActivity
 
-class MainActivity : FlutterActivity()
+// AudioServiceActivity (a FlutterActivity) shares its engine with the
+// background media service, so pooja audio keeps running when locked.
+class MainActivity : AudioServiceActivity()

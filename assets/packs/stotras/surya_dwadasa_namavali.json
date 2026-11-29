@@ -16,6 +16,7 @@
  "complete": true,
  "audio": {
   "sung": "placeholder://audio/stotra/surya_dwadasa_namavali/sung",
+  "alternates": [],
   "learn": "placeholder://audio/stotra/surya_dwadasa_namavali/learn"
  },
  "lines": [

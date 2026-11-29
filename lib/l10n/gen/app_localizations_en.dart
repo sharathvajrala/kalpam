@@ -669,8 +669,40 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bgMusic => 'Background music during chanting';
+
+  @override
+  String get bgMusicDesc =>
+      'A soft tanpura drone under the voice. Keeps playing when the phone is locked.';
+
+  @override
+  String get bgVolume => 'Music volume';
+
+  @override
+  String get bedDrone => 'Tanpura drone';
+
+  @override
+  String get bedOm => 'Om chanting';
+
+  @override
+  String get chantingVoice => 'Chanting voice';
+
+  @override
+  String get chantingVoiceDesc => 'Used only until each recording arrives.';
+
+  @override
+  String get audioCredits => 'Audio credits';
+
+  @override
+  String get droneCredit =>
+      'Tanpura drone: synthesised for Kalpam (original, no samples)';
+
+  @override
   String get placeholderVoice =>
-      'Placeholder voice (device TTS). Licensed recording coming.';
+      'Guruswamy\'s voice for this is coming. Follow the text on screen.';
+
+  @override
+  String get guruswamyFinishing => 'Guruswamy is finishing this step…';
 
   @override
   String morningIncludes(String god, int n) {
@@ -1131,6 +1163,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get digestAllDone => 'Today\'s rituals are complete. Blessings.';
+
+  @override
+  String get daySong => 'Today\'s song';
+
+  @override
+  String get daySongDesc => 'A real recording plays after the Archana.';
+
+  @override
+  String get recordingPending => 'Recording to come. Mark done to continue.';
+
+  @override
+  String get lyricsToFollow =>
+      'Lyrics to follow after verification. The recording plays in full.';
+
+  @override
+  String get recordingLabel => 'Recording';
+
+  @override
+  String recordingN(int n) {
+    return 'Version $n';
+  }
+
+  @override
+  String get nextSong => 'Next song';
+
+  @override
+  String get aboutKalpam => 'About Kalpam';
+
+  @override
+  String get audioCreditsDesc => 'Every recording, its artist and licence';
 
   @override
   String get elderModeOnboard => 'Larger text and voice guidance?';

@@ -1,0 +1,26 @@
+{
+ "schema": "kalpam.bhajan/1",
+ "id": "sai_saranam",
+ "version": 1,
+ "title": {
+  "en": "Sai Saranam",
+  "te": "సాయి శరణం"
+ },
+ "deityIds": [
+  "sai_baba"
+ ],
+ "language": "te",
+ "artist": "Jignaasa (YouTube) - Jignasa Originals",
+ "audio": "manifest://audio.cc.sai_saranam",
+ "license": {
+  "holder": "Jignaasa (YouTube) - Jignasa Originals",
+  "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
+  "source": "https://www.youtube.com/watch?v=MfxsA460LiE",
+  "track": "audio.cc.sai_saranam"
+ },
+ "durationSec": 281,
+ "seasons": [],
+ "source": "Recording only: lyrics to follow after verification. See Audio credits for the recording's licence.",
+ "lyricsVerified": false,
+ "lyrics": []
+}

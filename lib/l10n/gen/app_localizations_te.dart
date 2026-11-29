@@ -666,8 +666,39 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
+  String get bgMusic => 'జపం సమయంలో నేపథ్య సంగీతం';
+
+  @override
+  String get bgMusicDesc =>
+      'స్వరం కింద మృదువైన తంబూరా నాదం. ఫోన్ లాక్ చేసినా ఆగదు.';
+
+  @override
+  String get bgVolume => 'సంగీతం శబ్దం';
+
+  @override
+  String get bedDrone => 'తంబూరా నాదం';
+
+  @override
+  String get bedOm => 'ఓంకార జపం';
+
+  @override
+  String get chantingVoice => 'జప స్వరం';
+
+  @override
+  String get chantingVoiceDesc => 'ప్రతి రికార్డింగ్ వచ్చే వరకు మాత్రమే.';
+
+  @override
+  String get audioCredits => 'ఆడియో క్రెడిట్స్';
+
+  @override
+  String get droneCredit => 'తంబూరా నాదం: కల్పం కోసం రూపొందించినది';
+
+  @override
   String get placeholderVoice =>
-      'తాత్కాలిక యంత్ర స్వరం. అసలు రికార్డింగ్ త్వరలో.';
+      'దీనికి గురుస్వామి స్వరం త్వరలో. తెరపై పాఠం అనుసరించండి.';
+
+  @override
+  String get guruswamyFinishing => 'గురుస్వామి ఈ ఘట్టం పూర్తి చేస్తున్నారు…';
 
   @override
   String morningIncludes(String god, int n) {
@@ -1126,6 +1157,37 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get digestAllDone => 'నేటి పూజలు పూర్తయ్యాయి. శుభాశీస్సులు.';
+
+  @override
+  String get daySong => 'నేటి గీతం';
+
+  @override
+  String get daySongDesc => 'అర్చన తర్వాత అసలు రికార్డింగ్ వినిపిస్తుంది.';
+
+  @override
+  String get recordingPending =>
+      'రికార్డింగ్ త్వరలో. కొనసాగడానికి పూర్తయింది నొక్కండి.';
+
+  @override
+  String get lyricsToFollow =>
+      'సాహిత్యం ధృవీకరణ తర్వాత. రికార్డింగ్ పూర్తిగా వినిపిస్తుంది.';
+
+  @override
+  String get recordingLabel => 'రికార్డింగ్';
+
+  @override
+  String recordingN(int n) {
+    return 'రూపం $n';
+  }
+
+  @override
+  String get nextSong => 'తదుపరి గీతం';
+
+  @override
+  String get aboutKalpam => 'కల్పం గురించి';
+
+  @override
+  String get audioCreditsDesc => 'ప్రతి రికార్డింగ్, కళాకారులు, లైసెన్స్';
 
   @override
   String get elderModeOnboard => 'పెద్ద అక్షరాలు, వాయిస్ మార్గదర్శనం కావాలా?';

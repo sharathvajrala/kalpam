@@ -63,7 +63,7 @@
   ],
   "closing": {
    "type": "aarti",
-   "audio": "placeholder://audio/venkateswara/aarti",
+   "audio": "manifest://audio.free.aarti_sanskrit_female",
    "name": {
     "en": "Mangala Aarti",
     "te": "మంగళ హారతి"
@@ -1031,7 +1031,10 @@
   "suprabhatam": "venkateswara_suprabhatam",
   "archana": "venkateswara_ashtottaram",
   "shortCount": 16,
-  "eveningChant": "vishnu_sahasranamam"
+  "eveningChant": "vishnu_sahasranamam",
+  "afterArchana": [
+   "vishnu_sahasranamam"
+  ]
  },
  "status": "phase_a_minimum"
 }

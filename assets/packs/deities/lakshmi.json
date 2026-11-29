@@ -42,7 +42,7 @@
   ],
   "closing": {
    "type": "aarti",
-   "audio": "placeholder://audio/lakshmi/aarti",
+   "audio": "manifest://audio.free.lakshmi_aarti",
    "name": {
     "en": "Mangala Aarti",
     "te": "మంగళ హారతి"
@@ -997,7 +997,9 @@
   "lakshmi_ashtottaram",
   "lalitha_sahasranamam"
  ],
- "bhajans": [],
+ "bhajans": [
+  "lakshmi_aarti"
+ ],
  "rituals": {
   "purpose": {
    "en": "for prosperity and auspiciousness in my home",
@@ -1006,7 +1008,11 @@
   "suprabhatam": null,
   "archana": "lakshmi_ashtottaram",
   "shortCount": 16,
-  "eveningChant": "lalitha_sahasranamam"
+  "eveningChant": "lalitha_sahasranamam",
+  "afterArchana": [
+   "lakshmi_aarti",
+   "lalitha_sahasranamam"
+  ]
  },
  "status": "phase_a_minimum"
 }

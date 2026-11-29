@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/audio/music_bed.dart';
 import '../core/content/localized.dart';
 import '../core/content/models.dart';
 import '../core/content/pack_repository.dart';
@@ -34,6 +35,11 @@ class AppState extends ChangeNotifier {
   bool onboarded = false;
   String lang = 'te';
   bool elderMode = false;
+
+  /// Music bed under spoken chanting (Settings): on by default, ~18%.
+  bool bedEnabled = true;
+  double bedVolume = MusicBed.defaultVolume;
+  BedTrack bedTrack = BedTrack.drone;
   /// Family profiles; the active one's name/gotram are spoken in Sankalpam.
   final List<FamilyProfile> profiles = [];
   String? activeProfileId;
@@ -65,6 +71,10 @@ class AppState extends ChangeNotifier {
     onboarded = _prefs.getBool('onboarded') ?? false;
     lang = _prefs.getString('lang') ?? 'te';
     elderMode = _prefs.getBool('elder') ?? false;
+    bedEnabled = _prefs.getBool('bedOn') ?? true;
+    bedVolume = (_prefs.getDouble('bedVolume') ?? MusicBed.defaultVolume).clamp(0, MusicBed.maxVolume);
+    bedTrack = _prefs.getString('bedTrack') == 'om' ? BedTrack.om : BedTrack.drone;
+    MusicBed.instance.configure(enabled: bedEnabled, volume: bedVolume, track: bedTrack);
     final rawProfiles = _prefs.getString('profiles');
     if (rawProfiles != null) {
       try {
@@ -165,6 +175,20 @@ class AppState extends ChangeNotifier {
   List<RecurringVratam> get recurringToday => repo.recurringOn(panchang.tithisInDay);
   bool isRecurringJoined(String id) => joinedRecurring[DeekshaRecord.iso(today)]?.contains(id) ?? false;
 
+  /// The Sankalpam in [inLang] (the voice reads the English one when the
+  /// device has no Telugu voice).
+  SankalpamText sankalpamIn(String inLang, {required DeityPack deity, required VratamPack? vratam}) =>
+      const SankalpamGenerator().generate(
+        SankalpamInput(
+          day: panchang,
+          devoteeName: devoteeName,
+          gotra: gotra,
+          deityName: deity.name,
+          purpose: vratam?.sankalpaPurpose ?? deity.rituals.purpose ?? dailyPurpose,
+        ),
+        inLang,
+      );
+
   SankalpamText sankalpam({required DeityPack deity, required VratamPack? vratam}) =>
       const SankalpamGenerator().generate(
         SankalpamInput(
@@ -187,6 +211,17 @@ class AppState extends ChangeNotifier {
   Future<void> setLang(String v) async {
     lang = v;
     await _prefs.setString('lang', v);
+    notifyListeners();
+  }
+
+  Future<void> setBed({bool? enabled, double? volume, BedTrack? track}) async {
+    if (enabled != null) bedEnabled = enabled;
+    if (volume != null) bedVolume = volume.clamp(0, MusicBed.maxVolume);
+    if (track != null) bedTrack = track;
+    MusicBed.instance.configure(enabled: bedEnabled, volume: bedVolume, track: bedTrack);
+    await _prefs.setBool('bedOn', bedEnabled);
+    await _prefs.setDouble('bedVolume', bedVolume);
+    await _prefs.setString('bedTrack', bedTrack.name);
     notifyListeners();
   }
 
@@ -301,6 +336,10 @@ class AppState extends ChangeNotifier {
     onboarded = false;
     lang = 'te';
     elderMode = false;
+    bedEnabled = true;
+    bedVolume = MusicBed.defaultVolume;
+    bedTrack = BedTrack.drone;
+    MusicBed.instance.configure(enabled: true, volume: MusicBed.defaultVolume, track: BedTrack.drone);
     profiles.clear();
     activeProfileId = null;
     _morningReminder = null;

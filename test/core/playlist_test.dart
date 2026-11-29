@@ -13,7 +13,11 @@ void main() {
       expect(repo.deities[id]!.bhajans.where(repo.bhajans.containsKey), isNotEmpty, reason: id);
     }
     expect(repo.bhajans['govinda_namalu']!.lyricsVerified, isFalse);
-    expect(repo.bhajans.values.every((b) => b.audio.isPlaceholder), isTrue, reason: 'no unlicensed audio');
+    // Real audio only from the licensed manifest, always with its licence.
+    for (final b in repo.bhajans.values.where((b) => !b.audio.isPlaceholder)) {
+      expect(b.audio.uri, startsWith('manifest://'), reason: b.id);
+      expect(b.licenseHolder, isNotNull, reason: '${b.id} has a licence block');
+    }
   });
 
   test('playlist auto-advances through the season set and stops at the end', () {

@@ -993,8 +993,11 @@
    ]
   }
  ],
- "chantings": [],
+ "chantings": [
+  "maha_mrityunjaya"
+ ],
  "stotras": [
+  "maha_mrityunjaya",
   "shiva_ashtottaram",
   "lingashtakam"
  ],
@@ -1009,7 +1012,10 @@
   "suprabhatam": null,
   "archana": "shiva_ashtottaram",
   "shortCount": 16,
-  "eveningChant": "lingashtakam"
+  "eveningChant": "lingashtakam",
+  "afterArchana": [
+   "lingashtakam"
+  ]
  },
  "status": "phase_a_minimum"
 }

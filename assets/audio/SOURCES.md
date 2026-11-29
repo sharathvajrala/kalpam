@@ -59,6 +59,13 @@ in this folder.
 - Lord Sai Baba Telugu Devotional Songs — Swansea Creations —
   https://www.youtube.com/watch?v=ge3-d9DHfug — CC-BY
 
+## Guruswamy voice (Kalpam's own)
+
+- Ayyappa Nitya Pooja vidhanam (36 steps) and the Ayyappa Archana (108 names) —
+  voice: Guruswamy, Kalpam's standard pre-rendered voice — Kalpam original.
+- Tanpura under the voice: "Tanpura 10" by Sankalp Gulati —
+  https://freesound.org/people/sankalp/sounds/153262/ — CC0 1.0 (credited anyway).
+
 ## Still needed (no free version found yet)
 
 Suprabhatam, Ayyappa 108 Saranams (sung), Aditya Hridayam,
