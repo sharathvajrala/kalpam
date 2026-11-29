@@ -1,0 +1,2 @@
+Timestamp               Ty Process[PID:TID]
+2026-11-29 16:28:15.157 Df log[43539:0] [com.apple.log:] log run noninteractively, parent: 7786 (launchd_sim), args: 'log' 'show' '--last' '40m' '--style' 'compact' '--predicate' 'eventMessage CONTAINS "[Kalpam]"'

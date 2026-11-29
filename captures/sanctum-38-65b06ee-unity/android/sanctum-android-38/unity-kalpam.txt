@@ -1,0 +1,19 @@
+11-29 17:01:06.852  6633  6920 I Unity   : [Kalpam] plate sanctum ayyappa: 5 layers, 37 living flames
+11-29 17:01:08.392  6633  6920 I Unity   : [Kalpam] loadSanctum sanctum_ayyappa god=ayyappa fully built archana=12 devotee='' gotram=''
+11-29 17:03:58.544  6633  6920 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 17:03:59.748  6633  6920 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 17:04:01.125  6633  6920 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 17:04:02.141  6633  6920 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 17:04:03.501  6633  6920 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 17:04:04.759  6633  6920 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 17:04:05.758  6633  6920 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 17:04:06.829  6633  6920 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 17:05:58.765  6633  6920 I Unity   : [Kalpam] loadSanctum sanctum_ayyappa god=ayyappa fully built archana=12 devotee='' gotram=''
+11-29 17:08:25.459  6633  6920 I Unity   : [Kalpam] loadSanctum sanctum_ayyappa god=ayyappa fully built archana=12 devotee='' gotram=''
+11-29 17:08:28.447  6633  6920 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 17:08:29.466  6633  6920 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 17:08:30.660  6633  6920 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 17:08:31.777  6633  6920 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 17:08:32.854  6633  6920 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 17:08:34.099  6633  6920 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 17:08:35.291  6633  6920 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
