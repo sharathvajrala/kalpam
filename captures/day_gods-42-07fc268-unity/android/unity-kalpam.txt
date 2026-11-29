@@ -1,0 +1,84 @@
+11-29 20:13:52.421  6957  7250 I Unity   : [Kalpam] plate sanctum ayyappa: 5 layers, 37 living flames
+11-29 20:13:56.698  6957  7250 I Unity   : [Kalpam] plate sanctum shiva: 5 layers, 50 living flames
+11-29 20:13:56.793  6957  7250 I Unity   : [Kalpam] loadSanctum sanctum_shiva god=shiva re-dressed archana=16 devotee='' gotram=''
+11-29 20:17:13.222  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:17:14.362  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:17:15.481  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:17:16.514  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:17:17.632  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:17:18.812  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:17:19.895  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:17:20.938  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:17:47.375  6957  7250 I Unity   : [Kalpam] loadSanctum sanctum_shiva god=shiva re-dressed archana=16 devotee='' gotram=''
+11-29 20:19:17.453  6957  7250 I Unity   : [Kalpam] plate sanctum hanuman: 5 layers, 47 living flames
+11-29 20:19:17.484  6957  7250 I Unity   : [Kalpam] loadSanctum sanctum_hanuman god=hanuman re-dressed archana=16 devotee='' gotram=''
+11-29 20:19:46.278  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:19:47.344  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:19:48.479  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:19:49.765  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:19:50.899  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:19:52.042  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:19:53.144  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:19:54.175  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:19:55.284  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:20:20.342  6957  7250 I Unity   : [Kalpam] loadSanctum sanctum_hanuman god=hanuman re-dressed archana=16 devotee='' gotram=''
+11-29 20:21:51.564  6957  7250 I Unity   : [Kalpam] plate sanctum ganapathy: 5 layers, 76 living flames
+11-29 20:21:51.580  6957  7250 I Unity   : [Kalpam] loadSanctum sanctum_ganapathy god=ganapathy re-dressed archana=16 devotee='' gotram=''
+11-29 20:22:21.375  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:22:22.434  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:22:23.615  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:22:24.659  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:22:25.683  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:22:26.682  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:22:27.796  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:22:28.898  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:22:30.083  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:22:55.850  6957  7250 I Unity   : [Kalpam] loadSanctum sanctum_ganapathy god=ganapathy re-dressed archana=16 devotee='' gotram=''
+11-29 20:24:26.457  6957  7250 I Unity   : [Kalpam] plate sanctum sai_baba: 5 layers, 75 living flames
+11-29 20:24:26.462  6957  7250 I Unity   : [Kalpam] loadSanctum sai_baba god=sai_baba re-dressed archana=16 devotee='' gotram=''
+11-29 20:24:56.577  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:24:57.867  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:24:58.873  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:25:00.201  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:25:01.377  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:25:02.562  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:25:03.886  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:25:04.964  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:25:06.013  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:25:31.116  6957  7250 I Unity   : [Kalpam] loadSanctum sai_baba god=sai_baba re-dressed archana=16 devotee='' gotram=''
+11-29 20:27:02.298  6957  7250 I Unity   : [Kalpam] plate sanctum lakshmi: 5 layers, 70 living flames
+11-29 20:27:02.418  6957  7250 I Unity   : [Kalpam] loadSanctum sanctum_lakshmi god=lakshmi re-dressed archana=16 devotee='' gotram=''
+11-29 20:27:31.381  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:27:32.518  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:27:33.650  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:27:34.867  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:27:35.879  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:27:36.900  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:27:38.131  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:27:39.262  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:27:40.316  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:28:04.561  6957  7250 I Unity   : [Kalpam] loadSanctum sanctum_lakshmi god=lakshmi re-dressed archana=16 devotee='' gotram=''
+11-29 20:29:35.136  6957  7250 I Unity   : [Kalpam] plate sanctum venkateswara: 5 layers, 52 living flames
+11-29 20:29:35.166  6957  7250 I Unity   : [Kalpam] loadSanctum sanctum_venkateswara god=venkateswara re-dressed archana=16 devotee='' gotram=''
+11-29 20:30:05.433  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:30:06.360  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:30:07.400  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:30:08.887  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:30:10.139  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:30:11.136  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:30:12.184  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:30:13.389  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:30:14.573  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:30:39.039  6957  7250 I Unity   : [Kalpam] loadSanctum sanctum_venkateswara god=venkateswara re-dressed archana=16 devotee='' gotram=''
+11-29 20:32:10.013  6957  7250 I Unity   : [Kalpam] plate sanctum surya: 5 layers, 60 living flames
+11-29 20:32:10.025  6957  7250 I Unity   : [Kalpam] loadSanctum surya god=surya re-dressed archana=12 devotee='' gotram=''
+11-29 20:32:39.059  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:32:40.063  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:32:41.181  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:32:42.395  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:32:43.719  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:32:44.833  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:32:45.975  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:32:47.080  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:32:48.285  6957  7250 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 20:33:14.045  6957  7250 I Unity   : [Kalpam] loadSanctum surya god=surya re-dressed archana=12 devotee='' gotram=''
