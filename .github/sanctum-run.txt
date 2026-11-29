@@ -1,4 +1,5 @@
 unity=true run=30 target=day_gods
+run 2026-11-29T17:14:28Z retry demo publish (captures branch race)
 2026-11-29T04:29:55Z name-pause aware perform
 2026-11-29T04:43:55Z 5 s name pause, no tap
 2026-11-29T05:11:29Z tolerant icon taps
