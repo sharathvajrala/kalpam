@@ -5,6 +5,8 @@ import '../../app/theme.dart';
 import '../../core/content/localized.dart';
 import '../../core/content/models.dart';
 import '../../core/content/pack_repository.dart';
+import '../../core/rituals/daily_rituals.dart';
+import '../../core/voice/recitation.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../pooja_engine/pooja_session.dart';
 import '../../pooja_engine/sanctum_bridge.dart';
@@ -211,11 +213,17 @@ class PoojaChoices {
   static List<PoojaChoice> of(PackRepository repo, DeityPack d) {
     final base = d.pooja('nitya5') ?? d.poojas.first;
     final archana = archanaStep(repo, d);
+    // Founder, 29 Nov 2026: the Archana opens with the god's moola mantram.
+    final m = DailyRitualPlanner(repo).moolaMantram(d);
+    final opening = m == null ? null : DailyRitualPlanner.moolaMantramStep(m);
+    // The Daily Pooja is one gapless Guruswamy queue: the mantram enters it
+    // only once its recording is bundled (no silent gap in the queue).
+    final heardOpening = opening != null && Recitation.recordingFor(opening.voice) != null ? opening : null;
     final five = PoojaVidhanam(
       id: archanaId,
       name: const LocalizedText({'en': '5-minute Archana', 'te': '5 నిమిషాల అర్చన'}),
       lengthMin: 5,
-      steps: archana == null ? base.steps : base.withArchana(archana).steps,
+      steps: archana == null ? base.steps : base.withArchana(archana, opening: opening).steps,
     );
     final gs = d.pooja(guruswamyId);
     final at24 = gs == null ? -1 : gs.steps.indexWhere((s) => s.voice.uri.endsWith('.step_24'));
@@ -225,7 +233,7 @@ class PoojaChoices {
             id: dailyId,
             name: const LocalizedText({'en': 'Daily Pooja', 'te': 'దైనిక పూజ'}),
             lengthMin: 20,
-            steps: [...gs.steps.take(at24), archana, ...gs.steps.skip(at24 + 1)],
+            steps: [...gs.steps.take(at24), ?heardOpening, archana, ...gs.steps.skip(at24 + 1)],
           );
     return [
       PoojaChoice(archanaId, five),

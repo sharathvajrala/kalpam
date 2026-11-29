@@ -58,8 +58,17 @@ void main() {
       final icons = {for (final s in steps) PoojaSession.iconFor(s)}..remove(null);
       expect(icons, containsAll(['deepam', 'pushpam', 'naivedyam', 'aarti', 'bell']), reason: id);
       for (final s in steps) {
+        // The moola mantram may be the god's own licensed recording (Shiva:
+        // Om Namah Shivaya); every other step is Guruswamy or silent.
+        if (s.upachara == 'moolamantram') {
+          expect(s.voice.uri, anyOf(startsWith('placeholder://'), 'manifest://audio.free.om_namah_shivaya'), reason: id);
+          continue;
+        }
         expect(s.voice.isPlaceholder || s.voice.uri.startsWith('manifest://audio.gs.'), isTrue, reason: '$id ${s.upachara}');
       }
+      // The Archana opens with the god's moola mantram.
+      final at = steps.indexWhere((s) => s.upachara == 'archana');
+      expect(steps[at - 1].upachara, 'moolamantram', reason: id);
     }
     // Rituals stay on the guided screen for every god but Ayyappa.
     expect(PoojaSetupBodyGate.ritualSanctums, {'ayyappa'});
@@ -86,10 +95,62 @@ void main() {
     expect(planner.archanaNames(repo.deities['surya']!, ArchanaForm.short).length, 12);
   });
 
+  test('Wednesday Day God is Ganesha in the calendar; Ayyappa pack no longer claims Wednesday', () async {
+    final s = await state('2026-12-02T07:00:00+05:30', {'deity': 'day'});
+    expect(s.weekdayGodOn(DateTime(2026, 12, 2))!.id, 'ganapathy');
+    expect(repo.deities['ayyappa']!.weekdays, isEmpty);
+    expect(repo.deities['ganapathy']!.weekdays, [3]);
+    // Ganesha's own chanting and evening chant, never another god's.
+    final g = repo.deities['ganapathy']!;
+    expect(g.chantings, ['ganapathy_ashtottaram']);
+    expect(g.rituals.eveningChant, 'ganapathy_ashtottaram');
+    for (final id in [...g.chantings, ?g.rituals.eveningChant]) {
+      expect(repo.stotras[id]!.deityIds, contains('ganapathy'), reason: id);
+    }
+    // No other god's recording after the Wednesday Archana.
+    expect(DailyRitualPlanner(repo).daySongs(g), isEmpty);
+    // Shiva's signature (Lingashtakam) leads his Today chanting.
+    expect(repo.deities['shiva']!.chantings.first, 'lingashtakam');
+  });
+
+  test('every everyday Archana opens with the god\'s moola mantram (founder texts)', () {
+    final planner = DailyRitualPlanner(repo);
+    const want = {
+      'shiva': 'Om Namah Shivaya', 'hanuman': 'Om Hanumate Namah', 'ganapathy': 'Om Gam Ganapataye Namah',
+      'sai_baba': 'Om Sai Ram', 'lakshmi': 'Om Shreem Mahalakshmyai Namah', 'venkateswara': 'Om Namo Venkatesaya',
+      'surya': 'Om Suryaya Namah', 'ayyappa': 'Swamiye Saranam Ayyappa',
+    };
+    for (final e in want.entries) {
+      final plan = planner.plan(repo.deities[e.key]!, RitualSlot.morning, form: ArchanaForm.short);
+      final kinds = plan.steps.map((s) => s.kind).toList();
+      final at = kinds.indexOf(RitualStepKind.mantram);
+      expect(at, greaterThanOrEqualTo(0), reason: e.key);
+      expect(kinds[at + 1], RitualStepKind.archana, reason: e.key);
+      expect(plan.steps[at].stotra!.lines.single.translit, e.value, reason: e.key);
+      // In the sanctum too (ritual vidhanam).
+      final v = planner.toVidhanam(plan).steps.map((s) => s.upachara).toList();
+      expect(v[v.indexOf('archana') - 1], 'moolamantram', reason: e.key);
+    }
+    // Shiva's own recording; no other god borrows it.
+    expect(repo.stotras['moola_mantram_shiva']!.sung.uri, 'manifest://audio.free.om_namah_shivaya');
+    for (final g in want.keys.where((g) => g != 'shiva')) {
+      expect(repo.stotras['moola_mantram_$g']!.sung.isPlaceholder, isTrue, reason: g);
+    }
+  });
+
+  test('Sunday: Aditya Hridayam is in the daily (short) morning ritual', () {
+    final plan = DailyRitualPlanner(repo).plan(repo.deities['surya']!, RitualSlot.morning, form: ArchanaForm.short);
+    expect(plan.steps.map((s) => s.kind), [
+      RitualStepKind.sankalpam, RitualStepKind.chant, RitualStepKind.offering, RitualStepKind.deepam,
+      RitualStepKind.mantram, RitualStepKind.archana, RitualStepKind.aarti,
+    ]);
+    expect(plan.steps[1].stotra!.id, 'aditya_hridayam');
+  });
+
   test('morning and evening plans, Sunday Surya arghyam', () {
     final planner = DailyRitualPlanner(repo);
     final m = planner.plan(repo.deities['venkateswara']!, RitualSlot.morning);
-    expect(m.steps.map((s) => s.kind), [RitualStepKind.sankalpam, RitualStepKind.suprabhatam, RitualStepKind.deepam, RitualStepKind.archana, RitualStepKind.song, RitualStepKind.aarti]);
+    expect(m.steps.map((s) => s.kind), [RitualStepKind.sankalpam, RitualStepKind.suprabhatam, RitualStepKind.deepam, RitualStepKind.mantram, RitualStepKind.archana, RitualStepKind.song, RitualStepKind.aarti]);
     final sun = planner.plan(repo.deities['surya']!, RitualSlot.morning);
     expect(sun.steps.any((s) => s.kind == RitualStepKind.chant && s.stotra!.id == 'aditya_hridayam'), isTrue);
     expect(sun.steps.any((s) => s.kind == RitualStepKind.offering && s.offering == 'arghyam'), isTrue);
@@ -105,7 +166,8 @@ void main() {
       'shiva': ['manifest://audio.free.lingashtakam'],
       'hanuman': ['manifest://audio.cc.hanuman_chalisa'],
       'ayyappa': ['manifest://audio.cc.harivarasanam_sailaja'],
-      'sai_baba': ['manifest://audio.free.guru_stotram', 'manifest://audio.cc.sai_saranam'],
+      // Founder's map (28 Nov): Guru Stotram, then the Sai Baba Telugu songs.
+      'sai_baba': ['manifest://audio.free.guru_stotram', 'manifest://audio.cc.sai_telugu_songs'],
       'lakshmi': ['manifest://audio.free.lakshmi_aarti', 'manifest://audio.cc.lalitha_sahasranamam'],
       'durga': ['manifest://audio.free.lakshmi_aarti', 'manifest://audio.cc.lalitha_sahasranamam'],
       'venkateswara': ['manifest://audio.cc.vishnu_sahasranamam'],

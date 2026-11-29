@@ -286,6 +286,9 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఆపబడింది. ఈ ఉపచారం నుండి కొనసాగించడానికి ప్లే నొక్కండి.';
 
   @override
+  String get moolaMantram => 'మూల మంత్రం';
+
+  @override
   String get playRitual => 'ఉదయ పూజ వినిపించు';
 
   @override

@@ -1,0 +1,33 @@
+{
+ "schema": "kalpam.stotra/1",
+ "id": "moola_mantram_lakshmi",
+ "version": 1,
+ "title": {
+  "en": "Moola mantram: Om Shreem Mahalakshmyai Namah",
+  "te": "మూల మంత్రం: ఓం శ్రీం మహాలక్ష్మ్యై నమః"
+ },
+ "deityIds": [
+  "lakshmi"
+ ],
+ "category": "moolamantram",
+ "parayanamDays": [],
+ "source": "Founder-specified opening mantram for the daily Archana (29 Nov 2026). Telugu script pending verification.",
+ "verifiedBy": null,
+ "complete": true,
+ "audio": {
+  "sung": "placeholder://audio/stotra/moola_mantram_lakshmi/sung",
+  "alternates": [],
+  "learn": "placeholder://audio/stotra/moola_mantram_lakshmi/learn"
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "te": "ఓం శ్రీం మహాలక్ష్మ్యై నమః",
+   "translit": "Om Shreem Mahalakshmyai Namah",
+   "meaning": {
+    "en": "Salutations to Mahalakshmi",
+    "te": "మహాలక్ష్మికి నమస్కారం"
+   }
+  }
+ ]
+}

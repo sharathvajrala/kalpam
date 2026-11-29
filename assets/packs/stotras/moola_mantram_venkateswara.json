@@ -1,0 +1,33 @@
+{
+ "schema": "kalpam.stotra/1",
+ "id": "moola_mantram_venkateswara",
+ "version": 1,
+ "title": {
+  "en": "Moola mantram: Om Namo Venkatesaya",
+  "te": "మూల మంత్రం: ఓం నమో వేంకటేశాయ"
+ },
+ "deityIds": [
+  "venkateswara"
+ ],
+ "category": "moolamantram",
+ "parayanamDays": [],
+ "source": "Founder-specified opening mantram for the daily Archana (29 Nov 2026). Telugu script pending verification.",
+ "verifiedBy": null,
+ "complete": true,
+ "audio": {
+  "sung": "placeholder://audio/stotra/moola_mantram_venkateswara/sung",
+  "alternates": [],
+  "learn": "placeholder://audio/stotra/moola_mantram_venkateswara/learn"
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "te": "ఓం నమో వేంకటేశాయ",
+   "translit": "Om Namo Venkatesaya",
+   "meaning": {
+    "en": "Salutations to Venkatesa",
+    "te": "వేంకటేశునికి నమస్కారం"
+   }
+  }
+ ]
+}

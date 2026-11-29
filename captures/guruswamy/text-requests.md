@@ -8,9 +8,10 @@ wired to the manifest id shown. Lines that already have a real recording are not
 | Sannidhanam pooja steps | 156 |
 | Chant-along stotras | 26 |
 | Archana names (ashtottaram / namavali) | 142 |
+| Moola mantram (opens every everyday Archana) | 7 |
 | Sankalpam fragments (joined by the app) | 148 |
 | Spoken app phrases | 3 |
-| **Total** | **475** |
+| **Total** | **482** |
 
 ## Sannidhanam pooja steps
 
@@ -350,6 +351,18 @@ wired to the manifest id shown. Lines that already have a real recording are not
 | `stotra-venkateswara_ashtottaram-014.mp3` | Venkateswara Ashtottaram · line 14 of 16 | ఓం అమృతాయ నమః | Om Amrutaya Namaha |
 | `stotra-venkateswara_ashtottaram-015.mp3` | Venkateswara Ashtottaram · line 15 of 16 | ఓం మాధవాయ నమః | Om Madhavaya Namaha |
 | `stotra-venkateswara_ashtottaram-016.mp3` | Venkateswara Ashtottaram · line 16 of 16 | ఓం కృష్ణాయ నమః | Om Krishnaya Namaha |
+
+## Moola mantram (opens every everyday Archana)
+
+| File | Where it plays | Telugu | Transliteration / English |
+|---|---|---|---|
+| `stotra-moola_mantram_ayyappa-001.mp3` | Moola mantram: Swamiye Saranam Ayyappa · line 1 of 1 | స్వామియే శరణం అయ్యప్ప | Swamiye Saranam Ayyappa |
+| `stotra-moola_mantram_ganapathy-001.mp3` | Moola mantram: Om Gam Ganapataye Namah · line 1 of 1 | ఓం గం గణపతయే నమః | Om Gam Ganapataye Namah |
+| `stotra-moola_mantram_hanuman-001.mp3` | Moola mantram: Om Hanumate Namah · line 1 of 1 | ఓం హనుమతే నమః | Om Hanumate Namah |
+| `stotra-moola_mantram_lakshmi-001.mp3` | Moola mantram: Om Shreem Mahalakshmyai Namah · line 1 of 1 | ఓం శ్రీం మహాలక్ష్మ్యై నమః | Om Shreem Mahalakshmyai Namah |
+| `stotra-moola_mantram_sai_baba-001.mp3` | Moola mantram: Om Sai Ram · line 1 of 1 | ఓం సాయి రామ్ | Om Sai Ram |
+| `stotra-moola_mantram_surya-001.mp3` | Moola mantram: Om Suryaya Namah · line 1 of 1 | ఓం సూర్యాయ నమః | Om Suryaya Namah |
+| `stotra-moola_mantram_venkateswara-001.mp3` | Moola mantram: Om Namo Venkatesaya · line 1 of 1 | ఓం నమో వేంకటేశాయ | Om Namo Venkatesaya |
 
 ## Sankalpam fragments (joined by the app)
 

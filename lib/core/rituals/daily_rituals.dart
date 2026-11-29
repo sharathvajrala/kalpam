@@ -16,7 +16,7 @@ enum RitualSlot { morning, evening }
 
 enum ArchanaForm { full, short }
 
-enum RitualStepKind { sankalpam, suprabhatam, chant, offering, deepam, archana, song, aarti, closing }
+enum RitualStepKind { sankalpam, suprabhatam, chant, offering, deepam, mantram, archana, song, aarti, closing }
 
 /// A recording played as a ritual step (the day's song after the Archana).
 class RitualSong {
@@ -30,7 +30,7 @@ class RitualStep {
   const RitualStep(this.kind, {this.stotra, this.names = const [], this.offering, this.songs = const []});
   final RitualStepKind kind;
 
-  /// Suprabhatam / chant text.
+  /// Suprabhatam / chant / moola mantram text (and its recording slot).
   final StotraItem? stotra;
 
   /// Archana names (one flower each).
@@ -89,12 +89,18 @@ class DailyRitualPlanner {
       steps.add(const RitualStep(RitualStepKind.sankalpam));
       final supra = st(r.suprabhatam);
       if (supra != null) steps.add(RitualStep(RitualStepKind.suprabhatam, stotra: supra));
-      // e.g. Sunday: Aditya Hridayam + Surya arghyam / namaskaram
+      // e.g. Sunday: Aditya Hridayam + Surya arghyam / namaskaram. In every
+      // Archana form (the daily form is the short one, so a full-only gate
+      // kept Sunday's chant out of Sunday's ritual).
       final chant = st(r.morningChant);
-      if (chant != null && form == ArchanaForm.full) steps.add(RitualStep(RitualStepKind.chant, stotra: chant));
+      if (chant != null) steps.add(RitualStep(RitualStepKind.chant, stotra: chant));
       if (r.morningOffering != null) steps.add(RitualStep(RitualStepKind.offering, offering: r.morningOffering));
       steps.add(const RitualStep(RitualStepKind.deepam));
       final names = archanaNames(deity, form);
+      // Founder, 29 Nov 2026: the Archana opens with the god's moola
+      // mantram, chanted (its recording when bundled, else shown silently).
+      final mantram = st(r.moolaMantram);
+      if (names.isNotEmpty && mantram != null) steps.add(RitualStep(RitualStepKind.mantram, stotra: mantram));
       // The namavali's own recording slot (audio.sung) goes with the step.
       if (names.isNotEmpty) steps.add(RitualStep(RitualStepKind.archana, names: names, stotra: st(r.archana)));
       // The day's song: its real recording plays straight after the Archana.
@@ -109,6 +115,26 @@ class DailyRitualPlanner {
       steps.add(const RitualStep(RitualStepKind.closing));
     }
     return RitualPlan(slot: slot, deity: deity, form: form, steps: steps);
+  }
+
+  /// The god's moola mantram as a pooja step at the Archana's opening
+  /// (Hands-on and Watch Mode): its recording plays when bundled; with no
+  /// recording the line is shown and the step moves on by itself.
+  static PoojaStep moolaMantramStep(StotraItem m) => PoojaStep(
+        upachara: 'moolamantram',
+        title: const LocalizedText({'en': 'Moola Mantram', 'te': 'మూల మంత్రం'}),
+        instruction: const LocalizedText({'en': 'Chant the moola mantram with folded hands.', 'te': 'చేతులు జోడించి మూల మంత్రం జపించండి.'}),
+        mantra: LocalizedText({'en': m.lines.map((l) => l.translit).join(' '), 'te': m.lines.map((l) => l.script).join(' ')}),
+        voice: m.sung,
+        action: PoojaAction.none,
+        target: 1,
+        autoDurationSec: 6,
+      );
+
+  /// The moola mantram that opens [deity]'s Archana, if the pack names one.
+  StotraItem? moolaMantram(DeityPack deity) {
+    final id = deity.rituals.moolaMantram;
+    return id == null ? null : repo.stotras[id];
   }
 
   /// The plan as a pooja for the sanctum (Hands-on or Watch Mode). Upachara
@@ -152,6 +178,8 @@ class DailyRitualPlanner {
           add(up(s.offering!) ?? up('arghyam'));
         case RitualStepKind.deepam:
           add(up('deepam'));
+        case RitualStepKind.mantram:
+          out.add(moolaMantramStep(s.stotra!));
         case RitualStepKind.archana:
           out.add(PoojaStep.archana(
             title: const LocalizedText({'en': 'Nitya Archana', 'te': 'నిత్య అర్చన'}),

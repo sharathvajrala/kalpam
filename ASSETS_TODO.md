@@ -45,6 +45,21 @@ Archana show the text silently (see `project-docs/plates/GANESHA-GURUSWAMY-TEXT.
 | audio.gs.ganapathy.* | Ganesha Sankalpam, 5-minute pooja steps and 16-name Archana in Guruswamy's voice | PENDING Guruswamy render |
 | audio.*.om_gam_ganapataye | Ganapathy signature song after the Wednesday Archana (`afterArchana`) | PENDING licensed recording; the song step appears only once it is bundled |
 
+## Everyday flow audio (audit 29 Nov 2026, Puppy's content debts; not invented by the builder)
+Founder decision G (29 Nov): where no Guruswamy or licensed recording exists the text is shown silently;
+no device voice, and never another god's recording.
+| id | item | status |
+|---|---|---|
+| moola_mantram_* (7 gods) | Moola mantram opening every everyday Archana, in Guruswamy's voice (Hanuman, Ganesha, Sai Baba, Lakshmi, Venkateswara, Surya, Ayyappa). Exact texts in `captures/guruswamy/text-requests.md` (section "Moola mantram"). Shiva plays `audio.free.om_namah_shivaya` (5 s) now | PENDING Guruswamy render |
+| moola_mantram_* Telugu | Telugu script of the founder's mantram texts (written by the builder from the founder's roman text) | PENDING verification |
+| moola mantram: Durga, Subrahmanya | No founder text given; their Archana has no opening mantram | PENDING founder text |
+| audio.gs.ayyappa.archana_closing | Archana closing render (Sarve Jana Sukhino Bhavantu + completion); manifest entry flagged `pending`, screen shows the line until it lands | PENDING Guruswamy render |
+| aarti recordings | Shiva, Hanuman, Ganesha, Sai Baba, Surya aarti steps are silent. The bundled Sanskrit aarti is a Govinda aarti, so it stays Venkateswara's only | PENDING licensed recordings |
+| Ganapathy chanting | Ganesha's Today chanting and evening chant use his Ashtottaram (silent text) until a Ganapathy chanting pack with a recording exists | PENDING content |
+| Sankalpam (7 gods) | Non-Ayyappa Sankalpam is shown for the devotee to read; Guruswamy fragments are on the request list | PENDING Guruswamy render |
+| full name lists | Ashtottarams hold the first 16 names only (complete: false) | PENDING verified texts |
+| full stotra texts | Chant cards with no recording show sample lines; recordings play with title only (no sample lines) | PENDING verified texts |
+
 ## Licensed / commissioned audio (NEVER scraped; each needs a license block in the pack)
 | id | item | needed by |
 |---|---|---|

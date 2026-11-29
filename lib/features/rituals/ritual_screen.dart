@@ -59,18 +59,73 @@ class RitualScreen extends StatefulWidget {
     final prompt = Recitation.recordingFor(st!.voiceNamePrompt);
     final archana = plan.archana;
     final archanaRec = archana == null ? null : Recitation.recordingFor(archana.stotra?.shortSung ?? MediaRef.none);
+    // The moola mantram opens the Archana (founder, 29 Nov 2026); it enters
+    // the queue once its recording is bundled.
+    final mantram = stepRecording(plan.steps.where((s) => s.kind == RitualStepKind.mantram).firstOrNull);
     final closing = Recitation.recordingFor(closingRef(plan.deity));
     return [
       Segment(id: 'sankalpam-05a', title: l.sankalpam, asset: a),
       if (prompt != null) Segment(id: 'sankalpam-prompt', title: l.sankalpam, asset: prompt),
       Segment(id: 'name-pause', title: l.sankalpam, asset: pauseAsset),
       Segment(id: 'sankalpam-05b', title: l.sankalpam, asset: b),
+      if (mantram != null) Segment(id: 'mantram', title: l.moolaMantram, asset: Recitation.recordingFor(mantram.audio)!),
       if (archanaRec != null) Segment(id: 'archana-16', title: l.archana, asset: archanaRec),
       if (closing != null) Segment(id: 'archana-closing', title: l.archana, asset: closing),
       for (final st in plan.steps)
         if (st.kind == RitualStepKind.song)
           for (final x in _bundled(st.songs)) Segment(id: 'song:${x.id}', title: x.title.of(l.localeName), asset: Recitation.recordingFor(x.audio)!),
     ];
+  }
+
+  /// The bundled recording that IS this step (Suprabhatam, chant or moola
+  /// mantram), or null: then the text is shown silently (founder decision
+  /// G, 29 Nov 2026: no device voice in these flows).
+  static RitualSong? stepRecording(RitualStep? s) {
+    final st = s?.stotra;
+    if (s == null || st == null) return null;
+    if (s.kind != RitualStepKind.suprabhatam && s.kind != RitualStepKind.chant && s.kind != RitualStepKind.mantram) return null;
+    if (Recitation.recordingFor(st.sung) == null) return null;
+    return RitualSong(id: st.id, title: st.title, audio: st.sung);
+  }
+
+  /// What each step of [plan] plays, in order: the asset of every recording,
+  /// `silent` where the text is shown with no audio. Logged as KALPAM_QUEUE
+  /// when the ritual opens (playback proof per weekday god).
+  static List<String> audioPlan(RitualPlan plan, AppLocalizations l) {
+    final queue = morningQueue(plan, l);
+    if (queue != null) {
+      final out = [for (final s in queue) '${s.id}=${s.asset}'];
+      // A moola mantram with no recording is not queued (no dead air): its
+      // line is shown at the top of the Archana instead.
+      final m = plan.steps.where((s) => s.kind == RitualStepKind.mantram).firstOrNull;
+      final at = out.indexWhere((x) => x.startsWith('archana-16'));
+      if (m != null && !out.any((x) => x.startsWith('mantram')) && at >= 0) out.insert(at, 'mantram:${m.stotra!.id}=silent-text');
+      return out;
+    }
+    String? rec(MediaRef r) => Recitation.recordingFor(r);
+    final d = plan.deity;
+    final out = <String>[];
+    for (final st in plan.steps) {
+      final k = st.kind.name;
+      switch (st.kind) {
+        case RitualStepKind.suprabhatam || RitualStepKind.chant || RitualStepKind.mantram:
+          final r = stepRecording(st);
+          out.add(r == null ? '$k:${st.stotra!.id}=silent' : '$k:${st.stotra!.id}=${rec(r.audio)}');
+        case RitualStepKind.archana:
+          final r = rec(st.stotra?.shortSung ?? MediaRef.none) ?? rec(st.stotra?.sung ?? MediaRef.none);
+          out.add('$k:${st.names.length}=${r ?? 'silent'}');
+        case RitualStepKind.song:
+          final ready = _bundled(st.songs);
+          out.add(ready.isEmpty ? '$k=none-bundled' : [for (final x in ready) 'song:${x.id}=${rec(x.audio)}'].join(' '));
+        case RitualStepKind.aarti:
+          final played = {for (final s in plan.steps) for (final x in s.songs) x.audio.uri};
+          final r = d.closingType == 'aarti' && !played.contains(d.closingAudio.uri) ? rec(d.closingAudio) : null;
+          out.add('$k=${r ?? 'silent'}');
+        default:
+          out.add('$k=silent');
+      }
+    }
+    return out;
   }
 
   /// Guruswamy's Archana closing (Sarve Jana Sukhino Bhavantu and the
@@ -121,6 +176,11 @@ class _RitualScreenState extends State<RitualScreen> {
     super.didChangeDependencies();
     if (!_spokeFirst) {
       _spokeFirst = true;
+      final app = AppScope.read(context);
+      final plan = app.ritualPlan(widget.slot);
+      final steps = RitualScreen.audioPlan(plan, lookupAppLocalizations(Locale(app.lang)));
+      debugPrint('KALPAM_QUEUE ritual-steps:${plan.deity.id}:${widget.slot.name} ${steps.length} parts: '
+          '${[for (final (i, x) in steps.indexed) '${i + 1}.$x'].join(' ')}');
       WidgetsBinding.instance.addPostFrameCallback((_) => _guide());
     }
   }
@@ -310,6 +370,8 @@ class _RitualScreenState extends State<RitualScreen> {
       _namePause = id == 'name-pause';
       if (id.startsWith('sankalpam') || id == 'name-pause') {
         _step = _stepOf(plan, RitualStepKind.sankalpam);
+      } else if (id == 'mantram') {
+        _step = _stepOf(plan, RitualStepKind.mantram);
       } else if (id == 'archana-16') {
         _step = _stepOf(plan, RitualStepKind.archana);
         _offered = 0;
@@ -440,6 +502,14 @@ class _RitualScreenState extends State<RitualScreen> {
       _startRecordings(plan, [_aartiRecording(plan)!], 'aarti');
       return;
     }
+    // Suprabhatam, chants and the moola mantram: the recording that is the
+    // chant plays when its step opens, then the ritual moves on. With no
+    // recording the text is shown silently.
+    final chantRec = RitualScreen.stepRecording(current);
+    if (chantRec != null) {
+      _startRecordings(plan, [chantRec], current!.kind.name);
+      return;
+    }
     if (!app.elderMode) return;
     if (_complete) {
       _speak('${l.ritualComplete}. ${l.poojaCompleteMsg(plan.deity.name.of(app.lang))}');
@@ -448,7 +518,7 @@ class _RitualScreenState extends State<RitualScreen> {
     final st = plan.steps[_step];
     final text = switch (st.kind) {
       RitualStepKind.sankalpam => app.sankalpam(deity: plan.deity, vratam: null).full,
-      RitualStepKind.suprabhatam || RitualStepKind.chant => '${_title(l, st)}. ${st.stotra!.lines.map((x) => x.script).join(' ')}',
+      RitualStepKind.suprabhatam || RitualStepKind.chant || RitualStepKind.mantram => '${_title(l, st)}. ${st.stotra!.lines.map((x) => x.script).join(' ')}',
       RitualStepKind.archana => '${l.archana}. ${l.offerFlower}.',
       RitualStepKind.song => '${l.daySong}. ${l.recordingPending}',
       RitualStepKind.offering => '${l.arghyam}. ${l.arghyamDesc}',
@@ -526,6 +596,7 @@ class _RitualScreenState extends State<RitualScreen> {
         RitualStepKind.chant => s.stotra!.title.of(l.localeName),
         RitualStepKind.offering => l.arghyam,
         RitualStepKind.deepam => l.deepam,
+        RitualStepKind.mantram => l.moolaMantram,
         RitualStepKind.archana => l.archana,
         RitualStepKind.song => l.daySong,
         RitualStepKind.aarti => l.aarti,
@@ -538,6 +609,7 @@ class _RitualScreenState extends State<RitualScreen> {
         RitualStepKind.chant => Icons.graphic_eq,
         RitualStepKind.offering => Icons.water_drop_outlined,
         RitualStepKind.deepam => Icons.local_fire_department_outlined,
+        RitualStepKind.mantram => Icons.self_improvement_outlined,
         RitualStepKind.archana => Icons.local_florist_outlined,
         RitualStepKind.song => Icons.music_note_outlined,
         RitualStepKind.aarti => Icons.brightness_7_outlined,
@@ -717,22 +789,44 @@ class _RitualScreenState extends State<RitualScreen> {
             }),
           _actions(context, plan),
         ]);
-      case RitualStepKind.suprabhatam || RitualStepKind.chant:
+      case RitualStepKind.suprabhatam || RitualStepKind.chant || RitualStepKind.mantram:
         final st = s.stotra!;
+        final rec = RitualScreen.stepRecording(s);
+        final mantram = s.kind == RitualStepKind.mantram;
         body = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          for (final line in st.lines) ...[
-            Text(line.script, style: tt.titleMedium?.copyWith(fontFamily: K.teluguSerif, color: K.maroon)),
-            Text(line.translit, style: tt.bodySmall?.copyWith(color: K.inkSoft)),
-            const SizedBox(height: 6),
+          // The recording plays (title and controls only: no sample lines
+          // under a real recording). With no recording the text is shown
+          // and nothing is spoken.
+          if (rec != null && !mantram) ...[_songTile(context, rec, true), _songControls(context)]
+          else ...[
+            for (final line in st.lines) ...[
+              Text(line.script,
+                  key: mantram ? const Key('ritual-mantram') : null,
+                  style: (mantram ? tt.headlineSmall : tt.titleMedium)?.copyWith(fontFamily: K.teluguSerif, color: K.maroon)),
+              Text(line.translit, style: tt.bodySmall?.copyWith(color: K.inkSoft)),
+              const SizedBox(height: 6),
+            ],
+            if (rec != null) _songControls(context)
+            else ...[
+              if (!st.complete) PlaceholderChip(context.l.sampleText),
+              const SizedBox(height: 4),
+              PlaceholderChip(context.l.placeholderVoice),
+            ],
           ],
-          if (!st.complete) PlaceholderChip(context.l.sampleText),
-          if (Recitation.usesPlaceholder(st.sung)) ...[const SizedBox(height: 4), PlaceholderChip(context.l.placeholderVoice)],
-          _actions(context, plan, listen: st.lines.map((l) => l.script).join(' ')),
+          _actions(context, plan),
         ]);
       case RitualStepKind.archana:
         final n = s.names.length;
         final cur = s.names[_offered.clamp(0, n - 1)];
+        final opening = plan.steps.where((x) => x.kind == RitualStepKind.mantram).firstOrNull?.stotra;
         body = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          // The Archana opens with the god's moola mantram (founder, 29 Nov).
+          if (opening != null) ...[
+            Text('${opening.lines.first.script} · ${opening.lines.first.translit}',
+                key: const Key('ritual-archana-opening'),
+                style: tt.titleSmall?.copyWith(color: K.maroon, fontFamily: K.teluguSerif)),
+            const SizedBox(height: 6),
+          ],
           Text(context.l.nameOf(_offered + 1, n), style: tt.labelLarge?.copyWith(color: K.gold)),
           const SizedBox(height: 6),
           Text(cur.script, key: const Key('ritual-name'), style: tt.headlineSmall?.copyWith(fontFamily: K.teluguSerif, color: K.maroon)),
@@ -854,16 +948,9 @@ class _RitualScreenState extends State<RitualScreen> {
     ]);
   }
 
-  Widget _actions(BuildContext context, RitualPlan plan, {String? listen}) {
+  Widget _actions(BuildContext context, RitualPlan plan) {
     // The ritual plays by itself once started: no "mark done" taps.
     if (_seq != null) return const SizedBox.shrink();
-    final listenButton = listen == null
-        ? null
-        : OutlinedButton.icon(
-            onPressed: () => _speak(listen),
-            icon: const Icon(Icons.volume_up_outlined),
-            label: Text(context.l.listen),
-          );
     final done = FilledButton(
       key: const Key('ritual-next'),
       style: FilledButton.styleFrom(minimumSize: const Size(120, 48)),
@@ -874,15 +961,12 @@ class _RitualScreenState extends State<RitualScreen> {
     if (context.app.elderMode) {
       return Padding(
         padding: const EdgeInsets.only(top: 12),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          if (listenButton != null) ...[listenButton, const SizedBox(height: 10)],
-          done,
-        ]),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [done]),
       );
     }
     return Padding(
       padding: const EdgeInsets.only(top: 12),
-      child: Row(children: [?listenButton, const Spacer(), done]),
+      child: Row(children: [const Spacer(), done]),
     );
   }
 }

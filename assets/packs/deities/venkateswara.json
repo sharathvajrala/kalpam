@@ -1031,7 +1031,8 @@
   "eveningChant": "vishnu_sahasranamam",
   "afterArchana": [
    "vishnu_sahasranamam"
-  ]
+  ],
+  "moolaMantram": "moola_mantram_venkateswara"
  },
  "status": "phase_a_minimum"
 }

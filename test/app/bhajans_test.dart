@@ -56,6 +56,9 @@ void main() {
 
     final sai = find.byKey(const ValueKey('bhajan-sai_saranam'));
     await t.scrollUntilVisible(sai, 300);
+    // Clear of the bottom navigation bar, whatever the sections above hold.
+    await t.ensureVisible(sai);
+    await t.pumpAndSettle();
     await t.tap(sai);
     for (var i = 0; i < 10; i++) {
       await t.pump(const Duration(milliseconds: 100));

@@ -20,9 +20,7 @@
   "ta": "சுவாமியே சரணம் ஐயப்பா",
   "ml": "സ്വാമിയേ ശരണം അയ്യപ്പാ"
  },
- "weekdays": [
-  3
- ],
+ "weekdays": [],
  "colors": {
   "primary": "#1B1A3A",
   "accent": "#D4AF37"
@@ -1744,8 +1742,8 @@
   }
  ],
  "chantings": [
-  "ayyappa_saranam_108",
-  "harivarasanam"
+  "harivarasanam",
+  "ayyappa_saranam_108"
  ],
  "stotras": [
   "ayyappa_saranam_108",
@@ -1764,7 +1762,8 @@
   "eveningChant": "harivarasanam",
   "afterArchana": [
    "harivarasanam"
-  ]
+  ],
+  "moolaMantram": "moola_mantram_ayyappa"
  },
  "status": "complete"
 }

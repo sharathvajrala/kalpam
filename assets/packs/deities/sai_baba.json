@@ -226,8 +226,9 @@
   "eveningChant": "sai_baba_namajapam",
   "afterArchana": [
    "guru_stotram",
-   "sai_saranam"
-  ]
+   "sai_telugu_songs"
+  ],
+  "moolaMantram": "moola_mantram_sai_baba"
  },
  "status": "light"
 }

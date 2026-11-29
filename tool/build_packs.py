@@ -183,7 +183,7 @@ DEITIES = [
  dict(id="ayyappa", name=L("Swamy Ayyappa", "స్వామి అయ్యప్ప", ta="சுவாமி ஐயப்பன்", ml="സ്വാമി അയ്യപ്പൻ"),
       epithet=L("Hariharasutha, Dharma Sastha", "హరిహరసుతుడు, ధర్మశాస్త"),
       greeting=L("Swamiye Saranam Ayyappa", "స్వామియే శరణం అయ్యప్ప", ta="சுவாமியே சரணம் ஐயப்பா", ml="സ്വാമിയേ ശരണം അയ്യപ്പാ"),
-      weekdays=[3], colors={"primary": "#1B1A3A", "accent": "#D4AF37"}, glyph="అ",
+      weekdays=[], colors={"primary": "#1B1A3A", "accent": "#D4AF37"}, glyph="అ",
       mantra=L("Om Sri Dharma Sasthre Namaha", "ఓం శ్రీ ధర్మశాస్త్రే నమః"),
       dhyana=L("Bhutanatha sadananda sarvabhuta dayapara, raksha raksha mahabaho shastre tubhyam namo namah",
                "భూతనాథ సదానంద సర్వభూత దయాపర । రక్ష రక్ష మహాబాహో శాస్త్రే తుభ్యం నమో నమః ॥"),
@@ -193,7 +193,7 @@ DEITIES = [
       alankarams=[{"id": "daily", "name": L("Daily", "నిత్య")}, {"id": "mandala", "name": L("Mandala Kalam", "మండల కాలం"), "season": "ayyappa_mandala_2026"},
                   {"id": "thiruvabharanam", "name": L("Thiruvabharanam (Makaravilakku)", "తిరువాభరణం (మకరవిళక్కు)"), "season": "ayyappa_mandala_2026"}],
       peaks=[{"id": "makara_jyothi_2027", "name": L("Makara Jyothi", "మకర జ్యోతి"), "startsAt": "2027-01-14T18:30:00+05:30", "durationMin": 45}],
-      chantings=["ayyappa_saranam_108", "harivarasanam"], stotras=["ayyappa_saranam_108", "harivarasanam", "maladharana_mantram"],
+      chantings=["harivarasanam", "ayyappa_saranam_108"], stotras=["ayyappa_saranam_108", "harivarasanam", "maladharana_mantram"],
       bhajans=["ayyappa_saranaghosham", "ayyappa_padi_ghosham", "ayyappa_swamy_namavali"]),
  dict(id="ganapathy", name=L("Sri Ganapathy", "శ్రీ గణపతి"), epithet=L("Vighneswara", "విఘ్నేశ్వరుడు"),
       greeting=L("Om Gam Ganapataye Namaha", "ఓం గం గణపతయే నమః"), weekdays=[3], colors={"primary": "#7A2E0E", "accent": "#E39B2D"}, glyph="గ",
@@ -201,14 +201,14 @@ DEITIES = [
       dhyana=L("Shuklambaradharam vishnum shashivarnam chaturbhujam, prasanna vadanam dhyayet sarva vighnopashantaye",
                "శుక్లాంబరధరం విష్ణుం శశివర్ణం చతుర్భుజమ్ । ప్రసన్నవదనం ధ్యాయేత్ సర్వవిఘ్నోపశాంతయే ॥"),
       liquids=["water", "milk", "panchamrutam"], closing={"type": "aarti", "audio": "placeholder://audio/ganapathy/mangala_aarti", "name": L("Mangala Aarti", "మంగళ హారతి")},
-      alankarams=[{"id": "daily", "name": L("Daily", "నిత్య")}], peaks=[], chantings=["vishnu_sahasranamam"], stotras=[], bhajans=[]),
+      alankarams=[{"id": "daily", "name": L("Daily", "నిత్య")}], peaks=[], chantings=["ganapathy_ashtottaram"], stotras=[], bhajans=[]),
  dict(id="shiva", name=L("Lord Shiva", "శ్రీ శివుడు"), epithet=L("Parameswara", "పరమేశ్వరుడు"),
       greeting=L("Om Namah Shivaya", "ఓం నమః శివాయ"), weekdays=[1], colors={"primary": "#22313F", "accent": "#C9A227"}, glyph="శి",
       mantra=L("Om Namah Shivaya", "ఓం నమః శివాయ"),
       dhyana=L("Dhyayen nityam mahesham rajatagiri nibham charu chandravatamsam",
                "ధ్యాయేన్నిత్యం మహేశం రజతగిరినిభం చారుచంద్రావతంసం"),
       liquids=["water", "milk", "panchamrutam", "bilva_water"], closing={"type": "aarti", "audio": "placeholder://audio/shiva/aarti", "name": L("Mangala Aarti", "మంగళ హారతి")},
-      alankarams=[{"id": "daily", "name": L("Daily", "నిత్య")}], peaks=[], chantings=["maha_mrityunjaya"], stotras=["maha_mrityunjaya"], bhajans=[]),
+      alankarams=[{"id": "daily", "name": L("Daily", "నిత్య")}], peaks=[], chantings=["lingashtakam", "maha_mrityunjaya"], stotras=["maha_mrityunjaya"], bhajans=[]),
  dict(id="venkateswara", name=L("Sri Venkateswara", "శ్రీ వేంకటేశ్వరుడు"), epithet=L("Srinivasa, Govinda", "శ్రీనివాసుడు, గోవిందుడు"),
       greeting=L("Om Namo Venkatesaya", "ఓం నమో వేంకటేశాయ"), weekdays=[6], colors={"primary": "#3B1E54", "accent": "#D4AF37"}, glyph="వేం",
       mantra=L("Om Namo Venkatesaya", "ఓం నమో వేంకటేశాయ"),
@@ -249,7 +249,7 @@ RITUALS = {
  "ayyappa": {"purpose": L("for the strength to keep my vows and the well-being of my family", "మమ వ్రత నియమ పాలన శక్తి సిద్ధ్యర్థం, సకుటుంబస్య క్షేమ స్థైర్య సిద్ధ్యర్థం"),
              "suprabhatam": None, "archana": "ayyappa_saranam_108", "shortCount": 16, "eveningChant": "harivarasanam", "afterArchana": ["harivarasanam"]},
  "ganapathy": {"purpose": L("for the removal of all obstacles and success in every good undertaking", "సర్వ విఘ్న నివారణార్థం, సర్వ కార్య సిద్ధ్యర్థం"),
-               "suprabhatam": None, "archana": "ganapathy_ashtottaram", "shortCount": 16, "eveningChant": None,
+               "suprabhatam": None, "archana": "ganapathy_ashtottaram", "shortCount": 16, "eveningChant": "ganapathy_ashtottaram",
                # Founder, 29 Nov 2026: the Ganapathy signature song after the
                # Wednesday Archana. Plays once its recording is bundled.
                "afterArchana": ["om_gam_ganapataye"]},
@@ -266,11 +266,28 @@ RITUALS = {
  "subrahmanya": {"purpose": L("for good health and victory over difficulties", "ఆరోగ్య సిద్ధ్యర్థం, సర్వ కష్ట నివారణార్థం"),
                  "suprabhatam": None, "archana": "subrahmanya_ashtottaram", "shortCount": 16, "eveningChant": None},
  "sai_baba": {"purpose": L("for faith and patience (shraddha and saburi)", "శ్రద్ధా సబూరీ సిద్ధ్యర్థం"),
-              "suprabhatam": None, "archana": "sai_baba_ashtottaram", "shortCount": 16, "eveningChant": "sai_baba_namajapam", "afterArchana": ["guru_stotram", "sai_saranam"]},
+              "suprabhatam": None, "archana": "sai_baba_ashtottaram", "shortCount": 16, "eveningChant": "sai_baba_namajapam", "afterArchana": ["guru_stotram", "sai_telugu_songs"]},
  "surya": {"purpose": L("for long life, good health and a bright mind", "ఆయురారోగ్య తేజస్సిద్ధ్యర్థం"),
            "suprabhatam": None, "morningChant": "aditya_hridayam", "morningOffering": "arghyam",
            "archana": "surya_dwadasa_namavali", "shortCount": 12, "eveningChant": "surya_dwadasa_namavali"},
 }
+
+# Founder, 29 Nov 2026: every everyday Archana opens with the god's moola
+# mantram, chanted. One-line stotra packs (moola_mantram_<god>); the
+# recording plays where one exists (Shiva today), otherwise the line is
+# shown silently and its Guruswamy file is on the text request list.
+MOOLA = {
+ "shiva": ("ఓం నమః శివాయ", "Om Namah Shivaya", L("Salutations to Shiva", "శివునికి నమస్కారం")),
+ "hanuman": ("ఓం హనుమతే నమః", "Om Hanumate Namah", L("Salutations to Hanuman", "హనుమంతునికి నమస్కారం")),
+ "ganapathy": ("ఓం గం గణపతయే నమః", "Om Gam Ganapataye Namah", L("Salutations to Ganapathy", "గణపతికి నమస్కారం")),
+ "sai_baba": ("ఓం సాయి రామ్", "Om Sai Ram", L("Om, Sai Ram", "ఓం సాయి రామ్")),
+ "lakshmi": ("ఓం శ్రీం మహాలక్ష్మ్యై నమః", "Om Shreem Mahalakshmyai Namah", L("Salutations to Mahalakshmi", "మహాలక్ష్మికి నమస్కారం")),
+ "venkateswara": ("ఓం నమో వేంకటేశాయ", "Om Namo Venkatesaya", L("Salutations to Venkatesa", "వేంకటేశునికి నమస్కారం")),
+ "surya": ("ఓం సూర్యాయ నమః", "Om Suryaya Namah", L("Salutations to Surya", "సూర్యునికి నమస్కారం")),
+ "ayyappa": ("స్వామియే శరణం అయ్యప్ప", "Swamiye Saranam Ayyappa", L("Swamy, you are my refuge, Ayyappa", "స్వామీ, నీవే శరణం, అయ్యప్పా")),
+}
+for _g in MOOLA:
+    RITUALS[_g]["moolaMantram"] = f"moola_mantram_{_g}"
 
 # ------------------------------------------------- recordings (assets/audio/manifest.json)
 # Every free-licensed / CC-BY recording in the manifest is wired here. The app
@@ -299,6 +316,8 @@ RECORDED = {
  "lalitha_sahasranamam": ["audio.cc.lalitha_sahasranamam", "audio.cc.lalitha_sahasranamam_alt", "audio.cc.lalitha_sahasranamam_peetika"],
  "gayatri_mantra": ["audio.free.gayatri_mantra"],
  "maha_mrityunjaya": ["audio.free.maha_mrityunjaya"],
+ # Shiva's own Om Namah Shivaya (5 s japa recording) opens his Archana.
+ "moola_mantram_shiva": ["audio.free.om_namah_shivaya"],
 }
 
 # Short-form archana recordings (the ritual's Short 16), Guruswamy.
@@ -760,6 +779,11 @@ stotra("maha_mrityunjaya", L("Maha Mrityunjaya Mantram", "మహా మృత్
  ("ఉర్వారుకమివ బంధనాత్", "Urvarukamiva bandhanat", L("As the ripe cucumber is freed from its vine", "పండిన దోసపండు తీగ నుండి విడినట్లు")),
  ("మృత్యోర్ముక్షీయ మాఽమృతాత్", "Mrityor mukshiya mamritat", L("Free us from death, not from immortality", "మృత్యువు నుండి విముక్తి, అమృతత్వం నుండి కాదు")),
 ], complete=True)
+
+for _g, (_te, _tr, _m) in MOOLA.items():
+    stotra(f"moola_mantram_{_g}", L(f"Moola mantram: {_tr}", f"మూల మంత్రం: {_te}"), [_g], "moolamantram", [],
+           "Founder-specified opening mantram for the daily Archana (29 Nov 2026). Telugu script pending verification.",
+           [(_te, _tr, _m)], complete=True)
 
 # Light packs: Day God mode only (aarti, signature chant, archana names).
 for d in [
