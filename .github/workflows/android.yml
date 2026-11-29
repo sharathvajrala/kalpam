@@ -14,6 +14,10 @@ on:
       - '**.md'
   workflow_dispatch:
 
+# The Unity export job publishes its demo recording (contents: write).
+permissions:
+  contents: write
+
 # A newer push to main replaces an older build that is still running.
 concurrency:
   group: android-${{ github.ref }}
