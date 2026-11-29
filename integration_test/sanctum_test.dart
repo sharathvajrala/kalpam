@@ -1,9 +1,10 @@
 /// Sannidhanam device capture (founder proof rule, 28 Nov 2026): runs the
-/// real app on the iOS Simulator / Android emulator, performs an Ayyappa
-/// pooja HANDS-ON through the gesture layer (Sankalpam, bell, deepam,
-/// flower shower, naivedyam, archana one flower per name, aarti circles,
-/// namaskaram, closing) and then starts a WATCH MODE pooja, in real time so
-/// the screen recording shows it.
+/// real app on the iOS Simulator / Android emulator: Today's Ayyappa Pooja
+/// tile, the two-pooja Sannidhanam, a HANDS-ON 5-minute Archana through the
+/// upachara icon bar (Sankalpam, bell, deepam, flower shower, naivedyam,
+/// archana one flower per name, aarti circles with the armed plate,
+/// namaskaram, closing), a WATCH MODE pooja, and the Bhajans tab, in real
+/// time so the screen recording shows it.
 ///
 /// Built with --dart-define=KALPAM_UNITY=true it exercises the Unity 3D
 /// sanctum; without, the Flutter stand-in. Prints `KALPAM_SHOT name` when
@@ -22,7 +23,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:kalpam/app/app.dart';
 import 'package:kalpam/app/app_state.dart';
-import 'package:kalpam/core/content/models.dart';
 import 'package:kalpam/core/content/pack_repository.dart';
 import 'package:kalpam/features/sannidhanam/pooja_screen.dart';
 import 'package:kalpam/features/sannidhanam/pooja_setup_screen.dart';
@@ -61,12 +61,6 @@ void main() {
 
   Rect area(WidgetTester t) => t.getRect(sanctum());
 
-  Future<void> tapSanctum(WidgetTester t, {double x = 0.5, double y = 0.55}) async {
-    final r = area(t);
-    await t.tapAt(Offset(r.left + r.width * x, r.top + r.height * y));
-    await wait(t, 450);
-  }
-
   Future<void> swipe(WidgetTester t, Offset from, Offset to, {int steps = 14, int ms = 360}) async {
     final r = area(t);
     Offset p(Offset n) => Offset(r.left + r.width * n.dx, r.top + r.height * n.dy);
@@ -93,43 +87,24 @@ void main() {
     await wait(t, 300);
   }
 
-  Future<void> hold(WidgetTester t, int ms) async {
-    final r = area(t);
-    final g = await t.startGesture(r.center);
-    await wait(t, ms);
-    await g.up();
-    await wait(t, 400);
-  }
-
-  /// Performs whatever the current step asks for, the way a devotee would.
+  /// Performs the current step the way a devotee does now: by tapping the
+  /// glowing upachara icon (actions fire only from the icon bar), and for
+  /// the aarti, circling the armed plate around Swamy.
   Future<void> perform(WidgetTester t, PoojaSession s) async {
-    final step = s.step;
-    switch (step.action) {
-      case PoojaAction.tap:
-        await tapSanctum(t);
-      case PoojaAction.shake: // bell: tap fallback (no accelerometer in CI)
-        await tapSanctum(t, x: 0.7, y: 0.35);
-        await wait(t, 500);
-      case PoojaAction.shower:
-        // The 3D view runs behind the step panel, so stay in its upper part.
-        await swipe(t, const Offset(0.5, 0.62), const Offset(0.5, 0.2));
-        await wait(t, 900);
-      case PoojaAction.dragCircle:
+    final icon = s.expectedIcon;
+    if (icon == null) {
+      await wait(t, 500);
+      return;
+    }
+    final k = Key('icon-$icon');
+    await t.scrollUntilVisible(find.byKey(k), 120, scrollable: find.descendant(of: find.byKey(const Key('upachara-bar')), matching: find.byType(Scrollable)));
+    await wait(t, 250);
+    await t.tap(find.byKey(k));
+    await wait(t, 900);
+    if (icon == 'aarti') {
+      for (var i = 0; i < s.step.target && s.step.upachara == 'aarti'; i++) {
         await circle(t);
-      case PoojaAction.pour:
-        await swipe(t, const Offset(0.4, 0.2), const Offset(0.4, 0.9), steps: 30, ms: 1600);
-      case PoojaAction.swipeDown:
-        await swipe(t, const Offset(0.6, 0.3), const Offset(0.6, 0.85), steps: 6, ms: 120);
-      case PoojaAction.blow: // shankh: press and hold
-        await hold(t, 1300);
-      case PoojaAction.walkAround:
-        for (var i = 0; i < 3; i++) {
-          await swipe(t, const Offset(0.15, 0.5), const Offset(0.85, 0.5), steps: 16, ms: 700);
-        }
-      case PoojaAction.archana:
-        await tapSanctum(t, x: 0.5, y: 0.55);
-      case PoojaAction.none:
-        await wait(t, 500);
+      }
     }
   }
 
@@ -152,14 +127,22 @@ void main() {
     print('KALPAM_INFO unity=${SanctumView.willUseUnity}');
     await t.pumpWidget(KalpamApp(state: state));
     await wait(t, 2000);
+    await shot(t, '00-today-ayyappa-pooja-tile');
 
     // ---------------------------------------------------------- hands-on
-    KalpamShell.go(1);
+    // The Ayyappa Pooja tile on Today opens the Sannidhanam with Ayyappa.
+    await tapKey(t, const ValueKey('today-ayyappa-pooja'));
     await wait(t, 1500);
     await shot(t, '01-sannidhanam-setup');
+    KalpamApp.navigatorKey.currentState!.pop();
+    await wait(t, 800);
+    KalpamShell.go(1);
+    await wait(t, 1500);
     await tapKey(t, const Key('mode-handsOn'));
     final list = find.descendant(of: find.byType(PoojaSetupBody), matching: find.byType(Scrollable)).first;
-    await t.scrollUntilVisible(find.byKey(const Key('pooja-choice-archana5')), 200, scrollable: list);
+    await t.scrollUntilVisible(find.byKey(const Key('pooja-choice-guruswamy_nitya')), 200, scrollable: list);
+    await wait(t, 500);
+    await shot(t, '01b-two-pooja-choices');
     await tapKey(t, const Key('pooja-choice-archana5'));
     await t.scrollUntilVisible(find.byKey(const Key('begin-pooja')), 200, scrollable: list);
     await tapKey(t, const Key('begin-pooja'));
@@ -170,6 +153,14 @@ void main() {
     }
     await wait(t, 1500);
     await shot(t, '02-sanctum-loaded');
+    // Touching the scene performs nothing; a drag only moves the view.
+    final s0 = PoojaScreen.debugSession.value!;
+    final at0 = s0.stepIndex;
+    await swipe(t, const Offset(0.3, 0.4), const Offset(0.7, 0.45));
+    await t.tapAt(t.getRect(sanctum()).center);
+    await wait(t, 600);
+    // ignore: avoid_print
+    print('KALPAM_INFO scene touch performed nothing: ${s0.stepIndex == at0 && s0.actionsDone == 0}');
 
     final shots = <String, String>{
       'deepam': '03-deepam-lit',
@@ -232,5 +223,15 @@ void main() {
     }
     await wait(t, 2000);
     await shot(t, '15-watch-complete');
+    if (find.byKey(const Key('pooja-done')).evaluate().isNotEmpty) await tapKey(t, const Key('pooja-done'));
+    await wait(t, 1000);
+
+    // Bhajans tab: only the delivered recordings.
+    KalpamShell.go(3);
+    await wait(t, 1500);
+    await shot(t, '16-bhajans-tab');
+    await t.drag(find.byType(Scrollable).first, const Offset(0, -500));
+    await wait(t, 800);
+    await shot(t, '17-bhajans-tab-more');
   }, timeout: const Timeout(Duration(minutes: 15)));
 }
