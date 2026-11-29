@@ -127,7 +127,7 @@ kill -INT $AREC 2>/dev/null || true
 sleep 2
 for i in 1 2 3 4 5; do adb pull /data/local/tmp/audio-$i.mp4 "$OUT/" >/dev/null 2>&1 || true; done
 echo "$AUDIO_T0" > "$OUT/audio_t0.txt"
-grep -E "KALPAM_(NOW_PLAYING|REPORT|VOICE|CAPTURE|SEQ|QUEUE|JOIN|PROOF|INPUT|SHOT|SANKALPAM)" "$DRIVE_LOG" > "$OUT/app-log.txt" || true
+grep -E "KALPAM_(NOW_PLAYING|REPORT|VOICE|CAPTURE|SEQ|QUEUE|JOIN|PROOF|INPUT|SHOT|SANKALPAM|AUDIT|RITUAL)" "$DRIVE_LOG" > "$OUT/app-log.txt" || true
 python3 tool/mux_capture.py "$OUT" 2>&1 | tee -a "$LOG" || true
 echo "----- flutter drive log (tail) -----"; grep -vE "^\s*$" "$DRIVE_LOG" | tail -70
 ls -la "$OUT"
