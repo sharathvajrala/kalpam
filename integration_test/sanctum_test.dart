@@ -96,8 +96,21 @@ void main() {
       await wait(t, 500);
       return;
     }
+    // During the Sankalpam name pause the bar gives way to the name line
+    // and a Continue button; a devotee taps Continue (or waits).
+    if (s.namePause) {
+      final resume = find.byKey(const Key('sankalpam-resume'));
+      if (resume.evaluate().isNotEmpty) await t.tap(resume);
+      await wait(t, 700);
+      return;
+    }
+    final bar = find.descendant(of: find.byKey(const Key('upachara-bar')), matching: find.byType(Scrollable));
+    if (bar.evaluate().isEmpty) {
+      await wait(t, 500);
+      return;
+    }
     final k = Key('icon-$icon');
-    await t.scrollUntilVisible(find.byKey(k), 120, scrollable: find.descendant(of: find.byKey(const Key('upachara-bar')), matching: find.byType(Scrollable)));
+    await t.scrollUntilVisible(find.byKey(k), 120, scrollable: bar.first);
     await wait(t, 250);
     await t.tap(find.byKey(k));
     await wait(t, 900);
