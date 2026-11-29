@@ -1,0 +1,200 @@
+11-29 00:09:02.489  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:02.489  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:02.489  6512  6755 E Unity   : 
+11-29 00:09:03.611  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:03.611  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.LightLamp () [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:03.611  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:03.611  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:03.611  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:03.611  6512  6755 E Unity   : 
+11-29 00:09:07.223  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:07.223  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.ResetStepVisuals () [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:07.223  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:07.223  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:07.223  6512  6755 E Unity   : 
+11-29 00:09:07.228  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:07.228  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:07.228  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:07.228  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:07.228  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:07.228  6512  6755 E Unity   : 
+11-29 00:09:08.232  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:08.232  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:08.232  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:08.232  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:08.232  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:08.232  6512  6755 E Unity   : 
+11-29 00:09:10.095  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:10.095  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:10.095  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:10.095  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:10.095  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:10.095  6512  6755 E Unity   : 
+11-29 00:09:11.994  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:11.994  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:11.994  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:11.994  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:11.994  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:11.994  6512  6755 E Unity   : 
+11-29 00:09:14.472  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:14.472  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.ResetStepVisuals () [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:14.472  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:14.472  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:14.472  6512  6755 E Unity   : 
+11-29 00:09:14.474  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:14.474  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:14.474  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:14.474  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:14.474  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:14.474  6512  6755 E Unity   : 
+11-29 00:09:16.311  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:16.311  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OfferTray (System.String what) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:16.311  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:16.311  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:16.311  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:16.311  6512  6755 E Unity   : 
+11-29 00:09:20.407  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:20.407  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.ResetStepVisuals () [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:20.407  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:20.407  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:20.407  6512  6755 E Unity   : 
+11-29 00:09:20.409  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:20.409  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:20.409  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:20.409  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:20.409  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:20.409  6512  6755 E Unity   : 
+11-29 00:09:20.963  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:20.963  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:20.963  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:20.963  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:20.963  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:20.963  6512  6755 E Unity   : 
+11-29 00:09:22.487  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:22.487  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:22.487  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:22.487  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:22.487  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:22.487  6512  6755 E Unity   : 
+11-29 00:09:24.238  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:24.238  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:24.238  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:24.238  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:24.238  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:24.238  6512  6755 E Unity   : 
+11-29 00:09:25.597  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:25.597  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:25.597  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:25.597  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:25.597  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:25.597  6512  6755 E Unity   : 
+11-29 00:09:26.999  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:26.999  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:26.999  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:26.999  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:26.999  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:26.999  6512  6755 E Unity   : 
+11-29 00:09:28.547  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:28.547  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:28.547  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:28.547  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:28.547  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:28.547  6512  6755 E Unity   : 
+11-29 00:09:29.984  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:29.984  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:29.984  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:29.984  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:29.984  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:29.984  6512  6755 E Unity   : 
+11-29 00:09:31.507  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:31.507  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:31.507  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:31.507  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:31.507  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:31.507  6512  6755 E Unity   : 
+11-29 00:09:33.009  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:33.009  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:33.009  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:33.009  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:33.009  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:33.009  6512  6755 E Unity   : 
+11-29 00:09:34.481  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:34.481  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:34.481  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:34.481  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:34.481  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:34.481  6512  6755 E Unity   : 
+11-29 00:09:35.975  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:35.975  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:35.975  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:35.975  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:35.975  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:35.975  6512  6755 E Unity   : 
+11-29 00:09:37.526  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:37.526  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:37.526  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:37.526  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:37.526  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:37.526  6512  6755 E Unity   : 
+11-29 00:09:38.425  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:38.425  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.ResetStepVisuals () [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:38.425  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:38.425  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:38.425  6512  6755 E Unity   : 
+11-29 00:09:38.436  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:38.436  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:38.436  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:38.436  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:38.436  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:38.436  6512  6755 E Unity   : 
+11-29 00:09:39.631  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:39.631  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.StartOrbit (System.Boolean dhoop) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:39.631  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:39.631  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:39.631  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:39.631  6512  6755 E Unity   : 
+11-29 00:09:43.122  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:43.122  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.StartOrbit (System.Boolean dhoop) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:43.122  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:43.122  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:43.122  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:43.122  6512  6755 E Unity   : 
+11-29 00:09:46.339  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:46.339  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.StartOrbit (System.Boolean dhoop) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:46.339  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:46.339  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:46.339  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:46.339  6512  6755 E Unity   : 
+11-29 00:09:50.467  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:50.467  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.ResetStepVisuals () [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:50.467  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:50.467  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:50.467  6512  6755 E Unity   : 
+11-29 00:09:50.468  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:50.468  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:50.468  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:50.468  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:50.468  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:50.468  6512  6755 E Unity   : 
+11-29 00:09:56.413  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:56.413  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.ResetStepVisuals () [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:56.413  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:56.413  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:56.413  6512  6755 E Unity   : 
+11-29 00:09:56.414  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:09:56.414  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:56.414  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:56.414  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:09:56.414  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:09:56.414  6512  6755 E Unity   : 
+11-29 00:10:01.880  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:10:01.880  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Cue (System.String cue, System.Object arg) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:10:01.880  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:10:01.880  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:10:01.880  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:10:01.880  6512  6755 E Unity   : 
+11-29 00:10:14.430  6512  6755 E Unity   : NullReferenceException: Object reference not set to an instance of an object.
+11-29 00:10:14.430  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.Handle (System.Collections.Generic.Dictionary`2[TKey,TValue] m) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:10:14.430  6512  6755 E Unity   :   at Kalpam.Sanctum.SanctumApp.OnFlutterMessage (System.String json) [0x00000] in <00000000000000000000000000000000>:0 
+11-29 00:10:14.430  6512  6755 E Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 00:10:14.430  6512  6755 E Unity   : 
