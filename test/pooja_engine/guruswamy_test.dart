@@ -33,6 +33,7 @@ class _RecordedVoice implements VoicePort {
   void finish() {
     if (current != null && !current!.isCompleted) current!.complete();
   }
+
   @override
   void stop() {
     if (current != null && !current!.isCompleted) current!.complete();
@@ -54,9 +55,7 @@ void main() {
   test('Ayyappa: every pooja step with a Guruswamy step plays it; the 36-step pooja is fully voiced', () {
     final d = repo.deities['ayyappa']!;
     final manifest = jsonDecode(File('assets/audio/manifest.json').readAsStringSync()) as Map<String, dynamic>;
-    final files = {
-      for (final t in (manifest['tracks'] as List).cast<Map<String, dynamic>>()) t['id'] as String: t['file'] as String,
-    };
+    final files = {for (final t in (manifest['tracks'] as List).cast<Map<String, dynamic>>()) t['id'] as String: t['file'] as String};
     for (final p in d.poojas) {
       for (final s in p.steps) {
         // Pushpam outside the Nitya Pooja has no recording: step 24 (the
@@ -80,8 +79,14 @@ void main() {
     final d = repo.deities['ayyappa']!;
     final voice = _RecordedVoice(missing: {'manifest://audio.gs.ayyappa.step_05a'});
     final s = PoojaSession(
-      deity: d, vidhanam: d.pooja('nitya5')!, mode: PoojaMode.handsOn,
-      bridge: SanctumBridge(), lang: 'te', sankalpamText: 'సంకల్పం', voice: voice, timeScale: 0.001,
+      deity: d,
+      vidhanam: d.pooja('nitya5')!,
+      mode: PoojaMode.handsOn,
+      bridge: SanctumBridge(),
+      lang: 'te',
+      sankalpamText: 'సంకల్పం',
+      voice: voice,
+      timeScale: 0.001,
     );
     await s.start();
     expect(voice.played, ['manifest://audio.gs.ayyappa.step_05'], reason: 'split halves not bundled: the whole step plays');
@@ -101,9 +106,16 @@ void main() {
     final d = repo.deities['ayyappa']!;
     final voice = _RecordedVoice();
     final s = PoojaSession(
-      deity: d, vidhanam: d.pooja('nitya5')!, mode: PoojaMode.handsOn,
-      bridge: SanctumBridge(), lang: 'te', devoteeName: 'రాము', gotra: 'భారద్వాజ', voice: voice,
-      timeScale: 1, namePauseSeconds: 0.2,
+      deity: d,
+      vidhanam: d.pooja('nitya5')!,
+      mode: PoojaMode.handsOn,
+      bridge: SanctumBridge(),
+      lang: 'te',
+      devoteeName: 'రాము',
+      gotra: 'భారద్వాజ',
+      voice: voice,
+      timeScale: 1,
+      namePauseSeconds: 0.2,
     );
     await s.start();
     expect(s.step.upachara, 'sankalpam');
@@ -121,6 +133,12 @@ void main() {
     // full length, then 05b plays by itself.
     s.recognizer.tap(const Vec(0.5, 0.5));
     expect(s.offer(PoojaSession.offerIcon), isFalse);
+    // D16: during the pause only the bell and shankham sound.
+    expect(s.lastTap, 'pause');
+    expect(s.offer('deepam'), isFalse);
+    expect(s.lastTap, 'pause');
+    expect(s.offer('bell'), isFalse);
+    expect(s.lastTap, 'sound');
     await Future<void>.delayed(const Duration(milliseconds: 50));
     expect(s.namePause, isTrue, reason: 'a tap does not cut the pause short');
     expect(voice.played.last, 'manifest://audio.gs.ayyappa.step_05_prompt');
@@ -154,9 +172,16 @@ void main() {
       if (c.type == 'cue') cues.add(c.payload['cue'] as String);
     });
     final s = PoojaSession(
-      deity: d, vidhanam: d.pooja('guruswamy_nitya')!, mode: PoojaMode.handsOn,
-      bridge: bridge, lang: 'te', devoteeName: 'రాము', gotra: 'భారద్వాజ', voice: voice,
-      timeScale: 0.001, namePauseSeconds: 5,
+      deity: d,
+      vidhanam: d.pooja('guruswamy_nitya')!,
+      mode: PoojaMode.handsOn,
+      bridge: bridge,
+      lang: 'te',
+      devoteeName: 'రాము',
+      gotra: 'భారద్వాజ',
+      voice: voice,
+      timeScale: 0.001,
+      namePauseSeconds: 5,
     );
     expect(s.guided, isTrue);
     expect(s.showsIconBar, isTrue);
@@ -166,10 +191,24 @@ void main() {
       if (s.step.upachara == 'archana' || s.stepIndex == 23) {
         // Every icon answers during the Archana step (step 24) and does not move it.
         final at = s.stepIndex;
+        // The first icon performs its effect; while it runs the others
+        // are inert (and say so), except the bell and shankham, which sound.
         for (final i in PoojaSession.icons) {
+          final serial = s.tapSerial;
           expect(s.offer(i), isFalse);
-          expect(s.lastFreeEffect, i);
+          expect(s.tapSerial, serial + 1, reason: 'every tap answers');
+          expect(
+            s.lastTap,
+            i == 'deepam'
+                ? 'effect'
+                : (i == 'bell' || i == 'shankh')
+                ? 'sound'
+                : 'busy',
+          );
         }
+        expect(s.runningAction, 'deepam');
+        s.stopAction();
+        expect(s.runningAction, isNull);
         expect(s.stepIndex, at);
       }
       voice.finish();
@@ -178,7 +217,13 @@ void main() {
     expect(s.status, PoojaStatus.completed, reason: 'no tap, no Resume: it runs to the end');
     final steps = [for (final u in voice.played) u.split('.').last];
     expect(steps.where((x) => x.startsWith('step_')).toList(), [
-      'step_01', 'step_02', 'step_03', 'step_04', 'step_05a', 'step_05_prompt', 'step_05b',
+      'step_01',
+      'step_02',
+      'step_03',
+      'step_04',
+      'step_05a',
+      'step_05_prompt',
+      'step_05b',
       for (var n = 6; n <= 36; n++) 'step_${n.toString().padLeft(2, '0')}',
     ], reason: 'each step once, in order (step 5 as 05a, prompt, 05b)');
     expect(voice.played.where((u) => u.contains('archana_16') || u.contains('archana_108')), isEmpty);
@@ -193,14 +238,18 @@ void main() {
     final manifest = jsonDecode(File('assets/audio/manifest.json').readAsStringSync()) as Map<String, dynamic>;
     final gs = [
       for (final t in (manifest['tracks'] as List).cast<Map<String, dynamic>>())
-        if ((t['id'] as String).startsWith('audio.gs.') && t['pending'] != true && t['retired'] != true) t,
+        if ((t['id'] as String).startsWith('audio.gs.') && t['pending'] != true) t,
     ];
     // Slots waiting for Guruswamy's file (shown as text until it lands).
-    final pending = [for (final t in (manifest['tracks'] as List).cast<Map<String, dynamic>>()) if (t['pending'] == true) t['id']];
+    final pending = [
+      for (final t in (manifest['tracks'] as List).cast<Map<String, dynamic>>())
+        if (t['pending'] == true) t['id'],
+    ];
     expect(pending, ['audio.gs.ayyappa.archana_closing']);
     final onDisk = Directory('assets/audio/guruswamy').listSync().whereType<File>().map((f) => f.path).toSet();
     expect(onDisk, {for (final t in gs) t['file'] as String});
-    expect(gs.length, 40, reason: 'archana_108 is retired (same file as step 24)');
+    expect(gs.length, 40, reason: 'archana_108 removed: it was step 24 under a second name');
+    expect(gs.any((t) => t['id'] == 'audio.gs.ayyappa.archana_108'), isFalse);
     for (final t in gs) {
       expect((t['encoding'] as String), contains('0.17'), reason: t['id'] as String);
     }
@@ -212,7 +261,15 @@ void main() {
     final v = PoojaVidhanam(id: 'dupe', name: gs.name, lengthMin: 1, steps: [gs.steps[0], gs.steps[1], gs.steps[0]]);
     final voice = _RecordedVoice();
     QueueGuard.log.clear();
-    final s = PoojaSession(deity: d, vidhanam: v, mode: PoojaMode.watch, bridge: SanctumBridge(), lang: 'te', voice: voice, timeScale: 0.001);
+    final s = PoojaSession(
+      deity: d,
+      vidhanam: v,
+      mode: PoojaMode.watch,
+      bridge: SanctumBridge(),
+      lang: 'te',
+      voice: voice,
+      timeScale: 0.001,
+    );
     await s.start();
     expect(s.playLog.first, contains('repeated=step_01'), reason: 'the queue log shows the repeat before a build ships');
     for (var i = 0; i < 200 && s.status != PoojaStatus.completed; i++) {

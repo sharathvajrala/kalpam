@@ -107,6 +107,7 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> {
 
   void _toggle() => _program.playing ? KalpamAudio.instance.pause() : KalpamAudio.instance.play();
 
+  void _cycleLoop() => _program.repeat = _program.repeat == Repeat.none ? Repeat.all : Repeat.none;
 
   void _onEngine() {
     if (!mounted) return;
@@ -264,8 +265,12 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> {
             if (e.repeat > 1) Text(context.l.repeatOf(e.repeatIndex + 1, e.repeat), style: tt.labelMedium?.copyWith(color: K.goldSoft)),
           ]),
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            // No loop button (founder's repetition guard, 29 Nov 2026).
-            const SizedBox(width: 48),
+            IconButton(
+              key: const ValueKey('chant-loop'),
+              tooltip: context.l.loopPlaylist,
+              onPressed: _cycleLoop,
+              icon: Icon(Icons.repeat, color: _program.repeat == Repeat.all ? K.goldBright : Colors.white38),
+            ),
             const Spacer(),
             IconButton(onPressed: _program.previous, icon: const Icon(Icons.skip_previous, color: K.goldSoft, size: 32)),
             const SizedBox(width: 8),

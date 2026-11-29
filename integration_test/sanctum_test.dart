@@ -28,6 +28,7 @@ import 'package:kalpam/features/sannidhanam/pooja_screen.dart';
 import 'package:kalpam/features/sannidhanam/pooja_setup_screen.dart';
 import 'package:kalpam/features/sannidhanam/sanctum_view.dart';
 import 'package:kalpam/pooja_engine/pooja_session.dart';
+import 'package:kalpam/pooja_engine/sanctum_bridge.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -55,9 +56,8 @@ void main() {
     await wait(t, 700);
   }
 
-  Finder sanctum() => find.byKey(const Key('sanctum-input')).evaluate().isNotEmpty
-      ? find.byKey(const Key('sanctum-input'))
-      : find.byType(SanctumView);
+  Finder sanctum() =>
+      find.byKey(const Key('sanctum-input')).evaluate().isNotEmpty ? find.byKey(const Key('sanctum-input')) : find.byType(SanctumView);
 
   Rect area(WidgetTester t) => t.getRect(sanctum());
 
@@ -71,20 +71,6 @@ void main() {
     }
     await g.up();
     await wait(t, 500);
-  }
-
-  /// One clockwise circle around the idol with the aarti plate.
-  Future<void> circle(WidgetTester t, {double seconds = 2.6}) async {
-    final r = area(t);
-    const steps = 48;
-    Offset at(double a) => Offset(r.left + r.width * (0.5 + 0.28 * math.cos(a)), r.top + r.height * (0.5 + 0.22 * math.sin(a)));
-    final g = await t.startGesture(at(-math.pi / 2));
-    for (var i = 1; i <= steps + 3; i++) {
-      await g.moveTo(at(-math.pi / 2 + 2 * math.pi * i / steps));
-      await t.pump(Duration(milliseconds: (seconds * 1000 / steps).round()));
-    }
-    await g.up();
-    await wait(t, 300);
   }
 
   /// Performs the current step the way a devotee does now: by tapping the
@@ -114,7 +100,10 @@ void main() {
       if (target.evaluate().isEmpty) {
         // The bar slides to the glowing icon by itself; if it is still off
         // screen, scroll toward it (left of the visible icons → drag right).
-        final visible = [for (final id in PoojaSession.icons) if (find.byKey(Key('icon-$id')).evaluate().isNotEmpty) PoojaSession.icons.indexOf(id)];
+        final visible = [
+          for (final id in PoojaSession.icons)
+            if (find.byKey(Key('icon-$id')).evaluate().isNotEmpty) PoojaSession.icons.indexOf(id),
+        ];
         final want = PoojaSession.icons.indexOf(icon);
         final leftOf = visible.isNotEmpty && want >= 0 && want < visible.first;
         await t.drag(bar.first, Offset(leftOf ? 200 : -120, 0));
@@ -130,11 +119,33 @@ void main() {
       return;
     }
     await wait(t, 900);
-    if (icon == 'aarti') {
-      for (var i = 0; i < s.step.target && s.step.upachara == 'aarti'; i++) {
-        await circle(t);
-      }
+  }
+
+  /// Taps an icon of the bar, scrolling it into view first.
+  Future<void> tapIcon(WidgetTester t, String id) async {
+    final k = find.byKey(Key('icon-$id'));
+    final bar = find.descendant(of: find.byKey(const Key('upachara-bar')), matching: find.byType(Scrollable));
+    for (var i = 0; i < 4 && k.evaluate().isEmpty && bar.evaluate().isNotEmpty; i++) {
+      await t.drag(bar.first, Offset(i < 2 ? -200 : 200, 0));
+      await wait(t, 300);
     }
+    if (k.evaluate().isEmpty) return;
+    await t.ensureVisible(k);
+    await t.tap(k);
+    await t.pump(const Duration(milliseconds: 50));
+  }
+
+  /// Dhoopam: three turns with the ganta; the smoke shot mid-turn. Unity
+  /// logs "[Kalpam] dhoop rate=<r> alive=<n>" once a second meanwhile.
+  Future<void> dhoop(WidgetTester t, PoojaSession s, String name) async {
+    await tapIcon(t, 'dhoopam');
+    // ignore: avoid_print
+    print('KALPAM_INFO dhoopam tapped: running=${s.runningAction} (${s.runningSeconds}s)');
+    await wait(t, 4300);
+    await shot(t, name);
+    await wait(t, 6200);
+    // ignore: avoid_print
+    print('KALPAM_INFO dhoopam done: running=${s.runningAction}');
   }
 
   testWidgets('Sannidhanam: hands-on Ayyappa pooja, then Watch Mode', (t) async {
@@ -190,6 +201,9 @@ void main() {
     await wait(t, 600);
     // ignore: avoid_print
     print('KALPAM_INFO scene touch performed nothing: ${s0.stepIndex == at0 && s0.actionsDone == 0}');
+    // Dhoopam smoke at the default tier, mid-turn (a free offering during
+    // the Sankalpam: it never moves the pooja on).
+    await dhoop(t, s0, '02b-dhoopam-smoke-mid-turn');
 
     final shots = <String, String>{
       'deepam': '03-deepam-lit',
@@ -201,6 +215,7 @@ void main() {
     final s = PoojaScreen.debugSession.value!;
     var guard = 0;
     var tries = 0;
+    var archanaBar = false;
     while (s.status != PoojaStatus.completed && s.step.upachara != 'closing' && guard++ < 260) {
       final up = s.step.upachara;
       final before = s.stepIndex;
@@ -208,11 +223,18 @@ void main() {
       tries = s.stepIndex == before ? tries + 1 : 0;
       if (tries > 0 && tries % 10 == 0) {
         // ignore: avoid_print
-        print('KALPAM_STALL step=${s.stepIndex + 1} ${s.step.upachara} expected=${s.expectedIcon} pause=${s.namePause} '
-            'waitVoice=${s.waitingForVoice} actions=${s.actionsDone}/${s.step.target} free=${s.lastFreeEffect} '
-            'bar=${find.byKey(const Key('upachara-bar')).evaluate().length} icon=${find.byKey(Key('icon-$up')).evaluate().length}');
+        print(
+          'KALPAM_STALL step=${s.stepIndex + 1} ${s.step.upachara} expected=${s.expectedIcon} pause=${s.namePause} '
+          'waitVoice=${s.waitingForVoice} actions=${s.actionsDone}/${s.step.target} free=${s.lastFreeEffect} '
+          'bar=${find.byKey(const Key('upachara-bar')).evaluate().length} icon=${find.byKey(Key('icon-$up')).evaluate().length}',
+        );
       }
       if (tries > 40) fail('Step "$up" did not advance after 40 attempts');
+      if (up == 'archana' && !archanaBar) {
+        archanaBar = true;
+        await wait(t, 3000);
+        await shot(t, '06a-icon-bar-during-archana');
+      }
       if (s.stepIndex != before || s.status == PoojaStatus.completed) {
         final name = shots.remove(up);
         if (name != null) await shot(t, name);
@@ -247,7 +269,12 @@ void main() {
     await wait(t, 2500);
     await shot(t, '10-watch-mode-started');
     final w = PoojaScreen.debugSession.value!;
-    final watchShots = {'deepam': '11-watch-deepam', 'pushpam': '12-watch-flowers', 'aarti': '13-watch-aarti', 'archana': '14-watch-archana'};
+    final watchShots = {
+      'deepam': '11-watch-deepam',
+      'pushpam': '12-watch-flowers',
+      'aarti': '13-watch-aarti',
+      'archana': '14-watch-archana',
+    };
     for (var i = 0; i < 220 && w.status != PoojaStatus.completed; i++) {
       final name = watchShots[w.step.upachara];
       if (name != null && w.actionsDone >= 0) {
@@ -258,6 +285,45 @@ void main() {
     }
     await wait(t, 2000);
     await shot(t, '15-watch-complete');
+    for (final l in [...s.playLog, ...w.playLog].where((l) => l.contains('unity-error'))) {
+      // ignore: avoid_print
+      print(l);
+    }
+    // ignore: avoid_print
+    print('KALPAM_INFO unity errors: ${[...s.playLog, ...w.playLog].where((l) => l.contains('unity-error')).length}');
+
+    // Low-end test: the lowest quality tier, fps logged, the smoke still seen.
+    if (find.byKey(const Key('pooja-done')).evaluate().isNotEmpty) await tapKey(t, const Key('pooja-done'));
+    await wait(t, 1000);
+    KalpamShell.go(1);
+    await wait(t, 1500);
+    final list3 = find.descendant(of: find.byType(PoojaSetupBody), matching: find.byType(Scrollable)).first;
+    if (find.byKey(const Key('mode-handsOn')).evaluate().isEmpty) {
+      await t.scrollUntilVisible(find.byKey(const Key('mode-handsOn')), -200, scrollable: list3);
+    }
+    await tapKey(t, const Key('mode-handsOn'));
+    await t.scrollUntilVisible(find.byKey(const Key('begin-pooja')), 200, scrollable: list3);
+    await tapKey(t, const Key('begin-pooja'));
+    for (var i = 0; i < 40 && (PoojaScreen.debugSession.value?.status ?? PoojaStatus.notStarted) == PoojaStatus.notStarted; i++) {
+      await wait(t, 500);
+    }
+    final low = PoojaScreen.debugSession.value!;
+    final fps = <double>[];
+    final sub = low.bridge.events.listen((e) {
+      if (e.type == SanctumEventType.fps && e.value != null) fps.add(e.value!);
+    });
+    low.bridge.send(SanctumCommand.setQuality(0));
+    await wait(t, 1500);
+    await dhoop(t, low, '18-low-tier-dhoopam-smoke');
+    await wait(t, 4000);
+    await sub.cancel();
+    // ignore: avoid_print
+    print(
+      'KALPAM_FPS tier=0 samples=${fps.length} min=${fps.isEmpty ? '-' : fps.reduce(math.min)} '
+      'avg=${fps.isEmpty ? '-' : (fps.reduce((a, b) => a + b) / fps.length).toStringAsFixed(1)} all=$fps',
+    );
+    KalpamApp.navigatorKey.currentState!.popUntil((r) => r.isFirst);
+    await wait(t, 1000);
     if (find.byKey(const Key('pooja-done')).evaluate().isNotEmpty) await tapKey(t, const Key('pooja-done'));
     await wait(t, 1000);
 
@@ -268,5 +334,5 @@ void main() {
     await t.drag(find.byType(Scrollable).first, const Offset(0, -500));
     await wait(t, 800);
     await shot(t, '17-bhajans-tab-more');
-  }, timeout: const Timeout(Duration(minutes: 15)));
+  }, timeout: const Timeout(Duration(minutes: 25)));
 }

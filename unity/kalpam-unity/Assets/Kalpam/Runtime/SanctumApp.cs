@@ -167,8 +167,11 @@ namespace Kalpam.Sanctum
             _splash = ParticleKit.Make("Splash", parent, soft, 0.5f, 0.02f, 0.9f, Color.white, Color.white, 1.4f, (int)(200 * ps) + 30);
             ParticleKit.Cone(_splash, 70f, 0.05f);
 
-            _smoke = ParticleKit.Make("DhoopSmoke", _rig.DhoopSmokeAnchor, soft, 2.6f, 0.09f, 0.18f, new Color(0.85f, 0.82f, 0.78f, 0.35f), new Color(0.7f, 0.68f, 0.66f, 0.25f), -0.05f, (int)(160 * ps) + 30);
-            ParticleKit.SizeOverLife(_smoke, 0.4f, 2.2f);
+            // Dhoop smoke (founder brief, 29 Nov 2026): warm grey 0.45 at a peak
+            // alpha of 0.55, starting at 0.14 m and growing x2.4, so it reads
+            // against the gold sanctum at every quality tier. Anchor unchanged.
+            _smoke = ParticleKit.Make("DhoopSmoke", _rig.DhoopSmokeAnchor, soft, 2.6f, 0.14f, 0.18f, new Color(0.47f, 0.45f, 0.42f, 0.55f), new Color(0.45f, 0.43f, 0.41f, 0.55f), -0.05f, (int)(160 * ps) + 30);
+            ParticleKit.SizeOverLife(_smoke, 1f, 2.4f);
             ParticleKit.Noise(_smoke, 0.12f, 0.8f);
 
             _cocoWater = ParticleKit.Make("CoconutWater", parent, soft, 0.6f, 0.022f, 1.4f, new Color(0.95f, 0.97f, 1f, 0.8f), new Color(0.9f, 0.95f, 1f, 0.6f), 1.6f, (int)(120 * ps) + 20);
@@ -303,6 +306,9 @@ namespace Kalpam.Sanctum
                 case "setQuality":
                     _tierLocked = true;
                     SetTier((int)MiniJson.Num(m, "tier", 1));
+                    break;
+                case "stopAll":
+                    StopAll();
                     break;
                 case "closeSanctum":
                     if (_closingType == "curtains") _rig.Curtains.Target = 1;
@@ -477,6 +483,33 @@ namespace Kalpam.Sanctum
         }
 
         // ------------------------------------------------------ aarti/dhoop
+        Coroutine _ringsCo;
+        float _dhoopLogT;
+
+        /// Stop (founder brief, 29 Nov 2026): every running effect ends at
+        /// once and the scene returns to idle. Lit lamps and offered flowers
+        /// stay where they are; nothing is marked done.
+        void StopAll()
+        {
+            _plateOrbiting = false;
+            _plateGoal = PlateRest();
+            ParticleKit.Rate(_smoke, 0);
+            _smoke.Clear();
+            ParticleKit.Rate(_droplets, 0);
+            _droplets.Clear();
+            _embers.Clear();
+            _pourAuto = false;
+            _pourLevel = _pourShown = 0;
+            _rig.Kindi.localPosition = _rig.KindiHome;
+            _rig.Kindi.localRotation = Quaternion.identity;
+            if (_ringsCo != null) { StopCoroutine(_ringsCo); _ringsCo = null; }
+            _rings.Clear();
+            _bellAmp = 0;
+            _shankhT = 99f;
+            _audio.StopAll();
+            Debug.Log("[Kalpam] stopAll");
+        }
+
         void StartOrbit(bool dhoop)
         {
             _plateActive = true;
@@ -607,7 +640,8 @@ namespace Kalpam.Sanctum
             _shankhT = 0;
             if (!_recordedSfx.Contains("shankh")) _audio.PlayShankh();
             ParticleKit.Burst(_rings, 1, _rig.Shankh.position + new Vector3(0, 0.1f, 0));
-            StartCoroutine(MoreRings());
+            if (_ringsCo != null) StopCoroutine(_ringsCo);
+            _ringsCo = StartCoroutine(MoreRings());
         }
 
         IEnumerator MoreRings()
@@ -678,7 +712,15 @@ namespace Kalpam.Sanctum
                 }
                 else
                 {
-                    ParticleKit.Rate(_smoke, 22f * _q.ParticleScale);
+                    // Smoke only while the dhoop turns run.
+                    float rate = _plateOrbiting ? 30f * _q.ParticleScale : 0f;
+                    ParticleKit.Rate(_smoke, rate);
+                    _dhoopLogT += dt;
+                    if (_plateOrbiting && _dhoopLogT >= 1f)
+                    {
+                        _dhoopLogT = 0;
+                        Debug.Log("[Kalpam] dhoop rate=" + rate.ToString("F1") + " alive=" + _smoke.particleCount);
+                    }
                 }
             }
 
@@ -702,7 +744,12 @@ namespace Kalpam.Sanctum
                     _wet = Mathf.Min(1f, _wet + dt * 0.18f);
                     if (Random.value < 0.5f) ParticleKit.Burst(_splash, 1, _rig.IdolFeet + new Vector3(Random.Range(-0.12f, 0.12f), 0.02f, 0.05f));
                 }
-                if (_pourAuto && _pourShown >= 1f) _pourAuto = false;
+                if (_pourAuto && _pourShown >= 1f)
+                {
+                    // The kindi goes back home once the guided pour ends.
+                    _pourAuto = false;
+                    _pourShown = _pourLevel = 0;
+                }
             }
             _wet = Mathf.MoveTowards(_wet, 0f, dt * 0.01f);
             _rig.IdolMat.SetFloat("_Wet", _wet);

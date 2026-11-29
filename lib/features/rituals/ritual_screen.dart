@@ -576,6 +576,37 @@ class _RitualScreenState extends State<RitualScreen> {
           ],
           if (_seq != null && !_complete) ...[
             const SizedBox(height: 12),
+            // ±10 s beside Play/Pause (founder addendum 2): inside the step
+            // that is playing, never into the next one; not on the pause.
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              IconButton(
+                key: const Key('ritual-seek-back'),
+                tooltip: context.l.seekBack10,
+                iconSize: 36,
+                constraints: const BoxConstraints(minWidth: 60, minHeight: 60),
+                onPressed: _seq!.canSeek ? () => _seq!.seekBy(const Duration(seconds: -10)) : null,
+                icon: const Icon(Icons.replay_10_rounded, color: K.maroon),
+              ),
+              const SizedBox(width: 12),
+              IconButton.filled(
+                key: const Key('ritual-play-pause'),
+                tooltip: _seq!.playing ? context.l.pause : context.l.resume,
+                iconSize: 36,
+                style: IconButton.styleFrom(backgroundColor: K.saffron, minimumSize: const Size(64, 64)),
+                onPressed: () => _seq!.playing ? KalpamAudio.instance.pause() : KalpamAudio.instance.play(),
+                icon: Icon(_seq!.playing ? Icons.pause : Icons.play_arrow, color: Colors.white),
+              ),
+              const SizedBox(width: 12),
+              IconButton(
+                key: const Key('ritual-seek-forward'),
+                tooltip: context.l.seekForward10,
+                iconSize: 36,
+                constraints: const BoxConstraints(minWidth: 60, minHeight: 60),
+                onPressed: _seq!.canSeek ? () => _seq!.seekBy(const Duration(seconds: 10)) : null,
+                icon: const Icon(Icons.forward_10_rounded, color: K.maroon),
+              ),
+            ]),
+            const SizedBox(height: 8),
             OutlinedButton.icon(
               key: const Key('ritual-stop'),
               style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),

@@ -30,6 +30,13 @@ namespace Kalpam.Sanctum
         public void PlayBell(float volume = 0.7f) { if (!Muted) _src.PlayOneShot(_bell, volume); }
         public void PlayCrack(float volume = 0.8f) { if (!Muted) _src.PlayOneShot(_crack, volume); }
 
+        /// Stop: silences every sanctum sound at once.
+        public void StopAll()
+        {
+            _src.Stop();
+            _drone.Stop();
+        }
+
         public void PlayShankh(float volume = 0.6f)
         {
             if (Muted) return;

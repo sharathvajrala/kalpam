@@ -560,6 +560,54 @@ abstract class AppLocalizations {
   /// **'Tap the glowing icon'**
   String get hintTapIcon;
 
+  /// No description provided for @actionStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get actionStop;
+
+  /// No description provided for @actionRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: offering now'**
+  String actionRunning(String name);
+
+  /// No description provided for @tapWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait, or tap Stop'**
+  String get tapWait;
+
+  /// No description provided for @hintNamePause.
+  ///
+  /// In en, this message translates to:
+  /// **'Say your gotram and name now'**
+  String get hintNamePause;
+
+  /// No description provided for @seekBack10.
+  ///
+  /// In en, this message translates to:
+  /// **'Back 10 seconds'**
+  String get seekBack10;
+
+  /// No description provided for @seekForward10.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward 10 seconds'**
+  String get seekForward10;
+
+  /// No description provided for @stopPooja.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop pooja'**
+  String get stopPooja;
+
+  /// No description provided for @poojaStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. Press play to continue from this step.'**
+  String get poojaStopped;
+
   /// No description provided for @playRitual.
   ///
   /// In en, this message translates to:

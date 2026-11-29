@@ -25,5 +25,7 @@ sleep 4
 kill $REC 2>/dev/null || true
 for i in 1 2 3 4 5 6; do adb pull /data/local/tmp/sanctum-$i.mp4 captures/android/ 2>/dev/null || true; done
 adb logcat -d -s Unity:V 2>/dev/null | tail -200 > captures/android/unity-logcat.txt || true
+# Every [Kalpam] line (dhoop smoke rate/alive once a second, stopAll, tier drops).
+adb logcat -d 2>/dev/null | grep -F "[Kalpam]" > captures/android/unity-kalpam.txt || true
 ls -la captures/android
 exit $STATUS

@@ -20,6 +20,13 @@ class _Voice implements Interruptible {
     on = true;
     log.add('resume');
   }
+
+  double volume = 1;
+  @override
+  Future<void> setVolume(double v) async {
+    volume = v;
+    log.add('volume $v');
+  }
 }
 
 void main() {
@@ -29,8 +36,13 @@ void main() {
     final f = FakeSequence();
     final p = SequenceProgram(
       id: 'ritual:test',
-      segments: const [Segment(id: 'a', title: 'a', asset: 'a.mp3'), Segment(id: 'b', title: 'b', asset: 'b.mp3')],
-      title: 't', artist: 'x', player: () => f,
+      segments: const [
+        Segment(id: 'a', title: 'a', asset: 'a.mp3'),
+        Segment(id: 'b', title: 'b', asset: 'b.mp3'),
+      ],
+      title: 't',
+      artist: 'x',
+      player: () => f,
     );
     await KalpamAudio.instance.attach(p);
     await KalpamAudio.instance.play();
@@ -53,13 +65,32 @@ void main() {
     await KalpamAudio.instance.detach(p);
   });
 
-  test('a notification ping pauses for a breath and continues, even if its end never arrives', () async {
-    final (p, _) = await playing();
+  test('a notification ping only dips the volume and never pauses, even if its end never arrives', () async {
+    final (p, f) = await playing();
+    final v = _Voice();
+    KalpamAudio.interruptibles.add(v);
     KalpamAudio.instance.onInterruption(begin: true, type: 'duck');
     await Future<void>.delayed(Duration.zero);
-    expect(p.playing, isFalse);
-    await Future<void>.delayed(const Duration(milliseconds: 4800));
-    expect(p.playing, isTrue, reason: 'never left silent and stuck');
+    expect(p.playing, isTrue, reason: 'a ping never pauses');
+    expect(f.playingNow, isTrue);
+    expect(f.volume, KalpamAudio.duckVolume);
+    expect(v.volume, KalpamAudio.duckVolume, reason: 'the pooja voice dips too');
+    expect(v.log, isNot(contains('pause')));
+    await Future<void>.delayed(const Duration(milliseconds: 4300));
+    expect(f.volume, 1.0, reason: 'never left dipped');
+    expect(v.volume, 1.0);
+    expect(KalpamAudio.interruptLog.last, contains('volume back to 1.0'));
+    KalpamAudio.interruptibles.remove(v);
+    await KalpamAudio.instance.detach(p);
+  });
+
+  test('a ping with its end signal: dip, then full volume', () async {
+    final (p, f) = await playing();
+    KalpamAudio.instance.onInterruption(begin: true, type: 'duck');
+    expect(f.volume, KalpamAudio.duckVolume);
+    KalpamAudio.instance.onInterruption(begin: false, type: 'duck');
+    expect(f.volume, 1.0);
+    expect(p.playing, isTrue);
     await KalpamAudio.instance.detach(p);
   });
 

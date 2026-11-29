@@ -132,6 +132,21 @@
  "iconNaivedyam": "Naivedyam",
  "iconOffer": "Offer",
  "hintTapIcon": "Tap the glowing icon",
+ "actionStop": "Stop",
+ "actionRunning": "{name}: offering now",
+ "@actionRunning": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "tapWait": "Please wait, or tap Stop",
+ "hintNamePause": "Say your gotram and name now",
+ "seekBack10": "Back 10 seconds",
+ "seekForward10": "Forward 10 seconds",
+ "stopPooja": "Stop pooja",
+ "poojaStopped": "Stopped. Press play to continue from this step.",
  "playRitual": "Play the morning ritual",
  "sankalpamCompleted": "Sankalpam completed",
  "archanaCompletedClosing": "Sarve Jana Sukhino Bhavantu — Archana completed",

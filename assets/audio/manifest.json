@@ -293,21 +293,6 @@
    "encoding": "64 kbps mono (long track; re-encoded from the 128 kbps conversion to fit the Play download limit, 28 Nov 2026)"
   },
   {
-   "id": "audio.gs.ayyappa.archana_108",
-   "title": "RETIRED: duplicate of Nitya Pooja step 24 (108 names)",
-   "file": "assets/audio/guruswamy/archana-108-names-guruswamy.mp3",
-   "duration_sec": 207,
-   "usage": "RETIRED 29 Nov 2026 (founder repetition guard): byte-for-byte the same recording as audio.gs.ayyappa.step_24, which plays ONLY inside the Guruswamy Nitya Pooja. Never queue this entry; not bundled. The daily Archana is audio.gs.ayyappa.archana_16 only.",
-   "source_url": "",
-   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
-   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
-   "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "fc9b250818355207",
-   "encoding": "48 kbps mono 24 kHz; tanpura bed at 0.17 gain (re-mix approved 28 Nov 2026, VOICE-SPEC.md)",
-   "bundle": false,
-   "retired": true
-  },
-  {
    "id": "audio.gs.ayyappa.step_01",
    "title": "Ayyappa nitya pooja step 1: prarthana (Guruswamy)",
    "file": "assets/audio/guruswamy/step-01-prarthana.mp3",
@@ -816,10 +801,10 @@
   },
   {
    "id": "audio.gs.ayyappa.archana_16",
-   "title": "Ayyappa Archana, 16 names (Guruswamy)",
+   "title": "Daily ritual Archana (16 names)",
    "file": "assets/audio/guruswamy/archana-16-names-guruswamy.mp3",
    "duration_sec": 36,
-   "usage": "Daily ritual Archana for Ayyappa, short form (16 names).",
+   "usage": "The daily Archana for Ayyappa, 16 names: the morning ritual, the 5-minute Archana and the Daily Pooja. Never in the same queue as step 24 (the 108 names, Guruswamy Nitya Pooja only).",
    "source_url": "",
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",

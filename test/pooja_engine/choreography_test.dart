@@ -11,7 +11,7 @@ PoojaStep _step(String u, {int target = 1, int dur = 10, List<String> options = 
       voice: MediaRef.none,
       action: PoojaAction.tap,
       target: target,
-      autoDurationSec: dur,
+      autoDurationSec: dur.toDouble(),
       options: options,
     );
 

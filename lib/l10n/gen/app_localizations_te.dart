@@ -256,6 +256,33 @@ class AppLocalizationsTe extends AppLocalizations {
   String get hintTapIcon => 'వెలుగుతున్న చిహ్నాన్ని తాకండి';
 
   @override
+  String get actionStop => 'ఆపండి';
+
+  @override
+  String actionRunning(String name) {
+    return '$name సమర్పిస్తున్నాం';
+  }
+
+  @override
+  String get tapWait => 'దయచేసి ఆగండి, లేదా ఆపండి నొక్కండి';
+
+  @override
+  String get hintNamePause => 'ఇప్పుడు మీ గోత్రం, పేరు చెప్పండి';
+
+  @override
+  String get seekBack10 => '10 సెకన్లు వెనక్కి';
+
+  @override
+  String get seekForward10 => '10 సెకన్లు ముందుకు';
+
+  @override
+  String get stopPooja => 'పూజ ఆపండి';
+
+  @override
+  String get poojaStopped =>
+      'ఆపబడింది. ఈ ఉపచారం నుండి కొనసాగించడానికి ప్లే నొక్కండి.';
+
+  @override
   String get playRitual => 'ఉదయ పూజ వినిపించు';
 
   @override

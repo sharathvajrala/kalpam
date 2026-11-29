@@ -146,7 +146,7 @@ class DailyRitualPlanner {
             voice: MediaRef.none,
             action: PoojaAction.none,
             target: 1,
-            autoDurationSec: (t.lines.length * 6).clamp(10, 120),
+            autoDurationSec: (t.lines.length * 6).clamp(10, 120).toDouble(),
           ));
         case RitualStepKind.offering:
           add(up(s.offering!) ?? up('arghyam'));
@@ -170,7 +170,7 @@ class DailyRitualPlanner {
     }
     // Every pooja ends with the god's closing (Ayyappa: Harivarasanam, curtains).
     add(up('closing'));
-    final total = out.fold<int>(0, (a, s) => a + s.autoDurationSec);
+    final total = out.fold<double>(0, (a, s) => a + s.autoDurationSec).round();
     return PoojaVidhanam(
       id: 'ritual_${plan.slot.name}_${plan.form.name}',
       name: plan.slot == RitualSlot.morning

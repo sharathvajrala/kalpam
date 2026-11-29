@@ -112,7 +112,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_05",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 25,
+     "autoDurationSec": 96.46,
      "voiceSplit": {
       "beforeName": "manifest://audio.gs.ayyappa.step_05a",
       "afterName": "manifest://audio.gs.ayyappa.step_05b",
@@ -174,7 +174,7 @@
      "voice": "placeholder://audio/voiceguide/pushpam",
      "action": "shower",
      "target": 3,
-     "autoDurationSec": 12
+     "autoDurationSec": 3
     },
     {
      "upachara": "naivedyam",

@@ -77,13 +77,20 @@ void main() {
     expect(sp.spoken.length, 5);
   });
 
-  test('repetition guard: repeat modes do nothing; a chant plays once', () async {
+  test('repeat all loops the whole chant; repeat one stays on the line', () async {
     final sp = FakeSpeaker();
     final p = voiced(['a', 'b'], sp)..repeat = Repeat.all;
-    expect(p.repeat, Repeat.none);
     await p.play();
-    await until(() => p.finished);
-    expect(sp.spoken, ['a', 'b']);
+    await until(() => sp.spoken.length >= 5);
+    expect(sp.spoken.take(4), ['a', 'b', 'a', 'b']);
+    await p.pause();
+
+    final sp2 = FakeSpeaker();
+    final q = voiced(['a', 'b'], sp2)..repeat = Repeat.one;
+    await q.play();
+    await until(() => sp2.spoken.length >= 3);
+    expect(sp2.spoken.take(3), ['a', 'a', 'a']);
+    await q.pause();
   });
 
   test('position and duration feed the seek bar; seek moves to the right line', () async {

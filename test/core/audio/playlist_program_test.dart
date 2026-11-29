@@ -34,38 +34,22 @@ void main() {
     expect(p.artist, 'Shiva');
   });
 
-  test('repetition guard: no repeat mode replays a bhajan; the queue ends once', () async {
-    for (final r in [Repeat.all, Repeat.one]) {
-      final sp = FakeSpeaker();
-      final p = list(sp)..repeat = r;
-      expect(p.repeat, Repeat.none, reason: 'repeat modes are gone');
-      await p.play();
-      await until(() => p.finished);
-      expect(sp.spoken, ['0-a', '0-b', '1-a', '1-b', '2-a', '2-b']);
-    }
+  test('loop all wraps to the first bhajan', () async {
+    final sp = FakeSpeaker();
+    final p = list(sp)..repeat = Repeat.all;
+    await p.play();
+    await until(() => sp.spoken.length >= 7);
+    expect(sp.spoken[6], '0-a');
+    await p.pause();
   });
 
-  test('repetition guard: a file already played is skipped on auto-advance, and logged', () async {
+  test('repeat one replays the current bhajan', () async {
     final sp = FakeSpeaker();
-    final files = ['x.mp3', 'y.mp3', 'x.mp3'];
-    final p = PlaylistProgram(
-      id: 'dupe',
-      titles: const ['one', 'two', 'three'],
-      artists: const ['a', 'a', 'a'],
-      build: (i) => ChantProgram(
-        id: 'b$i', engine: ChantEngine(lines: [line('$i-a')]), title: 'b$i', artist: 'x', lang: 'te',
-        speaker: sp, recordingAsset: files[i], player: () => FakeTrack(const Duration(milliseconds: 40)),
-        pauseAfterLine: const Duration(milliseconds: 2), tick: const Duration(milliseconds: 5),
-      ),
-    );
-    QueueGuard.log.clear();
-    final visited = <int>{};
-    p.addListener(() => visited.add(p.queueIndex));
+    final p = list(sp)..repeat = Repeat.one;
     await p.play();
-    await until(() => p.finished);
-    expect(visited, {0, 1}, reason: 'x.mp3 never plays a second time');
-    expect(QueueGuard.log.single, contains('KALPAM_REPEAT_BLOCKED playlist:dupe x.mp3'));
-    expect(QueueGuard.once('q', ['a', 'b', 'a'], (s) => s), ['a', 'b']);
+    await until(() => sp.spoken.length >= 4);
+    expect(sp.spoken.take(4), ['0-a', '0-b', '0-a', '0-b']);
+    await p.pause();
   });
 
   test('next / previous / skipTo move through the queue', () async {

@@ -49,19 +49,18 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
     if (kIsWeb) return;
     try {
       final session = await AudioSession.instance;
-      await session.configure(const AudioSessionConfiguration(
-        avAudioSessionCategory: AVAudioSessionCategory.playback,
-        avAudioSessionCategoryOptions: AVAudioSessionCategoryOptions.allowBluetooth,
-        avAudioSessionMode: AVAudioSessionMode.spokenAudio,
-        avAudioSessionRouteSharingPolicy: AVAudioSessionRouteSharingPolicy.defaultPolicy,
-        avAudioSessionSetActiveOptions: AVAudioSessionSetActiveOptions.none,
-        androidAudioAttributes: AndroidAudioAttributes(
-          contentType: AndroidAudioContentType.speech,
-          usage: AndroidAudioUsage.media,
+      await session.configure(
+        const AudioSessionConfiguration(
+          avAudioSessionCategory: AVAudioSessionCategory.playback,
+          avAudioSessionCategoryOptions: AVAudioSessionCategoryOptions.allowBluetooth,
+          avAudioSessionMode: AVAudioSessionMode.spokenAudio,
+          avAudioSessionRouteSharingPolicy: AVAudioSessionRouteSharingPolicy.defaultPolicy,
+          avAudioSessionSetActiveOptions: AVAudioSessionSetActiveOptions.none,
+          androidAudioAttributes: AndroidAudioAttributes(contentType: AndroidAudioContentType.speech, usage: AndroidAudioUsage.media),
+          androidAudioFocusGainType: AndroidAudioFocusGainType.gain,
+          androidWillPauseWhenDucked: false,
         ),
-        androidAudioFocusGainType: AndroidAudioFocusGainType.gain,
-        androidWillPauseWhenDucked: false,
-      ));
+      );
       instance._listenSession(session);
       instance = await AudioService.init(
         builder: () => instance,
@@ -87,10 +86,11 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
   // ------------------------------------------------------ interruptions
   //
   // Founder's interruption fix (29 Nov 2026): a call pauses whatever plays
-  // (ritual, pooja, bhajans) and it comes back BY ITSELF when the call ends;
-  // a notification ping pauses for a breath and continues. Playback never
-  // stays silent after an interruption: if the system gives no resume hint
-  // it resumes anyway, because the devotee started this audio.
+  // (ritual, pooja, bhajans) and it comes back BY ITSELF when the call ends,
+  // on any end type, when Kalpam paused it; a notification ping only dips
+  // the volume for a moment and never pauses. Playback never stays silent
+  // after an interruption: with no resume hint it resumes anyway, because
+  // the devotee started this audio.
 
   /// Players outside [program] that must pause and resume with it (the
   /// pooja's Guruswamy voice).
@@ -123,9 +123,16 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
   /// `duck` (a notification ping) or `unknown` (no hint from the system).
   /// Public so the playback proof can simulate a call and a ping.
   void onInterruption({required bool begin, required String type, String source = 'simulated'}) {
+    if (type == 'duck') {
+      _duck(begin, source);
+      return;
+    }
     if (begin) {
       final program = _program?.playing ?? false;
-      final voices = [for (final v in interruptibles) if (v.playingNow) v];
+      final voices = [
+        for (final v in interruptibles)
+          if (v.playingNow) v,
+      ];
       if (_interrupted) {
         _ilog('begin $type ($source): already paused');
         return;
@@ -137,19 +144,49 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
       _interrupted = true;
       _resumeProgram = program;
       _resumeVoices = voices;
-      _ilog('begin $type ($source): PAUSED ${program ? _program!.id : ''}${voices.isEmpty ? '' : ' +pooja voice'} '
-          'at ${(_program?.position ?? Duration.zero).inMilliseconds}ms');
+      _ilog(
+        'begin $type ($source): PAUSED ${program ? _program!.id : ''}${voices.isEmpty ? '' : ' +pooja voice'} '
+        'at ${(_program?.position ?? Duration.zero).inMilliseconds}ms',
+      );
       if (program) unawaited(_program!.pause());
       for (final v in voices) {
         unawaited(v.pauseForInterruption());
       }
       _watchdog?.cancel();
-      // A ping never holds the audio for more than a few seconds, even if
-      // the system forgets to say it is over.
-      if (type == 'duck') _watchdog = Timer(const Duration(seconds: 4), () => _resumeAfter('ping over (no end signal)'));
     } else {
+      if (_ducked) _duck(false, source);
       _resumeAfter('end $type ($source)');
     }
+  }
+
+  /// Volume while a ping sounds.
+  static const duckVolume = 0.3;
+  bool _ducked = false;
+  Timer? _duckWatchdog;
+
+  /// True while a ping has the volume dipped.
+  bool get ducked => _ducked;
+
+  void _duck(bool on, String source) {
+    if (on == _ducked) {
+      _ilog('${on ? 'begin' : 'end'} duck ($source): ${on ? 'already dipped' : 'not dipped'}');
+      return;
+    }
+    _ducked = on;
+    _duckWatchdog?.cancel();
+    final v = on ? duckVolume : 1.0;
+    unawaited(_program?.setVolume(v));
+    for (final x in interruptibles) {
+      unawaited(x.setVolume(v));
+    }
+    _ilog(
+      on
+          ? 'begin duck ($source): DIPPED to $duckVolume, still playing at ${(_program?.position ?? Duration.zero).inMilliseconds}ms'
+          : 'end duck ($source): volume back to 1.0, playing=${_program?.playing ?? false}',
+    );
+    // A ping never holds the volume down for more than a few seconds,
+    // even if the system forgets to say it is over.
+    if (on) _duckWatchdog = Timer(const Duration(seconds: 4), () => _duck(false, 'no end signal'));
   }
 
   void _resumeAfter(String why) {
@@ -208,9 +245,7 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
     _program = p;
     _lastLine = -1;
     p.addListener(_changed);
-    queue.add([
-      for (final (i, t) in p.queueTitles.indexed) MediaItem(id: '${p.id}#$i', title: t, artist: p.artist, album: p.title),
-    ]);
+    queue.add([for (final (i, t) in p.queueTitles.indexed) MediaItem(id: '${p.id}#$i', title: t, artist: p.artist, album: p.title)]);
     _broadcast(force: true);
   }
 
@@ -237,37 +272,46 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
     if (!force && !lineChanged && !playChanged) return;
     _lastLine = p.queueIndex;
     _lastPlaying = p.playing;
-    mediaItem.add(MediaItem(
-      id: '${p.id}#${p.queueIndex}',
-      title: p.title,
-      artist: p.artist,
-      album: p.detail,
-      displayTitle: p.title,
-      displaySubtitle: p.artist,
-      displayDescription: p.detail,
-      duration: p.duration,
-      artUri: _art,
-    ));
-    playbackState.add(PlaybackState(
-      controls: [
-        MediaControl.skipToPrevious,
-        if (p.playing) MediaControl.pause else MediaControl.play,
-        MediaControl.skipToNext,
-      ],
-      systemActions: const {MediaAction.seek, MediaAction.skipToQueueItem},
-      androidCompactActionIndices: const [0, 1, 2],
-      processingState: p.finished ? AudioProcessingState.completed : AudioProcessingState.ready,
-      playing: p.playing,
-      updatePosition: p.position,
-      bufferedPosition: p.duration,
-      speed: 1,
-      queueIndex: p.queueIndex,
-      repeatMode: switch (p.repeat) {
-        Repeat.none => AudioServiceRepeatMode.none,
-        Repeat.one => AudioServiceRepeatMode.one,
-        Repeat.all => AudioServiceRepeatMode.all,
-      },
-    ));
+    mediaItem.add(
+      MediaItem(
+        id: '${p.id}#${p.queueIndex}',
+        title: p.title,
+        artist: p.artist,
+        album: p.detail,
+        displayTitle: p.title,
+        displaySubtitle: p.artist,
+        displayDescription: p.detail,
+        duration: p.duration,
+        artUri: _art,
+      ),
+    );
+    playbackState.add(
+      PlaybackState(
+        controls: [
+          if (p is SequenceProgram) MediaControl.rewind else MediaControl.skipToPrevious,
+          if (p.playing) MediaControl.pause else MediaControl.play,
+          if (p is SequenceProgram) MediaControl.fastForward else MediaControl.skipToNext,
+        ],
+        systemActions: {
+          MediaAction.seek,
+          MediaAction.skipToQueueItem,
+          MediaAction.setRepeatMode,
+          if (p is SequenceProgram) ...{MediaAction.rewind, MediaAction.fastForward},
+        },
+        androidCompactActionIndices: const [0, 1, 2],
+        processingState: p.finished ? AudioProcessingState.completed : AudioProcessingState.ready,
+        playing: p.playing,
+        updatePosition: p.position,
+        bufferedPosition: p.duration,
+        speed: 1,
+        queueIndex: p.queueIndex,
+        repeatMode: switch (p.repeat) {
+          Repeat.none => AudioServiceRepeatMode.none,
+          Repeat.one => AudioServiceRepeatMode.one,
+          Repeat.all => AudioServiceRepeatMode.all,
+        },
+      ),
+    );
   }
 
   // ------------------------------------------------ system / UI controls
@@ -304,9 +348,32 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
     _broadcast(force: true);
   }
 
-  /// The lock screen cannot turn on a repeat mode (repetition guard).
+  /// Lock-screen ±10 s on a ritual / Daily Pooja step (within the step).
   @override
-  Future<void> setRepeatMode(AudioServiceRepeatMode repeatMode) async => _broadcast(force: true);
+  Future<void> fastForward() async {
+    final p = _program;
+    if (p is SequenceProgram) await p.seekBy(const Duration(seconds: 10));
+    _broadcast(force: true);
+  }
+
+  @override
+  Future<void> rewind() async {
+    final p = _program;
+    if (p is SequenceProgram) await p.seekBy(const Duration(seconds: -10));
+    _broadcast(force: true);
+  }
+
+  @override
+  Future<void> setRepeatMode(AudioServiceRepeatMode repeatMode) async {
+    final p = _program;
+    if (p == null) return;
+    p.repeat = switch (repeatMode) {
+      AudioServiceRepeatMode.none => Repeat.none,
+      AudioServiceRepeatMode.one => Repeat.one,
+      AudioServiceRepeatMode.all || AudioServiceRepeatMode.group => Repeat.all,
+    };
+    _broadcast(force: true);
+  }
 
   /// Test / capture hook: what the lock screen shows now.
   String debugNowPlaying() {
@@ -321,6 +388,9 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
 /// call and resume after it (the pooja's Guruswamy voice).
 abstract class Interruptible {
   bool get playingNow;
+
+  /// A ping: 1.0 normal, [KalpamAudio.duckVolume] while it sounds.
+  Future<void> setVolume(double v);
   Future<void> pauseForInterruption();
   Future<void> resumeAfterInterruption();
 }
@@ -346,7 +416,11 @@ class JustAudioTrack implements TrackPlayer {
   @override
   Future<void> seek(Duration d) => _p.seek(d);
   @override
+  Future<void> setVolume(double v) => _p.setVolume(v);
+  @override
   Duration get position => _p.position;
+  @override
+  Duration? get duration => _p.duration;
   @override
   bool get completed => _p.processingState == ProcessingState.completed;
   @override
@@ -358,7 +432,6 @@ TrackPlayer Function()? debugRecordingPlayer;
 
 /// Recording players for programs (null on web previews).
 TrackPlayer Function()? get recordingPlayer => debugRecordingPlayer ?? (kIsWeb ? null : JustAudioTrack.new);
-
 
 /// just_audio's gapless playlist for a [SequenceProgram]: every segment is
 /// prepared up front, so each join is preloaded; loop and shuffle are off.
@@ -377,6 +450,8 @@ class JustAudioSequence implements SequencePlayer {
   Future<void> pause() => _p.pause();
   @override
   Future<void> seek(Duration position, {int? index}) => _p.seek(position, index: index);
+  @override
+  Future<void> setVolume(double v) => _p.setVolume(v);
   @override
   int get index => _p.currentIndex ?? 0;
   @override

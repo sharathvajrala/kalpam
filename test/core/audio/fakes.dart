@@ -46,6 +46,12 @@ class FakeTrack implements TrackPlayer {
     _w.reset();
   }
 
+  double volume = 1;
+  @override
+  Future<void> setVolume(double v) async => volume = v;
+  @override
+  Duration? get duration => length;
+
   /// Jumps time forward (simulates audio playing while locked).
   void skipAhead(Duration d) => _base += d;
 
@@ -105,6 +111,9 @@ class FakeSequence implements SequencePlayer {
   Future<void> pause() async => playingNow = false;
   @override
   Future<void> seek(Duration position, {int? index}) async => _t = _startOf(index ?? this.index) + position;
+  double volume = 1;
+  @override
+  Future<void> setVolume(double v) async => volume = v;
 
   @override
   int get index {

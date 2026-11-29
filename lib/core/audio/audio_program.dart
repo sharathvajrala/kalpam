@@ -54,7 +54,10 @@ class QueueGuard {
   /// [items] with every later duplicate (same [fileOf]) dropped and logged.
   static List<T> once<T>(String session, List<T> items, String Function(T) fileOf) {
     final g = QueueGuard(session);
-    return [for (final x in items) if (g.admit(fileOf(x))) x];
+    return [
+      for (final x in items)
+        if (g.admit(fileOf(x))) x,
+    ];
   }
 }
 
@@ -78,7 +81,13 @@ abstract class TrackPlayer {
   Future<void> play();
   Future<void> pause();
   Future<void> seek(Duration d);
+
+  /// 1.0 normal; a notification ping dips it for a moment.
+  Future<void> setVolume(double v);
   Duration get position;
+
+  /// The recording's length once loaded (null before or when unknown).
+  Duration? get duration;
   bool get completed;
   Future<void> dispose();
 }
@@ -102,6 +111,9 @@ abstract class AudioProgram extends ChangeNotifier {
 
   Repeat get repeat;
   set repeat(Repeat r);
+
+  /// A notification ping dips the volume (never pauses): 1.0 is normal.
+  Future<void> setVolume(double v) async {}
 
   /// Called once when the program ends (not on loop).
   VoidCallback? onFinished;
@@ -131,12 +143,15 @@ class ChantProgram extends AudioProgram {
     Speaker? speaker,
     TrackPlayer Function()? player,
     this.tick = const Duration(milliseconds: 60),
-  })  : speaker = speaker ?? const GuideSpeaker(),
-        _playerFactory = player {
+  }) : speaker = speaker ?? const GuideSpeaker(),
+       _playerFactory = player {
     engine.voiceDriven = recordingAsset == null;
     engine.onLineStart = recordingAsset == null ? (l, i) => _speak(l) : null;
     engine.addListener(_onEngine);
   }
+
+  @override
+  Future<void> setVolume(double v) async => _player?.setVolume(v);
 
   @override
   final String id;
@@ -157,7 +172,7 @@ class ChantProgram extends AudioProgram {
   Timer? _clock;
   final _watch = Stopwatch();
   int _token = 0;
-  final Repeat _repeat = Repeat.none;
+  Repeat _repeat = Repeat.none;
   bool _finishedReported = false;
   bool _disposed = false;
 
@@ -176,12 +191,13 @@ class ChantProgram extends AudioProgram {
   @override
   bool get finished => engine.finished;
 
-  /// Repeat modes are gone (repetition guard, 29 Nov 2026): a recording
-  /// never plays again by itself. Setting it does nothing.
   @override
   Repeat get repeat => _repeat;
   @override
-  set repeat(Repeat r) {}
+  set repeat(Repeat r) {
+    _repeat = r;
+    notifyListeners();
+  }
 
   // ------------------------------------------------------------ timeline
 
@@ -422,22 +438,23 @@ ChantProgram recordingProgram({
   required String asset,
   List<TextLine> lines = const [],
   TrackPlayer Function()? player,
-}) =>
-    ChantProgram(
-      id: id,
-      engine: ChantEngine(lines: lines.isNotEmpty ? lines : [TextLine(id: 'rec', script: title, translit: '', meaning: const LocalizedText({}))]),
-      title: title,
-      artist: artist,
-      lang: lang,
-      recordingAsset: asset,
-      player: player,
-    );
+}) => ChantProgram(
+  id: id,
+  engine: ChantEngine(
+    lines: lines.isNotEmpty ? lines : [TextLine(id: 'rec', script: title, translit: '', meaning: const LocalizedText({}))],
+  ),
+  title: title,
+  artist: artist,
+  lang: lang,
+  recordingAsset: asset,
+  player: player,
+);
 
 /// A queue of chants (bhajan playlist) with auto-advance, loop (all) and
 /// repeat-one, all running in the background.
 class PlaylistProgram extends AudioProgram {
   PlaylistProgram({required this.id, required this.titles, required this.artists, required this.build, int start = 0})
-      : _index = start.clamp(0, titles.length - 1) {
+    : _index = start.clamp(0, titles.length - 1) {
     _load(_index);
   }
 
@@ -451,7 +468,7 @@ class PlaylistProgram extends AudioProgram {
 
   int _index;
   late ChantProgram current;
-  final Repeat _repeat = Repeat.none;
+  Repeat _repeat = Repeat.none;
   bool _finished = false;
 
   void _load(int i) {
@@ -474,23 +491,12 @@ class PlaylistProgram extends AudioProgram {
     if (autoplay) await current.play();
   }
 
-  late final QueueGuard _guard = QueueGuard('playlist:$id');
-
   void _itemFinished() {
     // Outside the engine's own notification, so the old engine can go.
-    // Auto-advance only to an item whose file has not played in this
-    // session (repetition guard): a duplicate is skipped and logged.
     scheduleMicrotask(() async {
-      _guard.admit(current.recordingAsset ?? 'line:${titles[_index]}', slot: _index);
-      var n = _index + 1;
-      while (n < titles.length) {
-        final next = build(n);
-        final file = next.recordingAsset ?? 'line:${titles[n]}';
-        next.dispose();
-        if (_guard.admit(file, slot: n)) break;
-        n++;
-      }
-      if (n < titles.length) return _goTo(n, autoplay: true);
+      if (_repeat == Repeat.one) return _goTo(_index, autoplay: true);
+      if (_index + 1 < titles.length) return _goTo(_index + 1, autoplay: true);
+      if (_repeat == Repeat.all) return _goTo(0, autoplay: true);
       _finished = true;
       notifyListeners();
       onFinished?.call();
@@ -516,11 +522,13 @@ class PlaylistProgram extends AudioProgram {
   @override
   Duration get duration => current.duration;
 
-  /// No repeat modes (repetition guard, 29 Nov 2026).
   @override
   Repeat get repeat => _repeat;
   @override
-  set repeat(Repeat r) {}
+  set repeat(Repeat r) {
+    _repeat = r;
+    notifyListeners();
+  }
 
   @override
   Future<void> play() async {
@@ -530,6 +538,8 @@ class PlaylistProgram extends AudioProgram {
 
   @override
   Future<void> pause() => current.pause();
+  @override
+  Future<void> setVolume(double v) => current.setVolume(v);
   @override
   Future<void> next() => _goTo((_index + 1) % titles.length, autoplay: current.playing);
   @override

@@ -104,7 +104,7 @@ class _PoojaSetupBodyState extends State<PoojaSetupBody> {
               onTap: () => setState(() => _vidhanamId = c.id),
               color: c.id == choice.id ? K.maroon : null,
               child: Row(children: [
-                Icon(c.id == PoojaChoices.archanaId ? Icons.local_florist_outlined : Icons.record_voice_over_outlined,
+                Icon(c.id == PoojaChoices.archanaId ? Icons.local_florist_outlined : c.id == PoojaChoices.dailyId ? Icons.wb_sunny_outlined : Icons.record_voice_over_outlined,
                     color: c.id == choice.id ? K.goldSoft : K.maroon),
                 const SizedBox(width: 12),
                 Expanded(
@@ -174,6 +174,7 @@ class PoojaChoice {
 class PoojaChoices {
   static const archanaId = 'archana5';
   static const guruswamyId = 'guruswamy_nitya';
+  static const dailyId = PoojaSession.dailyPoojaId;
 
   /// The god's one Archana: its namavali, voiced by the short recording
   /// when there is one (Ayyappa: Guruswamy's 16-name Archana), else the full
@@ -194,8 +195,11 @@ class PoojaChoices {
     return null;
   }
 
-  /// 1. 5-minute Archana: the short nitya pooja with the Archana in it.
-  /// 2. Guruswamy Nitya Pooja: every step in Guruswamy's voice.
+  /// Founder brief, 29 Nov 2026: three poojas, in this order.
+  /// 1. Archana: the short nitya pooja with the 16-name Archana (under 5 min).
+  /// 2. Daily Pooja: the full vidhanam with step 24 replaced by the 16-name
+  ///    Archana, one gapless queue (about 20 min).
+  /// 3. Guruswamy Nitya Pooja: every step in Guruswamy's voice, unchanged.
   static List<PoojaChoice> of(PackRepository repo, DeityPack d) {
     final base = d.pooja('nitya5') ?? d.poojas.first;
     final archana = archanaStep(repo, d);
@@ -206,8 +210,18 @@ class PoojaChoices {
       steps: archana == null ? base.steps : base.withArchana(archana).steps,
     );
     final gs = d.pooja(guruswamyId);
+    final at24 = gs == null ? -1 : gs.steps.indexWhere((s) => s.voice.uri.endsWith('.step_24'));
+    final daily = gs == null || archana == null || at24 < 0
+        ? null
+        : PoojaVidhanam(
+            id: dailyId,
+            name: const LocalizedText({'en': 'Daily Pooja', 'te': 'దైనిక పూజ'}),
+            lengthMin: 20,
+            steps: [...gs.steps.take(at24), archana, ...gs.steps.skip(at24 + 1)],
+          );
     return [
       PoojaChoice(archanaId, five),
+      if (daily != null) PoojaChoice(dailyId, daily),
       if (gs != null)
         PoojaChoice(guruswamyId, PoojaVidhanam(
           id: gs.id,

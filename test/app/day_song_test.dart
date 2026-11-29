@@ -25,9 +25,7 @@ import '../core/audio/fakes.dart';
 /// The real manifest, with every listed MP3 treated as bundled.
 AudioManifest allBundled() {
   final j = jsonDecode(File('assets/audio/manifest.json').readAsStringSync()) as Map<String, dynamic>;
-  final tracks = {
-    for (final t in (j['tracks'] as List).cast<Map<String, dynamic>>()) t['id'] as String: AudioTrack.fromJson(t),
-  };
+  final tracks = {for (final t in (j['tracks'] as List).cast<Map<String, dynamic>>()) t['id'] as String: AudioTrack.fromJson(t)};
   return AudioManifest(tracks, {for (final t in tracks.values) t.file});
 }
 
@@ -109,13 +107,17 @@ void main() {
   testWidgets('Morning queue: Guruswamy\'s closing file, once bundled, plays after the Archana and before the song', (t) async {
     final state = await boot(t, '2026-12-02T06:30:00+05:30');
     final q = RitualScreen.morningQueue(state.ritualPlan(RitualSlot.morning), lookupAppLocalizations(const Locale('en')))!;
-    expect([for (final s in q) s.id],
-        ['sankalpam-05a', 'sankalpam-prompt', 'name-pause', 'sankalpam-05b', 'archana-16', 'archana-closing', 'song:harivarasanam']);
+    expect(
+      [for (final s in q) s.id],
+      ['sankalpam-05a', 'sankalpam-prompt', 'name-pause', 'sankalpam-05b', 'archana-16', 'archana-closing', 'song:harivarasanam'],
+    );
     expect(q[5].asset, 'assets/audio/guruswamy/archana-closing-guruswamy.mp3');
     expect(RitualScreen.morningQueue(state.ritualPlan(RitualSlot.evening), lookupAppLocalizations(const Locale('en'))), isNull);
   });
 
-  testWidgets('Morning ritual plays as one queue: 05a, prompt, 5.0 s pause, 05b, Archana 16, closing slot, day song; no taps after Play', (t) async {
+  testWidgets('Morning ritual plays as one queue: 05a, prompt, 5.0 s pause, 05b, Archana 16, closing slot, day song; no taps after Play', (
+    t,
+  ) async {
     final seqs = <FakeSequence>[];
     debugSequencePlayer = () {
       final f = FakeSequence(lengthOf: (a) => a == pauseAsset ? namePauseDuration : const Duration(seconds: 3));
@@ -153,8 +155,10 @@ void main() {
     await pumps();
     final p = KalpamAudio.instance.program! as SequenceProgram;
     // Exactly the contract's queue, each segment once, nothing else.
-    expect([for (final s in p.segments) s.id],
-        ['sankalpam-05a', 'sankalpam-prompt', 'name-pause', 'sankalpam-05b', 'archana-16', 'song:harivarasanam']);
+    expect(
+      [for (final s in p.segments) s.id],
+      ['sankalpam-05a', 'sankalpam-prompt', 'name-pause', 'sankalpam-05b', 'archana-16', 'song:harivarasanam'],
+    );
     expect(seqs.single.assets[1], contains('step-05-prompt-guruswamy'));
     expect(seqs.single.assets[2], pauseAsset);
     expect(seqs.single.assets[4], contains('archana-16-names'));
@@ -180,8 +184,11 @@ void main() {
     expect(find.text('Sankalpam completed'), findsOneWidget);
     await play(const Duration(seconds: 3)); // the Archana
     expect(p.segment.id, 'song:harivarasanam');
-    expect(find.text('Sarve Jana Sukhino Bhavantu — Archana completed'), findsOneWidget,
-        reason: 'the closing slot shows its line until Guruswamy\'s file lands');
+    expect(
+      find.text('Sarve Jana Sukhino Bhavantu — Archana completed'),
+      findsOneWidget,
+      reason: 'the closing slot shows its line until Guruswamy\'s file lands',
+    );
     await play(const Duration(seconds: 3)); // the day's song
     expect(p.finished, isTrue);
     expect(find.byKey(const Key('ritual-complete')), findsOneWidget);
@@ -207,15 +214,21 @@ void main() {
     await t.pumpAndSettle();
   });
 
-  testWidgets('recording-only song (Sai Baba Chalisa) plays in full with a lyrics-to-follow note', (t) async {
+  testWidgets('bhajan player: title and god only, no lyrics, loops by itself, Stop', (t) async {
     await boot(t, '2026-11-26T06:30:00+05:30');
     KalpamApp.navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const BhajanPlayerScreen(bhajanId: 'sai_baba_chalisa')));
     await t.pumpAndSettle();
-    expect(find.byKey(const ValueKey('lyrics-to-follow')), findsOneWidget);
+    expect(find.byKey(const ValueKey('bhajan-title')), findsOneWidget);
+    expect(find.byKey(const ValueKey('bhajan-god')), findsOneWidget);
+    expect(find.byKey(const ValueKey('lyrics-to-follow')), findsNothing);
+    expect(find.byKey(const ValueKey('current-lyric')), findsNothing);
+    expect(KalpamAudio.instance.program!.repeat, Repeat.one, reason: 'a single bhajan loops until the devotee stops it');
     expect(find.text("Guruswamy's voice for this is coming. Follow the text on screen."), findsNothing);
     await t.pump(const Duration(milliseconds: 200));
     expect(KalpamAudio.instance.program!.playing, isTrue, reason: 'one tap: the player opens already playing');
-    await t.tap(find.byKey(const ValueKey('bhajan-play')));
+    await t.tap(find.byKey(const ValueKey('bhajan-stop')));
+    await t.pump(const Duration(milliseconds: 100));
+    expect(KalpamAudio.instance.program!.playing, isFalse, reason: 'Stop ends the sound');
     KalpamApp.navigatorKey.currentState!.pop();
     await t.pumpAndSettle();
   });
@@ -261,7 +274,19 @@ void main() {
     await t.pumpAndSettle();
     final text = File('assets/audio/SOURCES.md').readAsStringSync();
     // Every CC-BY YouTube attribution is on screen.
-    for (final id in ['5W7WOMBWP0s', 'AbUKtKzCpk8', 'BWYvMr7OnZo', 'MC4cVGCizAk', 'vhm256mN1rU', 'ZF-VZTR3Ds8', 'bEnI2qJB3sA', 'k_j2US37fdM', 'MfxsA460LiE', 'uMMYWHcMalQ', 'ge3-d9DHfug']) {
+    for (final id in [
+      '5W7WOMBWP0s',
+      'AbUKtKzCpk8',
+      'BWYvMr7OnZo',
+      'MC4cVGCizAk',
+      'vhm256mN1rU',
+      'ZF-VZTR3Ds8',
+      'bEnI2qJB3sA',
+      'k_j2US37fdM',
+      'MfxsA460LiE',
+      'uMMYWHcMalQ',
+      'ge3-d9DHfug',
+    ]) {
       expect(text, contains(id));
       await t.scrollUntilVisible(find.textContaining(id), 200, scrollable: find.byType(Scrollable).first);
       expect(find.textContaining(id), findsOneWidget, reason: id);

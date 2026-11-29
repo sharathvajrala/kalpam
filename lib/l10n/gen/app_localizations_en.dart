@@ -258,6 +258,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hintTapIcon => 'Tap the glowing icon';
 
   @override
+  String get actionStop => 'Stop';
+
+  @override
+  String actionRunning(String name) {
+    return '$name: offering now';
+  }
+
+  @override
+  String get tapWait => 'Please wait, or tap Stop';
+
+  @override
+  String get hintNamePause => 'Say your gotram and name now';
+
+  @override
+  String get seekBack10 => 'Back 10 seconds';
+
+  @override
+  String get seekForward10 => 'Forward 10 seconds';
+
+  @override
+  String get stopPooja => 'Stop pooja';
+
+  @override
+  String get poojaStopped => 'Stopped. Press play to continue from this step.';
+
+  @override
   String get playRitual => 'Play the morning ritual';
 
   @override

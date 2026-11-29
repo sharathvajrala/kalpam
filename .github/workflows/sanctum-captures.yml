@@ -128,6 +128,10 @@ jobs:
           set -e
           kill -INT $REC || true
           wait $REC || true
+          # Unity's own log lines (dhoop smoke rate/alive, stopAll, tier drops).
+          xcrun simctl spawn "$UDID" log show --last 40m --style compact \
+            --predicate 'eventMessage CONTAINS "[Kalpam]"' > captures/ios/unity-log.txt 2>/dev/null || true
+          wc -l captures/ios/unity-log.txt || true
           ls -la captures/ios
           exit $STATUS
       - uses: actions/upload-artifact@v4
