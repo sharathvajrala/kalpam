@@ -133,4 +133,18 @@ void main() {
     expect(s.hasNameAndGotra, isFalse);
     s.dispose();
   });
+
+  test('bundled Guruswamy files are exactly the manifest set, no stale copies, all the 0.17 re-mix', () {
+    final manifest = jsonDecode(File('assets/audio/manifest.json').readAsStringSync()) as Map<String, dynamic>;
+    final gs = [
+      for (final t in (manifest['tracks'] as List).cast<Map<String, dynamic>>())
+        if ((t['id'] as String).startsWith('audio.gs.')) t,
+    ];
+    final onDisk = Directory('assets/audio/guruswamy').listSync().whereType<File>().map((f) => f.path).toSet();
+    expect(onDisk, {for (final t in gs) t['file'] as String});
+    expect(gs.length, 41);
+    for (final t in gs) {
+      expect((t['encoding'] as String), contains('0.17'), reason: t['id'] as String);
+    }
+  });
 }

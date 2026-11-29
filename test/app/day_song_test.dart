@@ -155,6 +155,7 @@ void main() {
     }
     final p = KalpamAudio.instance.program as ChantProgram;
     expect(p.id, 'archana:ayyappa:recording');
+    expect(p.recordingAsset, 'assets/audio/guruswamy/archana-16-names-guruswamy.mp3', reason: 'Short 16 plays the 16-name file');
     expect(p.usesRecording, isTrue);
     expect(tracks, isNotEmpty);
     await KalpamAudio.instance.pause();

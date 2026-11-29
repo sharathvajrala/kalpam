@@ -30,6 +30,8 @@ def uses(tid):
             if a.get("sung") == ref:
                 days = j.get("parayanamDays") or []
                 out.append(f"stotra {j['id']} ({title(j)}) for {', '.join(j['deityIds'])}" + (f"; parayanam days {days}" if days else ""))
+            elif a.get("short") == ref:
+                out.append(f"short-form archana (Short 16) of stotra {j['id']}")
             elif ref in a.get("alternates", []):
                 out.append(f"alternate rendition of stotra {j['id']}")
         elif kind == "bhajan" and j.get("audio") == ref:

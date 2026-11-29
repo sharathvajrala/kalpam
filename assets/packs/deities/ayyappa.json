@@ -1040,10 +1040,10 @@
   {
    "id": "guruswamy_nitya",
    "name": {
-    "en": "Nitya Pooja with Guruswamy (21 min)",
-    "te": "గురుస్వామితో నిత్య పూజ (21 నిమిషాలు)"
+    "en": "Nitya Pooja with Guruswamy (23 min)",
+    "te": "గురుస్వామితో నిత్య పూజ (23 నిమిషాలు)"
    },
-   "lengthMin": 21,
+   "lengthMin": 23,
    "steps": [
     {
      "upachara": "prarthana",
@@ -1062,7 +1062,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_01",
      "action": "none",
      "target": 1,
-     "autoDurationSec": 13
+     "autoDurationSec": 17
     },
     {
      "upachara": "achamanam",
@@ -1081,7 +1081,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_02",
      "action": "none",
      "target": 1,
-     "autoDurationSec": 67
+     "autoDurationSec": 74
     },
     {
      "upachara": "deepam",
@@ -1100,7 +1100,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_03",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 19
+     "autoDurationSec": 21
     },
     {
      "upachara": "pranayamam",
@@ -1119,7 +1119,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_04",
      "action": "none",
      "target": 1,
-     "autoDurationSec": 17
+     "autoDurationSec": 27
     },
     {
      "upachara": "sankalpam",
@@ -1138,7 +1138,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_05",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 87,
+     "autoDurationSec": 84,
      "voiceSplit": {
       "beforeName": "manifest://audio.gs.ayyappa.step_05a",
       "afterName": "manifest://audio.gs.ayyappa.step_05b",
@@ -1162,7 +1162,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_06",
      "action": "none",
      "target": 1,
-     "autoDurationSec": 16
+     "autoDurationSec": 18
     },
     {
      "upachara": "punah_sankalpam",
@@ -1181,7 +1181,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_07",
      "action": "none",
      "target": 1,
-     "autoDurationSec": 18
+     "autoDurationSec": 20
     },
     {
      "upachara": "dhyanam",
@@ -1200,7 +1200,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_08",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 62
+     "autoDurationSec": 25
     },
     {
      "upachara": "avahanam",
@@ -1219,7 +1219,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_09",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 6
+     "autoDurationSec": 7
     },
     {
      "upachara": "asanam",
@@ -1257,7 +1257,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_11",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 8
+     "autoDurationSec": 9
     },
     {
      "upachara": "arghyam",
@@ -1276,7 +1276,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_12",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 8
+     "autoDurationSec": 9
     },
     {
      "upachara": "achamaniyam",
@@ -1295,7 +1295,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_13",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 7
+     "autoDurationSec": 8
     },
     {
      "upachara": "madhuparkam",
@@ -1314,7 +1314,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_14",
      "action": "none",
      "target": 1,
-     "autoDurationSec": 7
+     "autoDurationSec": 9
     },
     {
      "upachara": "abhishekam",
@@ -1333,7 +1333,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_15",
      "action": "pour",
      "target": 1,
-     "autoDurationSec": 67,
+     "autoDurationSec": 75,
      "options": [
       "water",
       "milk",
@@ -1358,7 +1358,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_16",
      "action": "none",
      "target": 1,
-     "autoDurationSec": 8
+     "autoDurationSec": 10
     },
     {
      "upachara": "vastram",
@@ -1377,7 +1377,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_17",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 7
+     "autoDurationSec": 8
     },
     {
      "upachara": "yagnopavitam",
@@ -1396,7 +1396,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_18",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 7
+     "autoDurationSec": 9
     },
     {
      "upachara": "gandham",
@@ -1415,7 +1415,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_19",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 25
+     "autoDurationSec": 63
     },
     {
      "upachara": "akshatalu",
@@ -1453,7 +1453,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_21",
      "action": "none",
      "target": 1,
-     "autoDurationSec": 140
+     "autoDurationSec": 124
     },
     {
      "upachara": "moolamantram",
@@ -1472,7 +1472,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_22",
      "action": "none",
      "target": 1,
-     "autoDurationSec": 22
+     "autoDurationSec": 19
     },
     {
      "upachara": "namaskaram",
@@ -1491,7 +1491,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_23",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 19
+     "autoDurationSec": 21
     },
     {
      "upachara": "pushpam",
@@ -1510,7 +1510,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_24",
      "action": "shower",
      "target": 3,
-     "autoDurationSec": 201
+     "autoDurationSec": 207
     },
     {
      "upachara": "dhoopam",
@@ -1548,7 +1548,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_26",
      "action": "none",
      "target": 1,
-     "autoDurationSec": 16
+     "autoDurationSec": 17
     },
     {
      "upachara": "naivedyam",
@@ -1567,7 +1567,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_27",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 46
+     "autoDurationSec": 45
     },
     {
      "upachara": "tambulam",
@@ -1586,7 +1586,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_28",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 15
+     "autoDurationSec": 13
     },
     {
      "upachara": "aarti",
@@ -1605,7 +1605,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_29",
      "action": "drag_circle",
      "target": 3,
-     "autoDurationSec": 18
+     "autoDurationSec": 21
     },
     {
      "upachara": "pancharatna_namaskaram",
@@ -1624,7 +1624,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_30",
      "action": "none",
      "target": 1,
-     "autoDurationSec": 91
+     "autoDurationSec": 102
     },
     {
      "upachara": "mantrapushpam",
@@ -1643,7 +1643,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_31",
      "action": "shower",
      "target": 1,
-     "autoDurationSec": 17
+     "autoDurationSec": 18
     },
     {
      "upachara": "pradakshina",
@@ -1662,7 +1662,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_32",
      "action": "walk_around",
      "target": 3,
-     "autoDurationSec": 28
+     "autoDurationSec": 30
     },
     {
      "upachara": "kshama_prarthana",
@@ -1681,7 +1681,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_33",
      "action": "none",
      "target": 1,
-     "autoDurationSec": 31
+     "autoDurationSec": 119
     },
     {
      "upachara": "sharanu_ghosha",
@@ -1700,7 +1700,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_34",
      "action": "none",
      "target": 1,
-     "autoDurationSec": 88
+     "autoDurationSec": 76
     },
     {
      "upachara": "udvasanam",
@@ -1719,7 +1719,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_35",
      "action": "none",
      "target": 1,
-     "autoDurationSec": 19
+     "autoDurationSec": 20
     },
     {
      "upachara": "closing",
@@ -1738,7 +1738,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_36",
      "action": "none",
      "target": 1,
-     "autoDurationSec": 8
+     "autoDurationSec": 9
     }
    ]
   }

@@ -241,7 +241,11 @@ class _RitualScreenState extends State<RitualScreen> {
   Future<void> _startRecite(RitualPlan plan, RitualStep s) async {
     final app = AppScope.read(context);
     final l = lookupAppLocalizations(Locale(app.lang));
-    final rec = Recitation.recordingFor(s.stotra?.sung ?? MediaRef.none);
+    // Short form (fewer names than the full namavali): the short recording
+    // when there is one (Guruswamy Archana 16), else the full one.
+    final short = app.archanaFormFor(app.today) == ArchanaForm.short;
+    final rec = (short ? Recitation.recordingFor(s.stotra?.shortSung ?? MediaRef.none) : null) ??
+        Recitation.recordingFor(s.stotra?.sung ?? MediaRef.none);
     // A Guruswamy Archana recording is the whole archana (its own lead-in
     // and every name): it plays from the start while the devotee offers
     // flowers at their own pace.

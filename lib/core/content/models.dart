@@ -473,6 +473,7 @@ class StotraItem {
     required this.lines,
     required this.complete,
     this.alternates = const [],
+    this.shortSung = MediaRef.none,
   });
   final String id;
   final int version;
@@ -486,6 +487,9 @@ class StotraItem {
   /// Other recorded renditions (e.g. a second Vishnu Sahasranamam); the
   /// player offers them when bundled. [sung] is the primary.
   final List<MediaRef> alternates;
+
+  /// The short-form archana recording (the ritual's Short 16), if any.
+  final MediaRef shortSung;
   final List<TextLine> lines;
 
   /// false while only a verified sample is bundled (ASSETS_TODO.md).
@@ -505,6 +509,7 @@ class StotraItem {
       sung: _media(audio['sung']),
       learn: _media(audio['learn']),
       alternates: [for (final a in (audio['alternates'] as List? ?? const [])) MediaRef(a.toString())],
+      shortSung: _media(audio['short']),
       lines: _list(j['lines'], TextLine.fromJson),
       complete: j['complete'] as bool? ?? false,
     );

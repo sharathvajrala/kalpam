@@ -275,6 +275,9 @@ RECORDED = {
  "maha_mrityunjaya": ["audio.free.maha_mrityunjaya"],
 }
 
+# Short-form archana recordings (the ritual's Short 16), Guruswamy.
+SHORT_RECORDING = {"ayyappa_saranam_108": "audio.gs.ayyappa.archana_16"}
+
 # Closing chant / aarti per god (the pooja closing and the ritual's aarti
 # step). The Sanskrit aarti is a Govinda aarti, so it goes to Venkateswara
 # only; other gods keep their placeholder until their aarti is recorded.
@@ -319,6 +322,7 @@ def stotra(sid, title, deities, cat, days, source, lines, complete=False):
         "deityIds": deities, "category": cat, "parayanamDays": days, "source": source, "verifiedBy": None,
         "complete": complete,
         "audio": {"sung": rec(RECORDED[sid][0]) if sid in RECORDED else f"placeholder://audio/stotra/{sid}/sung",
+                  **({"short": rec(SHORT_RECORDING[sid])} if sid in SHORT_RECORDING else {}),
                   "alternates": [rec(x) for x in RECORDED.get(sid, [])[1:]], "learn": f"placeholder://audio/stotra/{sid}/learn"},
         **({"license": [lic(x) for x in RECORDED[sid]]} if sid in RECORDED else {}),
         "lines": [{"id": f"l{i+1}", "te": te, "translit": tr, "meaning": m} for i, (te, tr, m) in enumerate(lines)]})

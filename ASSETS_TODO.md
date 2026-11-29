@@ -103,9 +103,10 @@ spoken, with the label `placeholderVoice` ("Guruswamy's voice for this is coming
     - On Android, a male Telugu device voice (te-in-x-tem) speaks the filled phrase. This is the one approved
       exception, and the app never imitates Guruswamy. On iOS nothing is spoken: the devotee says it.
     - Step-05b resumes on a tap or after 6 s. Until 05a and 05b are bundled, the whole step-05 plays.
-    - FILES NOT RECEIVED: step-05a-sankalpam-before-name.mp3, step-05b-sankalpam-after-name.mp3 and
-      step-05-prompt-guruswamy.mp3.
-  - The Archana has no 16-name (short) file: an Ayyappa Archana with a recording always plays all 108.
+    - Files received and bundled 29 Nov 2026 (00:53 UTC re-mix): 05a, 05b and the prompt.
+  - Ayyappa Archana Short 16 plays archana-16-names-guruswamy.mp3 (stotra audio.short); Full plays the 108.
+  - 29 Nov 2026: the whole set was re-mixed with the tanpura at 0.17 gain (VOICE-SPEC.md). The 41 bundled files are
+    byte-identical to project-files kalpam/audio/guruswamy/, and no older copies remain (test guruswamy_test).
   - Every other god, the ritual Sankalpam, chant-along stotras, bhajans without a recording, and Elder Mode
     read-outs are now silent until their Guruswamy files arrive. Elder Mode's spoken "today" digest is built at
     run time, so it cannot be pre-rendered as one file.
