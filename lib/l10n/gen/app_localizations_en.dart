@@ -293,9 +293,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get poojaStopped => 'Stopped. Press play to continue from this step.';
 
   @override
-  String get moolaMantram => 'Moola Mantram';
-
-  @override
   String get playRitual => 'Play the morning ritual';
 
   @override
@@ -1242,6 +1239,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get daySong => 'Today\'s song';
+
+  @override
+  String get moolaMantram => 'Moola Mantram';
 
   @override
   String get daySongDesc => 'A real recording plays after the Archana.';

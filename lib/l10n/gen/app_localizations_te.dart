@@ -292,9 +292,6 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఆపబడింది. ఈ ఉపచారం నుండి కొనసాగించడానికి ప్లే నొక్కండి.';
 
   @override
-  String get moolaMantram => 'మూల మంత్రం';
-
-  @override
   String get playRitual => 'ఉదయ పూజ వినిపించు';
 
   @override
@@ -1239,6 +1236,9 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get daySong => 'నేటి గీతం';
+
+  @override
+  String get moolaMantram => 'మూల మంత్రం';
 
   @override
   String get daySongDesc => 'అర్చన తర్వాత అసలు రికార్డింగ్ వినిపిస్తుంది.';
