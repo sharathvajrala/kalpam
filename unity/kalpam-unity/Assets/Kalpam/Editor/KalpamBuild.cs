@@ -58,10 +58,14 @@ namespace Kalpam.Sanctum.EditorTools
             // Gamma: cheaper on entry-level GPUs and what Kalpam/Baked is tuned for.
             PlayerSettings.colorSpace = ColorSpace.Gamma;
             PlayerSettings.SetScriptingBackend(nbt, ScriptingImplementation.IL2CPP);
-            PlayerSettings.SetIl2CppCodeGeneration(nbt, Il2CppCodeGeneration.OptimizeSpeed);
+            // Size first (founder size fix, 29 Nov 2026): smaller IL2CPP
+            // code, more managed stripping (link.xml keeps what is reached
+            // by reflection or by message name), unused engine code out.
+            PlayerSettings.SetIl2CppCodeGeneration(nbt, Il2CppCodeGeneration.OptimizeSize);
             PlayerSettings.SetIl2CppCompilerConfiguration(nbt, Il2CppCompilerConfiguration.Release);
-            PlayerSettings.SetManagedStrippingLevel(nbt, ManagedStrippingLevel.Low);
+            PlayerSettings.SetManagedStrippingLevel(nbt, ManagedStrippingLevel.Medium);
             PlayerSettings.stripEngineCode = true;
+            PlayerSettings.stripUnusedMeshComponents = true;
             EditorUserBuildSettings.development = false;
             EditorUserBuildSettings.allowDebugging = false;
         }

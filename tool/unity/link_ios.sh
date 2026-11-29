@@ -19,10 +19,17 @@ xcodebuild build \
   CONFIGURATION_BUILD_DIR="$OUT" \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
   ENABLE_BITCODE=NO \
+  DEPLOYMENT_POSTPROCESSING=YES STRIP_INSTALLED_PRODUCT=YES STRIP_STYLE=non-global COPY_PHASE_STRIP=YES \
+  DEBUG_INFORMATION_FORMAT=dwarf-with-dsym GCC_GENERATE_DEBUGGING_SYMBOLS=NO \
   | tee "$OUT/../unityframework-build.log" | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
 test -d "$OUT/UnityFramework.framework" || { echo "::error::UnityFramework.framework was not built. Last lines:"; tail -60 "$OUT/../unityframework-build.log"; exit 1; }
+# Size (founder size fix, 29 Nov 2026): no symbol table in the shipped
+# binary; print what the framework is made of.
+xcrun strip -x "$OUT/UnityFramework.framework/UnityFramework" 2>/dev/null || true
 echo "== UnityFramework.framework"
 du -sh "$OUT/UnityFramework.framework"
+echo "   binary: $(du -h "$OUT/UnityFramework.framework/UnityFramework" | cut -f1)  Data: $(du -sh "$OUT/UnityFramework.framework/Data" 2>/dev/null | cut -f1)"
+du -sh "$OUT/UnityFramework.framework/Data"/* 2>/dev/null | sort -h | tail -8 || true
 ls "$OUT/UnityFramework.framework" | head -20
 lipo -info "$OUT/UnityFramework.framework/UnityFramework" || true
 test -d "$OUT/UnityFramework.framework/Data" && echo "Data folder embedded in the framework" || echo "::warning::No Data folder inside UnityFramework.framework"

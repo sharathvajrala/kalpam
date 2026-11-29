@@ -164,12 +164,19 @@ jobs:
           echo "Path: $IPA"
           echo "Size: $(du -h "$IPA" | cut -f1) ($(stat -f%z "$IPA") bytes)"
           echo "Version: $(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$RUNNER_TEMP"/ipa-check/Payload/*.app/Info.plist) build $(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$RUNNER_TEMP"/ipa-check/Payload/*.app/Info.plist)"
+          APP="$(ls -d "$RUNNER_TEMP"/ipa-check/Payload/*.app)"
+          echo "== Size (founder size fix, 29 Nov 2026)"
+          echo "KALPAM_SIZE ios ipa (compressed, close to the App Store download): $(du -h "$IPA" | cut -f1)"
+          echo "KALPAM_SIZE ios app installed (uncompressed): $(du -sh "$APP" | cut -f1)"
+          du -sh "$APP"/Frameworks/* 2>/dev/null | sort -h | tail -6
+          echo "   flutter audio assets: $(du -sh "$APP"/Frameworks/App.framework/flutter_assets/assets/audio 2>/dev/null | cut -f1)"
           echo "== Unity sanctum"
           UF="$(ls -d "$RUNNER_TEMP"/ipa-check/Payload/*.app/Frameworks/UnityFramework.framework 2>/dev/null || true)"
           if [ -n "$UF" ]; then
             echo "UnityFramework.framework embedded: $(du -sh "$UF" | cut -f1)"
             codesign -dvv "$UF" 2>&1 | grep -E "^(Identifier|Authority|TeamIdentifier)=" || true
             ls "$UF/Data" | head -10 || true
+            echo "   UnityFramework binary: $(du -h "$UF/UnityFramework" | cut -f1)  Data: $(du -sh "$UF/Data" | cut -f1)"
           else
             echo "No UnityFramework.framework in this IPA (Flutter stand-in sanctum)."
             if [ "${{ inputs.unity }}" = "true" ]; then echo "::error::Unity build requested but the IPA has no UnityFramework."; exit 1; fi

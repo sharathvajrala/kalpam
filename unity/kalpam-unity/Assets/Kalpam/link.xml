@@ -12,4 +12,7 @@
     <type fullname="UnityEngine.Rendering.VolumeProfile" preserve="all"/>
   </assembly>
   <assembly fullname="Kalpam.Sanctum" preserve="all"/>
+  <!-- Flutter calls into Unity by message name (UnitySendMessage). -->
+  <assembly fullname="FlutterEmbed.Runtime" preserve="all"/>
+  <assembly fullname="FlutterEmbed.SendToFlutter" preserve="all"/>
 </linker>
