@@ -85,8 +85,9 @@ void main() {
   void mark(String what) => _log('KALPAM_CAPTURE $what t=${DateTime.now().toIso8601String()}');
 
   testWidgets('background audio: archana locked mid-way with lock-screen controls', (t) async {
-    // Saturday 28 Nov 2026, 6:35 AM IST: Day God = Venkateswara.
-    final fixed = DateTime.parse('2026-11-28T06:35:00+05:30');
+    // Wednesday 2 Dec 2026, 6:35 AM IST: Day God = Ayyappa, whose Sankalpam
+    // Guruswamy has recorded (05a, prompt, 05b).
+    final fixed = DateTime.parse('2026-12-02T06:35:00+05:30');
     SharedPreferences.setMockInitialValues({
       'onboarded': true,
       'lang': lang,
@@ -101,6 +102,8 @@ void main() {
     final repo = await PackRepository.load(rootBundle.loadString);
     await AudioManifest.load(rootBundle);
     final state = AppState(repo: repo, prefs: await SharedPreferences.getInstance(), clock: () => fixed);
+    // A name and gotram so the pause shows the filled line (and Android says it).
+    await state.saveFamilyProfile(name: 'Rama', gotra: 'Bharadwaja');
     await KalpamAudio.init();
     PoojaScreen.debugUseSensors = false;
     await t.pumpWidget(KalpamApp(state: state));
