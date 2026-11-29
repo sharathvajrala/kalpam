@@ -1,0 +1,18 @@
+tts_default_synth: null
+package:com.google.android.tts
+pulse client: 0	module-systemd-login.c	(null)
+pulse client: 6	protocol-native.c	pactl
+05:32:50.080 audio recording started
+05:39:40.807 app: PROOF platform=android god=ayyappa
+05:39:46.400 app: INPUT tap Play (the only input of the ritual)
+05:47:16.254 app: PROOF ritual segments=6/6 each-once=true pause=5.10s (file 5000ms) maxJoin=6283ms inputs=1
+05:47:20.074 app: INPUT tap Begin (the only input of the pooja)
+05:47:21.078 app: PROOF pooja guided=true iconBar=true
+05:58:55.916 app: INPUT icon deepam during step 24 (optional; effect=deepam, step still 24)
+05:58:57.228 app: INPUT icon bell during step 24 (optional; effect=bell, step still 24)
+05:58:58.614 app: INPUT icon dhoopam during step 24 (optional; effect=dhoopam, step still 24)
+05:58:59.564 app: INPUT icon naivedyam during step 24 (optional; effect=naivedyam, step still 24)
+06:10:25.871 app: PROOF pooja completed=true recordings=38 unique=38 archana16=false archana108=false pause=5.00s maxJoin=167ms
+06:10:25.877 app: CAPTURE end t=2026-11-29T06:10:24.716823
+wrote captures/android/archana-locked.mp4
+audio check: 2265 s recorded, 0 s with sound above the noise floor
