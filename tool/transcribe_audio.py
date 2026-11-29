@@ -6,7 +6,7 @@ from pathlib import Path
 from faster_whisper import WhisperModel
 
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
-model = WhisperModel("large-v3", device="cpu", compute_type="int8")
+model = WhisperModel("" + (sys.argv[0] and "large-v3") + "", device="cpu", compute_type="int8")
 md, js = ["# Transcripts (faster-whisper large-v3, te)\n"], {}
 for f in sys.argv[2:]:
     pcm = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], check=True, capture_output=True).stdout
