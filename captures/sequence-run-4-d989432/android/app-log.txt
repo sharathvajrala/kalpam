@@ -1,0 +1,386 @@
+I/flutter ( 6705): KALPAM_PROOF platform=android god=ayyappa
+I/flutter ( 6705): KALPAM_PROOF ritual screen open=true
+I/flutter ( 6705): KALPAM_INPUT tap Play (the only input of the ritual)
+I/flutter ( 6705): KALPAM_QUEUE ritual:ayyappa repeat=off shuffle=off 6 segments: 1.sankalpam-05a 2.sankalpam-prompt 3.name-pause 4.sankalpam-05b 5.archana-16 6.song:harivarasanam
+I/flutter ( 6705): KALPAM_QUEUE ritual 1.sankalpam-05a 2.sankalpam-prompt 3.name-pause 4.sankalpam-05b 5.archana-16 6.song:harivarasanam repeat=none
+I/flutter ( 6705): KALPAM_SEQ ritual:ayyappa +0ms start #1 sankalpam-05a
+I/flutter ( 6705): KALPAM_SEQ ritual:ayyappa +174ms audible #1 at=8ms
+I/flutter ( 6705): KALPAM_SEQ ritual:ayyappa +54058ms start #2 sankalpam-prompt at=54022ms
+I/flutter ( 6705): KALPAM_SEQ ritual:ayyappa +58707ms start #3 name-pause at=58694ms
+I/flutter ( 6705): KALPAM_SANKALPAM name pause: Bharadwaja గోత్రోద్భవస్య Rama నామధేయస్య (5.0 s)
+I/flutter ( 6705): KALPAM_VOICE sankalpam name line: te-in-x-tem-network [te-IN] - male te-IN voice (te-in-x-tem)
+I/flutter ( 6705): KALPAM_SHOT q01-ritual-name-pause
+I/flutter ( 6705): KALPAM_SEQ ritual:ayyappa +63758ms start #4 sankalpam-05b at=63734ms
+I/flutter ( 6705): KALPAM_SEQ ritual:ayyappa +97908ms start #5 archana-16 at=97845ms
+I/flutter ( 6705): KALPAM_SHOT q02-ritual-archana-names
+I/flutter ( 6705): KALPAM_SEQ ritual:ayyappa +133857ms start #6 song:harivarasanam at=133840ms
+I/flutter ( 6705): KALPAM_SHOT q03-ritual-archana-completed-banner
+I/flutter ( 6705): KALPAM_SEQ ritual:ayyappa +439960ms end of queue
+I/flutter ( 6705): KALPAM_SHOT q04-ritual-complete
+I/flutter ( 6705): KALPAM_SEQ ritual:ayyappa +0ms start #1 sankalpam-05a
+I/flutter ( 6705): KALPAM_SEQ ritual:ayyappa +174ms audible #1 at=8ms
+I/flutter ( 6705): KALPAM_SEQ ritual:ayyappa +54058ms start #2 sankalpam-prompt at=54022ms
+I/flutter ( 6705): KALPAM_SEQ ritual:ayyappa +58707ms start #3 name-pause at=58694ms
+I/flutter ( 6705): KALPAM_SEQ ritual:ayyappa +63758ms start #4 sankalpam-05b at=63734ms
+I/flutter ( 6705): KALPAM_SEQ ritual:ayyappa +97908ms start #5 archana-16 at=97845ms
+I/flutter ( 6705): KALPAM_SEQ ritual:ayyappa +133857ms start #6 song:harivarasanam at=133840ms
+I/flutter ( 6705): KALPAM_SEQ banner shown
+I/flutter ( 6705): KALPAM_SEQ ritual:ayyappa +439960ms end of queue
+I/flutter ( 6705): KALPAM_PROOF ritual start-up (Play tap to first sound) 8ms
+I/flutter ( 6705): KALPAM_JOIN ritual sankalpam-05a→sankalpam-prompt 926ms (tick 50 ms)
+I/flutter ( 6705): KALPAM_JOIN ritual sankalpam-prompt→name-pause 160ms (tick 50 ms)
+I/flutter ( 6705): KALPAM_JOIN ritual name-pause→sankalpam-05b 40ms (tick 50 ms)
+I/flutter ( 6705): KALPAM_JOIN ritual sankalpam-05b→archana-16 55ms (tick 50 ms)
+I/flutter ( 6705): KALPAM_JOIN ritual archana-16→song:harivarasanam -29ms (tick 50 ms)
+I/flutter ( 6705): KALPAM_PROOF ritual segments=6/6 each-once=true pause=5.04s (file 5000ms) maxJoin=926ms inputs=1
+I/flutter ( 6705): KALPAM_INPUT tap Begin (the only input of the pooja)
+I/flutter ( 6705): KALPAM_QUEUE pooja:guruswamy_nitya repeat=off 36 steps: 1.prarthana=step_01 2.achamanam=step_02 3.deepam=step_03 4.pranayamam=step_04 5.sankalpam=step_05 6.ganapathi_dhyanam=step_06 7.punah_sankalpam=step_07 8.dhyanam=step_08 9.avahanam=step_09 10.asanam=step_10 11.padyam=step_11 12.arghyam=step_12 13.achamaniyam=step_13 14.madhuparkam=step_14 15.abhishekam=step_15 16.shuddhodaka_snanam=step_16 17.vastram=step_17 18.yagnopavitam=step_18 19.gandham=step_19 20.akshatalu=step_20 21.anga_pooja=step_21 22.moolamantram=step_22 23.namaskaram=step_23 24.pushpam=step_24 25.dhoopam=step_25 26.deepam=step_26 27.naivedyam=step_27 28.tambulam=step_28 29.aarti=step_29 30.pancharatna_namaskaram=step_30 31.mantrapushpam=step_31 32.pradakshina=step_32 33.kshama_prarthana=step_33 34.sharanu_ghosha=step_34 35.udvasanam=step_35 36.closing=step_36
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +0ms start step 1/36 prarthana manifest://audio.gs.ayyappa.step_01
+I/flutter ( 6705): KALPAM_VOICE +0ms play assets/audio/guruswamy/step-01-prarthana.mp3 preloaded=false
+I/flutter ( 6705): KALPAM_PROOF pooja guided=true iconBar=true
+I/flutter ( 6705): KALPAM_SHOT q05-nitya-step-01-icon-bar
+I/flutter ( 6705): KALPAM_VOICE +17165ms done assets/audio/guruswamy/step-01-prarthana.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +17434ms end step 1 prarthana
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +17435ms start step 2/36 achamanam manifest://audio.gs.ayyappa.step_02
+I/flutter ( 6705): KALPAM_VOICE +17170ms play assets/audio/guruswamy/step-02-achamanam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +91688ms done assets/audio/guruswamy/step-02-achamanam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +91956ms end step 2 achamanam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +91957ms start step 3/36 deepam manifest://audio.gs.ayyappa.step_03
+I/flutter ( 6705): KALPAM_VOICE +91692ms play assets/audio/guruswamy/step-03-deeparadhana.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +112807ms done assets/audio/guruswamy/step-03-deeparadhana.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +113075ms end step 3 deepam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +113076ms start step 4/36 pranayamam manifest://audio.gs.ayyappa.step_04
+I/flutter ( 6705): KALPAM_VOICE +112815ms play assets/audio/guruswamy/step-04-pranayamam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +140167ms done assets/audio/guruswamy/step-04-pranayamam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +140435ms end step 4 pranayamam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +140436ms start step 5/36 sankalpam manifest://audio.gs.ayyappa.step_05
+I/flutter ( 6705): KALPAM_VOICE +140305ms play assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 preloaded=false
+I/flutter ( 6705): KALPAM_VOICE +193563ms done assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3
+I/flutter ( 6705): KALPAM_VOICE +193566ms play assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +198197ms done assets/audio/guruswamy/step-05-prompt-guruswamy.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +198466ms name pause start (5.0 s)
+I/flutter ( 6705): KALPAM_VOICE sankalpam name line: te-in-x-tem-network [te-IN] - male te-IN voice (te-in-x-tem)
+I/flutter ( 6705): KALPAM_SHOT q06-nitya-sankalpam-name-pause
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +203467ms name pause end
+I/flutter ( 6705): KALPAM_VOICE +203201ms play assets/audio/guruswamy/step-05b-sankalpam-after-name.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +237354ms done assets/audio/guruswamy/step-05b-sankalpam-after-name.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +237623ms end step 5 sankalpam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +237626ms start step 6/36 ganapathi_dhyanam manifest://audio.gs.ayyappa.step_06
+I/flutter ( 6705): KALPAM_VOICE +237362ms play assets/audio/guruswamy/step-06-ganapathi-dhyanam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +255606ms done assets/audio/guruswamy/step-06-ganapathi-dhyanam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +255874ms end step 6 ganapathi_dhyanam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +255876ms start step 7/36 punah_sankalpam manifest://audio.gs.ayyappa.step_07
+I/flutter ( 6705): KALPAM_VOICE +255610ms play assets/audio/guruswamy/step-07-punah-sankalpam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +276174ms done assets/audio/guruswamy/step-07-punah-sankalpam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +276442ms end step 7 punah_sankalpam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +276443ms start step 8/36 dhyanam manifest://audio.gs.ayyappa.step_08
+I/flutter ( 6705): KALPAM_VOICE +276178ms play assets/audio/guruswamy/step-08-dhyanam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +301662ms done assets/audio/guruswamy/step-08-dhyanam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +301930ms end step 8 dhyanam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +301931ms start step 9/36 avahanam manifest://audio.gs.ayyappa.step_09
+I/flutter ( 6705): KALPAM_VOICE +301666ms play assets/audio/guruswamy/step-09-avahanam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +309005ms done assets/audio/guruswamy/step-09-avahanam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +309273ms end step 9 avahanam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +309274ms start step 10/36 asanam manifest://audio.gs.ayyappa.step_10
+I/flutter ( 6705): KALPAM_VOICE +309009ms play assets/audio/guruswamy/step-10-asanam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +317088ms done assets/audio/guruswamy/step-10-asanam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +317356ms end step 10 asanam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +317357ms start step 11/36 padyam manifest://audio.gs.ayyappa.step_11
+I/flutter ( 6705): KALPAM_VOICE +317091ms play assets/audio/guruswamy/step-11-padyam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +326272ms done assets/audio/guruswamy/step-11-padyam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +326540ms end step 11 padyam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +326541ms start step 12/36 arghyam manifest://audio.gs.ayyappa.step_12
+I/flutter ( 6705): KALPAM_VOICE +326276ms play assets/audio/guruswamy/step-12-arghyam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +335263ms done assets/audio/guruswamy/step-12-arghyam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +335531ms end step 12 arghyam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +335533ms start step 13/36 achamaniyam manifest://audio.gs.ayyappa.step_13
+I/flutter ( 6705): KALPAM_VOICE +335268ms play assets/audio/guruswamy/step-13-achamaniyam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +343802ms done assets/audio/guruswamy/step-13-achamaniyam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +344070ms end step 13 achamaniyam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +344071ms start step 14/36 madhuparkam manifest://audio.gs.ayyappa.step_14
+I/flutter ( 6705): KALPAM_VOICE +343805ms play assets/audio/guruswamy/step-14-madhuparkam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +352546ms done assets/audio/guruswamy/step-14-madhuparkam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +352814ms end step 14 madhuparkam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +352816ms start step 15/36 abhishekam manifest://audio.gs.ayyappa.step_15
+I/flutter ( 6705): KALPAM_VOICE +352551ms play assets/audio/guruswamy/step-15-panchamruta-snanam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +427363ms done assets/audio/guruswamy/step-15-panchamruta-snanam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +427631ms end step 15 abhishekam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +427632ms start step 16/36 shuddhodaka_snanam manifest://audio.gs.ayyappa.step_16
+I/flutter ( 6705): KALPAM_VOICE +427367ms play assets/audio/guruswamy/step-16-shuddhodaka-snanam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +437626ms done assets/audio/guruswamy/step-16-shuddhodaka-snanam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +437894ms end step 16 shuddhodaka_snanam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +437896ms start step 17/36 vastram manifest://audio.gs.ayyappa.step_17
+I/flutter ( 6705): KALPAM_VOICE +437635ms play assets/audio/guruswamy/step-17-vastram.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +445901ms done assets/audio/guruswamy/step-17-vastram.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +446169ms end step 17 vastram
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +446171ms start step 18/36 yagnopavitam manifest://audio.gs.ayyappa.step_18
+I/flutter ( 6705): KALPAM_VOICE +445906ms play assets/audio/guruswamy/step-18-yajnopaveetam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +455037ms done assets/audio/guruswamy/step-18-yajnopaveetam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +455306ms end step 18 yagnopavitam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +455309ms start step 19/36 gandham manifest://audio.gs.ayyappa.step_19
+I/flutter ( 6705): KALPAM_VOICE +455044ms play assets/audio/guruswamy/step-19-parimala-dravyani.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +518231ms done assets/audio/guruswamy/step-19-parimala-dravyani.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +518499ms end step 19 gandham
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +518500ms start step 20/36 akshatalu manifest://audio.gs.ayyappa.step_20
+I/flutter ( 6705): KALPAM_VOICE +518234ms play assets/audio/guruswamy/step-20-akshatalu.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +527299ms done assets/audio/guruswamy/step-20-akshatalu.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +527567ms end step 20 akshatalu
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +527568ms start step 21/36 anga_pooja manifest://audio.gs.ayyappa.step_21
+I/flutter ( 6705): KALPAM_VOICE +527305ms play assets/audio/guruswamy/step-21-anga-pooja.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +650995ms done assets/audio/guruswamy/step-21-anga-pooja.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +651263ms end step 21 anga_pooja
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +651264ms start step 22/36 moolamantram manifest://audio.gs.ayyappa.step_22
+I/flutter ( 6705): KALPAM_VOICE +651001ms play assets/audio/guruswamy/step-22-moolamantram.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +669916ms done assets/audio/guruswamy/step-22-moolamantram.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +670183ms end step 22 moolamantram
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +670184ms start step 23/36 namaskaram manifest://audio.gs.ayyappa.step_23
+I/flutter ( 6705): KALPAM_VOICE +669919ms play assets/audio/guruswamy/step-23-namaskaram.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +690690ms done assets/audio/guruswamy/step-23-namaskaram.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +690958ms end step 23 namaskaram
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +690958ms start step 24/36 pushpam manifest://audio.gs.ayyappa.step_24
+I/flutter ( 6705): KALPAM_VOICE +690693ms play assets/audio/guruswamy/step-24-pushpam-archana.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_INPUT icon deepam during step 24 (optional; effect=deepam, step still 24)
+I/flutter ( 6705): KALPAM_SHOT q07-nitya-archana-icon-deepam
+I/flutter ( 6705): KALPAM_INPUT icon bell during step 24 (optional; effect=bell, step still 24)
+I/flutter ( 6705): KALPAM_INPUT icon dhoopam during step 24 (optional; effect=dhoopam, step still 24)
+I/flutter ( 6705): KALPAM_INPUT icon naivedyam during step 24 (optional; effect=naivedyam, step still 24)
+I/flutter ( 6705): KALPAM_VOICE +897899ms done assets/audio/guruswamy/step-24-pushpam-archana.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +898167ms end step 24 pushpam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +898168ms start step 25/36 dhoopam manifest://audio.gs.ayyappa.step_25
+I/flutter ( 6705): KALPAM_VOICE +897903ms play assets/audio/guruswamy/step-25-dhoopam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +912131ms done assets/audio/guruswamy/step-25-dhoopam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +912399ms end step 25 dhoopam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +912400ms start step 26/36 deepam manifest://audio.gs.ayyappa.step_26
+I/flutter ( 6705): KALPAM_VOICE +912134ms play assets/audio/guruswamy/step-26-deepam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +929031ms done assets/audio/guruswamy/step-26-deepam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +929299ms end step 26 deepam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +929300ms start step 27/36 naivedyam manifest://audio.gs.ayyappa.step_27
+I/flutter ( 6705): KALPAM_VOICE +929034ms play assets/audio/guruswamy/step-27-naivedyam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +974522ms done assets/audio/guruswamy/step-27-naivedyam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +974790ms end step 27 naivedyam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +974791ms start step 28/36 tambulam manifest://audio.gs.ayyappa.step_28
+I/flutter ( 6705): KALPAM_VOICE +974525ms play assets/audio/guruswamy/step-28-tambulam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +987704ms done assets/audio/guruswamy/step-28-tambulam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +987972ms end step 28 tambulam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +987976ms start step 29/36 aarti manifest://audio.gs.ayyappa.step_29
+I/flutter ( 6705): KALPAM_VOICE +987711ms play assets/audio/guruswamy/step-29-neerajanam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +1008622ms done assets/audio/guruswamy/step-29-neerajanam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1008890ms end step 29 aarti
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1008891ms start step 30/36 pancharatna_namaskaram manifest://audio.gs.ayyappa.step_30
+I/flutter ( 6705): KALPAM_VOICE +1008626ms play assets/audio/guruswamy/step-30-pancharatna-namaskaram.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +1111033ms done assets/audio/guruswamy/step-30-pancharatna-namaskaram.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1111301ms end step 30 pancharatna_namaskaram
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1111303ms start step 31/36 mantrapushpam manifest://audio.gs.ayyappa.step_31
+I/flutter ( 6705): KALPAM_VOICE +1111037ms play assets/audio/guruswamy/step-31-mantrapushpam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +1128765ms done assets/audio/guruswamy/step-31-mantrapushpam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1129033ms end step 31 mantrapushpam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1129035ms start step 32/36 pradakshina manifest://audio.gs.ayyappa.step_32
+I/flutter ( 6705): KALPAM_VOICE +1128770ms play assets/audio/guruswamy/step-32-pradakshina.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +1158721ms done assets/audio/guruswamy/step-32-pradakshina.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1158989ms end step 32 pradakshina
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1158990ms start step 33/36 kshama_prarthana manifest://audio.gs.ayyappa.step_33
+I/flutter ( 6705): KALPAM_VOICE +1158724ms play assets/audio/guruswamy/step-33-kshama-prarthana.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +1278088ms done assets/audio/guruswamy/step-33-kshama-prarthana.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1278356ms end step 33 kshama_prarthana
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1278357ms start step 34/36 sharanu_ghosha manifest://audio.gs.ayyappa.step_34
+I/flutter ( 6705): KALPAM_VOICE +1278092ms play assets/audio/guruswamy/step-34-sharanu-ghosha.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +1353799ms done assets/audio/guruswamy/step-34-sharanu-ghosha.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1354067ms end step 34 sharanu_ghosha
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1354069ms start step 35/36 udvasanam manifest://audio.gs.ayyappa.step_35
+I/flutter ( 6705): KALPAM_VOICE +1353804ms play assets/audio/guruswamy/step-35-udvasanam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +1374263ms done assets/audio/guruswamy/step-35-udvasanam.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1374531ms end step 35 udvasanam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1374532ms start step 36/36 closing manifest://audio.gs.ayyappa.step_36
+I/flutter ( 6705): KALPAM_VOICE +1374266ms play assets/audio/guruswamy/step-36-ending.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +1382961ms done assets/audio/guruswamy/step-36-ending.mp3
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1383229ms end step 36 closing
+I/flutter ( 6705): KALPAM_SHOT q08-nitya-complete
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +0ms start step 1/36 prarthana manifest://audio.gs.ayyappa.step_01
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +17434ms end step 1 prarthana
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +17435ms start step 2/36 achamanam manifest://audio.gs.ayyappa.step_02
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +91956ms end step 2 achamanam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +91957ms start step 3/36 deepam manifest://audio.gs.ayyappa.step_03
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +113075ms end step 3 deepam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +113076ms start step 4/36 pranayamam manifest://audio.gs.ayyappa.step_04
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +140435ms end step 4 pranayamam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +140436ms start step 5/36 sankalpam manifest://audio.gs.ayyappa.step_05
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +198466ms name pause start (5.0 s)
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +203467ms name pause end
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +237623ms end step 5 sankalpam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +237626ms start step 6/36 ganapathi_dhyanam manifest://audio.gs.ayyappa.step_06
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +255874ms end step 6 ganapathi_dhyanam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +255876ms start step 7/36 punah_sankalpam manifest://audio.gs.ayyappa.step_07
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +276442ms end step 7 punah_sankalpam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +276443ms start step 8/36 dhyanam manifest://audio.gs.ayyappa.step_08
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +301930ms end step 8 dhyanam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +301931ms start step 9/36 avahanam manifest://audio.gs.ayyappa.step_09
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +309273ms end step 9 avahanam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +309274ms start step 10/36 asanam manifest://audio.gs.ayyappa.step_10
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +317356ms end step 10 asanam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +317357ms start step 11/36 padyam manifest://audio.gs.ayyappa.step_11
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +326540ms end step 11 padyam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +326541ms start step 12/36 arghyam manifest://audio.gs.ayyappa.step_12
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +335531ms end step 12 arghyam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +335533ms start step 13/36 achamaniyam manifest://audio.gs.ayyappa.step_13
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +344070ms end step 13 achamaniyam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +344071ms start step 14/36 madhuparkam manifest://audio.gs.ayyappa.step_14
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +352814ms end step 14 madhuparkam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +352816ms start step 15/36 abhishekam manifest://audio.gs.ayyappa.step_15
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +427631ms end step 15 abhishekam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +427632ms start step 16/36 shuddhodaka_snanam manifest://audio.gs.ayyappa.step_16
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +437894ms end step 16 shuddhodaka_snanam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +437896ms start step 17/36 vastram manifest://audio.gs.ayyappa.step_17
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +446169ms end step 17 vastram
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +446171ms start step 18/36 yagnopavitam manifest://audio.gs.ayyappa.step_18
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +455306ms end step 18 yagnopavitam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +455309ms start step 19/36 gandham manifest://audio.gs.ayyappa.step_19
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +518499ms end step 19 gandham
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +518500ms start step 20/36 akshatalu manifest://audio.gs.ayyappa.step_20
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +527567ms end step 20 akshatalu
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +527568ms start step 21/36 anga_pooja manifest://audio.gs.ayyappa.step_21
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +651263ms end step 21 anga_pooja
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +651264ms start step 22/36 moolamantram manifest://audio.gs.ayyappa.step_22
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +670183ms end step 22 moolamantram
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +670184ms start step 23/36 namaskaram manifest://audio.gs.ayyappa.step_23
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +690958ms end step 23 namaskaram
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +690958ms start step 24/36 pushpam manifest://audio.gs.ayyappa.step_24
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +898167ms end step 24 pushpam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +898168ms start step 25/36 dhoopam manifest://audio.gs.ayyappa.step_25
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +912399ms end step 25 dhoopam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +912400ms start step 26/36 deepam manifest://audio.gs.ayyappa.step_26
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +929299ms end step 26 deepam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +929300ms start step 27/36 naivedyam manifest://audio.gs.ayyappa.step_27
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +974790ms end step 27 naivedyam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +974791ms start step 28/36 tambulam manifest://audio.gs.ayyappa.step_28
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +987972ms end step 28 tambulam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +987976ms start step 29/36 aarti manifest://audio.gs.ayyappa.step_29
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1008890ms end step 29 aarti
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1008891ms start step 30/36 pancharatna_namaskaram manifest://audio.gs.ayyappa.step_30
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1111301ms end step 30 pancharatna_namaskaram
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1111303ms start step 31/36 mantrapushpam manifest://audio.gs.ayyappa.step_31
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1129033ms end step 31 mantrapushpam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1129035ms start step 32/36 pradakshina manifest://audio.gs.ayyappa.step_32
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1158989ms end step 32 pradakshina
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1158990ms start step 33/36 kshama_prarthana manifest://audio.gs.ayyappa.step_33
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1278356ms end step 33 kshama_prarthana
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1278357ms start step 34/36 sharanu_ghosha manifest://audio.gs.ayyappa.step_34
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1354067ms end step 34 sharanu_ghosha
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1354069ms start step 35/36 udvasanam manifest://audio.gs.ayyappa.step_35
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1374531ms end step 35 udvasanam
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1374532ms start step 36/36 closing manifest://audio.gs.ayyappa.step_36
+I/flutter ( 6705): KALPAM_SEQ pooja:guruswamy_nitya +1383229ms end step 36 closing
+I/flutter ( 6705): KALPAM_VOICE +0ms play assets/audio/guruswamy/step-01-prarthana.mp3 preloaded=false
+I/flutter ( 6705): KALPAM_VOICE +17165ms done assets/audio/guruswamy/step-01-prarthana.mp3
+I/flutter ( 6705): KALPAM_VOICE +17170ms play assets/audio/guruswamy/step-02-achamanam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +91688ms done assets/audio/guruswamy/step-02-achamanam.mp3
+I/flutter ( 6705): KALPAM_VOICE +91692ms play assets/audio/guruswamy/step-03-deeparadhana.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +112807ms done assets/audio/guruswamy/step-03-deeparadhana.mp3
+I/flutter ( 6705): KALPAM_VOICE +112815ms play assets/audio/guruswamy/step-04-pranayamam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +140167ms done assets/audio/guruswamy/step-04-pranayamam.mp3
+I/flutter ( 6705): KALPAM_VOICE +140305ms play assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 preloaded=false
+I/flutter ( 6705): KALPAM_VOICE +193563ms done assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3
+I/flutter ( 6705): KALPAM_VOICE +193566ms play assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +198197ms done assets/audio/guruswamy/step-05-prompt-guruswamy.mp3
+I/flutter ( 6705): KALPAM_VOICE +203201ms play assets/audio/guruswamy/step-05b-sankalpam-after-name.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +237354ms done assets/audio/guruswamy/step-05b-sankalpam-after-name.mp3
+I/flutter ( 6705): KALPAM_VOICE +237362ms play assets/audio/guruswamy/step-06-ganapathi-dhyanam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +255606ms done assets/audio/guruswamy/step-06-ganapathi-dhyanam.mp3
+I/flutter ( 6705): KALPAM_VOICE +255610ms play assets/audio/guruswamy/step-07-punah-sankalpam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +276174ms done assets/audio/guruswamy/step-07-punah-sankalpam.mp3
+I/flutter ( 6705): KALPAM_VOICE +276178ms play assets/audio/guruswamy/step-08-dhyanam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +301662ms done assets/audio/guruswamy/step-08-dhyanam.mp3
+I/flutter ( 6705): KALPAM_VOICE +301666ms play assets/audio/guruswamy/step-09-avahanam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +309005ms done assets/audio/guruswamy/step-09-avahanam.mp3
+I/flutter ( 6705): KALPAM_VOICE +309009ms play assets/audio/guruswamy/step-10-asanam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +317088ms done assets/audio/guruswamy/step-10-asanam.mp3
+I/flutter ( 6705): KALPAM_VOICE +317091ms play assets/audio/guruswamy/step-11-padyam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +326272ms done assets/audio/guruswamy/step-11-padyam.mp3
+I/flutter ( 6705): KALPAM_VOICE +326276ms play assets/audio/guruswamy/step-12-arghyam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +335263ms done assets/audio/guruswamy/step-12-arghyam.mp3
+I/flutter ( 6705): KALPAM_VOICE +335268ms play assets/audio/guruswamy/step-13-achamaniyam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +343802ms done assets/audio/guruswamy/step-13-achamaniyam.mp3
+I/flutter ( 6705): KALPAM_VOICE +343805ms play assets/audio/guruswamy/step-14-madhuparkam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +352546ms done assets/audio/guruswamy/step-14-madhuparkam.mp3
+I/flutter ( 6705): KALPAM_VOICE +352551ms play assets/audio/guruswamy/step-15-panchamruta-snanam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +427363ms done assets/audio/guruswamy/step-15-panchamruta-snanam.mp3
+I/flutter ( 6705): KALPAM_VOICE +427367ms play assets/audio/guruswamy/step-16-shuddhodaka-snanam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +437626ms done assets/audio/guruswamy/step-16-shuddhodaka-snanam.mp3
+I/flutter ( 6705): KALPAM_VOICE +437635ms play assets/audio/guruswamy/step-17-vastram.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +445901ms done assets/audio/guruswamy/step-17-vastram.mp3
+I/flutter ( 6705): KALPAM_VOICE +445906ms play assets/audio/guruswamy/step-18-yajnopaveetam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +455037ms done assets/audio/guruswamy/step-18-yajnopaveetam.mp3
+I/flutter ( 6705): KALPAM_VOICE +455044ms play assets/audio/guruswamy/step-19-parimala-dravyani.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +518231ms done assets/audio/guruswamy/step-19-parimala-dravyani.mp3
+I/flutter ( 6705): KALPAM_VOICE +518234ms play assets/audio/guruswamy/step-20-akshatalu.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +527299ms done assets/audio/guruswamy/step-20-akshatalu.mp3
+I/flutter ( 6705): KALPAM_VOICE +527305ms play assets/audio/guruswamy/step-21-anga-pooja.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +650995ms done assets/audio/guruswamy/step-21-anga-pooja.mp3
+I/flutter ( 6705): KALPAM_VOICE +651001ms play assets/audio/guruswamy/step-22-moolamantram.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +669916ms done assets/audio/guruswamy/step-22-moolamantram.mp3
+I/flutter ( 6705): KALPAM_VOICE +669919ms play assets/audio/guruswamy/step-23-namaskaram.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +690690ms done assets/audio/guruswamy/step-23-namaskaram.mp3
+I/flutter ( 6705): KALPAM_VOICE +690693ms play assets/audio/guruswamy/step-24-pushpam-archana.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +897899ms done assets/audio/guruswamy/step-24-pushpam-archana.mp3
+I/flutter ( 6705): KALPAM_VOICE +897903ms play assets/audio/guruswamy/step-25-dhoopam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +912131ms done assets/audio/guruswamy/step-25-dhoopam.mp3
+I/flutter ( 6705): KALPAM_VOICE +912134ms play assets/audio/guruswamy/step-26-deepam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +929031ms done assets/audio/guruswamy/step-26-deepam.mp3
+I/flutter ( 6705): KALPAM_VOICE +929034ms play assets/audio/guruswamy/step-27-naivedyam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +974522ms done assets/audio/guruswamy/step-27-naivedyam.mp3
+I/flutter ( 6705): KALPAM_VOICE +974525ms play assets/audio/guruswamy/step-28-tambulam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +987704ms done assets/audio/guruswamy/step-28-tambulam.mp3
+I/flutter ( 6705): KALPAM_VOICE +987711ms play assets/audio/guruswamy/step-29-neerajanam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +1008622ms done assets/audio/guruswamy/step-29-neerajanam.mp3
+I/flutter ( 6705): KALPAM_VOICE +1008626ms play assets/audio/guruswamy/step-30-pancharatna-namaskaram.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +1111033ms done assets/audio/guruswamy/step-30-pancharatna-namaskaram.mp3
+I/flutter ( 6705): KALPAM_VOICE +1111037ms play assets/audio/guruswamy/step-31-mantrapushpam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +1128765ms done assets/audio/guruswamy/step-31-mantrapushpam.mp3
+I/flutter ( 6705): KALPAM_VOICE +1128770ms play assets/audio/guruswamy/step-32-pradakshina.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +1158721ms done assets/audio/guruswamy/step-32-pradakshina.mp3
+I/flutter ( 6705): KALPAM_VOICE +1158724ms play assets/audio/guruswamy/step-33-kshama-prarthana.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +1278088ms done assets/audio/guruswamy/step-33-kshama-prarthana.mp3
+I/flutter ( 6705): KALPAM_VOICE +1278092ms play assets/audio/guruswamy/step-34-sharanu-ghosha.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +1353799ms done assets/audio/guruswamy/step-34-sharanu-ghosha.mp3
+I/flutter ( 6705): KALPAM_VOICE +1353804ms play assets/audio/guruswamy/step-35-udvasanam.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +1374263ms done assets/audio/guruswamy/step-35-udvasanam.mp3
+I/flutter ( 6705): KALPAM_VOICE +1374266ms play assets/audio/guruswamy/step-36-ending.mp3 preloaded=true
+I/flutter ( 6705): KALPAM_VOICE +1382961ms done assets/audio/guruswamy/step-36-ending.mp3
+I/flutter ( 6705): KALPAM_JOIN pooja step-01-prarthana.mp3→step-02-achamanam.mp3 5ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-02-achamanam.mp3→step-03-deeparadhana.mp3 4ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-03-deeparadhana.mp3→step-04-pranayamam.mp3 8ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-04-pranayamam.mp3→step-05a-sankalpam-before-name.mp3 138ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-05a-sankalpam-before-name.mp3→step-05-prompt-guruswamy.mp3 3ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-05-prompt-guruswamy.mp3→step-05b-sankalpam-after-name.mp3 5004ms (the name pause)
+I/flutter ( 6705): KALPAM_JOIN pooja step-05b-sankalpam-after-name.mp3→step-06-ganapathi-dhyanam.mp3 8ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-06-ganapathi-dhyanam.mp3→step-07-punah-sankalpam.mp3 4ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-07-punah-sankalpam.mp3→step-08-dhyanam.mp3 4ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-08-dhyanam.mp3→step-09-avahanam.mp3 4ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-09-avahanam.mp3→step-10-asanam.mp3 4ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-10-asanam.mp3→step-11-padyam.mp3 3ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-11-padyam.mp3→step-12-arghyam.mp3 4ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-12-arghyam.mp3→step-13-achamaniyam.mp3 5ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-13-achamaniyam.mp3→step-14-madhuparkam.mp3 3ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-14-madhuparkam.mp3→step-15-panchamruta-snanam.mp3 5ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-15-panchamruta-snanam.mp3→step-16-shuddhodaka-snanam.mp3 4ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-16-shuddhodaka-snanam.mp3→step-17-vastram.mp3 9ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-17-vastram.mp3→step-18-yajnopaveetam.mp3 5ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-18-yajnopaveetam.mp3→step-19-parimala-dravyani.mp3 7ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-19-parimala-dravyani.mp3→step-20-akshatalu.mp3 3ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-20-akshatalu.mp3→step-21-anga-pooja.mp3 6ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-21-anga-pooja.mp3→step-22-moolamantram.mp3 6ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-22-moolamantram.mp3→step-23-namaskaram.mp3 3ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-23-namaskaram.mp3→step-24-pushpam-archana.mp3 3ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-24-pushpam-archana.mp3→step-25-dhoopam.mp3 4ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-25-dhoopam.mp3→step-26-deepam.mp3 3ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-26-deepam.mp3→step-27-naivedyam.mp3 3ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-27-naivedyam.mp3→step-28-tambulam.mp3 3ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-28-tambulam.mp3→step-29-neerajanam.mp3 7ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-29-neerajanam.mp3→step-30-pancharatna-namaskaram.mp3 4ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-30-pancharatna-namaskaram.mp3→step-31-mantrapushpam.mp3 4ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-31-mantrapushpam.mp3→step-32-pradakshina.mp3 5ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-32-pradakshina.mp3→step-33-kshama-prarthana.mp3 3ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-33-kshama-prarthana.mp3→step-34-sharanu-ghosha.mp3 4ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-34-sharanu-ghosha.mp3→step-35-udvasanam.mp3 5ms
+I/flutter ( 6705): KALPAM_JOIN pooja step-35-udvasanam.mp3→step-36-ending.mp3 3ms
+I/flutter ( 6705): KALPAM_PROOF pooja completed=true recordings=38 unique=38 archana16=false archana108=false pause=5.00s maxJoin=138ms
+I/flutter ( 6705): KALPAM_CAPTURE end t=2026-11-29T06:53:17.537642
