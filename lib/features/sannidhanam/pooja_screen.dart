@@ -254,18 +254,12 @@ class _PoojaScreenState extends State<PoojaScreen> {
             Text(step.names[s.nameIndex].translit, style: tt.bodySmall?.copyWith(color: Colors.white70)),
           ] else if (s.namePause) ...[
             // Founder decision (28 Nov 2026): Guruswamy pauses here for the
-            // devotee's own gotram and name; a tap resumes.
+            // devotee's own gotram and name for 5 seconds, then goes on by
+            // itself (no tap, founder decision 29 Nov 2026).
             Text(s.sankalpamNameLine,
                 key: const Key('sankalpam-name-line'),
                 style: tt.headlineSmall?.copyWith(color: K.goldSoft, fontFamily: K.teluguSerif, height: 1.4)),
             Text(s.sankalpamNameTranslit, style: tt.bodyMedium?.copyWith(color: Colors.white70)),
-            const SizedBox(height: 8),
-            OutlinedButton(
-              key: const Key('sankalpam-resume'),
-              onPressed: s.resumeSankalpam,
-              style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: Colors.white54)),
-              child: Text(context.l.next),
-            ),
           ] else if (step.upachara == 'sankalpam' && widget.sankalpamText.isNotEmpty)
             ConstrainedBox(
               constraints: const BoxConstraints(maxHeight: 120),

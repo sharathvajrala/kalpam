@@ -97,7 +97,7 @@ void main() {
     final s = PoojaSession(
       deity: d, vidhanam: d.pooja('nitya5')!, mode: PoojaMode.handsOn,
       bridge: SanctumBridge(), lang: 'te', devoteeName: 'రాము', gotra: 'భారద్వాజ', voice: voice,
-      timeScale: 1, namePauseSeconds: 30,
+      timeScale: 1, namePauseSeconds: 0.2,
     );
     await s.start();
     expect(s.step.upachara, 'sankalpam');
@@ -111,9 +111,14 @@ void main() {
     expect(s.namePause, isTrue);
     expect(s.sankalpamNameTranslit, 'భారద్వాజ gotrodbhavasya రాము namadheyasya');
     expect(voice.names, ['భారద్వాజ గోత్రోద్భవస్య రాము నామధేయస్య']);
-    s.recognizer.tap(const Vec(0.5, 0.5)); // resumes, does not finish the step
-    await Future<void>.delayed(Duration.zero);
-    await Future<void>.delayed(Duration.zero);
+    // No tap ends the pause (founder decision 29 Nov 2026): it runs its
+    // full length, then 05b plays by itself.
+    s.recognizer.tap(const Vec(0.5, 0.5));
+    expect(s.offer(PoojaSession.offerIcon), isFalse);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(s.namePause, isTrue, reason: 'a tap does not cut the pause short');
+    expect(voice.played.last, 'manifest://audio.gs.ayyappa.step_05_prompt');
+    await Future<void>.delayed(const Duration(milliseconds: 250));
     expect(s.namePause, isFalse);
     expect(voice.played.last, 'manifest://audio.gs.ayyappa.step_05b');
     expect(s.step.upachara, 'sankalpam');

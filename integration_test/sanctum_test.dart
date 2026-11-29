@@ -97,10 +97,8 @@ void main() {
       return;
     }
     // During the Sankalpam name pause the bar gives way to the name line
-    // and a Continue button; a devotee taps Continue (or waits).
+    // for 5 seconds; 05b then plays by itself (no tap).
     if (s.namePause) {
-      final resume = find.byKey(const Key('sankalpam-resume'));
-      if (resume.evaluate().isNotEmpty) await t.tap(resume);
       await wait(t, 700);
       return;
     }

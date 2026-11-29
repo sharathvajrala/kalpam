@@ -251,7 +251,8 @@ class _RitualScreenState extends State<RitualScreen> {
   }
 
   /// How long the name pause waits before Guruswamy goes on (tests shorten it).
-  static double namePauseSeconds = 6;
+  /// Founder decision (29 Nov 2026): exactly 5 seconds, no tap.
+  static double namePauseSeconds = 5;
 
   bool _hasName(AppState app) => app.devoteeName.trim().isNotEmpty && app.gotra.trim().isNotEmpty;
   String _nameLine(AppState app) => _hasName(app)
@@ -490,16 +491,6 @@ class _RitualScreenState extends State<RitualScreen> {
                 key: const Key('ritual-sankalpam-name-line'),
                 style: tt.titleLarge?.copyWith(color: K.maroon, fontFamily: K.teluguSerif, height: 1.4)),
             Text(_nameTranslit(app), style: tt.bodyMedium?.copyWith(color: K.inkSoft)),
-            const SizedBox(height: 8),
-            OutlinedButton(
-              key: const Key('ritual-sankalpam-resume'),
-              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-              onPressed: () {
-                final r = _resumeName;
-                if (r != null && !r.isCompleted) r.complete();
-              },
-              child: Text(context.l.next),
-            ),
             const SizedBox(height: 8),
           ],
           if (RitualScreen.recordedSankalpam(plan.deity) == null)

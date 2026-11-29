@@ -134,8 +134,12 @@ void main() {
     expect(find.byKey(const Key('ritual-sankalpam-name-line')), findsOneWidget);
     expect(find.text('Bharadwaja గోత్రోద్భవస్య Sharath నామధేయస్య'), findsOneWidget);
     expect(find.text('Bharadwaja gotrodbhavasya Sharath namadheyasya'), findsOneWidget);
-    await t.ensureVisible(find.byKey(const Key('ritual-sankalpam-resume')));
-    await t.tap(find.byKey(const Key('ritual-sankalpam-resume')));
+    // No Continue button: the pause lasts exactly 5 seconds, then 05b plays.
+    expect(find.byKey(const Key('ritual-sankalpam-resume')), findsNothing);
+    await t.pump(const Duration(milliseconds: 3800)); // pumps() already ran ~0.6 s of it
+    expect(KalpamAudio.instance.program!.id, 'sankalpam:ayyappa:prompt');
+    expect(find.byKey(const Key('ritual-sankalpam-name-line')), findsOneWidget);
+    await t.pump(const Duration(milliseconds: 1000));
     await pumps();
     expect(KalpamAudio.instance.program!.id, 'sankalpam:ayyappa:b');
     expect(KalpamAudio.instance.program!.playing, isTrue);

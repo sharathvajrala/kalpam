@@ -78,7 +78,7 @@ class PoojaSession extends ChangeNotifier {
     this.sankalpamText = '',
     this.devoteeName = '',
     this.gotra = '',
-    this.namePauseSeconds = 6,
+    this.namePauseSeconds = 5,
     this.sanctumExtra = const {},
     VoicePort? voice,
     this.timeScale = 1.0,
@@ -144,11 +144,16 @@ class PoojaSession extends ChangeNotifier {
       ? '${gotra.trim()} gotrodbhavasya ${devoteeName.trim()} namadheyasya'
       : 'Mee gotram, mee peru cheppandi';
 
-  /// Ends the Sankalpam pause early (tap).
-  void resumeSankalpam() {
+  /// Releases a running name pause (the step changed or the pooja ended).
+  /// Founder decision (29 Nov 2026): no tap ends the pause; it always
+  /// lasts [namePauseSeconds], then 05b plays by itself.
+  void _releaseNamePause() {
+    _namePauseTimer?.cancel();
+    _namePauseTimer = null;
     final r = _resumeName;
     if (r != null && !r.isCompleted) r.complete();
   }
+  Timer? _namePauseTimer;
   late UpacharaRecognizer recognizer = NoopRecognizer(GestureSink(onAction: () {}));
 
   PoojaStep get step => vidhanam.steps[stepIndex];
@@ -236,8 +241,15 @@ class PoojaSession extends ChangeNotifier {
       namePause = true;
       final r = _resumeName = Completer<void>();
       notifyListeners();
-      if (hasNameAndGotra) await voice.sayName(sankalpamNameLine);
-      await Future.any([r.future, Future<void>.delayed(Duration(milliseconds: (namePauseSeconds * 1000 * timeScale).round()))]);
+      // Exactly [namePauseSeconds] from the moment the line appears; the
+      // Android male voice says it during the pause, not before it.
+      _namePauseTimer = Timer(Duration(milliseconds: (namePauseSeconds * 1000 * timeScale).round()), () {
+        if (!r.isCompleted) r.complete();
+      });
+      if (hasNameAndGotra) unawaited(voice.sayName(sankalpamNameLine));
+      await r.future;
+      _namePauseTimer?.cancel();
+      _namePauseTimer = null;
       namePause = false;
       _resumeName = null;
       if (stale()) return;
@@ -257,6 +269,7 @@ class PoojaSession extends ChangeNotifier {
     _pendingComplete = false;
     _voiceDone = null;
     namePause = false;
+    _releaseNamePause();
     voice.stop();
     if (silentStep) return;
     final f = (step.upachara == 'sankalpam' ? _splitSankalpam() : null) ?? voice.play(step.voice);
@@ -314,10 +327,7 @@ class PoojaSession extends ChangeNotifier {
 
   void _registerAction() {
     if (!isActive || mode == PoojaMode.watch) return;
-    if (namePause) {
-      resumeSankalpam();
-      return;
-    }
+    if (namePause) return; // the pause runs its 5 seconds; taps do nothing
     actionsDone++;
     stepProgress = 0;
     final effect = WatchChoreography.effectOfAction(step.upachara);
@@ -386,10 +396,7 @@ class PoojaSession extends ChangeNotifier {
   /// The bell and shankham sound whenever tapped.
   bool offer(String icon) {
     if (!isActive || mode != PoojaMode.handsOn) return false;
-    if (namePause) {
-      resumeSankalpam();
-      return true;
-    }
+    if (namePause) return false; // the pause runs its 5 seconds; taps do nothing
     if (icon != expectedIcon) {
       if (icon == 'bell') _cue(CueType.bell.name);
       if (icon == 'shankh') _cue(CueType.shankh.name);
@@ -498,6 +505,7 @@ class PoojaSession extends ChangeNotifier {
   }
 
   void end() {
+    _releaseNamePause();
     _cancelTimers();
     _pendingComplete = false;
     _voiceDone = null;
@@ -512,6 +520,7 @@ class PoojaSession extends ChangeNotifier {
 
   @override
   void dispose() {
+    _releaseNamePause();
     _cancelTimers();
     _sub.cancel();
     NotificationGate.poojaActive.value = false;
