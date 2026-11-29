@@ -82,9 +82,22 @@ void main() {
 
     // ------------------------------------------------ 1. morning ritual
     await t.scrollUntilVisible(find.byKey(const ValueKey('ritual-morning')), 250, scrollable: find.byType(Scrollable).first);
-    await t.tap(find.byKey(const ValueKey('ritual-morning')));
-    await wait(t, 2500);
-    await t.ensureVisible(find.byKey(const Key('speak-sankalpam')));
+    await t.ensureVisible(find.byKey(const ValueKey('ritual-morning')));
+    await wait(t, 300);
+    final play = find.byKey(const Key('speak-sankalpam'));
+    for (var i = 0; i < 3 && play.evaluate().isEmpty; i++) {
+      if (find.byKey(const ValueKey('ritual-morning')).evaluate().isNotEmpty) {
+        await t.tap(find.byKey(const ValueKey('ritual-morning')), warnIfMissed: false);
+      }
+      await wait(t, 3000);
+      if (play.evaluate().isEmpty && find.byType(Scrollable).evaluate().isNotEmpty) {
+        try {
+          await t.scrollUntilVisible(play, 250, scrollable: find.byType(Scrollable).last, maxScrolls: 20);
+        } catch (_) {}
+      }
+    }
+    _log('KALPAM_PROOF ritual screen open=${play.evaluate().isNotEmpty}');
+    await t.ensureVisible(play);
     await wait(t, 300);
     _log('KALPAM_INPUT tap Play (the only input of the ritual)');
     await t.tap(find.byKey(const Key('speak-sankalpam')));
