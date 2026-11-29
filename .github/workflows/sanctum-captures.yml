@@ -219,6 +219,24 @@ jobs:
         run: |
           set -e
           ls -R dl | head -100
+          # GitHub refuses files over 100 MB: re-encode long recordings, and
+          # pull stills from the iOS recording (flutter drive does not relay
+          # the iOS app's KALPAM_SHOT markers, so the simulator gets none).
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          find dl -name '*.mp4' -size +90M | while read -r v; do
+            d=$(dirname "$v"); b=$(basename "$v" .mp4)
+            if [ ! -d "$d/frames" ]; then
+              mkdir -p "$d/frames"
+              ffmpeg -nostdin -loglevel error -i "$v" -vf "fps=1/20,scale=540:-2" "$d/frames/${b}-%03d.png" || true
+            fi
+            ffmpeg -nostdin -loglevel error -y -i "$v" -vf "scale=540:-2,fps=15" -c:v libx264 -crf 32 -preset veryfast -an "$d/${b}-small.mp4"
+            rm -f "$v"
+            if [ $(stat -c %s "$d/${b}-small.mp4") -gt 94000000 ]; then
+              ffmpeg -nostdin -loglevel error -i "$d/${b}-small.mp4" -c copy -f segment -segment_time 240 -reset_timestamps 1 "$d/${b}-part%02d.mp4"
+              rm -f "$d/${b}-small.mp4"
+            fi
+          done
+          ls -laR dl | grep mp4 || true
           git config --global user.name "kalpam-captures"
           git config --global user.email "actions@users.noreply.github.com"
           DEST_NAME="sanctum-${{ github.run_number }}-${GITHUB_SHA::7}${{ needs.setup.outputs.unity == 'true' && '-unity' || '-standin' }}"
