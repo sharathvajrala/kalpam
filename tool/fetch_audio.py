@@ -85,7 +85,12 @@ def youtube(t, d: pathlib.Path) -> pathlib.Path:
 for t in manifest["tracks"]:
     dest = root / t["file"]
     row = {"id": t["id"], "file": t["file"], "source": t["source_url"]}
-    if dest.exists() and dest.stat().st_size > 1000:
+    if t.get("pending") or not t["source_url"] and not dest.exists():
+        # A slot waiting for its file (e.g. Guruswamy's Archana closing):
+        # nothing to download; the app shows its text until it lands.
+        row["status"] = "pending"
+        print(f"pending {t['id']}: {dest.name}")
+    elif dest.exists() and dest.stat().st_size > 1000:
         row["status"] = "have"
         print(f"have  {t['id']}: {dest.name}")
     else:
