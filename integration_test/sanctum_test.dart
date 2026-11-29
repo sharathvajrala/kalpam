@@ -182,7 +182,11 @@ void main() {
     final list = find.descendant(of: find.byType(PoojaSetupBody), matching: find.byType(Scrollable)).first;
     await t.scrollUntilVisible(find.byKey(const Key('pooja-choice-guruswamy_nitya')), 200, scrollable: list);
     await wait(t, 500);
-    await shot(t, '01b-two-pooja-choices');
+    await shot(t, '01b-three-pooja-choices');
+    // Three choices now: the Archana card may have scrolled out of the list.
+    if (find.byKey(const Key('pooja-choice-archana5')).evaluate().isEmpty) {
+      await t.scrollUntilVisible(find.byKey(const Key('pooja-choice-archana5')), -200, scrollable: list);
+    }
     await tapKey(t, const Key('pooja-choice-archana5'));
     await t.scrollUntilVisible(find.byKey(const Key('begin-pooja')), 200, scrollable: list);
     await tapKey(t, const Key('begin-pooja'));

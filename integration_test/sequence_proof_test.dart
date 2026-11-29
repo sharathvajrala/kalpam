@@ -172,7 +172,7 @@ void main() {
     KalpamShell.go(1);
     await wait(t, 1500);
     final list = find.descendant(of: find.byType(PoojaSetupBody), matching: find.byType(Scrollable)).first;
-    await t.scrollUntilVisible(find.byKey(const Key('pooja-choice-guruswamy_nitya')), 200, scrollable: list);
+    await _reveal(t, find.byKey(const Key('pooja-choice-guruswamy_nitya')), list);
     await t.tap(find.byKey(const Key('pooja-choice-guruswamy_nitya')));
     await wait(t, 500);
     await t.scrollUntilVisible(find.byKey(const Key('begin-pooja')), 200, scrollable: list);
@@ -260,7 +260,7 @@ void main() {
     KalpamShell.go(1);
     await wait(t, 1500);
     final list3 = find.descendant(of: find.byType(PoojaSetupBody), matching: find.byType(Scrollable)).first;
-    await t.scrollUntilVisible(find.byKey(const Key('pooja-choice-guruswamy_daily')), 200, scrollable: list3);
+    await _reveal(t, find.byKey(const Key('pooja-choice-guruswamy_daily')), list3);
     await t.tap(find.byKey(const Key('pooja-choice-guruswamy_daily')));
     await wait(t, 500);
     await shot(t, 'setup-three-choices');
@@ -440,9 +440,9 @@ Future<void> _interactions(WidgetTester t, IntegrationTestWidgetsFlutterBinding 
   KalpamShell.go(1);
   await wait(t, 1500);
   final list = find.descendant(of: find.byType(PoojaSetupBody), matching: find.byType(Scrollable)).first;
-  await t.scrollUntilVisible(find.byKey(const Key('mode-handsOn')), -200, scrollable: list);
+  await _reveal(t, find.byKey(const Key('mode-handsOn')), list);
   await t.tap(find.byKey(const Key('mode-handsOn')));
-  await t.scrollUntilVisible(find.byKey(const Key('pooja-choice-guruswamy_nitya')), 200, scrollable: list);
+  await _reveal(t, find.byKey(const Key('pooja-choice-guruswamy_nitya')), list);
   await t.tap(find.byKey(const Key('pooja-choice-guruswamy_nitya')));
   await t.scrollUntilVisible(find.byKey(const Key('begin-pooja')), 200, scrollable: list);
   await t.tap(find.byKey(const Key('begin-pooja')));
@@ -538,5 +538,16 @@ Future<void> _interactions(WidgetTester t, IntegrationTestWidgetsFlutterBinding 
   }
   for (final l in KalpamAudio.interruptLog) {
     _log(l);
+  }
+}
+
+/// Scrolls [f] into view whichever side of the list it is on (the setup
+/// list keeps its scroll position between poojas).
+Future<void> _reveal(WidgetTester t, Finder f, Finder list) async {
+  if (f.evaluate().isNotEmpty) return;
+  try {
+    await t.scrollUntilVisible(f, -200, scrollable: list, maxScrolls: 15);
+  } catch (_) {
+    await t.scrollUntilVisible(f, 200, scrollable: list, maxScrolls: 30);
   }
 }
