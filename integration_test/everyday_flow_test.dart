@@ -79,7 +79,6 @@ void main() {
       final asset = x.split('=').last;
       _log('KALPAM_AUDIT $god ritual plan ${i + 1}. $x ${asset.startsWith('assets/') ? inBundle(asset) : ''}');
     }
-    await t.scrollUntilVisible(find.byKey(const ValueKey('ritual-morning')), 250, scrollable: find.byType(Scrollable).first);
     await t.ensureVisible(find.byKey(const ValueKey('ritual-morning')));
     await wait(t, 300);
     await t.tap(find.byKey(const ValueKey('ritual-morning')), warnIfMissed: false);
@@ -245,8 +244,32 @@ void main() {
       await wait(t, 2000);
       _log('KALPAM_AUDIT ===== ${state.deity.id} ($day) platform=${Platform.operatingSystem}');
       _log('KALPAM_CAPTURE ${state.deity.id}-start t=${DateTime.now().toIso8601String()}');
-      await ritual(t, state);
-      await dailyPooja(t, state);
+      // Back on Today, with its list on screen (the previous god's run
+      // leaves the shell on the Sannidhanam tab).
+      KalpamShell.go(0);
+      for (var i = 0; i < 30 && find.byKey(const ValueKey('ritual-morning')).evaluate().isEmpty; i++) {
+        await wait(t, 500);
+        if (find.byType(Scrollable).evaluate().isNotEmpty) {
+          try {
+            await t.scrollUntilVisible(find.byKey(const ValueKey('ritual-morning')), 250,
+                scrollable: find.byType(Scrollable).first, maxScrolls: 30);
+          } catch (_) {}
+        }
+      }
+      _log('KALPAM_AUDIT ${state.deity.id} today ready=${find.byKey(const ValueKey('ritual-morning')).evaluate().isNotEmpty}');
+      // One god's failure must not hide the other's capture.
+      try {
+        await ritual(t, state);
+      } catch (e) {
+        _log('KALPAM_AUDIT ${state.deity.id} ritual FAILED: $e');
+        KalpamApp.navigatorKey.currentState?.popUntil((r) => r.isFirst);
+      }
+      try {
+        await dailyPooja(t, state);
+      } catch (e) {
+        _log('KALPAM_AUDIT ${state.deity.id} daily-pooja FAILED: $e');
+        KalpamApp.navigatorKey.currentState?.popUntil((r) => r.isFirst);
+      }
       await KalpamAudio.instance.pause();
     }
     _log('KALPAM_CAPTURE end t=${DateTime.now().toIso8601String()}');
