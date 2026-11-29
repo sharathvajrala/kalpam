@@ -6,12 +6,12 @@ wired to the manifest id shown. Lines that already have a real recording are not
 | Section | Files |
 |---|---|
 | Sannidhanam pooja steps | 156 |
-| Chant-along stotras | 26 |
+| Chant-along stotras | 27 |
 | Archana names (ashtottaram / namavali) | 142 |
 | Moola mantram (opens every everyday Archana) | 9 |
 | Sankalpam fragments (joined by the app) | 148 |
 | Spoken app phrases | 3 |
-| **Total** | **484** |
+| **Total** | **485** |
 
 ## Sannidhanam pooja steps
 
@@ -188,6 +188,7 @@ wired to the manifest id shown. Lines that already have a real recording are not
 | `stotra-maladharana_mantram-004.mp3` | Maladharana Mantram · line 4 of 6 | శబర్యాశ్రమ సత్యేన ముద్రాం పాతు సదాపి మే | Shabaryashrama satyena mudram patu sadapi me |
 | `stotra-maladharana_mantram-005.mp3` | Maladharana Mantram · line 5 of 6 | గురుదక్షిణయా పూర్వం తస్యానుగ్రహ కారిణే | Gurudakshinaya purvam tasyanugraha karine |
 | `stotra-maladharana_mantram-006.mp3` | Maladharana Mantram · line 6 of 6 | శరణాగత ముద్రాఖ్యం త్వన్ముద్రాం ధారయామ్యహం | Sharanagata mudrakhyam tvanmudram dharayamyaham |
+| `stotra-om_gam_ganapataye-001.mp3` | Om Gam Ganapataye Namah · line 1 of 1 | ఓం గం గణపతయే నమః | Om Gam Ganapataye Namah |
 | `stotra-surya_dwadasa_namavali-001.mp3` | Surya Dwadasa Namavali · line 1 of 12 | ఓం మిత్రాయ నమః | Om Mitraya Namaha |
 | `stotra-surya_dwadasa_namavali-002.mp3` | Surya Dwadasa Namavali · line 2 of 12 | ఓం రవయే నమః | Om Ravaye Namaha |
 | `stotra-surya_dwadasa_namavali-003.mp3` | Surya Dwadasa Namavali · line 3 of 12 | ఓం సూర్యాయ నమః | Om Suryaya Namaha |

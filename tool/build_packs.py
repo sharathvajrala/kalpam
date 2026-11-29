@@ -531,10 +531,6 @@ bhajan("sri_rama_jaya_rama", L("Sri Rama Jaya Rama", "శ్రీ రామ జ
  ("శ్రీ రామ జయ రామ జయ జయ రామ", "Sri Rama Jaya Rama Jaya Jaya Rama"),
  ("సీతా రామ జయ సీతా రామ", "Sita Rama Jaya Sita Rama"),
 ], [], 300)
-bhajan("om_gam_ganapataye", L("Om Gam Ganapataye Namaha", "ఓం గం గణపతయే నమః"), ["ganapathy"], [
- ("ఓం గం గణపతయే నమః", "Om Gam Ganapataye Namaha"),
- ("గణపతి బప్పా మోరియా", "Ganapati Bappa Moriya"),
-], [], 240)
 bhajan("haro_hara", L("Haro Hara", "హరోం హర"), ["subrahmanya"], [
  ("హరోం హర హర హరోం హర", "Harom Hara Hara Harom Hara"),
  ("వేల్ మురుగా వేల్ వేల్ మురుగా", "Vel Muruga Vel Vel Muruga"),
@@ -815,6 +811,14 @@ stotra("maha_mrityunjaya", L("Maha Mrityunjaya Mantram", "మహా మృత్
  ("ఉర్వారుకమివ బంధనాత్", "Urvarukamiva bandhanat", L("As the ripe cucumber is freed from its vine", "పండిన దోసపండు తీగ నుండి విడినట్లు")),
  ("మృత్యోర్ముక్షీయ మాఽమృతాత్", "Mrityor mukshiya mamritat", L("Free us from death, not from immortality", "మృత్యువు నుండి విముక్తి, అమృతత్వం నుండి కాదు")),
 ], complete=True)
+
+# Wednesday's after-Archana song, confirmed by the founder 29 Nov 2026:
+# Om Gam Ganapataye Namah. Puppy renders it in the Guruswamy voice (no
+# licence to source); until the file lands the ritual's song step shows it
+# as silent text ("recording pending"). No placeholder audio.
+stotra("om_gam_ganapataye", L("Om Gam Ganapataye Namah", "ఓం గం గణపతయే నమః"), ["ganapathy"], "mantram", [],
+       "Founder-confirmed Wednesday after-Archana song (29 Nov 2026). Guruswamy recording to be rendered by Puppy.",
+       [("ఓం గం గణపతయే నమః", "Om Gam Ganapataye Namah", L("Salutations to Ganapathy", "గణపతికి నమస్కారం"))], complete=True)
 
 for _g, (_te, _tr, _m) in MOOLA.items():
     stotra(f"moola_mantram_{_g}", L(f"Moola mantram: {_tr}", f"మూల మంత్రం: {_te}"), [_g], "moolamantram", [],

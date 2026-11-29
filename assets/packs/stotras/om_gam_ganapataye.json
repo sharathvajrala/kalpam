@@ -1,0 +1,33 @@
+{
+ "schema": "kalpam.stotra/1",
+ "id": "om_gam_ganapataye",
+ "version": 1,
+ "title": {
+  "en": "Om Gam Ganapataye Namah",
+  "te": "ఓం గం గణపతయే నమః"
+ },
+ "deityIds": [
+  "ganapathy"
+ ],
+ "category": "mantram",
+ "parayanamDays": [],
+ "source": "Founder-confirmed Wednesday after-Archana song (29 Nov 2026). Guruswamy recording to be rendered by Puppy.",
+ "verifiedBy": null,
+ "complete": true,
+ "audio": {
+  "sung": "placeholder://audio/stotra/om_gam_ganapataye/sung",
+  "alternates": [],
+  "learn": "placeholder://audio/stotra/om_gam_ganapataye/learn"
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "te": "ఓం గం గణపతయే నమః",
+   "translit": "Om Gam Ganapataye Namah",
+   "meaning": {
+    "en": "Salutations to Ganapathy",
+    "te": "గణపతికి నమస్కారం"
+   }
+  }
+ ]
+}

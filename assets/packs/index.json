@@ -250,6 +250,12 @@
    "schema": "kalpam.stotra/1"
   },
   {
+   "path": "stotras/om_gam_ganapataye.json",
+   "id": "om_gam_ganapataye",
+   "version": 1,
+   "schema": "kalpam.stotra/1"
+  },
+  {
    "path": "stotras/sai_baba_ashtottaram.json",
    "id": "sai_baba_ashtottaram",
    "version": 1,
