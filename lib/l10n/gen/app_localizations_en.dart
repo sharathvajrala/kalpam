@@ -222,6 +222,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get choosePooja => 'Choose your pooja';
 
   @override
+  String get ayyappaPooja => 'Ayyappa Pooja';
+
+  @override
   String get beginPooja => 'Begin Pooja';
 
   @override

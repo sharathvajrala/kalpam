@@ -220,6 +220,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get choosePooja => 'మీ పూజను ఎంచుకోండి';
 
   @override
+  String get ayyappaPooja => 'అయ్యప్ప పూజ';
+
+  @override
   String get beginPooja => 'పూజ ప్రారంభించండి';
 
   @override

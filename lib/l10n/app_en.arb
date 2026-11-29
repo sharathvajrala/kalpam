@@ -120,6 +120,7 @@
   }
  },
  "choosePooja": "Choose your pooja",
+ "ayyappaPooja": "Ayyappa Pooja",
  "beginPooja": "Begin Pooja",
  "stepOf": "Step {n} of {total}",
  "@stepOf": {

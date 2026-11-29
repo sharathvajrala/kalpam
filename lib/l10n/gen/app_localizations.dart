@@ -488,6 +488,12 @@ abstract class AppLocalizations {
   /// **'Choose your pooja'**
   String get choosePooja;
 
+  /// No description provided for @ayyappaPooja.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayyappa Pooja'**
+  String get ayyappaPooja;
+
   /// No description provided for @beginPooja.
   ///
   /// In en, this message translates to:

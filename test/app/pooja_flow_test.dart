@@ -55,4 +55,24 @@ void main() {
     await t.pump(const Duration(milliseconds: 500));
     expect(find.byKey(const Key('begin-pooja')), findsOneWidget);
   });
+
+  testWidgets('Today: the Ayyappa Pooja tile opens the Sannidhanam with Ayyappa', (t) async {
+    t.view.physicalSize = const Size(1170, 2532);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    SharedPreferences.setMockInitialValues({'onboarded': true, 'lang': 'en', 'city': 'hyderabad'});
+    final repo = await t.runAsync(() => PackRepository.load((p) => File(p).readAsString()));
+    final fixed = DateTime.parse('2026-11-29T07:30:00+05:30'); // Sunday: Surya is the day god
+    final state = AppState(repo: repo!, prefs: await SharedPreferences.getInstance(), clock: () => fixed);
+    KalpamShell.tabIndex.value = 0;
+    await t.pumpWidget(KalpamApp(state: state));
+    await t.pump(const Duration(milliseconds: 200));
+    expect(find.byKey(const ValueKey('today-ayyappa-pooja')), findsOneWidget);
+    expect(find.text('Ayyappa Pooja'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('today-ayyappa-pooja')));
+    await t.pumpAndSettle();
+    final setup = t.widget<PoojaSetupScreen>(find.byType(PoojaSetupScreen));
+    expect(setup.deityId, 'ayyappa');
+    expect(find.byKey(const Key('deity-plate-ayyappa')), findsWidgets);
+  });
 }
