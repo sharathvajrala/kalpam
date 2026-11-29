@@ -1,0 +1,221 @@
+KALPAM_PROOF platform=ios god=ayyappa
+KALPAM_PROOF ritual screen open=true
+KALPAM_INPUT tap Play (the only input of the ritual)
+KALPAM_QUEUE ritual 1.sankalpam-05a 2.sankalpam-prompt 3.name-pause 4.sankalpam-05b 5.archana-16 6.song:harivarasanam repeat=none
+KALPAM_SHOT q01-ritual-name-pause
+KALPAM_SHOT q02-ritual-archana-names
+KALPAM_SHOT q03-ritual-archana-completed-banner
+KALPAM_SHOT q04-ritual-complete
+KALPAM_SEQ ritual:ayyappa +1ms start #1 sankalpam-05a
+KALPAM_SEQ ritual:ayyappa +53218ms start #2 sankalpam-prompt
+KALPAM_SEQ ritual:ayyappa +57763ms start #3 name-pause
+KALPAM_SEQ ritual:ayyappa +62858ms start #4 sankalpam-05b
+KALPAM_SEQ ritual:ayyappa +97000ms start #5 archana-16
+KALPAM_SEQ ritual:ayyappa +133009ms start #6 song:harivarasanam
+KALPAM_SEQ banner shown
+KALPAM_SEQ ritual:ayyappa +439108ms end of queue
+KALPAM_JOIN ritual sankalpam-05a→sankalpam-prompt 129ms (tick 50 ms)
+KALPAM_JOIN ritual sankalpam-prompt→name-pause 33ms (tick 50 ms)
+KALPAM_JOIN ritual name-pause→sankalpam-05b 95ms (tick 50 ms)
+KALPAM_JOIN ritual sankalpam-05b→archana-16 86ms (tick 50 ms)
+KALPAM_JOIN ritual archana-16→song:harivarasanam -15ms (tick 50 ms)
+KALPAM_PROOF ritual segments=6/6 each-once=true pause=5.09s (file 5000ms) maxJoin=129ms inputs=1
+KALPAM_INPUT tap Begin (the only input of the pooja)
+KALPAM_PROOF pooja guided=true iconBar=true
+KALPAM_SHOT q05-nitya-step-01-icon-bar
+KALPAM_SHOT q06-nitya-sankalpam-name-pause
+KALPAM_INPUT icon deepam during step 24 (optional; effect=deepam, step still 24)
+KALPAM_SHOT q07-nitya-archana-icon-deepam
+KALPAM_INPUT icon bell during step 24 (optional; effect=bell, step still 24)
+KALPAM_INPUT icon dhoopam during step 24 (optional; effect=bell, step still 24)
+KALPAM_INPUT icon naivedyam during step 24 (optional; effect=naivedyam, step still 24)
+KALPAM_SHOT q08-nitya-complete
+KALPAM_SEQ pooja:guruswamy_nitya +0ms start step 1/36 prarthana manifest://audio.gs.ayyappa.step_01
+KALPAM_SEQ pooja:guruswamy_nitya +18056ms end step 1 prarthana
+KALPAM_SEQ pooja:guruswamy_nitya +18059ms start step 2/36 achamanam manifest://audio.gs.ayyappa.step_02
+KALPAM_SEQ pooja:guruswamy_nitya +92669ms end step 2 achamanam
+KALPAM_SEQ pooja:guruswamy_nitya +92672ms start step 3/36 deepam manifest://audio.gs.ayyappa.step_03
+KALPAM_SEQ pooja:guruswamy_nitya +113851ms end step 3 deepam
+KALPAM_SEQ pooja:guruswamy_nitya +113852ms start step 4/36 pranayamam manifest://audio.gs.ayyappa.step_04
+KALPAM_SEQ pooja:guruswamy_nitya +141287ms end step 4 pranayamam
+KALPAM_SEQ pooja:guruswamy_nitya +141290ms start step 5/36 sankalpam manifest://audio.gs.ayyappa.step_05
+KALPAM_SEQ pooja:guruswamy_nitya +199475ms name pause start (5.0 s)
+KALPAM_SEQ pooja:guruswamy_nitya +204478ms name pause end
+KALPAM_SEQ pooja:guruswamy_nitya +238677ms end step 5 sankalpam
+KALPAM_SEQ pooja:guruswamy_nitya +238681ms start step 6/36 ganapathi_dhyanam manifest://audio.gs.ayyappa.step_06
+KALPAM_SEQ pooja:guruswamy_nitya +257039ms end step 6 ganapathi_dhyanam
+KALPAM_SEQ pooja:guruswamy_nitya +257040ms start step 7/36 punah_sankalpam manifest://audio.gs.ayyappa.step_07
+KALPAM_SEQ pooja:guruswamy_nitya +277679ms end step 7 punah_sankalpam
+KALPAM_SEQ pooja:guruswamy_nitya +277681ms start step 8/36 dhyanam manifest://audio.gs.ayyappa.step_08
+KALPAM_SEQ pooja:guruswamy_nitya +303214ms end step 8 dhyanam
+KALPAM_SEQ pooja:guruswamy_nitya +303216ms start step 9/36 avahanam manifest://audio.gs.ayyappa.step_09
+KALPAM_SEQ pooja:guruswamy_nitya +310537ms end step 9 avahanam
+KALPAM_SEQ pooja:guruswamy_nitya +310539ms start step 10/36 asanam manifest://audio.gs.ayyappa.step_10
+KALPAM_SEQ pooja:guruswamy_nitya +318697ms end step 10 asanam
+KALPAM_SEQ pooja:guruswamy_nitya +318698ms start step 11/36 padyam manifest://audio.gs.ayyappa.step_11
+KALPAM_SEQ pooja:guruswamy_nitya +327913ms end step 11 padyam
+KALPAM_SEQ pooja:guruswamy_nitya +327914ms start step 12/36 arghyam manifest://audio.gs.ayyappa.step_12
+KALPAM_SEQ pooja:guruswamy_nitya +336905ms end step 12 arghyam
+KALPAM_SEQ pooja:guruswamy_nitya +336906ms start step 13/36 achamaniyam manifest://audio.gs.ayyappa.step_13
+KALPAM_SEQ pooja:guruswamy_nitya +345484ms end step 13 achamaniyam
+KALPAM_SEQ pooja:guruswamy_nitya +345485ms start step 14/36 madhuparkam manifest://audio.gs.ayyappa.step_14
+KALPAM_SEQ pooja:guruswamy_nitya +354218ms end step 14 madhuparkam
+KALPAM_SEQ pooja:guruswamy_nitya +354219ms start step 15/36 abhishekam manifest://audio.gs.ayyappa.step_15
+KALPAM_SEQ pooja:guruswamy_nitya +429116ms end step 15 abhishekam
+KALPAM_SEQ pooja:guruswamy_nitya +429118ms start step 16/36 shuddhodaka_snanam manifest://audio.gs.ayyappa.step_16
+KALPAM_SEQ pooja:guruswamy_nitya +439446ms end step 16 shuddhodaka_snanam
+KALPAM_SEQ pooja:guruswamy_nitya +439448ms start step 17/36 vastram manifest://audio.gs.ayyappa.step_17
+KALPAM_SEQ pooja:guruswamy_nitya +447757ms end step 17 vastram
+KALPAM_SEQ pooja:guruswamy_nitya +447759ms start step 18/36 yagnopavitam manifest://audio.gs.ayyappa.step_18
+KALPAM_SEQ pooja:guruswamy_nitya +456937ms end step 18 yagnopavitam
+KALPAM_SEQ pooja:guruswamy_nitya +456938ms start step 19/36 gandham manifest://audio.gs.ayyappa.step_19
+KALPAM_SEQ pooja:guruswamy_nitya +520148ms end step 19 gandham
+KALPAM_SEQ pooja:guruswamy_nitya +520151ms start step 20/36 akshatalu manifest://audio.gs.ayyappa.step_20
+KALPAM_SEQ pooja:guruswamy_nitya +529268ms end step 20 akshatalu
+KALPAM_SEQ pooja:guruswamy_nitya +529268ms start step 21/36 anga_pooja manifest://audio.gs.ayyappa.step_21
+KALPAM_SEQ pooja:guruswamy_nitya +652988ms end step 21 anga_pooja
+KALPAM_SEQ pooja:guruswamy_nitya +652991ms start step 22/36 moolamantram manifest://audio.gs.ayyappa.step_22
+KALPAM_SEQ pooja:guruswamy_nitya +671991ms end step 22 moolamantram
+KALPAM_SEQ pooja:guruswamy_nitya +671994ms start step 23/36 namaskaram manifest://audio.gs.ayyappa.step_23
+KALPAM_SEQ pooja:guruswamy_nitya +692841ms end step 23 namaskaram
+KALPAM_SEQ pooja:guruswamy_nitya +692842ms start step 24/36 pushpam manifest://audio.gs.ayyappa.step_24
+KALPAM_SEQ pooja:guruswamy_nitya +900079ms end step 24 pushpam
+KALPAM_SEQ pooja:guruswamy_nitya +900083ms start step 25/36 dhoopam manifest://audio.gs.ayyappa.step_25
+KALPAM_SEQ pooja:guruswamy_nitya +914374ms end step 25 dhoopam
+KALPAM_SEQ pooja:guruswamy_nitya +914374ms start step 26/36 deepam manifest://audio.gs.ayyappa.step_26
+KALPAM_SEQ pooja:guruswamy_nitya +931301ms end step 26 deepam
+KALPAM_SEQ pooja:guruswamy_nitya +931302ms start step 27/36 naivedyam manifest://audio.gs.ayyappa.step_27
+KALPAM_SEQ pooja:guruswamy_nitya +976830ms end step 27 naivedyam
+KALPAM_SEQ pooja:guruswamy_nitya +976832ms start step 28/36 tambulam manifest://audio.gs.ayyappa.step_28
+KALPAM_SEQ pooja:guruswamy_nitya +990048ms end step 28 tambulam
+KALPAM_SEQ pooja:guruswamy_nitya +990048ms start step 29/36 aarti manifest://audio.gs.ayyappa.step_29
+KALPAM_SEQ pooja:guruswamy_nitya +1010986ms end step 29 aarti
+KALPAM_SEQ pooja:guruswamy_nitya +1010987ms start step 30/36 pancharatna_namaskaram manifest://audio.gs.ayyappa.step_30
+KALPAM_SEQ pooja:guruswamy_nitya +1113416ms end step 30 pancharatna_namaskaram
+KALPAM_SEQ pooja:guruswamy_nitya +1113417ms start step 31/36 mantrapushpam manifest://audio.gs.ayyappa.step_31
+KALPAM_SEQ pooja:guruswamy_nitya +1131179ms end step 31 mantrapushpam
+KALPAM_SEQ pooja:guruswamy_nitya +1131180ms start step 32/36 pradakshina manifest://audio.gs.ayyappa.step_32
+KALPAM_SEQ pooja:guruswamy_nitya +1161169ms end step 32 pradakshina
+KALPAM_SEQ pooja:guruswamy_nitya +1161170ms start step 33/36 kshama_prarthana manifest://audio.gs.ayyappa.step_33
+KALPAM_SEQ pooja:guruswamy_nitya +1280585ms end step 33 kshama_prarthana
+KALPAM_SEQ pooja:guruswamy_nitya +1280590ms start step 34/36 sharanu_ghosha manifest://audio.gs.ayyappa.step_34
+KALPAM_SEQ pooja:guruswamy_nitya +1356349ms end step 34 sharanu_ghosha
+KALPAM_SEQ pooja:guruswamy_nitya +1356356ms start step 35/36 udvasanam manifest://audio.gs.ayyappa.step_35
+KALPAM_SEQ pooja:guruswamy_nitya +1376843ms end step 35 udvasanam
+KALPAM_SEQ pooja:guruswamy_nitya +1376843ms start step 36/36 closing manifest://audio.gs.ayyappa.step_36
+KALPAM_SEQ pooja:guruswamy_nitya +1385542ms end step 36 closing
+KALPAM_VOICE +0ms play assets/audio/guruswamy/step-01-prarthana.mp3 preloaded=false
+KALPAM_VOICE +17593ms done assets/audio/guruswamy/step-01-prarthana.mp3
+KALPAM_VOICE +17605ms play assets/audio/guruswamy/step-02-achamanam.mp3 preloaded=true
+KALPAM_VOICE +92202ms done assets/audio/guruswamy/step-02-achamanam.mp3
+KALPAM_VOICE +92224ms play assets/audio/guruswamy/step-03-deeparadhana.mp3 preloaded=true
+KALPAM_VOICE +113388ms done assets/audio/guruswamy/step-03-deeparadhana.mp3
+KALPAM_VOICE +113417ms play assets/audio/guruswamy/step-04-pranayamam.mp3 preloaded=true
+KALPAM_VOICE +140823ms done assets/audio/guruswamy/step-04-pranayamam.mp3
+KALPAM_VOICE +141070ms play assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 preloaded=false
+KALPAM_VOICE +194324ms done assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3
+KALPAM_VOICE +194339ms play assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 preloaded=true
+KALPAM_VOICE +199013ms done assets/audio/guruswamy/step-05-prompt-guruswamy.mp3
+KALPAM_VOICE +204018ms play assets/audio/guruswamy/step-05b-sankalpam-after-name.mp3 preloaded=true
+KALPAM_VOICE +238210ms done assets/audio/guruswamy/step-05b-sankalpam-after-name.mp3
+KALPAM_VOICE +238262ms play assets/audio/guruswamy/step-06-ganapathi-dhyanam.mp3 preloaded=true
+KALPAM_VOICE +256577ms done assets/audio/guruswamy/step-06-ganapathi-dhyanam.mp3
+KALPAM_VOICE +256589ms play assets/audio/guruswamy/step-07-punah-sankalpam.mp3 preloaded=true
+KALPAM_VOICE +277217ms done assets/audio/guruswamy/step-07-punah-sankalpam.mp3
+KALPAM_VOICE +277230ms play assets/audio/guruswamy/step-08-dhyanam.mp3 preloaded=true
+KALPAM_VOICE +302752ms done assets/audio/guruswamy/step-08-dhyanam.mp3
+KALPAM_VOICE +302764ms play assets/audio/guruswamy/step-09-avahanam.mp3 preloaded=true
+KALPAM_VOICE +310074ms done assets/audio/guruswamy/step-09-avahanam.mp3
+KALPAM_VOICE +310101ms play assets/audio/guruswamy/step-10-asanam.mp3 preloaded=true
+KALPAM_VOICE +318236ms done assets/audio/guruswamy/step-10-asanam.mp3
+KALPAM_VOICE +318239ms play assets/audio/guruswamy/step-11-padyam.mp3 preloaded=true
+KALPAM_VOICE +327450ms done assets/audio/guruswamy/step-11-padyam.mp3
+KALPAM_VOICE +327459ms play assets/audio/guruswamy/step-12-arghyam.mp3 preloaded=true
+KALPAM_VOICE +336443ms done assets/audio/guruswamy/step-12-arghyam.mp3
+KALPAM_VOICE +336449ms play assets/audio/guruswamy/step-13-achamaniyam.mp3 preloaded=true
+KALPAM_VOICE +345022ms done assets/audio/guruswamy/step-13-achamaniyam.mp3
+KALPAM_VOICE +345030ms play assets/audio/guruswamy/step-14-madhuparkam.mp3 preloaded=true
+KALPAM_VOICE +353757ms done assets/audio/guruswamy/step-14-madhuparkam.mp3
+KALPAM_VOICE +353764ms play assets/audio/guruswamy/step-15-panchamruta-snanam.mp3 preloaded=true
+KALPAM_VOICE +428652ms done assets/audio/guruswamy/step-15-panchamruta-snanam.mp3
+KALPAM_VOICE +428665ms play assets/audio/guruswamy/step-16-shuddhodaka-snanam.mp3 preloaded=true
+KALPAM_VOICE +438983ms done assets/audio/guruswamy/step-16-shuddhodaka-snanam.mp3
+KALPAM_VOICE +439009ms play assets/audio/guruswamy/step-17-vastram.mp3 preloaded=true
+KALPAM_VOICE +447295ms done assets/audio/guruswamy/step-17-vastram.mp3
+KALPAM_VOICE +447306ms play assets/audio/guruswamy/step-18-yajnopaveetam.mp3 preloaded=true
+KALPAM_VOICE +456475ms done assets/audio/guruswamy/step-18-yajnopaveetam.mp3
+KALPAM_VOICE +456483ms play assets/audio/guruswamy/step-19-parimala-dravyani.mp3 preloaded=true
+KALPAM_VOICE +519686ms done assets/audio/guruswamy/step-19-parimala-dravyani.mp3
+KALPAM_VOICE +519696ms play assets/audio/guruswamy/step-20-akshatalu.mp3 preloaded=true
+KALPAM_VOICE +528807ms done assets/audio/guruswamy/step-20-akshatalu.mp3
+KALPAM_VOICE +528812ms play assets/audio/guruswamy/step-21-anga-pooja.mp3 preloaded=true
+KALPAM_VOICE +652524ms done assets/audio/guruswamy/step-21-anga-pooja.mp3
+KALPAM_VOICE +652544ms play assets/audio/guruswamy/step-22-moolamantram.mp3 preloaded=true
+KALPAM_VOICE +671527ms done assets/audio/guruswamy/step-22-moolamantram.mp3
+KALPAM_VOICE +671550ms play assets/audio/guruswamy/step-23-namaskaram.mp3 preloaded=true
+KALPAM_VOICE +692380ms done assets/audio/guruswamy/step-23-namaskaram.mp3
+KALPAM_VOICE +692389ms play assets/audio/guruswamy/step-24-pushpam-archana.mp3 preloaded=true
+KALPAM_VOICE +899616ms done assets/audio/guruswamy/step-24-pushpam-archana.mp3
+KALPAM_VOICE +899633ms play assets/audio/guruswamy/step-25-dhoopam.mp3 preloaded=true
+KALPAM_VOICE +913913ms done assets/audio/guruswamy/step-25-dhoopam.mp3
+KALPAM_VOICE +913915ms play assets/audio/guruswamy/step-26-deepam.mp3 preloaded=true
+KALPAM_VOICE +930840ms done assets/audio/guruswamy/step-26-deepam.mp3
+KALPAM_VOICE +930845ms play assets/audio/guruswamy/step-27-naivedyam.mp3 preloaded=true
+KALPAM_VOICE +976368ms done assets/audio/guruswamy/step-27-naivedyam.mp3
+KALPAM_VOICE +976378ms play assets/audio/guruswamy/step-28-tambulam.mp3 preloaded=true
+KALPAM_VOICE +989586ms done assets/audio/guruswamy/step-28-tambulam.mp3
+KALPAM_VOICE +989590ms play assets/audio/guruswamy/step-29-neerajanam.mp3 preloaded=true
+KALPAM_VOICE +1010525ms done assets/audio/guruswamy/step-29-neerajanam.mp3
+KALPAM_VOICE +1010527ms play assets/audio/guruswamy/step-30-pancharatna-namaskaram.mp3 preloaded=true
+KALPAM_VOICE +1112953ms done assets/audio/guruswamy/step-30-pancharatna-namaskaram.mp3
+KALPAM_VOICE +1112973ms play assets/audio/guruswamy/step-31-mantrapushpam.mp3 preloaded=true
+KALPAM_VOICE +1130718ms done assets/audio/guruswamy/step-31-mantrapushpam.mp3
+KALPAM_VOICE +1130722ms play assets/audio/guruswamy/step-32-pradakshina.mp3 preloaded=true
+KALPAM_VOICE +1160708ms done assets/audio/guruswamy/step-32-pradakshina.mp3
+KALPAM_VOICE +1160710ms play assets/audio/guruswamy/step-33-kshama-prarthana.mp3 preloaded=true
+KALPAM_VOICE +1280120ms done assets/audio/guruswamy/step-33-kshama-prarthana.mp3
+KALPAM_VOICE +1280138ms play assets/audio/guruswamy/step-34-sharanu-ghosha.mp3 preloaded=true
+KALPAM_VOICE +1355886ms done assets/audio/guruswamy/step-34-sharanu-ghosha.mp3
+KALPAM_VOICE +1355908ms play assets/audio/guruswamy/step-35-udvasanam.mp3 preloaded=true
+KALPAM_VOICE +1376381ms done assets/audio/guruswamy/step-35-udvasanam.mp3
+KALPAM_VOICE +1376383ms play assets/audio/guruswamy/step-36-ending.mp3 preloaded=true
+KALPAM_VOICE +1385081ms done assets/audio/guruswamy/step-36-ending.mp3
+KALPAM_JOIN pooja step-01-prarthana.mp3→step-02-achamanam.mp3 12ms
+KALPAM_JOIN pooja step-02-achamanam.mp3→step-03-deeparadhana.mp3 22ms
+KALPAM_JOIN pooja step-03-deeparadhana.mp3→step-04-pranayamam.mp3 29ms
+KALPAM_JOIN pooja step-04-pranayamam.mp3→step-05a-sankalpam-before-name.mp3 247ms
+KALPAM_JOIN pooja step-05a-sankalpam-before-name.mp3→step-05-prompt-guruswamy.mp3 15ms
+KALPAM_JOIN pooja step-05-prompt-guruswamy.mp3→step-05b-sankalpam-after-name.mp3 5005ms (the name pause)
+KALPAM_JOIN pooja step-05b-sankalpam-after-name.mp3→step-06-ganapathi-dhyanam.mp3 52ms
+KALPAM_JOIN pooja step-06-ganapathi-dhyanam.mp3→step-07-punah-sankalpam.mp3 12ms
+KALPAM_JOIN pooja step-07-punah-sankalpam.mp3→step-08-dhyanam.mp3 13ms
+KALPAM_JOIN pooja step-08-dhyanam.mp3→step-09-avahanam.mp3 12ms
+KALPAM_JOIN pooja step-09-avahanam.mp3→step-10-asanam.mp3 27ms
+KALPAM_JOIN pooja step-10-asanam.mp3→step-11-padyam.mp3 3ms
+KALPAM_JOIN pooja step-11-padyam.mp3→step-12-arghyam.mp3 9ms
+KALPAM_JOIN pooja step-12-arghyam.mp3→step-13-achamaniyam.mp3 6ms
+KALPAM_JOIN pooja step-13-achamaniyam.mp3→step-14-madhuparkam.mp3 8ms
+KALPAM_JOIN pooja step-14-madhuparkam.mp3→step-15-panchamruta-snanam.mp3 7ms
+KALPAM_JOIN pooja step-15-panchamruta-snanam.mp3→step-16-shuddhodaka-snanam.mp3 13ms
+KALPAM_JOIN pooja step-16-shuddhodaka-snanam.mp3→step-17-vastram.mp3 26ms
+KALPAM_JOIN pooja step-17-vastram.mp3→step-18-yajnopaveetam.mp3 11ms
+KALPAM_JOIN pooja step-18-yajnopaveetam.mp3→step-19-parimala-dravyani.mp3 8ms
+KALPAM_JOIN pooja step-19-parimala-dravyani.mp3→step-20-akshatalu.mp3 10ms
+KALPAM_JOIN pooja step-20-akshatalu.mp3→step-21-anga-pooja.mp3 5ms
+KALPAM_JOIN pooja step-21-anga-pooja.mp3→step-22-moolamantram.mp3 20ms
+KALPAM_JOIN pooja step-22-moolamantram.mp3→step-23-namaskaram.mp3 23ms
+KALPAM_JOIN pooja step-23-namaskaram.mp3→step-24-pushpam-archana.mp3 9ms
+KALPAM_JOIN pooja step-24-pushpam-archana.mp3→step-25-dhoopam.mp3 17ms
+KALPAM_JOIN pooja step-25-dhoopam.mp3→step-26-deepam.mp3 2ms
+KALPAM_JOIN pooja step-26-deepam.mp3→step-27-naivedyam.mp3 5ms
+KALPAM_JOIN pooja step-27-naivedyam.mp3→step-28-tambulam.mp3 10ms
+KALPAM_JOIN pooja step-28-tambulam.mp3→step-29-neerajanam.mp3 4ms
+KALPAM_JOIN pooja step-29-neerajanam.mp3→step-30-pancharatna-namaskaram.mp3 2ms
+KALPAM_JOIN pooja step-30-pancharatna-namaskaram.mp3→step-31-mantrapushpam.mp3 20ms
+KALPAM_JOIN pooja step-31-mantrapushpam.mp3→step-32-pradakshina.mp3 4ms
+KALPAM_JOIN pooja step-32-pradakshina.mp3→step-33-kshama-prarthana.mp3 2ms
+KALPAM_JOIN pooja step-33-kshama-prarthana.mp3→step-34-sharanu-ghosha.mp3 18ms
+KALPAM_JOIN pooja step-34-sharanu-ghosha.mp3→step-35-udvasanam.mp3 22ms
+KALPAM_JOIN pooja step-35-udvasanam.mp3→step-36-ending.mp3 2ms
+KALPAM_PROOF pooja completed=true recordings=38 unique=38 archana16=false archana108=false pause=5.00s maxJoin=247ms
+KALPAM_CAPTURE end t=2026-11-29T06:30:57.524883
