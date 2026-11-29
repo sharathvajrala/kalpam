@@ -1,5 +1,5 @@
 /// Background-audio proof (founder requirement, 28 Nov 2026): one full
-/// Archana with the Indian placeholder voice and the music bed, the phone
+/// Archana with the Indian placeholder voice, the phone
 /// locked midway, audio continuing, lock-screen controls used, then back
 /// in the app on the right name.
 ///
@@ -20,7 +20,6 @@ import 'package:kalpam/app/app.dart';
 import 'package:kalpam/app/app_state.dart';
 import 'package:kalpam/core/audio/audio_manifest.dart';
 import 'package:kalpam/core/audio/kalpam_audio.dart';
-import 'package:kalpam/core/audio/music_bed.dart';
 import 'package:kalpam/core/content/pack_repository.dart';
 import 'package:kalpam/core/rituals/daily_rituals.dart';
 import 'package:kalpam/core/voice/voice_guide.dart';
@@ -101,7 +100,6 @@ void main() {
     } catch (_) {}
     final repo = await PackRepository.load(rootBundle.loadString);
     await AudioManifest.load(rootBundle);
-    if (AudioManifest.instance.bundled.contains(MusicBed.assets[BedTrack.om])) MusicBed.instance.available.add(BedTrack.om);
     final state = AppState(repo: repo, prefs: await SharedPreferences.getInstance(), clock: () => fixed);
     await KalpamAudio.init();
     PoojaScreen.debugUseSensors = false;
@@ -114,7 +112,6 @@ void main() {
     _log('KALPAM_REPORT voice te: $te');
     _log('KALPAM_REPORT voice en: $en');
     _log('KALPAM_REPORT bundled recordings: ${AudioManifest.instance.bundledTracks.map((x) => x.id).join(', ')}');
-    _log('KALPAM_REPORT bed: ${MusicBed.instance.track.name} ${(MusicBed.instance.volume * 100).round()}% enabled=${MusicBed.instance.enabled}');
 
     // Settings: the new audio card (toggle, volume, voice, credits).
     try {
@@ -135,16 +132,31 @@ void main() {
       }
     }
 
-    // Morning ritual: the Sankalpam is spoken over the bed.
+    // Morning ritual: nothing plays until the devotee taps play; then
+    // Guruswamy's Sankalpam end to end (05a, prompt, name pause, 05b).
     await t.scrollUntilVisible(find.byKey(const ValueKey('ritual-morning')), 250, scrollable: find.byType(Scrollable).first);
     await tapKey(t, const ValueKey('ritual-morning'));
     mark('ritual-open');
     await wait(t, 3000);
-    await shot(t, 'sankalpam-spoken-with-bed');
-    final sankalpam = KalpamAudio.instance.program;
-    for (var i = 0; i < 120 && sankalpam != null && !sankalpam.finished; i++) {
-      await wait(t, 1000);
+    _log('KALPAM_REPORT on open (before any tap): ${KalpamAudio.instance.debugNowPlaying()}');
+    await tapKey(t, const Key('speak-sankalpam'));
+    mark('sankalpam-play');
+    var lastNow = '';
+    var pauseShot = false;
+    for (var i = 0; i < 400 && find.byKey(const Key('stop-sankalpam')).evaluate().isNotEmpty; i++) {
+      final now = KalpamAudio.instance.debugNowPlaying();
+      if (now != lastNow && i % 4 == 0) {
+        _log('KALPAM_NOW_PLAYING sankalpam ${now.split(' | ').take(5).join(' | ')}');
+        lastNow = now;
+      }
+      if (!pauseShot && find.byKey(const Key('ritual-sankalpam-name-line')).evaluate().isNotEmpty) {
+        pauseShot = true;
+        _log('KALPAM_REPORT sankalpam name pause shown');
+        await shot(t, 'sankalpam-name-pause');
+      }
+      await wait(t, 500);
     }
+    _log('KALPAM_REPORT sankalpam finished (pause shown=$pauseShot)');
     mark('sankalpam-done');
 
     for (var guard = 0; guard < 10 && find.byKey(const Key('recite-archana')).evaluate().isEmpty; guard++) {
@@ -187,7 +199,6 @@ void main() {
     mark('archana-done');
     await wait(t, 2500);
     await shot(t, 'after-archana-next-step');
-    // Let the bed fade out with the ritual.
     KalpamApp.navigatorKey.currentState?.maybePop();
     await wait(t, 3000);
     mark('end');

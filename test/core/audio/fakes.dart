@@ -1,5 +1,4 @@
 import 'package:kalpam/core/audio/audio_program.dart';
-import 'package:kalpam/core/audio/music_bed.dart';
 import 'package:kalpam/core/content/localized.dart';
 import 'package:kalpam/core/content/models.dart';
 
@@ -57,22 +56,6 @@ class FakeTrack implements TrackPlayer {
 
   @override
   bool get completed => position >= length;
-  @override
-  Future<void> dispose() async {}
-}
-
-class FakeBedPlayer implements BedPlayer {
-  String? loaded;
-  double volume = -1;
-  bool playing = false;
-  @override
-  Future<void> load(String assetPath) async => loaded = assetPath;
-  @override
-  Future<void> setVolume(double v) async => volume = v;
-  @override
-  Future<void> play() async => playing = true;
-  @override
-  Future<void> pause() async => playing = false;
   @override
   Future<void> dispose() async {}
 }

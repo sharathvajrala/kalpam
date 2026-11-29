@@ -3,13 +3,12 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_scope.dart';
+import '../../app/app_state.dart';
 import '../../app/theme.dart';
 import '../../core/audio/audio_program.dart';
 import '../../core/audio/kalpam_audio.dart';
-import '../../core/audio/music_bed.dart';
 import '../../core/audio/voice_select.dart';
 import '../../core/chant/chant_engine.dart';
-import '../../core/content/localized.dart';
 import '../../core/rituals/daily_rituals.dart';
 import '../../core/content/models.dart';
 import '../../core/voice/recitation.dart';
@@ -25,10 +24,26 @@ import '../sannidhanam/pooja_setup_screen.dart';
 ///
 /// The spoken Sankalpam and the Archana run in the audio service: they keep
 /// going with the phone locked (lock-screen controls, name by name), and
-/// the music bed plays under the whole ritual.
+/// nothing plays until the devotee taps play (founder decision, 29 Nov 2026:
+/// no music bed, no audio before the devotee starts something).
 class RitualScreen extends StatefulWidget {
   const RitualScreen({super.key, required this.slot});
   final RitualSlot slot;
+
+  /// The god's recorded Sankalpam, split around the devotee's own name and
+  /// gotram (Ayyappa: Guruswamy 05a, his prompt, the pause, 05b). Null when
+  /// the god has no recorded Sankalpam yet.
+  static PoojaStep? recordedSankalpam(DeityPack d) {
+    PoojaStep? whole;
+    for (final v in d.poojas) {
+      for (final st in v.steps) {
+        if (st.upachara != 'sankalpam') continue;
+        if (Recitation.recordingFor(st.voiceBeforeName) != null && Recitation.recordingFor(st.voiceAfterName) != null) return st;
+        if (whole == null && Recitation.recordingFor(st.voice) != null) whole = st;
+      }
+    }
+    return whole;
+  }
 
   @override
   State<RitualScreen> createState() => _RitualScreenState();
@@ -45,7 +60,13 @@ class _RitualScreenState extends State<RitualScreen> {
   /// Archana name by name (Full 108 / Short 16).
   ChantProgram? _voice;
   bool _reciting = false;
-  Timer? _bedOut;
+
+  /// Guruswamy's Sankalpam (05a, his prompt, the devotee's name and gotram,
+  /// 05b) is playing; [_namePause] while the devotee says their own line.
+  bool _sankalpamOn = false;
+  bool _namePause = false;
+  Completer<void>? _resumeName;
+  int _sankalpamRun = 0;
 
   /// The day's song after the Archana (or the god's aarti): real
   /// recordings, played in order through the audio service.
@@ -57,18 +78,16 @@ class _RitualScreenState extends State<RitualScreen> {
     super.didChangeDependencies();
     if (!_spokeFirst) {
       _spokeFirst = true;
-      // Soft devotional bed under the whole guided ritual.
-      MusicBed.instance.hold(this);
       WidgetsBinding.instance.addPostFrameCallback((_) => _guide());
     }
   }
 
   @override
   void dispose() {
-    _bedOut?.cancel();
+    _sankalpamRun++;
+    if (!(_resumeName?.isCompleted ?? true)) _resumeName!.complete();
     _endVoice();
     _endSongs();
-    MusicBed.instance.release(this);
     Recitation.stop();
     super.dispose();
   }
@@ -114,8 +133,6 @@ class _RitualScreenState extends State<RitualScreen> {
   }
 
   /// Plays [items] (bundled recordings) one after another, then moves on.
-  /// A sung recording carries its own accompaniment, so the bed steps
-  /// aside while it plays and comes back for the next guided step.
   Future<void> _startRecordings(RitualPlan plan, List<RitualSong> items, String id) async {
     if (items.isEmpty) return;
     final app = AppScope.read(context);
@@ -142,7 +159,6 @@ class _RitualScreenState extends State<RitualScreen> {
     _songs = list;
     _songItems = items;
     debugPrint('KALPAM_RITUAL recording ${items.map((x) => x.id).join(', ')} for ${plan.deity.id}');
-    await MusicBed.instance.release(this);
     await KalpamAudio.instance.attach(list);
     await KalpamAudio.instance.play();
     if (mounted) setState(() {});
@@ -167,26 +183,93 @@ class _RitualScreenState extends State<RitualScreen> {
     await KalpamAudio.instance.play();
   }
 
-  /// The Sankalpam, phrase by phrase with a breath between, in the voice's
-  /// language (English when the device has no Telugu voice).
+  /// Plays one recording through the audio service (lock-screen controls)
+  /// and completes when it ends, is stopped or the screen closes.
+  Future<void> _playPart(String id, String title, String artist, String asset) {
+    final app = AppScope.read(context);
+    final done = Completer<void>();
+    final p = recordingProgram(id: id, title: title, artist: artist, lang: app.lang, asset: asset, player: recordingPlayer);
+    unawaited(_startVoice(p, onDone: () {
+      if (!done.isCompleted) done.complete();
+    }));
+    p.addListener(() {
+      if (!identical(_voice, p) && !done.isCompleted) done.complete();
+    });
+    return done.future;
+  }
+
+  /// The Sankalpam play button: Guruswamy end to end, 05a, his prompt, the
+  /// pause for the devotee's gotram and name (shown in Telugu with its
+  /// transliteration; on Android a male Telugu device voice says it, on iOS
+  /// the devotee says it), then 05b. The whole step 05 plays when the
+  /// halves are not bundled.
   Future<void> _speakSankalpam(RitualPlan plan) async {
     final app = AppScope.read(context);
-    final choice = await VoiceGuide.instance.choiceFor(app.lang);
-    if (!mounted) return;
-    final speakLang = app.lang == 'te' && !choice.speaksTelugu ? 'en' : app.lang;
-    final text = app.sankalpamIn(speakLang, deity: plan.deity, vratam: null);
     final l = lookupAppLocalizations(Locale(app.lang));
-    await _startVoice(ChantProgram(
-      id: 'sankalpam:${plan.deity.id}',
-      engine: ChantEngine(lines: [
-        for (final (i, phrase) in text.lines.indexed)
-          TextLine(id: 's$i', script: phrase, translit: speakLang == app.lang ? '' : phrase, meaning: const LocalizedText({})),
-      ]),
-      title: l.sankalpam,
-      artist: plan.deity.name.of(app.lang),
-      lang: app.lang,
-      pauseAfterLine: Delivery.phrasePause,
-    ));
+    final st = RitualScreen.recordedSankalpam(plan.deity);
+    final run = ++_sankalpamRun;
+    bool stale() => !mounted || run != _sankalpamRun;
+    if (st == null) {
+      debugPrint('KALPAM_SANKALPAM no recorded Sankalpam for ${plan.deity.id}');
+      setState(() {});
+      return;
+    }
+    final god = plan.deity.name.of(app.lang);
+    setState(() => _sankalpamOn = true);
+    final a = Recitation.recordingFor(st.voiceBeforeName), b = Recitation.recordingFor(st.voiceAfterName);
+    if (a == null || b == null) {
+      debugPrint('KALPAM_SANKALPAM whole step 05');
+      await _playPart('sankalpam:${plan.deity.id}', l.sankalpam, god, Recitation.recordingFor(st.voice)!);
+    } else {
+      debugPrint('KALPAM_SANKALPAM 05a start');
+      await _playPart('sankalpam:${plan.deity.id}:a', l.sankalpam, god, a);
+      if (stale()) return;
+      final prompt = Recitation.recordingFor(st.voiceNamePrompt);
+      if (prompt != null) {
+        debugPrint('KALPAM_SANKALPAM prompt start');
+        await _playPart('sankalpam:${plan.deity.id}:prompt', l.sankalpam, god, prompt);
+        if (stale()) return;
+      }
+      debugPrint('KALPAM_SANKALPAM name pause: ${_nameLine(app)}');
+      final r = _resumeName = Completer<void>();
+      setState(() => _namePause = true);
+      if (_hasName(app)) unawaited(VoiceGuide.instance.speakSankalpamName(_nameLine(app)));
+      final timer = Timer(Duration(milliseconds: (namePauseSeconds * 1000).round()), () {
+        if (!r.isCompleted) r.complete();
+      });
+      await r.future;
+      timer.cancel();
+      _resumeName = null;
+      if (stale()) return;
+      setState(() => _namePause = false);
+      debugPrint('KALPAM_SANKALPAM 05b start');
+      await _playPart('sankalpam:${plan.deity.id}:b', l.sankalpam, god, b);
+    }
+    if (stale()) return;
+    debugPrint('KALPAM_SANKALPAM done');
+    setState(() => _sankalpamOn = false);
+  }
+
+  /// How long the name pause waits before Guruswamy goes on (tests shorten it).
+  static double namePauseSeconds = 6;
+
+  bool _hasName(AppState app) => app.devoteeName.trim().isNotEmpty && app.gotra.trim().isNotEmpty;
+  String _nameLine(AppState app) => _hasName(app)
+      ? '${app.gotra.trim()} గోత్రోద్భవస్య ${app.devoteeName.trim()} నామధేయస్య'
+      : 'మీ గోత్రం, మీ పేరు చెప్పండి';
+  String _nameTranslit(AppState app) => _hasName(app)
+      ? '${app.gotra.trim()} gotrodbhavasya ${app.devoteeName.trim()} namadheyasya'
+      : 'Mee gotram, mee peru cheppandi';
+
+  void _stopSankalpam() {
+    _sankalpamRun++;
+    if (!(_resumeName?.isCompleted ?? true)) _resumeName!.complete();
+    _endVoice();
+    KalpamAudio.instance.pause();
+    setState(() {
+      _sankalpamOn = false;
+      _namePause = false;
+    });
   }
 
   /// The Sankalpam is always spoken when its step opens (it names the day's
@@ -197,10 +280,8 @@ class _RitualScreenState extends State<RitualScreen> {
     final l = lookupAppLocalizations(Locale(app.lang));
     final plan = app.ritualPlan(widget.slot);
     final current = _complete ? null : plan.steps[_step];
-    if (current?.kind == RitualStepKind.sankalpam) {
-      _speakSankalpam(plan);
-      return;
-    }
+    // The Sankalpam plays only when the devotee taps play.
+    if (current?.kind == RitualStepKind.sankalpam) return;
     // The day's song flows straight on from the Archana; the god's aarti
     // plays during the aarti step. Both are real recordings, never TTS.
     if (current?.kind == RitualStepKind.song && _bundled(current!.songs).isNotEmpty) {
@@ -276,11 +357,9 @@ class _RitualScreenState extends State<RitualScreen> {
   }
 
   void _next(RitualPlan plan) {
+    if (_sankalpamOn) _stopSankalpam();
     _endVoice();
-    if (_songs != null) {
-      _endSongs();
-      MusicBed.instance.hold(this);
-    }
+    if (_songs != null) _endSongs();
     if (_step < plan.steps.length - 1) {
       setState(() {
         _step++;
@@ -289,8 +368,6 @@ class _RitualScreenState extends State<RitualScreen> {
     } else {
       setState(() => _complete = true);
       AppScope.read(context).setRitualDone(widget.slot, true);
-      // Fade the bed out after the closing words.
-      _bedOut = Timer(const Duration(seconds: 8), () => MusicBed.instance.release(this));
     }
     _guide();
   }
@@ -411,15 +488,42 @@ class _RitualScreenState extends State<RitualScreen> {
           const SizedBox(height: 8),
           Text(text, key: const Key('sankalpam-text'), style: tt.bodyMedium?.copyWith(height: 1.6)),
           const SizedBox(height: 10),
-          FilledButton.icon(
-            key: const Key('speak-sankalpam'),
-            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52), backgroundColor: K.saffron),
-            onPressed: () => _speakSankalpam(plan),
-            icon: const Icon(Icons.record_voice_over),
-            label: Text(context.l.speakSankalpam),
-          ),
-          const SizedBox(height: 6),
-          PlaceholderChip(context.l.placeholderVoice),
+          if (_namePause) ...[
+            // Guruswamy pauses here for the devotee's own gotram and name.
+            Text(_nameLine(app),
+                key: const Key('ritual-sankalpam-name-line'),
+                style: tt.titleLarge?.copyWith(color: K.maroon, fontFamily: K.teluguSerif, height: 1.4)),
+            Text(_nameTranslit(app), style: tt.bodyMedium?.copyWith(color: K.inkSoft)),
+            const SizedBox(height: 8),
+            OutlinedButton(
+              key: const Key('ritual-sankalpam-resume'),
+              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+              onPressed: () {
+                final r = _resumeName;
+                if (r != null && !r.isCompleted) r.complete();
+              },
+              child: Text(context.l.next),
+            ),
+            const SizedBox(height: 8),
+          ],
+          if (RitualScreen.recordedSankalpam(plan.deity) == null)
+            PlaceholderChip(context.l.placeholderVoice)
+          else if (_sankalpamOn)
+            OutlinedButton.icon(
+              key: const Key('stop-sankalpam'),
+              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+              onPressed: _stopSankalpam,
+              icon: const Icon(Icons.stop),
+              label: Text(context.l.stop),
+            )
+          else
+            FilledButton.icon(
+              key: const Key('speak-sankalpam'),
+              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52), backgroundColor: K.saffron),
+              onPressed: () => _speakSankalpam(plan),
+              icon: const Icon(Icons.record_voice_over),
+              label: Text(context.l.speakSankalpam),
+            ),
           _actions(context, plan),
         ]);
       case RitualStepKind.suprabhatam || RitualStepKind.chant:

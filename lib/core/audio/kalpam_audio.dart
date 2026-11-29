@@ -8,10 +8,9 @@ import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
 
 import 'audio_program.dart';
-import 'music_bed.dart';
 
 /// The one audio service for all app audio (bhajans, chant-along, spoken
-/// chanting, ritual audio, music bed). Built on audio_service + just_audio:
+/// chanting, ritual audio). Built on audio_service + just_audio:
 ///
 /// * iOS: `audio` background mode + a playback audio session (spoken-audio
 ///   mode, no mixWithOthers) so Kalpam is the Now Playing app; lock-screen
@@ -40,12 +39,9 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
   bool _interrupted = false;
   final List<StreamSubscription<Object?>> _subs = [];
 
-  MusicBed get bed => MusicBed.instance;
-
   /// Starts the platform service. Never throws: without it the app still
   /// plays in the foreground.
   static Future<void> init() async {
-    MusicBed.instance.playerFactory = JustAudioBedPlayer.new;
     if (kIsWeb) return;
     try {
       final session = await AudioSession.instance;
@@ -68,7 +64,7 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
         config: const AudioServiceConfig(
           androidNotificationChannelId: 'com.kalpamapp.kalpam.playback',
           androidNotificationChannelName: 'Pooja audio',
-          androidNotificationChannelDescription: 'Lock-screen controls for chanting, bhajans and the music bed',
+          androidNotificationChannelDescription: 'Lock-screen controls for chanting, bhajans and pooja audio',
           androidNotificationIcon: 'drawable/ic_stat_kalpam',
           androidNotificationOngoing: false,
           androidStopForegroundOnPause: false,
@@ -125,12 +121,11 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
     _broadcast(force: true);
   }
 
-  /// Stops [p] and releases the bed it held (screen closed).
+  /// Stops [p] (screen closed).
   Future<void> detach(AudioProgram p) async {
     if (!identical(_program, p)) return;
     p.removeListener(_changed);
     await p.stop();
-    await bed.release(p);
     _program = null;
     playbackState.add(playbackState.value.copyWith(playing: false, processingState: AudioProcessingState.idle));
   }
@@ -138,8 +133,6 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
   void _changed() {
     final p = _program;
     if (p == null) return;
-    final wantBed = p.playing && p.wantsBed;
-    unawaited(wantBed ? bed.hold(p) : bed.release(p));
     _broadcast();
   }
 
@@ -188,20 +181,17 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
 
   @override
   Future<void> play() async {
-    await bed.resume();
     await _program?.play();
   }
 
   @override
   Future<void> pause() async {
     await _program?.pause();
-    await bed.suspend();
   }
 
   @override
   Future<void> stop() async {
     await _program?.pause();
-    await bed.suspend();
     await super.stop();
   }
 
@@ -235,8 +225,7 @@ class KalpamAudio extends BaseAudioHandler with SeekHandler {
     final p = _program;
     if (p == null) return 'idle';
     return '${p.title} | ${p.artist} | ${p.detail} | ${p.queueIndex + 1}/${p.queueTitles.length} | '
-        '${p.playing ? 'playing' : 'paused'} | ${p.position.inSeconds}s/${p.duration.inSeconds}s | '
-        'bed ${bed.running ? (bed.level * 100).round() : 0}%';
+        '${p.playing ? 'playing' : 'paused'} | ${p.position.inSeconds}s/${p.duration.inSeconds}s';
   }
 }
 
@@ -255,25 +244,6 @@ class JustAudioTrack implements TrackPlayer {
   Duration get position => _p.position;
   @override
   bool get completed => _p.processingState == ProcessingState.completed;
-  @override
-  Future<void> dispose() => _p.dispose();
-}
-
-/// just_audio looping the bed seamlessly.
-class JustAudioBedPlayer implements BedPlayer {
-  final _p = AudioPlayer(handleInterruptions: false);
-  @override
-  Future<void> load(String assetPath) async {
-    await _p.setAudioSource(AudioSource.asset(assetPath));
-    await _p.setLoopMode(LoopMode.one);
-  }
-
-  @override
-  Future<void> setVolume(double v) => _p.setVolume(v);
-  @override
-  Future<void> play() async => unawaited(_p.play());
-  @override
-  Future<void> pause() => _p.pause();
   @override
   Future<void> dispose() => _p.dispose();
 }

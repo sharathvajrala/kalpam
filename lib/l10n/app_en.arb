@@ -410,15 +410,9 @@
    }
   }
  },
- "bgMusic": "Background music during chanting",
- "bgMusicDesc": "A soft tanpura drone under the voice. Keeps playing when the phone is locked.",
- "bgVolume": "Music volume",
- "bedDrone": "Tanpura drone",
- "bedOm": "Om chanting",
  "chantingVoice": "Chanting voice",
  "chantingVoiceDesc": "Used only until each recording arrives.",
  "audioCredits": "Audio credits",
- "droneCredit": "Tanpura drone: synthesised for Kalpam (original, no samples)",
  "placeholderVoice": "Guruswamy's voice for this is coming. Follow the text on screen.",
  "guruswamyFinishing": "Guruswamy is finishing this step…",
  "morningIncludes": "Sankalpam for {god} · Archana {n} names",

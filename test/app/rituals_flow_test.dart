@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kalpam/core/audio/kalpam_audio.dart';
 import 'package:kalpam/app/app.dart';
 import 'package:kalpam/app/app_state.dart';
 import 'package:kalpam/core/content/pack_repository.dart';
@@ -75,12 +76,12 @@ void main() {
     await t.tap(find.byKey(const ValueKey('ritual-morning')), warnIfMissed: true);
     await t.pumpAndSettle();
     expect(find.text('Sankalpam for Lord Shiva'), findsOneWidget);
-    // Spoken as soon as the step opens, phrase by phrase with a breath
-    // between, naming the god; generic devotee wording.
+    // Nothing plays until the devotee taps play (no music bed, no voice).
+    // Shiva has no recorded Sankalpam yet: the text is shown, silently.
     await t.pump(const Duration(seconds: 10));
-    final sankalpam = VoiceGuide.spokenLog!.join(' ');
-    expect(sankalpam, contains('to please Lord Shiva'));
-    expect(sankalpam, contains('I, your devotee,'));
+    expect(VoiceGuide.spokenLog, isEmpty);
+    expect(KalpamAudio.instance.program, isNull);
+    expect(find.byKey(const Key('speak-sankalpam')), findsNothing);
     expect(find.text("Guruswamy's voice for this is coming. Follow the text on screen."), findsWidgets);
 
     for (var guard = 0; guard < 10 && find.byKey(const Key('recite-archana')).evaluate().isEmpty; guard++) {

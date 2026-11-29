@@ -66,10 +66,6 @@ abstract class AudioProgram extends ChangeNotifier {
   Duration get position;
   Duration get duration;
 
-  /// True for spoken chanting and guided steps: the music bed plays under
-  /// it. Real sung recordings carry their own accompaniment.
-  bool get wantsBed;
-
   Repeat get repeat;
   set repeat(Repeat r);
 
@@ -145,8 +141,6 @@ class ChantProgram extends AudioProgram {
   bool get playing => engine.playing;
   @override
   bool get finished => engine.finished;
-  @override
-  bool get wantsBed => !usesRecording;
 
   @override
   Repeat get repeat => _repeat;
@@ -477,8 +471,6 @@ class PlaylistProgram extends AudioProgram {
   Duration get position => current.position;
   @override
   Duration get duration => current.duration;
-  @override
-  bool get wantsBed => current.wantsBed;
 
   @override
   Repeat get repeat => _repeat;

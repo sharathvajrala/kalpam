@@ -15,7 +15,6 @@ import 'package:kalpam/app/app.dart';
 import 'package:kalpam/app/app_state.dart';
 import 'package:kalpam/core/audio/audio_manifest.dart';
 import 'package:kalpam/core/audio/kalpam_audio.dart';
-import 'package:kalpam/core/audio/music_bed.dart';
 import 'package:kalpam/core/content/pack_repository.dart';
 import 'package:kalpam/core/voice/recitation.dart';
 import 'package:kalpam/features/grantham/chant_player_screen.dart';
@@ -78,7 +77,6 @@ void main() {
     } catch (_) {}
     final repo = await PackRepository.load(rootBundle.loadString);
     await AudioManifest.load(rootBundle);
-    if (AudioManifest.instance.bundled.contains(MusicBed.assets[BedTrack.om])) MusicBed.instance.available.add(BedTrack.om);
     final state = AppState(repo: repo, prefs: await SharedPreferences.getInstance(), clock: () => fixed);
     await KalpamAudio.init();
     PoojaScreen.debugUseSensors = false;
@@ -110,7 +108,7 @@ void main() {
     mark('archana-done');
     await wait(t, 1500);
     final song = KalpamAudio.instance.program;
-    _log('KALPAM_REPORT after archana: ${KalpamAudio.instance.debugNowPlaying()} bedActive=${MusicBed.instance.active}');
+    _log('KALPAM_REPORT after archana: ${KalpamAudio.instance.debugNowPlaying()}');
     expect(song?.id, startsWith('daysong:'), reason: 'the day song follows the Archana');
     expect(song!.playing, isTrue);
     await wait(t, 4000);
