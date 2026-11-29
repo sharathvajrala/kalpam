@@ -1,0 +1,24 @@
+--------- beginning of main
+11-29 02:44:05.244  6906  6906 V Unity   : Context Type: ActivityOrService
+11-29 02:44:06.389  6906  7130 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+11-29 02:44:06.473  6906  7130 I Unity   : SystemInfo CPU = x86-64 SSE3 SSE4.1 SSE4.2 AVX, Cores = 2, Memory = 3922mb
+11-29 02:44:06.473  6906  7130 I Unity   : ApplicationInfo 'com.kalpamapp.kalpam', Version '1.0.0', Min API Level '25', Target API Level '36'
+11-29 02:44:06.473  6906  7130 I Unity   : Built from '6000.3/staging' branch, Version '6000.3.23f1 (09d2ecc7fb28)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'x86_64', Stripping 'Enabled'
+11-29 02:44:06.473  6906  7130 I Unity   : Device Model 'Google sdk_gphone64_x86_64', OS 'Android OS 14 (API 34)'
+11-29 02:44:06.702  6906  7130 I Unity   : Company Name: Kalpam
+11-29 02:44:06.705  6906  7130 I Unity   : Product Name: Kalpam Sanctum
+11-29 02:44:09.868  6906  7130 I Unity   : [Kalpam] plate sanctum ayyappa: 5 layers, 37 living flames
+11-29 02:44:09.868  6906  7130 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 02:44:09.868  6906  7130 I Unity   : Kalpam.Sanctum.PlateSanctum:Build(Transform, SanctumDressing, Int32)
+11-29 02:44:09.868  6906  7130 I Unity   : Kalpam.Sanctum.SanctumApp:Build(SanctumDressing)
+11-29 02:44:09.868  6906  7130 I Unity   : 
+11-29 02:44:10.621  6906  7130 I Unity   : [Kalpam] loadSanctum sanctum_ayyappa god=ayyappa fully built archana=12 devotee='' gotram=''
+11-29 02:44:10.621  6906  7130 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 02:44:10.621  6906  7130 I Unity   : Kalpam.Sanctum.SanctumApp:LoadSanctum(Dictionary`2)
+11-29 02:44:10.621  6906  7130 I Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 02:44:10.621  6906  7130 I Unity   : 
+11-29 02:49:49.110  6906  7130 I Unity   : [Kalpam] loadSanctum sanctum_ayyappa god=ayyappa fully built archana=12 devotee='' gotram=''
+11-29 02:49:49.110  6906  7130 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 02:49:49.110  6906  7130 I Unity   : Kalpam.Sanctum.SanctumApp:LoadSanctum(Dictionary`2)
+11-29 02:49:49.110  6906  7130 I Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 02:49:49.110  6906  7130 I Unity   : 
