@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kalpam/features/common/deity_avatar.dart';
 import 'package:kalpam/app/app_state.dart';
 import 'package:kalpam/core/content/pack_repository.dart';
 import 'package:kalpam/core/profile/family_profile.dart';
@@ -114,6 +115,13 @@ void main() {
     expect(songs.single.audio.uri, 'manifest://audio.gs.ganapathy.moola_mantram');
     // Shiva's signature (Lingashtakam) leads his Today chanting.
     expect(repo.deities['shiva']!.chantings.first, 'lingashtakam');
+  });
+
+  test('every god with a sanctum plate has its display pic (founder report, 29 Nov 2026)', () {
+    for (final id in DeityPlate.plates) {
+      expect(File(DeityAvatar.faceAsset(id)).existsSync(), isTrue, reason: id);
+    }
+    expect(DeityAvatar.faceAsset('subrahmanya'), 'assets/plates/subrahmanya_face.jpg', reason: 'lands with his plate, no code change');
   });
 
   test('every everyday Archana opens with the god\'s moola mantram (founder texts)', () {
