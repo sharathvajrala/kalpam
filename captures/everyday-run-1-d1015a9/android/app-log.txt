@@ -1,0 +1,126 @@
+I/flutter ( 6808): KALPAM_AUDIT bundle: 61 audio assets in the built app
+I/flutter ( 6808): KALPAM_AUDIT ===== shiva (2026-11-30) platform=android
+I/flutter ( 6808): KALPAM_CAPTURE shiva-start t=2026-11-29T22:38:45.991289
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual plan 1. sankalpam-05a=assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual plan 2. sankalpam-prompt=assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual plan 3. name-pause=assets/audio/pause-5s.wav in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual plan 4. mantram=assets/audio/om-namah-shivaya.mp3 in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual plan 5. archana:16=silent 
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual plan 6. song:lingashtakam=assets/audio/lingashtakam.mp3 in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual plan 7. aarti=silent 
+I/flutter ( 6808): KALPAM_QUEUE ritual-steps:shiva:morning 7 parts: 1.sankalpam-05a=assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 2.sankalpam-prompt=assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 3.name-pause=assets/audio/pause-5s.wav 4.mantram=assets/audio/om-namah-shivaya.mp3 5.archana:16=silent 6.song:lingashtakam=assets/audio/lingashtakam.mp3 7.aarti=silent
+I/flutter ( 6808): KALPAM_SHOT e01-shiva-ritual-open
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual sankalpam play-button=true placeholder-chip=false
+I/flutter ( 6808): KALPAM_INPUT shiva tap Play
+I/flutter ( 6808): KALPAM_QUEUE ritual:shiva repeat=off shuffle=off 4 segments: 1.sankalpam-05a 2.sankalpam-prompt 3.name-pause 4.mantram
+I/flutter ( 6808): KALPAM_SEQ ritual:shiva +0ms start #1 sankalpam-05a
+I/flutter ( 6808): KALPAM_SEQ ritual:shiva +132ms audible #1 at=5ms
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual t=1s now: ఉదయ నిత్య అర్చన | శ్రీ శివుడు | సంకల్పం | 1/4 | playing | 0s/53s
+I/flutter ( 6808): KALPAM_SEQ ritual:shiva +53456ms start #2 sankalpam-prompt at=53402ms
+I/flutter ( 6808): KALPAM_SEQ ritual:shiva +57904ms start #3 name-pause at=57874ms
+I/flutter ( 6808): KALPAM_SANKALPAM name pause: Bharadwaja గోత్రోద్భవస్య Rama నామధేయస్య (5.0 s)
+I/flutter ( 6808): KALPAM_VOICE sankalpam name line: te-in-x-tem-network [te-IN] - male te-IN voice (te-in-x-tem)
+I/flutter ( 6808): KALPAM_SHOT e02-shiva-ritual-name-pause
+I/flutter ( 6808): KALPAM_SEQ ritual:shiva +63005ms start #4 mantram at=62969ms
+I/flutter ( 6808): KALPAM_SEQ ritual:shiva +68204ms end of queue
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual t=69s now: idle
+I/flutter ( 6808): KALPAM_SHOT e03-shiva-ritual-archana
+I/flutter ( 6808): KALPAM_INPUT shiva tap Recite Archana
+I/flutter ( 6808): KALPAM_VOICE lang=te platform=android voices=421 chosen=te-in-x-tem-network [te-IN] - Telugu UI: te-IN voice; gender: not reported by Android; quality: high; 5 candidate(s) (none downloaded yet)
+I/flutter ( 6808): KALPAM_VOICES_IN kn-in-x-knm-network|kn-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; en-in-x-end-network|en-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; te-in-x-tem-network|te-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; ml-IN-language|ml-IN|-|high|networkTimeoutMs	notInstalled	legacySetLanguageVoice	networkRetriesCount; hi-in-x-hid-network|hi-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; en-in-x-ene-local|en-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; bn-in-x-bin-network|bn-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; bn-IN-language|bn-IN|-|high|networkTimeoutMs	notInstalled	legacySetLanguageVoice	networkRetriesCount; bn-in-x-bnx-network|bn-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; pa-in-x-pac-local|pa-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; en-in-x-ahp-network|en-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; kn-in-x-knf-local|kn-IN|-|high|networkTimeoutMs	no
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual t=73s now: అర్చన · 16 | శ్రీ శివుడు | Om Maheshvaraya Namaha | 2/16 | playing | 2s/44s
+I/flutter ( 6808): KALPAM_RITUAL recording lingashtakam for shiva
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual t=87s now: లింగాష్టకం | శ్రీ శివుడు | లింగాష్టకం | 1/1 | playing | 0s/198s
+I/flutter ( 6808): KALPAM_SHOT e04-shiva-ritual-day-song
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual t=286s now: idle
+I/flutter ( 6808): KALPAM_INPUT shiva tap Next (silent step)
+I/flutter ( 6808): KALPAM_SHOT e05-shiva-ritual-complete
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual complete=true in 294s
+I/flutter ( 6808): KALPAM_INPUT shiva tap Daily Pooja
+I/flutter ( 6808): KALPAM_SHOT e06-shiva-sannidhanam-setup
+I/flutter ( 6808): KALPAM_INPUT shiva tap Begin (5-minute Archana, Watch Mode)
+I/flutter ( 6808): KALPAM_QUEUE pooja:archana5 mode=watch repeat=off 10 steps, 4 recordings, repeated=none: 1.sankalpam=step_05a 1.sankalpam=step_05_prompt 3.deepam=step_03 6.moolamantram=om_namah_shivaya
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +0ms start step 1/10 sankalpam placeholder://audio/voiceguide/sankalpam
+I/flutter ( 6808): KALPAM_VOICE +0ms play assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 preloaded=false
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 1. sankalpam voice=placeholder://audio/voiceguide/sankalpam split=manifest://audio.gs.shiva.step_05a+manifest://audio.gs.shiva.step_05_prompt+pause+placeholder://none
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 2. bell voice=placeholder://audio/voiceguide/bell
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 3. deepam voice=manifest://audio.gs.shiva.step_03
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 4. pushpam voice=placeholder://audio/voiceguide/pushpam
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 5. naivedyam voice=placeholder://audio/voiceguide/naivedyam
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 6. moolamantram voice=manifest://audio.free.om_namah_shivaya
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 7. archana voice=placeholder://audio/stotra/shiva_ashtottaram/sung
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 8. aarti voice=placeholder://audio/voiceguide/aarti
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 9. namaskaram voice=placeholder://audio/voiceguide/namaskaram
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 10. closing voice=placeholder://audio/voiceguide/closing
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=1s step 1 sankalpam
+I/flutter ( 6808): KALPAM_SHOT e07-shiva-pooja-step-01-sankalpam
+I/flutter ( 6808): KALPAM_VOICE +53246ms done assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3
+I/flutter ( 6808): KALPAM_VOICE +53248ms play assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 preloaded=true
+I/flutter ( 6808): KALPAM_VOICE +57863ms done assets/audio/guruswamy/step-05-prompt-guruswamy.mp3
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +58118ms name pause start (5.0 s)
+I/flutter ( 6808): KALPAM_VOICE sankalpam name line: te-in-x-tem-network [te-IN] - male te-IN voice (te-in-x-tem)
+I/flutter ( 6808): KALPAM_SHOT e08-shiva-pooja-name-pause
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +63126ms name pause end
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +63128ms start step 2/10 bell placeholder://audio/voiceguide/bell
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=62s step 2 bell
+I/flutter ( 6808): KALPAM_SHOT e09-shiva-pooja-step-02-bell
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +68132ms start step 3/10 deepam manifest://audio.gs.shiva.step_03
+I/flutter ( 6808): KALPAM_VOICE +67880ms play assets/audio/guruswamy/step-03-deeparadhana.mp3 preloaded=true
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=67s step 3 deepam
+I/flutter ( 6808): KALPAM_SHOT e10-shiva-pooja-step-03-deepam
+I/flutter ( 6808): KALPAM_VOICE +88953ms done assets/audio/guruswamy/step-03-deeparadhana.mp3
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +89209ms start step 4/10 pushpam placeholder://audio/voiceguide/pushpam
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=88s step 4 pushpam
+I/flutter ( 6808): KALPAM_SHOT e11-shiva-pooja-step-04-pushpam
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +101210ms start step 5/10 naivedyam placeholder://audio/voiceguide/naivedyam
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=100s step 5 naivedyam
+I/flutter ( 6808): KALPAM_SHOT e12-shiva-pooja-step-05-naivedyam
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +111214ms start step 6/10 moolamantram manifest://audio.free.om_namah_shivaya
+I/flutter ( 6808): KALPAM_VOICE +110962ms play assets/audio/om-namah-shivaya.mp3 preloaded=true
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=110s step 6 moolamantram
+I/flutter ( 6808): KALPAM_SHOT e13-shiva-pooja-step-06-moolamantram
+I/flutter ( 6808): KALPAM_VOICE +116145ms done assets/audio/om-namah-shivaya.mp3
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +117218ms start step 7/10 archana placeholder://audio/stotra/shiva_ashtottaram/sung
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=116s step 7 archana
+I/flutter ( 6808): KALPAM_SHOT e14-shiva-pooja-step-07-archana
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +157226ms start step 8/10 aarti placeholder://audio/voiceguide/aarti
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=156s step 8 aarti
+I/flutter ( 6808): KALPAM_SHOT e15-shiva-pooja-step-08-aarti
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +177232ms start step 9/10 namaskaram placeholder://audio/voiceguide/namaskaram
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=177s step 9 namaskaram
+I/flutter ( 6808): KALPAM_SHOT e16-shiva-pooja-step-09-namaskaram
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +187235ms start step 10/10 closing placeholder://audio/voiceguide/closing
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=187s step 10 closing
+I/flutter ( 6808): KALPAM_SHOT e17-shiva-pooja-step-10-closing
+I/flutter ( 6808): KALPAM_SHOT e18-shiva-pooja-complete
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +0ms play assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 preloaded=false in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +53246ms done assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +53248ms play assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 preloaded=true in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +57863ms done assets/audio/guruswamy/step-05-prompt-guruswamy.mp3
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +67880ms play assets/audio/guruswamy/step-03-deeparadhana.mp3 preloaded=true in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +88953ms done assets/audio/guruswamy/step-03-deeparadhana.mp3
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +110962ms play assets/audio/om-namah-shivaya.mp3 preloaded=true in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +116145ms done assets/audio/om-namah-shivaya.mp3
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_QUEUE pooja:archana5 mode=watch repeat=off 10 steps, 4 recordings, repeated=none: 1.sankalpam=step_05a 1.sankalpam=step_05_prompt 3.deepam=step_03 6.moolamantram=om_namah_shivaya
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +0ms start step 1/10 sankalpam placeholder://audio/voiceguide/sankalpam
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +58118ms name pause start (5.0 s)
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +63126ms name pause end
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +63128ms start step 2/10 bell placeholder://audio/voiceguide/bell
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +68132ms start step 3/10 deepam manifest://audio.gs.shiva.step_03
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +89209ms start step 4/10 pushpam placeholder://audio/voiceguide/pushpam
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +101210ms start step 5/10 naivedyam placeholder://audio/voiceguide/naivedyam
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +111214ms start step 6/10 moolamantram manifest://audio.free.om_namah_shivaya
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +117218ms start step 7/10 archana placeholder://audio/stotra/shiva_ashtottaram/sung
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +157226ms start step 8/10 aarti placeholder://audio/voiceguide/aarti
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +177232ms start step 9/10 namaskaram placeholder://audio/voiceguide/namaskaram
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +187235ms start step 10/10 closing placeholder://audio/voiceguide/closing
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja completed=true in 217s
+I/flutter ( 6808): KALPAM_AUDIT ===== hanuman (2026-12-01) platform=android
+I/flutter ( 6808): KALPAM_CAPTURE hanuman-start t=2026-11-29T22:47:37.479273
+I/flutter ( 6808): KALPAM_AUDIT hanuman ritual plan 1. sankalpam-05a=assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT hanuman ritual plan 2. sankalpam-prompt=assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT hanuman ritual plan 3. name-pause=assets/audio/pause-5s.wav in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT hanuman ritual plan 4. mantram:moola_mantram_hanuman=silent-text 
+I/flutter ( 6808): KALPAM_AUDIT hanuman ritual plan 5. archana:16=silent 
+I/flutter ( 6808): KALPAM_AUDIT hanuman ritual plan 6. song:hanuman_chalisa=assets/audio/hanuman-chalisa.mp3 in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT hanuman ritual plan 7. aarti=silent 

@@ -1,0 +1,14 @@
+tts_default_synth: null
+package:com.google.android.tts
+pulse client: 0	module-systemd-login.c	(null)
+pulse client: 6	protocol-native.c	pactl
+22:31:51.012 audio recording started
+22:38:46.190 app: CAPTURE shiva-start t=2026-11-29T22:38:45.991289
+22:38:53.105 app: INPUT shiva tap Play
+22:40:05.623 app: INPUT shiva tap Recite Archana
+22:43:42.675 app: INPUT shiva tap Next (silent step)
+22:43:51.105 app: INPUT shiva tap Daily Pooja
+22:43:55.197 app: INPUT shiva tap Begin (5-minute Archana, Watch Mode)
+22:47:37.664 app: CAPTURE hanuman-start t=2026-11-29T22:47:37.479273
+wrote captures/android/archana-locked.mp4
+audio check: 962 s recorded, 0 s with sound above the noise floor

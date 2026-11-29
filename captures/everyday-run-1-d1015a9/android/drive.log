@@ -1,0 +1,1560 @@
+Resolving dependencies...
+Downloading packages...
+  cross_file 0.3.5+5 (0.4.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dbus 0.7.15 (0.8.1 available)
+  gsettings 0.2.8 (0.2.9 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.15 available)
+  vector_math 2.4.3 (2.4.4 available)
+Got dependencies!
+7 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleDebug'...                          
+Loading package information...                                                  
+Loading local repository...                                                     
+[                                       ] 3% Loading local repository...        
+[                                       ] 3% Fetch remote repository...         
+[=                                      ] 3% Fetch remote repository...         
+[=                                      ] 4% Fetch remote repository...         
+[=                                      ] 5% Fetch remote repository...         
+[==                                     ] 5% Fetch remote repository...         
+[==                                     ] 6% Fetch remote repository...         
+[==                                     ] 7% Fetch remote repository...         
+[==                                     ] 7% Computing updates...               
+[===                                    ] 8% Computing updates...               
+[===                                    ] 10% Computing updates...              
+[===                                    ] 10% Installing NDK (Side by side) 28.2
+[===                                    ] 10% Downloading android-ndk-r28c-linux
+[====                                   ] 10% Downloading android-ndk-r28c-linux
+[====                                   ] 11% Downloading android-ndk-r28c-linux
+[====                                   ] 12% Downloading android-ndk-r28c-linux
+[=====                                  ] 13% Downloading android-ndk-r28c-linux
+[=====                                  ] 14% Downloading android-ndk-r28c-linux
+[=====                                  ] 15% Downloading android-ndk-r28c-linux
+[======                                 ] 15% Downloading android-ndk-r28c-linux
+[======                                 ] 16% Downloading android-ndk-r28c-linux
+[======                                 ] 17% Downloading android-ndk-r28c-linux
+[=======                                ] 18% Downloading android-ndk-r28c-linux
+[=======                                ] 19% Downloading android-ndk-r28c-linux
+[=======                                ] 20% Downloading android-ndk-r28c-linux
+[========                               ] 20% Downloading android-ndk-r28c-linux
+[========                               ] 21% Downloading android-ndk-r28c-linux
+[========                               ] 22% Downloading android-ndk-r28c-linux
+[=========                              ] 23% Downloading android-ndk-r28c-linux
+[=========                              ] 24% Downloading android-ndk-r28c-linux
+[=========                              ] 25% Downloading android-ndk-r28c-linux
+[==========                             ] 25% Downloading android-ndk-r28c-linux
+[==========                             ] 26% Downloading android-ndk-r28c-linux
+[==========                             ] 27% Downloading android-ndk-r28c-linux
+[===========                            ] 28% Downloading android-ndk-r28c-linux
+[===========                            ] 29% Downloading android-ndk-r28c-linux
+[===========                            ] 30% Downloading android-ndk-r28c-linux
+[============                           ] 30% Downloading android-ndk-r28c-linux
+[============                           ] 31% Downloading android-ndk-r28c-linux
+[============                           ] 32% Downloading android-ndk-r28c-linux
+[============                           ] 33% Downloading android-ndk-r28c-linux
+[============                           ] 33% Unzipping...                      
+[============                           ] 33% Unzipping... android-ndk-r28c/    
+[============                           ] 33% Unzipping... android-ndk-r28c/READ
+[=============                          ] 33% Unzipping... android-ndk-r28c/READ
+[=============                          ] 33% Unzipping... android-ndk-r28c/meta
+[=============                          ] 33% Unzipping... android-ndk-r28c/shad
+[=============                          ] 33% Unzipping... android-ndk-r28c/ndk-
+[=============                          ] 33% Unzipping... android-ndk-r28c/wrap
+[=============                          ] 33% Unzipping... android-ndk-r28c/ndk-
+[=============                          ] 33% Unzipping... android-ndk-r28c/tool
+[=============                          ] 34% Unzipping... android-ndk-r28c/tool
+[=============                          ] 35% Unzipping... android-ndk-r28c/tool
+[==============                         ] 35% Unzipping... android-ndk-r28c/tool
+[==============                         ] 36% Unzipping... android-ndk-r28c/tool
+[==============                         ] 37% Unzipping... android-ndk-r28c/tool
+[===============                        ] 38% Unzipping... android-ndk-r28c/tool
+[===============                        ] 39% Unzipping... android-ndk-r28c/tool
+[===============                        ] 40% Unzipping... android-ndk-r28c/tool
+[================                       ] 40% Unzipping... android-ndk-r28c/tool
+[================                       ] 41% Unzipping... android-ndk-r28c/tool
+[================                       ] 42% Unzipping... android-ndk-r28c/tool
+[=================                      ] 43% Unzipping... android-ndk-r28c/tool
+[=================                      ] 44% Unzipping... android-ndk-r28c/tool
+[=================                      ] 45% Unzipping... android-ndk-r28c/tool
+[==================                     ] 45% Unzipping... android-ndk-r28c/tool
+[==================                     ] 46% Unzipping... android-ndk-r28c/tool
+[==================                     ] 47% Unzipping... android-ndk-r28c/tool
+[===================                    ] 48% Unzipping... android-ndk-r28c/tool
+[===================                    ] 49% Unzipping... android-ndk-r28c/tool
+[===================                    ] 50% Unzipping... android-ndk-r28c/tool
+[====================                   ] 50% Unzipping... android-ndk-r28c/tool
+[====================                   ] 51% Unzipping... android-ndk-r28c/tool
+[====================                   ] 52% Unzipping... android-ndk-r28c/tool
+[=====================                  ] 53% Unzipping... android-ndk-r28c/tool
+[=====================                  ] 54% Unzipping... android-ndk-r28c/tool
+[=====================                  ] 54% Unzipping... android-ndk-r28c/buil
+[=====================                  ] 54% Unzipping... android-ndk-r28c/sour
+[=====================                  ] 54% Unzipping... android-ndk-r28c/NOTI
+[=====================                  ] 54% Unzipping... android-ndk-r28c/ndk-
+[=====================                  ] 54% Unzipping... android-ndk-r28c/NOTI
+[=====================                  ] 54% Unzipping... android-ndk-r28c/pyth
+[=====================                  ] 54% Unzipping... android-ndk-r28c/preb
+[=====================                  ] 54% Unzipping... android-ndk-r28c/ndk-
+[=====================                  ] 54% Unzipping... android-ndk-r28c/sour
+[=====================                  ] 54% Unzipping... android-ndk-r28c/simp
+[=====================                  ] 55% Unzipping... android-ndk-r28c/simp
+[=====================                  ] 55% Unzipping... android-ndk-r28c/CHAN
+[=======================================] 100% Unzipping... android-ndk-r28c/CHA
+
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): flutter_embed_unity_6000_0_android, flutter_tts
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Note: /home/runner/.pub-cache/hosted/pub.dev/geolocator_android-5.2.1/android/src/main/java/com/baseflow/geolocator/location/LocationMapper.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
+License for package CMake 3.22.1 accepted.
+Preparing "Install CMake 3.22.1 v.3.22.1".
+"Install CMake 3.22.1 v.3.22.1" ready.
+Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
+"Install CMake 3.22.1 v.3.22.1" complete.
+"Install CMake 3.22.1 v.3.22.1" finished.
+Running Gradle task 'assembleDebug'...                            391.5s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...        1,522ms
+I/flutter ( 6808): The Dart VM service is listening on http://127.0.0.1:39511/6Bv8LjM5PCk=/
+D/FlutterGeolocator( 6808): Attaching Geolocator to activity
+D/FlutterEmbedLog( 6808): onAttachedToActivity
+W/alpamapp.kalpam( 6808): Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (unsupported,test-api, reflection, allowed)
+W/alpamapp.kalpam( 6808): Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (unsupported, reflection, allowed)
+W/alpamapp.kalpam( 6808): Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (unsupported, reflection, allowed)
+W/alpamapp.kalpam( 6808): Accessing hidden method Landroid/util/LongArray;->get(I)J (unsupported, reflection, allowed)
+D/AccessibilityBridge( 6808): Setting not found: accessibility_display_inversion_enabled, using default: 0
+D/FlutterRenderer( 6808): Width is zero. 0,0
+D/FlutterEmbedLog( 6808): Activity resumed, resuming Unity
+D/CompatibilityChangeReporter( 6808): Compat change id reported: 237531167; UID 10190; state: DISABLED
+W/OpenGLRenderer( 6808): Unknown dataspace 0
+I/flutter ( 6808): 00:00 +0: everyday flow sound audit: Shiva (Monday) and Hanuman (Tuesday)
+I/flutter ( 6808): KALPAM_AUDIT bundle: 61 audio assets in the built app
+I/Choreographer( 6808): Skipped 248 frames!  The application may be doing too much work on its main thread.
+W/alpamapp.kalpam( 6808): Verification of androidx.window.layout.adapter.WindowBackend androidx.window.layout.WindowInfoTracker$Companion$extensionBackend$2.invoke() took 186.124ms (359.97 bytecodes/s) (3408B approximate peak alloc)
+D/FlutterRenderer( 6808): Width is zero. 0,0
+W/OpenGLRenderer( 6808): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+D/FlutterJNI( 6808): Sending viewport metrics to the engine.
+I/Gralloc4( 6808): mapper 4.x is not supported
+D/FlutterGeolocator( 6808): Creating service.
+D/FlutterGeolocator( 6808): Binding to location service.
+I/Choreographer( 6808): Skipped 110 frames!  The application may be doing too much work on its main thread.
+D/CompatibilityChangeReporter( 6808): Compat change id reported: 160794467; UID 10190; state: ENABLED
+I/System.out( 6808): flutterEngine warmed up
+D/FlutterGeolocator( 6808): Geolocator foreground service connected
+D/FlutterGeolocator( 6808): Initializing Geolocator services
+D/FlutterGeolocator( 6808): Flutter engine connected. Connected engine count 1
+D/FlutterJNI( 6808): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:44575/LNSRaQnaFac=/
+VMServiceFlutterDriver: Isolate found with number: 2595131905648503
+VMServiceFlutterDriver: Isolate 2595131905648503 is runnable.
+VMServiceFlutterDriver: Isolate is not paused. Assuming application is ready.
+VMServiceFlutterDriver: Connected to Flutter application.
+I/Choreographer( 6808): Skipped 152 frames!  The application may be doing too much work on its main thread.
+D/ProfileInstaller( 6808): Installing profile for com.kalpamapp.kalpam
+D/FlutterJNI( 6808): Sending viewport metrics to the engine.
+I/flutter ( 6808): KALPAM_AUDIT ===== shiva (2026-11-30) platform=android
+I/flutter ( 6808): KALPAM_CAPTURE shiva-start t=2026-11-29T22:38:45.991289
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual plan 1. sankalpam-05a=assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual plan 2. sankalpam-prompt=assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual plan 3. name-pause=assets/audio/pause-5s.wav in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual plan 4. mantram=assets/audio/om-namah-shivaya.mp3 in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual plan 5. archana:16=silent 
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual plan 6. song:lingashtakam=assets/audio/lingashtakam.mp3 in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual plan 7. aarti=silent 
+D/EGL_emulation( 6808): app_time_stats: avg=420.96ms min=119.92ms max=664.59ms count=3
+D/EGL_emulation( 6808): app_time_stats: avg=1364.34ms min=1364.34ms max=1364.34ms count=1
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/flutter ( 6808): KALPAM_QUEUE ritual-steps:shiva:morning 7 parts: 1.sankalpam-05a=assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 2.sankalpam-prompt=assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 3.name-pause=assets/audio/pause-5s.wav 4.mantram=assets/audio/om-namah-shivaya.mp3 5.archana:16=silent 6.song:lingashtakam=assets/audio/lingashtakam.mp3 7.aarti=silent
+D/EGL_emulation( 6808): app_time_stats: avg=281.28ms min=72.31ms max=612.44ms count=4
+W/WindowOnBackDispatcher( 6808): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 6808): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 6808): app_time_stats: avg=2249.31ms min=2249.31ms max=2249.31ms count=1
+D/CompatibilityChangeReporter( 6808): Compat change id reported: 236825255; UID 10190; state: ENABLED
+I/flutter ( 6808): KALPAM_SHOT e01-shiva-ritual-open
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual sankalpam play-button=true placeholder-chip=false
+I/flutter ( 6808): KALPAM_INPUT shiva tap Play
+I/flutter ( 6808): KALPAM_QUEUE ritual:shiva repeat=off shuffle=off 4 segments: 1.sankalpam-05a 2.sankalpam-prompt 3.name-pause 4.mantram
+I/ExoPlayerImpl( 6808): Init 423b8b9 [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+W/alpamapp.kalpam( 6808): Accessing hidden method Landroid/media/AudioTrack;->getLatency()I (unsupported, reflection, allowed)
+I/DMCodecAdapterFactory( 6808): Creating an asynchronous MediaCodec adapter for track type audio
+D/CCodec  ( 6808): allocate(c2.android.mp3.decoder)
+I/Codec2Client( 6808): Available Codec2 services: "default" "software"
+I/CCodec  ( 6808): setting up 'default' as default (vendor) store
+I/CCodec  ( 6808): Created component [c2.android.mp3.decoder]
+D/CCodecConfig( 6808): read media type: audio/mpeg
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.max-count.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.subscribed-indices.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: input.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.buffers.pool-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.pool-ids.values
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+D/CCodecConfig( 6808): c2 config diff is Dict {
+D/CCodecConfig( 6808):   c2::u32 coded.bitrate.value = 64000
+D/CCodecConfig( 6808):   c2::u32 input.buffers.max-size.value = 8192
+D/CCodecConfig( 6808):   c2::u32 input.delay.value = 0
+D/CCodecConfig( 6808):   string input.media-type.value = "audio/mpeg"
+D/CCodecConfig( 6808):   string output.media-type.value = "audio/raw"
+D/CCodecConfig( 6808):   c2::u32 raw.channel-count.value = 2
+D/CCodecConfig( 6808):   c2::u32 raw.sample-rate.value = 44100
+D/CCodecConfig( 6808): }
+I/MediaCodec( 6808): MediaCodec will operate in async mode
+D/MediaCodec( 6808): flushMediametrics
+D/CCodec  ( 6808): [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+D/CCodecConfig( 6808): no c2 equivalents for log-session-id
+D/CCodecConfig( 6808): no c2 equivalents for flags
+D/CCodecConfig( 6808): config failed => CORRUPTED
+D/CCodecConfig( 6808): c2 config diff is   c2::u32 raw.channel-count.value = 1
+D/CCodecConfig( 6808):   c2::u32 raw.sample-rate.value = 24000
+W/Codec2Client( 6808): query -- param skipped: index = 1107298332.
+D/CCodec  ( 6808): client requested max input size 4096, which is smaller than what component recommended (8192); overriding with component recommendation.
+W/CCodec  ( 6808): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+D/CCodec  ( 6808): encoding statistics level = 0
+D/CCodec  ( 6808): setup formats input: AMessage(what = 0x00000000) = {
+D/CCodec  ( 6808):   int32_t bitrate = 64000
+D/CCodec  ( 6808):   int32_t channel-count = 1
+D/CCodec  ( 6808):   int32_t max-input-size = 8192
+D/CCodec  ( 6808):   string mime = "audio/mpeg"
+D/CCodec  ( 6808):   int32_t sample-rate = 24000
+D/CCodec  ( 6808): }
+D/CCodec  ( 6808): setup formats output: AMessage(what = 0x00000000) = {
+D/CCodec  ( 6808):   int32_t channel-count = 1
+D/CCodec  ( 6808):   string mime = "audio/raw"
+D/CCodec  ( 6808):   int32_t sample-rate = 24000
+D/CCodec  ( 6808):   int32_t android._config-pcm-encoding = 2
+D/CCodec  ( 6808): }
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+D/MediaCodec( 6808): keep callback message for reclaim
+W/Codec2Client( 6808): query -- param skipped: index = 1342179345.
+W/Codec2Client( 6808): query -- param skipped: index = 2415921170.
+D/C2Store ( 6808): Using DMABUF Heaps
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#565] Created input block pool with allocatorID 16 => poolID 17 - OK (0)
+I/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#565] Created output block pool with allocatorID 16 => poolID 29 - OK
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#565] Configured output block pool ids 29 => OK
+I/DMABUFHEAPS( 6808): Using DMA-BUF heap named: system
+I/flutter ( 6808): KALPAM_SEQ ritual:shiva +0ms start #1 sankalpam-05a
+D/EGL_emulation( 6808): app_time_stats: avg=187.06ms min=65.97ms max=760.25ms count=10
+I/flutter ( 6808): KALPAM_SEQ ritual:shiva +132ms audible #1 at=5ms
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual t=1s now: ఉదయ నిత్య అర్చన | శ్రీ శివుడు | సంకల్పం | 1/4 | playing | 0s/53s
+D/AudioTrack( 6808): getTimestamp_l(16): device stall time corrected using current time 477254347662
+D/EGL_emulation( 6808): app_time_stats: avg=118.76ms min=89.53ms max=173.16ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=119.23ms min=96.86ms max=134.20ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.42ms min=94.23ms max=126.65ms count=9
+W/WavHeaderReader( 6808): Ignoring unknown WAV chunk: 1279873876
+D/EGL_emulation( 6808): app_time_stats: avg=116.99ms min=107.35ms max=132.05ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5815548 : 5(40960 size) total buffers - 1(8192 size) used buffers - 219/224 (recycle/alloc) - 5/444 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.76ms min=106.30ms max=128.63ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=120.54ms min=102.96ms max=142.31ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=113.04ms min=80.27ms max=122.53ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.14ms min=111.24ms max=125.52ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.93ms min=105.94ms max=127.70ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5815548 : 5(40960 size) total buffers - 1(8192 size) used buffers - 433/438 (recycle/alloc) - 5/872 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=117.70ms min=104.00ms max=131.59ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.44ms min=105.30ms max=124.58ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.46ms min=108.22ms max=125.45ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.70ms min=109.88ms max=125.11ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.47ms min=113.58ms max=130.69ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5815548 : 5(40960 size) total buffers - 1(8192 size) used buffers - 661/666 (recycle/alloc) - 5/1328 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.90ms min=109.59ms max=127.55ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.17ms min=109.19ms max=131.66ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.19ms min=111.10ms max=118.61ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.81ms min=110.48ms max=125.12ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.28ms min=103.08ms max=127.65ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5815548 : 5(40960 size) total buffers - 1(8192 size) used buffers - 869/874 (recycle/alloc) - 5/1744 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.87ms min=107.54ms max=121.53ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.25ms min=112.09ms max=123.66ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.09ms min=110.25ms max=121.94ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.47ms min=90.93ms max=142.47ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.67ms min=107.57ms max=125.41ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5815548 : 5(40960 size) total buffers - 1(8192 size) used buffers - 1085/1090 (recycle/alloc) - 5/2176 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=115.99ms min=107.58ms max=126.55ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.21ms min=106.78ms max=122.90ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.65ms min=106.07ms max=126.20ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=118.05ms min=110.51ms max=125.74ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.05ms min=105.33ms max=119.36ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5815548 : 5(40960 size) total buffers - 1(8192 size) used buffers - 1307/1312 (recycle/alloc) - 5/2620 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.95ms min=77.79ms max=140.49ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.79ms min=112.25ms max=120.97ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.51ms min=110.42ms max=125.32ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.69ms min=108.50ms max=122.70ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.32ms min=109.20ms max=125.82ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5815548 : 5(40960 size) total buffers - 1(8192 size) used buffers - 1537/1542 (recycle/alloc) - 5/3080 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.76ms min=111.68ms max=122.30ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.77ms min=109.27ms max=125.93ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.85ms min=104.73ms max=123.33ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.43ms min=105.59ms max=124.85ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.84ms min=110.96ms max=122.90ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.31ms min=76.98ms max=155.58ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5815548 : 5(40960 size) total buffers - 1(8192 size) used buffers - 1766/1771 (recycle/alloc) - 5/3538 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=117.26ms min=105.74ms max=130.58ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=114.70ms min=106.39ms max=119.17ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.14ms min=104.01ms max=130.05ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.20ms min=108.05ms max=121.68ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.00ms min=102.23ms max=128.32ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5815548 : 5(40960 size) total buffers - 4(32768 size) used buffers - 1993/1998 (recycle/alloc) - 5/3987 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.50ms min=106.95ms max=128.73ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.46ms min=108.46ms max=122.85ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.36ms min=110.18ms max=120.83ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.33ms min=103.92ms max=130.40ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.93ms min=112.53ms max=124.86ms count=9
+D/MediaCodec( 6808): keep callback message for reclaim
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+W/Codec2Client( 6808): query -- param skipped: index = 1342179345.
+W/Codec2Client( 6808): query -- param skipped: index = 2415921170.
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5815548 : 5(40960 size) total buffers - 1(8192 size) used buffers - 2224/2229 (recycle/alloc) - 6/4450 (fetch/transfer)
+I/flutter ( 6808): KALPAM_SEQ ritual:shiva +53456ms start #2 sankalpam-prompt at=53402ms
+D/EGL_emulation( 6808): app_time_stats: avg=119.28ms min=114.06ms max=136.41ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=118.03ms min=88.82ms max=154.27ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.49ms min=106.69ms max=126.26ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.92ms min=109.90ms max=124.08ms count=9
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#565] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#565] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#565] MediaCodec discarded an unknown buffer
+I/hw-BpHwBinder( 6808): onLastStrongRef automatically unlinking death recipients
+D/MediaCodec( 6808): flushMediametrics
+D/MediaCodec( 6808): flushMediametrics
+W/MediaCodec( 6808): no metrics handle found
+D/AudioTrack( 6808): stop(16): called with 1379328 frames delivered
+D/AudioTrack( 6808): getTimestamp_l(17): device stall time corrected using current time 534826376898
+I/flutter ( 6808): KALPAM_SEQ ritual:shiva +57904ms start #3 name-pause at=57874ms
+I/flutter ( 6808): KALPAM_SANKALPAM name pause: Bharadwaja గోత్రోద్భవస్య Rama నామధేయస్య (5.0 s)
+D/EGL_emulation( 6808): app_time_stats: avg=119.26ms min=104.85ms max=150.55ms count=9
+I/flutter ( 6808): KALPAM_VOICE sankalpam name line: te-in-x-tem-network [te-IN] - male te-IN voice (te-in-x-tem)
+D/EGL_emulation( 6808): app_time_stats: avg=1513.45ms min=1513.45ms max=1513.45ms count=1
+I/flutter ( 6808): KALPAM_SHOT e02-shiva-ritual-name-pause
+D/EGL_emulation( 6808): app_time_stats: avg=17008.94ms min=273.29ms max=61260.61ms count=4
+D/TTS     ( 6808): Utterance ID has started: 8a092ff2-f4eb-49c9-8daa-fbb2a095b313
+D/EGL_emulation( 6808): app_time_stats: avg=506.19ms min=138.18ms max=874.19ms count=2
+D/EGL_emulation( 6808): app_time_stats: avg=115.08ms min=102.30ms max=127.13ms count=9
+I/DMCodecAdapterFactory( 6808): Creating an asynchronous MediaCodec adapter for track type audio
+D/CCodec  ( 6808): allocate(c2.android.mp3.decoder)
+I/CCodec  ( 6808): setting up 'default' as default (vendor) store
+I/CCodec  ( 6808): Created component [c2.android.mp3.decoder]
+D/CCodecConfig( 6808): read media type: audio/mpeg
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.max-count.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.subscribed-indices.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: input.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.buffers.pool-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.pool-ids.values
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+D/CCodecConfig( 6808): c2 config diff is Dict {
+D/CCodecConfig( 6808):   c2::u32 coded.bitrate.value = 64000
+D/CCodecConfig( 6808):   c2::u32 input.buffers.max-size.value = 8192
+D/CCodecConfig( 6808):   c2::u32 input.delay.value = 0
+D/CCodecConfig( 6808):   string input.media-type.value = "audio/mpeg"
+D/CCodecConfig( 6808):   string output.media-type.value = "audio/raw"
+D/CCodecConfig( 6808):   c2::u32 raw.channel-count.value = 2
+D/CCodecConfig( 6808):   c2::u32 raw.sample-rate.value = 44100
+D/CCodecConfig( 6808): }
+I/MediaCodec( 6808): MediaCodec will operate in async mode
+D/MediaCodec( 6808): flushMediametrics
+D/CCodec  ( 6808): [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+D/CCodecConfig( 6808): no c2 equivalents for log-session-id
+D/CCodecConfig( 6808): no c2 equivalents for flags
+D/CCodecConfig( 6808): config failed => CORRUPTED
+D/CCodecConfig( 6808): c2 config diff is   c2::u32 raw.channel-count.value = 1
+W/Codec2Client( 6808): query -- param skipped: index = 1107298332.
+D/CCodec  ( 6808): client requested max input size 4096, which is smaller than what component recommended (8192); overriding with component recommendation.
+W/CCodec  ( 6808): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+D/CCodec  ( 6808): encoding statistics level = 0
+D/CCodec  ( 6808): setup formats input: AMessage(what = 0x00000000) = {
+D/CCodec  ( 6808):   int32_t bitrate = 64000
+D/CCodec  ( 6808):   int32_t channel-count = 1
+D/CCodec  ( 6808):   int32_t max-input-size = 8192
+D/CCodec  ( 6808):   string mime = "audio/mpeg"
+D/CCodec  ( 6808):   int32_t sample-rate = 44100
+D/CCodec  ( 6808): }
+D/CCodec  ( 6808): setup formats output: AMessage(what = 0x00000000) = {
+D/CCodec  ( 6808):   int32_t channel-count = 1
+D/CCodec  ( 6808):   string mime = "audio/raw"
+D/CCodec  ( 6808):   int32_t sample-rate = 44100
+D/CCodec  ( 6808):   int32_t android._config-pcm-encoding = 2
+D/CCodec  ( 6808): }
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+D/MediaCodec( 6808): keep callback message for reclaim
+W/Codec2Client( 6808): query -- param skipped: index = 1342179345.
+W/Codec2Client( 6808): query -- param skipped: index = 2415921170.
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#730] Created input block pool with allocatorID 16 => poolID 18 - OK (0)
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5815548 : 0(0 size) total buffers - 0(0 size) used buffers - 2402/2407 (recycle/alloc) - 6/4800 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): Destruction - bufferpool2 0x7b5fa5815548 cached: 0/0M, 0/0% in use; allocs: 2407, 100% recycled; transfers: 4800, 100% unfetched
+I/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#730] Created output block pool with allocatorID 16 => poolID 31 - OK
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#730] Configured output block pool ids 31 => OK
+D/AudioTrack( 6808): stop(17): called with 40000 frames delivered
+D/EGL_emulation( 6808): app_time_stats: avg=118.28ms min=113.57ms max=131.56ms count=9
+I/flutter ( 6808): KALPAM_SEQ ritual:shiva +63005ms start #4 mantram at=62969ms
+D/TTS     ( 6808): Utterance ID has completed: 8a092ff2-f4eb-49c9-8daa-fbb2a095b313
+D/EGL_emulation( 6808): app_time_stats: avg=127.08ms min=86.53ms max=178.67ms count=8
+D/EGL_emulation( 6808): app_time_stats: avg=116.48ms min=103.99ms max=126.42ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.86ms min=100.01ms max=127.98ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=118.24ms min=108.60ms max=144.61ms count=9
+D/AudioTrack( 6808): stop(19): called with 226368 frames delivered
+D/EGL_emulation( 6808): app_time_stats: avg=116.47ms min=111.68ms max=120.32ms count=9
+D/BufferPoolAccessor2.0( 6808): evictor expired: 1, evicted: 0
+I/flutter ( 6808): KALPAM_SEQ ritual:shiva +68204ms end of queue
+I/ExoPlayerImpl( 6808): Release 423b8b9 [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+D/MediaCodec( 6808): keep callback message for reclaim
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa57c9988 : 5(40960 size) total buffers - 1(8192 size) used buffers - 196/201 (recycle/alloc) - 5/394 (fetch/transfer)
+W/Codec2Client( 6808): query -- param skipped: index = 1342179345.
+W/Codec2Client( 6808): query -- param skipped: index = 2415921170.
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#730] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#730] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#730] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#730] MediaCodec discarded an unknown buffer
+I/hw-BpHwBinder( 6808): onLastStrongRef automatically unlinking death recipients
+D/MediaCodec( 6808): flushMediametrics
+D/MediaCodec( 6808): flushMediametrics
+W/MediaCodec( 6808): no metrics handle found
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual t=69s now: idle
+I/flutter ( 6808): KALPAM_SHOT e03-shiva-ritual-archana
+D/EGL_emulation( 6808): app_time_stats: avg=133.02ms min=105.15ms max=206.97ms count=8
+D/EGL_emulation( 6808): app_time_stats: avg=9290.62ms min=9290.62ms max=9290.62ms count=1
+D/EGL_emulation( 6808): app_time_stats: avg=168.91ms min=111.24ms max=425.42ms count=6
+D/EGL_emulation( 6808): app_time_stats: avg=116.19ms min=103.17ms max=127.08ms count=9
+I/flutter ( 6808): KALPAM_INPUT shiva tap Recite Archana
+I/flutter ( 6808): KALPAM_VOICE lang=te platform=android voices=421 chosen=te-in-x-tem-network [te-IN] - Telugu UI: te-IN voice; gender: not reported by Android; quality: high; 5 candidate(s) (none downloaded yet)
+I/flutter ( 6808): KALPAM_VOICES_IN kn-in-x-knm-network|kn-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; en-in-x-end-network|en-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; te-in-x-tem-network|te-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; ml-IN-language|ml-IN|-|high|networkTimeoutMs	notInstalled	legacySetLanguageVoice	networkRetriesCount; hi-in-x-hid-network|hi-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; en-in-x-ene-local|en-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; bn-in-x-bin-network|bn-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; bn-IN-language|bn-IN|-|high|networkTimeoutMs	notInstalled	legacySetLanguageVoice	networkRetriesCount; bn-in-x-bnx-network|bn-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; pa-in-x-pac-local|pa-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; en-in-x-ahp-network|en-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; kn-in-x-knf-local|kn-IN|-|high|networkTimeoutMs	no
+D/EGL_emulation( 6808): app_time_stats: avg=113.79ms min=82.68ms max=129.30ms count=9
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual t=73s now: అర్చన · 16 | శ్రీ శివుడు | Om Maheshvaraya Namaha | 2/16 | playing | 2s/44s
+D/EGL_emulation( 6808): app_time_stats: avg=144.17ms min=68.42ms max=354.21ms count=7
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa57c9988 : 0(0 size) total buffers - 0(0 size) used buffers - 200/205 (recycle/alloc) - 5/394 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): evictor expired: 1, evicted: 1
+D/EGL_emulation( 6808): app_time_stats: avg=138.97ms min=68.13ms max=200.83ms count=8
+D/EGL_emulation( 6808): app_time_stats: avg=129.12ms min=80.80ms max=166.89ms count=8
+D/EGL_emulation( 6808): app_time_stats: avg=125.21ms min=111.83ms max=157.16ms count=8
+D/EGL_emulation( 6808): app_time_stats: avg=123.31ms min=71.72ms max=232.44ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=127.06ms min=105.63ms max=159.99ms count=8
+D/EGL_emulation( 6808): app_time_stats: avg=126.98ms min=105.37ms max=159.03ms count=8
+D/EGL_emulation( 6808): app_time_stats: avg=128.82ms min=107.21ms max=173.84ms count=8
+D/EGL_emulation( 6808): app_time_stats: avg=126.69ms min=88.94ms max=166.58ms count=8
+D/EGL_emulation( 6808): app_time_stats: avg=122.64ms min=93.34ms max=211.18ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=120.24ms min=104.78ms max=148.00ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=122.55ms min=106.42ms max=145.43ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=125.46ms min=111.47ms max=146.65ms count=8
+I/flutter ( 6808): KALPAM_RITUAL recording lingashtakam for shiva
+I/ExoPlayerImpl( 6808): Init 216b693 [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+I/DMCodecAdapterFactory( 6808): Creating an asynchronous MediaCodec adapter for track type audio
+D/CCodec  ( 6808): allocate(c2.android.mp3.decoder)
+I/CCodec  ( 6808): setting up 'default' as default (vendor) store
+I/CCodec  ( 6808): Created component [c2.android.mp3.decoder]
+D/CCodecConfig( 6808): read media type: audio/mpeg
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.max-count.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.subscribed-indices.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: input.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.buffers.pool-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.pool-ids.values
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+D/CCodecConfig( 6808): c2 config diff is Dict {
+D/CCodecConfig( 6808):   c2::u32 coded.bitrate.value = 64000
+D/CCodecConfig( 6808):   c2::u32 input.buffers.max-size.value = 8192
+D/CCodecConfig( 6808):   c2::u32 input.delay.value = 0
+D/CCodecConfig( 6808):   string input.media-type.value = "audio/mpeg"
+D/CCodecConfig( 6808):   string output.media-type.value = "audio/raw"
+D/CCodecConfig( 6808):   c2::u32 raw.channel-count.value = 2
+D/CCodecConfig( 6808):   c2::u32 raw.sample-rate.value = 44100
+D/CCodecConfig( 6808): }
+I/MediaCodec( 6808): MediaCodec will operate in async mode
+D/MediaCodec( 6808): flushMediametrics
+D/CCodec  ( 6808): [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+D/CCodecConfig( 6808): no c2 equivalents for log-session-id
+D/CCodecConfig( 6808): no c2 equivalents for flags
+D/CCodecConfig( 6808): config failed => CORRUPTED
+D/CCodecConfig( 6808): c2 config diff is   c2::u32 raw.channel-count.value = 1
+W/Codec2Client( 6808): query -- param skipped: index = 1107298332.
+D/CCodec  ( 6808): client requested max input size 4096, which is smaller than what component recommended (8192); overriding with component recommendation.
+W/CCodec  ( 6808): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+D/CCodec  ( 6808): encoding statistics level = 0
+D/CCodec  ( 6808): setup formats input: AMessage(what = 0x00000000) = {
+D/CCodec  ( 6808):   int32_t bitrate = 64000
+D/CCodec  ( 6808):   int32_t channel-count = 1
+D/CCodec  ( 6808):   int32_t max-input-size = 8192
+D/CCodec  ( 6808):   string mime = "audio/mpeg"
+D/CCodec  ( 6808):   int32_t sample-rate = 44100
+D/CCodec  ( 6808): }
+D/CCodec  ( 6808): setup formats output: AMessage(what = 0x00000000) = {
+D/CCodec  ( 6808):   int32_t channel-count = 1
+D/CCodec  ( 6808):   string mime = "audio/raw"
+D/CCodec  ( 6808):   int32_t sample-rate = 44100
+D/CCodec  ( 6808):   int32_t android._config-pcm-encoding = 2
+D/CCodec  ( 6808): }
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+D/MediaCodec( 6808): keep callback message for reclaim
+W/Codec2Client( 6808): query -- param skipped: index = 1342179345.
+W/Codec2Client( 6808): query -- param skipped: index = 2415921170.
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#568] Created input block pool with allocatorID 16 => poolID 19 - OK (0)
+I/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#568] Created output block pool with allocatorID 16 => poolID 32 - OK
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa57c9988 : 0(0 size) total buffers - 0(0 size) used buffers - 200/205 (recycle/alloc) - 5/394 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): Destruction - bufferpool2 0x7b5fa57c9988 cached: 0/0M, 0/0% in use; allocs: 205, 98% recycled; transfers: 394, 99% unfetched
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#568] Configured output block pool ids 32 => OK
+D/EGL_emulation( 6808): app_time_stats: avg=134.60ms min=79.73ms max=181.79ms count=8
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual t=87s now: లింగాష్టకం | శ్రీ శివుడు | లింగాష్టకం | 1/1 | playing | 0s/198s
+D/EGL_emulation( 6808): app_time_stats: avg=131.64ms min=91.09ms max=201.11ms count=8
+D/EGL_emulation( 6808): app_time_stats: avg=121.56ms min=110.28ms max=137.10ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=129.81ms min=108.21ms max=161.56ms count=8
+I/flutter ( 6808): KALPAM_SHOT e04-shiva-ritual-day-song
+D/EGL_emulation( 6808): app_time_stats: avg=21434.69ms min=21434.69ms max=21434.69ms count=1
+D/EGL_emulation( 6808): app_time_stats: avg=158.46ms min=99.77ms max=430.32ms count=7
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 214/219 (recycle/alloc) - 9/434 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=122.12ms min=104.99ms max=158.00ms count=9
+D/BufferPoolAccessor2.0( 6808): evictor expired: 1, evicted: 0
+D/EGL_emulation( 6808): app_time_stats: avg=118.27ms min=108.59ms max=132.03ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=120.00ms min=106.68ms max=143.43ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=113.04ms min=85.96ms max=128.77ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.70ms min=108.56ms max=129.49ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 414/419 (recycle/alloc) - 9/834 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=118.56ms min=103.04ms max=132.95ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=118.53ms min=111.56ms max=128.80ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.69ms min=101.64ms max=132.92ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.44ms min=88.35ms max=142.51ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=118.81ms min=105.00ms max=137.89ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 615/620 (recycle/alloc) - 9/1236 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=117.39ms min=108.73ms max=130.37ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=113.42ms min=92.40ms max=125.69ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.82ms min=110.13ms max=126.44ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=118.97ms min=91.81ms max=143.18ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.67ms min=100.60ms max=130.12ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 817/822 (recycle/alloc) - 9/1640 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.38ms min=110.30ms max=128.26ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.83ms min=101.39ms max=131.10ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.23ms min=101.75ms max=131.69ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.06ms min=109.70ms max=122.75ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=118.42ms min=106.07ms max=141.08ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 1017/1022 (recycle/alloc) - 9/2040 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=118.80ms min=111.34ms max=143.89ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.51ms min=107.59ms max=123.06ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.33ms min=108.88ms max=125.14ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.41ms min=111.14ms max=129.76ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=114.72ms min=101.03ms max=123.84ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 1217/1222 (recycle/alloc) - 9/2440 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=117.27ms min=105.64ms max=133.29ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.49ms min=104.50ms max=123.77ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.69ms min=106.61ms max=131.78ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.46ms min=102.14ms max=127.81ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.13ms min=107.56ms max=123.57ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 1417/1422 (recycle/alloc) - 9/2840 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.21ms min=102.68ms max=124.82ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.75ms min=107.93ms max=125.30ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.39ms min=100.75ms max=131.37ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=118.19ms min=98.72ms max=154.93ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.86ms min=109.15ms max=126.94ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 1618/1623 (recycle/alloc) - 9/3242 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=117.29ms min=111.46ms max=126.54ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.69ms min=107.50ms max=129.67ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.59ms min=106.22ms max=121.28ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.05ms min=87.47ms max=133.19ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.70ms min=108.08ms max=128.63ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 1819/1824 (recycle/alloc) - 9/3644 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.48ms min=109.85ms max=123.16ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.92ms min=102.56ms max=131.93ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=118.12ms min=110.71ms max=130.46ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.51ms min=109.78ms max=123.09ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.67ms min=106.48ms max=125.93ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 2019/2024 (recycle/alloc) - 9/4044 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=117.08ms min=107.58ms max=123.22ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.11ms min=106.75ms max=135.61ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.70ms min=108.78ms max=130.14ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.42ms min=106.36ms max=123.42ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=118.21ms min=109.11ms max=125.98ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 2219/2224 (recycle/alloc) - 9/4444 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.10ms min=105.06ms max=125.52ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.92ms min=107.34ms max=121.44ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=120.43ms min=105.40ms max=139.30ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.48ms min=106.69ms max=126.38ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.63ms min=104.16ms max=124.29ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 2420/2425 (recycle/alloc) - 9/4846 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=117.12ms min=111.90ms max=121.30ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.08ms min=103.79ms max=131.58ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.71ms min=106.60ms max=124.90ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.61ms min=107.88ms max=129.76ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.89ms min=106.47ms max=122.70ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 2620/2625 (recycle/alloc) - 9/5246 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.66ms min=102.81ms max=129.99ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.42ms min=100.86ms max=135.24ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.23ms min=111.26ms max=125.86ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.39ms min=111.27ms max=132.17ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.23ms min=107.20ms max=119.85ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 2820/2825 (recycle/alloc) - 9/5646 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=117.01ms min=100.28ms max=132.92ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=122.74ms min=107.83ms max=177.52ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=120.64ms min=109.92ms max=149.54ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.51ms min=105.88ms max=124.84ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.56ms min=107.30ms max=131.46ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 3022/3027 (recycle/alloc) - 9/6050 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.60ms min=108.90ms max=123.97ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.90ms min=106.43ms max=129.01ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.47ms min=101.70ms max=124.90ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.06ms min=110.10ms max=125.51ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.30ms min=100.48ms max=134.37ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 3223/3228 (recycle/alloc) - 9/6452 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=118.90ms min=107.41ms max=133.38ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.31ms min=112.82ms max=123.61ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.59ms min=108.70ms max=122.95ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.70ms min=109.16ms max=119.48ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.10ms min=102.87ms max=128.59ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 3424/3429 (recycle/alloc) - 9/6854 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=117.01ms min=102.44ms max=126.65ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.72ms min=108.35ms max=130.66ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=120.70ms min=108.60ms max=150.41ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=112.80ms min=79.45ms max=129.10ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.36ms min=102.78ms max=131.65ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 3626/3631 (recycle/alloc) - 9/7258 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=117.40ms min=103.41ms max=131.40ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.90ms min=107.84ms max=123.80ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.95ms min=104.87ms max=129.31ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.35ms min=106.31ms max=122.46ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.12ms min=100.76ms max=137.30ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 3827/3832 (recycle/alloc) - 9/7660 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=120.99ms min=111.13ms max=147.55ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.04ms min=110.17ms max=125.23ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.06ms min=106.70ms max=121.68ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.47ms min=105.97ms max=126.05ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.49ms min=95.27ms max=136.28ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 4027/4032 (recycle/alloc) - 9/8060 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.70ms min=109.65ms max=125.86ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.76ms min=98.54ms max=131.29ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.65ms min=110.34ms max=130.09ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.75ms min=108.66ms max=130.59ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=118.36ms min=107.38ms max=133.28ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 4227/4232 (recycle/alloc) - 9/8460 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.84ms min=108.26ms max=127.39ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.35ms min=104.73ms max=132.08ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.65ms min=99.81ms max=130.60ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=118.26ms min=113.84ms max=129.71ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.71ms min=102.51ms max=121.08ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 4427/4432 (recycle/alloc) - 9/8860 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.03ms min=107.35ms max=123.51ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.57ms min=106.79ms max=128.83ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.97ms min=99.76ms max=134.47ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.65ms min=101.77ms max=129.33ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.42ms min=100.98ms max=129.21ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 4627/4632 (recycle/alloc) - 9/9260 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.56ms min=111.71ms max=123.07ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.81ms min=111.55ms max=121.01ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.44ms min=101.05ms max=132.63ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.59ms min=109.02ms max=122.71ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.02ms min=104.56ms max=122.75ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 4828/4833 (recycle/alloc) - 9/9662 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.42ms min=105.19ms max=127.25ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.81ms min=114.02ms max=126.86ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.97ms min=107.29ms max=121.11ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.34ms min=103.09ms max=124.85ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.66ms min=112.53ms max=123.65ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 5028/5033 (recycle/alloc) - 9/10062 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.44ms min=94.00ms max=140.53ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.42ms min=105.62ms max=126.52ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.60ms min=109.22ms max=122.59ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=118.62ms min=106.20ms max=125.35ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.40ms min=108.62ms max=125.77ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 5229/5234 (recycle/alloc) - 9/10464 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.15ms min=110.15ms max=121.52ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.32ms min=96.14ms max=138.71ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.80ms min=104.08ms max=130.13ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=118.13ms min=113.55ms max=127.27ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.96ms min=107.55ms max=122.58ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 5429/5434 (recycle/alloc) - 9/10864 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.01ms min=108.95ms max=120.11ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.89ms min=106.63ms max=127.40ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.67ms min=101.04ms max=127.03ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.88ms min=108.08ms max=124.65ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.72ms min=110.53ms max=123.38ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 5629/5634 (recycle/alloc) - 9/11264 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.64ms min=106.89ms max=129.30ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.35ms min=101.48ms max=131.47ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.15ms min=102.61ms max=128.85ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.28ms min=111.08ms max=125.68ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 5829/5834 (recycle/alloc) - 9/11664 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.80ms min=108.62ms max=127.60ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.68ms min=97.65ms max=135.26ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.70ms min=111.85ms max=127.42ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.33ms min=108.08ms max=122.88ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.99ms min=107.74ms max=118.43ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.12ms min=105.85ms max=128.21ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 6030/6035 (recycle/alloc) - 9/12066 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=117.24ms min=102.91ms max=126.63ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.19ms min=112.15ms max=120.48ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.21ms min=87.78ms max=146.56ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.25ms min=111.80ms max=127.04ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 6230/6235 (recycle/alloc) - 9/12466 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.74ms min=108.36ms max=124.71ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.65ms min=99.62ms max=132.58ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.53ms min=102.55ms max=124.99ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.61ms min=106.15ms max=128.61ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.69ms min=111.52ms max=129.00ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 6430/6435 (recycle/alloc) - 9/12866 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=117.23ms min=105.86ms max=130.71ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=114.60ms min=103.35ms max=122.36ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.18ms min=108.39ms max=131.32ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.75ms min=105.44ms max=123.08ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.47ms min=104.18ms max=121.22ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 6630/6635 (recycle/alloc) - 9/13266 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.58ms min=112.61ms max=124.58ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=122.06ms min=88.34ms max=193.03ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=119.27ms min=109.00ms max=138.28ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=114.20ms min=93.98ms max=122.25ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.81ms min=109.45ms max=125.89ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 6831/6836 (recycle/alloc) - 13/13668 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.45ms min=110.48ms max=122.22ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.60ms min=102.60ms max=128.84ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.41ms min=113.78ms max=124.27ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.79ms min=108.56ms max=123.33ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.56ms min=107.19ms max=122.68ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 7032/7037 (recycle/alloc) - 13/14070 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=118.41ms min=111.93ms max=129.54ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.96ms min=103.98ms max=130.87ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.27ms min=105.62ms max=123.70ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.86ms min=109.70ms max=122.79ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.52ms min=107.15ms max=125.07ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 7232/7237 (recycle/alloc) - 13/14470 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.47ms min=105.96ms max=133.39ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.26ms min=104.58ms max=130.53ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.70ms min=106.92ms max=125.39ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.71ms min=104.78ms max=134.80ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.57ms min=109.07ms max=123.14ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 7432/7437 (recycle/alloc) - 13/14870 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=117.58ms min=113.67ms max=125.09ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=119.30ms min=109.11ms max=135.49ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=113.83ms min=105.75ms max=121.08ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.63ms min=108.80ms max=119.73ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.68ms min=112.09ms max=120.98ms count=9
+D/AudioTrack( 6808): stop(20): called with 8767296 frames delivered
+I/ExoPlayerImpl( 6808): Release 216b693 [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+D/MediaCodec( 6808): keep callback message for reclaim
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 5(40960 size) total buffers - 1(8192 size) used buffers - 7612/7617 (recycle/alloc) - 13/15222 (fetch/transfer)
+W/Codec2Client( 6808): query -- param skipped: index = 1342179345.
+W/Codec2Client( 6808): query -- param skipped: index = 2415921170.
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#568] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#568] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#568] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#568] MediaCodec discarded an unknown buffer
+D/MediaCodec( 6808): flushMediametrics
+D/MediaCodec( 6808): flushMediametrics
+W/MediaCodec( 6808): no metrics handle found
+I/hw-BpHwBinder( 6808): onLastStrongRef automatically unlinking death recipients
+D/EGL_emulation( 6808): app_time_stats: avg=117.86ms min=101.65ms max=134.85ms count=9
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual t=286s now: idle
+D/EGL_emulation( 6808): app_time_stats: avg=123.51ms min=108.59ms max=173.79ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.80ms min=108.76ms max=125.98ms count=9
+I/flutter ( 6808): KALPAM_INPUT shiva tap Next (silent step)
+D/EGL_emulation( 6808): app_time_stats: avg=121.50ms min=106.85ms max=149.41ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=109.74ms min=79.58ms max=129.17ms count=10
+D/EGL_emulation( 6808): app_time_stats: avg=116.56ms min=105.10ms max=121.76ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 0(0 size) total buffers - 0(0 size) used buffers - 7616/7621 (recycle/alloc) - 13/15222 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): evictor expired: 1, evicted: 1
+D/EGL_emulation( 6808): app_time_stats: avg=116.69ms min=65.33ms max=174.20ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.57ms min=110.49ms max=122.91ms count=9
+I/flutter ( 6808): KALPAM_SHOT e05-shiva-ritual-complete
+D/EGL_emulation( 6808): app_time_stats: avg=203356.42ms min=203356.42ms max=203356.42ms count=1
+I/flutter ( 6808): KALPAM_AUDIT shiva ritual complete=true in 294s
+D/EGL_emulation( 6808): app_time_stats: avg=181.18ms min=112.55ms max=499.85ms count=6
+D/EGL_emulation( 6808): app_time_stats: avg=111.19ms min=28.30ms max=151.51ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.20ms min=107.40ms max=122.49ms count=9
+I/flutter ( 6808): KALPAM_INPUT shiva tap Daily Pooja
+W/WindowOnBackDispatcher( 6808): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 6808): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 6808): app_time_stats: avg=111.38ms min=56.12ms max=319.45ms count=11
+D/EGL_emulation( 6808): app_time_stats: avg=99.61ms min=26.18ms max=122.38ms count=11
+D/EGL_emulation( 6808): app_time_stats: avg=115.89ms min=109.62ms max=120.46ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=81.25ms min=43.05ms max=135.12ms count=13
+I/flutter ( 6808): KALPAM_SHOT e06-shiva-sannidhanam-setup
+D/EGL_emulation( 6808): app_time_stats: avg=7338.51ms min=7338.51ms max=7338.51ms count=1
+I/flutter ( 6808): KALPAM_INPUT shiva tap Begin (5-minute Archana, Watch Mode)
+I/flutter ( 6808): KALPAM_QUEUE pooja:archana5 mode=watch repeat=off 10 steps, 4 recordings, repeated=none: 1.sankalpam=step_05a 1.sankalpam=step_05_prompt 3.deepam=step_03 6.moolamantram=om_namah_shivaya
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +0ms start step 1/10 sankalpam placeholder://audio/voiceguide/sankalpam
+I/ExoPlayerImpl( 6808): Init 8a3051c [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+I/ExoPlayerImpl( 6808): Init 89fe525 [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+I/ExoPlayerImpl( 6808): Init 38406fa [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+I/DMCodecAdapterFactory( 6808): Creating an asynchronous MediaCodec adapter for track type audio
+D/CCodec  ( 6808): allocate(c2.android.mp3.decoder)
+I/CCodec  ( 6808): setting up 'default' as default (vendor) store
+I/CCodec  ( 6808): Created component [c2.android.mp3.decoder]
+D/CCodecConfig( 6808): read media type: audio/mpeg
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.max-count.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.subscribed-indices.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: input.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.buffers.pool-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.pool-ids.values
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+D/CCodecConfig( 6808): c2 config diff is Dict {
+D/CCodecConfig( 6808):   c2::u32 coded.bitrate.value = 64000
+D/CCodecConfig( 6808):   c2::u32 input.buffers.max-size.value = 8192
+D/CCodecConfig( 6808):   c2::u32 input.delay.value = 0
+D/CCodecConfig( 6808):   string input.media-type.value = "audio/mpeg"
+D/CCodecConfig( 6808):   string output.media-type.value = "audio/raw"
+D/CCodecConfig( 6808):   c2::u32 raw.channel-count.value = 2
+D/CCodecConfig( 6808):   c2::u32 raw.sample-rate.value = 44100
+D/CCodecConfig( 6808): }
+I/DMCodecAdapterFactory( 6808): Creating an asynchronous MediaCodec adapter for track type audio
+D/CCodec  ( 6808): allocate(c2.android.mp3.decoder)
+I/CCodec  ( 6808): setting up 'default' as default (vendor) store
+I/CCodec  ( 6808): Created component [c2.android.mp3.decoder]
+D/CCodecConfig( 6808): read media type: audio/mpeg
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.max-count.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.subscribed-indices.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: input.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.buffers.pool-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.pool-ids.values
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+D/CCodecConfig( 6808): c2 config diff is Dict {
+D/CCodecConfig( 6808):   c2::u32 coded.bitrate.value = 64000
+D/CCodecConfig( 6808):   c2::u32 input.buffers.max-size.value = 8192
+D/CCodecConfig( 6808):   c2::u32 input.delay.value = 0
+D/CCodecConfig( 6808):   string input.media-type.value = "audio/mpeg"
+D/CCodecConfig( 6808):   string output.media-type.value = "audio/raw"
+D/CCodecConfig( 6808):   c2::u32 raw.channel-count.value = 2
+D/CCodecConfig( 6808):   c2::u32 raw.sample-rate.value = 44100
+D/CCodecConfig( 6808): }
+I/DMCodecAdapterFactory( 6808): Creating an asynchronous MediaCodec adapter for track type audio
+I/MediaCodec( 6808): MediaCodec will operate in async mode
+D/MediaCodec( 6808): flushMediametrics
+D/CCodec  ( 6808): [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+D/CCodecConfig( 6808): no c2 equivalents for log-session-id
+D/CCodecConfig( 6808): no c2 equivalents for flags
+D/CCodec  ( 6808): allocate(c2.android.mp3.decoder)
+D/CCodecConfig( 6808): config failed => CORRUPTED
+D/CCodecConfig( 6808): c2 config diff is   c2::u32 raw.channel-count.value = 1
+D/CCodecConfig( 6808):   c2::u32 raw.sample-rate.value = 24000
+W/Codec2Client( 6808): query -- param skipped: index = 1107298332.
+D/CCodec  ( 6808): client requested max input size 4096, which is smaller than what component recommended (8192); overriding with component recommendation.
+W/CCodec  ( 6808): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+D/CCodec  ( 6808): encoding statistics level = 0
+D/CCodec  ( 6808): setup formats input: AMessage(what = 0x00000000) = {
+D/CCodec  ( 6808):   int32_t bitrate = 64000
+D/CCodec  ( 6808):   int32_t channel-count = 1
+D/CCodec  ( 6808):   int32_t max-input-size = 8192
+D/CCodec  ( 6808):   string mime = "audio/mpeg"
+D/CCodec  ( 6808):   int32_t sample-rate = 24000
+D/CCodec  ( 6808): }
+D/CCodec  ( 6808): setup formats output: AMessage(what = 0x00000000) = {
+D/CCodec  ( 6808):   int32_t channel-count = 1
+D/CCodec  ( 6808):   string mime = "audio/raw"
+D/CCodec  ( 6808):   int32_t sample-rate = 24000
+D/CCodec  ( 6808):   int32_t android._config-pcm-encoding = 2
+D/CCodec  ( 6808): }
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+D/MediaCodec( 6808): keep callback message for reclaim
+W/Codec2Client( 6808): query -- param skipped: index = 1342179345.
+W/Codec2Client( 6808): query -- param skipped: index = 2415921170.
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#288] Created input block pool with allocatorID 16 => poolID 20 - OK (0)
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58bd468 : 0(0 size) total buffers - 0(0 size) used buffers - 7616/7621 (recycle/alloc) - 13/15222 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): Destruction - bufferpool2 0x7b5fa58bd468 cached: 0/0M, 0/0% in use; allocs: 7621, 100% recycled; transfers: 15222, 100% unfetched
+I/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#288] Created output block pool with allocatorID 16 => poolID 35 - OK
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#288] Configured output block pool ids 35 => OK
+I/CCodec  ( 6808): setting up 'default' as default (vendor) store
+I/CCodec  ( 6808): Created component [c2.android.mp3.decoder]
+D/CCodecConfig( 6808): read media type: audio/mpeg
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.max-count.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.subscribed-indices.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: input.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.buffers.pool-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.pool-ids.values
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+D/CCodecConfig( 6808): c2 config diff is Dict {
+D/CCodecConfig( 6808):   c2::u32 coded.bitrate.value = 64000
+D/CCodecConfig( 6808):   c2::u32 input.buffers.max-size.value = 8192
+D/CCodecConfig( 6808):   c2::u32 input.delay.value = 0
+D/CCodecConfig( 6808):   string input.media-type.value = "audio/mpeg"
+D/CCodecConfig( 6808):   string output.media-type.value = "audio/raw"
+D/CCodecConfig( 6808):   c2::u32 raw.channel-count.value = 2
+D/CCodecConfig( 6808):   c2::u32 raw.sample-rate.value = 44100
+D/CCodecConfig( 6808): }
+I/MediaCodec( 6808): MediaCodec will operate in async mode
+D/MediaCodec( 6808): flushMediametrics
+D/CCodec  ( 6808): [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+D/CCodecConfig( 6808): no c2 equivalents for log-session-id
+D/CCodecConfig( 6808): no c2 equivalents for flags
+D/CCodecConfig( 6808): config failed => CORRUPTED
+D/CCodecConfig( 6808): c2 config diff is   c2::u32 raw.channel-count.value = 1
+D/CCodecConfig( 6808):   c2::u32 raw.sample-rate.value = 24000
+W/Codec2Client( 6808): query -- param skipped: index = 1107298332.
+D/CCodec  ( 6808): client requested max input size 4096, which is smaller than what component recommended (8192); overriding with component recommendation.
+W/CCodec  ( 6808): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+D/CCodec  ( 6808): encoding statistics level = 0
+D/CCodec  ( 6808): setup formats input: AMessage(what = 0x00000000) = {
+D/CCodec  ( 6808):   int32_t bitrate = 64000
+D/CCodec  ( 6808):   int32_t channel-count = 1
+D/CCodec  ( 6808):   int32_t max-input-size = 8192
+D/CCodec  ( 6808):   string mime = "audio/mpeg"
+D/CCodec  ( 6808):   int32_t sample-rate = 24000
+D/CCodec  ( 6808): }
+D/CCodec  ( 6808): setup formats output: AMessage(what = 0x00000000) = {
+D/CCodec  ( 6808):   int32_t channel-count = 1
+D/CCodec  ( 6808):   string mime = "audio/raw"
+D/CCodec  ( 6808):   int32_t sample-rate = 24000
+D/CCodec  ( 6808):   int32_t android._config-pcm-encoding = 2
+D/CCodec  ( 6808): }
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+I/MediaCodec( 6808): MediaCodec will operate in async mode
+D/MediaCodec( 6808): flushMediametrics
+D/CCodec  ( 6808): [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+D/CCodecConfig( 6808): no c2 equivalents for log-session-id
+D/CCodecConfig( 6808): no c2 equivalents for flags
+D/CCodecConfig( 6808): config failed => CORRUPTED
+W/Codec2Client( 6808): query -- param skipped: index = 1107298332.
+D/CCodec  ( 6808): client requested max input size 4096, which is smaller than what component recommended (8192); overriding with component recommendation.
+W/CCodec  ( 6808): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+D/CCodec  ( 6808): encoding statistics level = 0
+D/CCodec  ( 6808): setup formats input: AMessage(what = 0x00000000) = {
+D/CCodec  ( 6808):   int32_t bitrate = 64000
+D/CCodec  ( 6808):   int32_t channel-count = 2
+D/CCodec  ( 6808):   int32_t max-input-size = 8192
+D/CCodec  ( 6808):   string mime = "audio/mpeg"
+D/CCodec  ( 6808):   int32_t sample-rate = 44100
+D/CCodec  ( 6808): }
+D/CCodec  ( 6808): setup formats output: AMessage(what = 0x00000000) = {
+D/CCodec  ( 6808):   int32_t channel-count = 2
+D/CCodec  ( 6808):   string mime = "audio/raw"
+D/CCodec  ( 6808):   int32_t sample-rate = 44100
+D/CCodec  ( 6808):   int32_t android._config-pcm-encoding = 2
+D/CCodec  ( 6808): }
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+D/MediaCodec( 6808): keep callback message for reclaim
+W/Codec2Client( 6808): query -- param skipped: index = 1342179345.
+W/Codec2Client( 6808): query -- param skipped: index = 2415921170.
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#171] Created input block pool with allocatorID 16 => poolID 21 - OK (0)
+I/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#171] Created output block pool with allocatorID 16 => poolID 36 - OK
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#171] Configured output block pool ids 36 => OK
+I/flutter ( 6808): KALPAM_VOICE +0ms play assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 preloaded=false
+D/MediaCodec( 6808): keep callback message for reclaim
+W/Codec2Client( 6808): query -- param skipped: index = 1342179345.
+W/Codec2Client( 6808): query -- param skipped: index = 2415921170.
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#291] Created input block pool with allocatorID 16 => poolID 22 - OK (0)
+I/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#291] Created output block pool with allocatorID 16 => poolID 37 - OK
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#291] Configured output block pool ids 37 => OK
+D/AudioTrack( 6808): getTimestamp_l(21): device stall time corrected using current time 778691316623
+I/alpamapp.kalpam( 6808): Background young concurrent copying GC freed 12152(819KB) AllocSpace objects, 18(3408KB) LOS objects, 36% free, 7005KB/10MB, paused 130us,15us total 120.980ms
+D/AudioTrack( 6808): getTimestamp_l(22): device stall time corrected using current time 778777870418
+D/EGL_emulation( 6808): app_time_stats: avg=343.97ms min=121.29ms max=707.79ms count=4
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 1. sankalpam voice=placeholder://audio/voiceguide/sankalpam split=manifest://audio.gs.shiva.step_05a+manifest://audio.gs.shiva.step_05_prompt+pause+placeholder://none
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 2. bell voice=placeholder://audio/voiceguide/bell
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 3. deepam voice=manifest://audio.gs.shiva.step_03
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 4. pushpam voice=placeholder://audio/voiceguide/pushpam
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 5. naivedyam voice=placeholder://audio/voiceguide/naivedyam
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 6. moolamantram voice=manifest://audio.free.om_namah_shivaya
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 7. archana voice=placeholder://audio/stotra/shiva_ashtottaram/sung
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 8. aarti voice=placeholder://audio/voiceguide/aarti
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 9. namaskaram voice=placeholder://audio/voiceguide/namaskaram
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja plan 10. closing voice=placeholder://audio/voiceguide/closing
+D/AudioTrack( 6808): stop(22): called with 57024 frames delivered
+D/EGL_emulation( 6808): app_time_stats: avg=111.19ms min=28.92ms max=295.63ms count=10
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=1s step 1 sankalpam
+I/flutter ( 6808): KALPAM_SHOT e07-shiva-pooja-step-01-sankalpam
+D/EGL_emulation( 6808): app_time_stats: avg=2477.67ms min=2477.67ms max=2477.67ms count=1
+D/EGL_emulation( 6808): app_time_stats: avg=157.48ms min=116.31ms max=384.92ms count=7
+D/EGL_emulation( 6808): app_time_stats: avg=115.87ms min=108.99ms max=122.12ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=124.07ms min=109.54ms max=156.29ms count=9
+D/BufferPoolAccessor2.0( 6808): evictor expired: 1, evicted: 0
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5854338 : 4(32768 size) total buffers - 4(32768 size) used buffers - 226/231 (recycle/alloc) - 4/453 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa581eb98 : 4(32768 size) total buffers - 4(32768 size) used buffers - 20/25 (recycle/alloc) - 10/40 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.65ms min=112.06ms max=121.29ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58a8e58 : 5(40960 size) total buffers - 0(0 size) used buffers - 47/52 (recycle/alloc) - 5/100 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): evictor expired: 1, evicted: 1
+D/EGL_emulation( 6808): app_time_stats: avg=120.60ms min=115.21ms max=140.76ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.45ms min=112.43ms max=122.92ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.54ms min=114.56ms max=120.65ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.52ms min=110.06ms max=124.00ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5854338 : 4(32768 size) total buffers - 1(8192 size) used buffers - 452/457 (recycle/alloc) - 4/910 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa581eb98 : 4(32768 size) total buffers - 0(0 size) used buffers - 22/27 (recycle/alloc) - 13/52 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): evictor expired: 1, evicted: 1
+D/EGL_emulation( 6808): app_time_stats: avg=116.71ms min=112.63ms max=120.19ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=119.64ms min=114.75ms max=141.32ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.32ms min=105.23ms max=122.56ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.68ms min=108.44ms max=124.15ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.56ms min=111.12ms max=121.16ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5854338 : 4(32768 size) total buffers - 4(32768 size) used buffers - 683/688 (recycle/alloc) - 4/1367 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.84ms min=111.54ms max=122.83ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.55ms min=110.80ms max=122.50ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.68ms min=115.90ms max=123.17ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.27ms min=105.73ms max=122.26ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.54ms min=109.77ms max=120.58ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5854338 : 4(32768 size) total buffers - 1(8192 size) used buffers - 892/897 (recycle/alloc) - 4/1790 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=115.72ms min=109.62ms max=119.65ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.73ms min=102.93ms max=130.74ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=118.41ms min=112.41ms max=132.42ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.89ms min=113.71ms max=119.78ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.64ms min=112.43ms max=119.35ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5854338 : 4(32768 size) total buffers - 1(8192 size) used buffers - 1102/1107 (recycle/alloc) - 4/2210 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.53ms min=112.89ms max=121.81ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.56ms min=109.36ms max=126.72ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.75ms min=112.41ms max=120.43ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.87ms min=111.46ms max=119.99ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5854338 : 4(32768 size) total buffers - 1(8192 size) used buffers - 1310/1315 (recycle/alloc) - 4/2626 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.36ms min=114.08ms max=120.04ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.74ms min=111.15ms max=122.07ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.13ms min=114.15ms max=122.62ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.67ms min=112.41ms max=121.36ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.07ms min=112.53ms max=118.90ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5854338 : 4(32768 size) total buffers - 1(8192 size) used buffers - 1522/1527 (recycle/alloc) - 4/3050 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.59ms min=111.82ms max=121.63ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.97ms min=109.43ms max=124.11ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.25ms min=111.65ms max=121.59ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.57ms min=109.91ms max=123.42ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.19ms min=109.21ms max=126.19ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5854338 : 4(32768 size) total buffers - 1(8192 size) used buffers - 1734/1739 (recycle/alloc) - 4/3474 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.23ms min=110.52ms max=119.94ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.57ms min=111.65ms max=123.19ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.85ms min=110.60ms max=123.86ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.72ms min=112.67ms max=121.46ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.38ms min=111.38ms max=122.79ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5854338 : 4(32768 size) total buffers - 1(8192 size) used buffers - 1946/1951 (recycle/alloc) - 4/3898 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.99ms min=114.13ms max=119.81ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.60ms min=114.35ms max=121.35ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.05ms min=112.21ms max=123.05ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.83ms min=108.60ms max=118.94ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.72ms min=112.41ms max=121.53ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5854338 : 4(32768 size) total buffers - 1(8192 size) used buffers - 2174/2179 (recycle/alloc) - 4/4354 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.65ms min=111.12ms max=121.54ms count=9
+D/AudioTrack( 6808): stop(21): called with 1273536 frames delivered
+D/EGL_emulation( 6808): app_time_stats: avg=116.44ms min=112.57ms max=121.32ms count=9
+I/flutter ( 6808): KALPAM_VOICE +53246ms done assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3
+I/flutter ( 6808): KALPAM_VOICE +53248ms play assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 preloaded=true
+I/ExoPlayerImpl( 6808): Release 89fe525 [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+D/MediaCodec( 6808): keep callback message for reclaim
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+W/Codec2Client( 6808): query -- param skipped: index = 1342179345.
+W/Codec2Client( 6808): query -- param skipped: index = 2415921170.
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#288] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#288] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#288] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#288] MediaCodec discarded an unknown buffer
+I/hw-BpHwBinder( 6808): onLastStrongRef automatically unlinking death recipients
+D/MediaCodec( 6808): flushMediametrics
+D/MediaCodec( 6808): flushMediametrics
+W/MediaCodec( 6808): no metrics handle found
+D/AudioTrack( 6808): getTimestamp_l(23): device stall time corrected using current time 831859989993
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa581eb98 : 1(8192 size) total buffers - 1(8192 size) used buffers - 22/28 (recycle/alloc) - 13/52 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58a8e58 : 0(0 size) total buffers - 0(0 size) used buffers - 47/52 (recycle/alloc) - 5/100 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.56ms min=110.37ms max=123.66ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.81ms min=108.27ms max=126.09ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.74ms min=108.22ms max=122.41ms count=9
+D/AudioTrack( 6808): stop(23): called with 107712 frames delivered
+D/EGL_emulation( 6808): app_time_stats: avg=116.55ms min=108.66ms max=123.58ms count=9
+I/flutter ( 6808): KALPAM_VOICE +57863ms done assets/audio/guruswamy/step-05-prompt-guruswamy.mp3
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +58118ms name pause start (5.0 s)
+I/flutter ( 6808): KALPAM_VOICE sankalpam name line: te-in-x-tem-network [te-IN] - male te-IN voice (te-in-x-tem)
+I/alpamapp.kalpam( 6808): Background concurrent copying GC freed 75338(3588KB) AllocSpace objects, 44(3392KB) LOS objects, 49% free, 6624KB/12MB, paused 43us,25us total 259.269ms
+D/TTS     ( 6808): Utterance ID has started: e8b24686-13bd-4b5f-a8d8-fad798da989c
+D/EGL_emulation( 6808): app_time_stats: avg=242.21ms min=115.91ms max=559.04ms count=5
+I/flutter ( 6808): KALPAM_SHOT e08-shiva-pooja-name-pause
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5854338 : 0(0 size) total buffers - 0(0 size) used buffers - 2213/2219 (recycle/alloc) - 4/4424 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): evictor expired: 1, evicted: 1
+D/EGL_emulation( 6808): app_time_stats: avg=57138.81ms min=57138.81ms max=57138.81ms count=1
+D/EGL_emulation( 6808): app_time_stats: avg=155.49ms min=105.06ms max=398.80ms count=7
+D/EGL_emulation( 6808): app_time_stats: avg=116.77ms min=110.71ms max=125.40ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.53ms min=111.75ms max=124.17ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa581eb98 : 4(32768 size) total buffers - 1(8192 size) used buffers - 182/191 (recycle/alloc) - 17/376 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): evictor expired: 1, evicted: 1
+D/TTS     ( 6808): Utterance ID has completed: e8b24686-13bd-4b5f-a8d8-fad798da989c
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +63126ms name pause end
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +63128ms start step 2/10 bell placeholder://audio/voiceguide/bell
+I/ExoPlayerImpl( 6808): Release 38406fa [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+D/MediaCodec( 6808): keep callback message for reclaim
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+W/Codec2Client( 6808): query -- param skipped: index = 1342179345.
+W/Codec2Client( 6808): query -- param skipped: index = 2415921170.
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#171] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#171] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#171] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#171] MediaCodec discarded an unknown buffer
+D/MediaCodec( 6808): flushMediametrics
+D/MediaCodec( 6808): flushMediametrics
+W/MediaCodec( 6808): no metrics handle found
+I/hw-BpHwBinder( 6808): onLastStrongRef automatically unlinking death recipients
+I/ExoPlayerImpl( 6808): Init 4d1bee5 [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+D/EGL_emulation( 6808): app_time_stats: avg=119.03ms min=109.19ms max=137.40ms count=9
+I/DMCodecAdapterFactory( 6808): Creating an asynchronous MediaCodec adapter for track type audio
+D/CCodec  ( 6808): allocate(c2.android.mp3.decoder)
+I/CCodec  ( 6808): setting up 'default' as default (vendor) store
+I/CCodec  ( 6808): Created component [c2.android.mp3.decoder]
+D/CCodecConfig( 6808): read media type: audio/mpeg
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.max-count.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.subscribed-indices.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: input.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.buffers.pool-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.pool-ids.values
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+D/CCodecConfig( 6808): c2 config diff is Dict {
+D/CCodecConfig( 6808):   c2::u32 coded.bitrate.value = 64000
+D/CCodecConfig( 6808):   c2::u32 input.buffers.max-size.value = 8192
+D/CCodecConfig( 6808):   c2::u32 input.delay.value = 0
+D/CCodecConfig( 6808):   string input.media-type.value = "audio/mpeg"
+D/CCodecConfig( 6808):   string output.media-type.value = "audio/raw"
+D/CCodecConfig( 6808):   c2::u32 raw.channel-count.value = 2
+D/CCodecConfig( 6808):   c2::u32 raw.sample-rate.value = 44100
+D/CCodecConfig( 6808): }
+I/MediaCodec( 6808): MediaCodec will operate in async mode
+D/MediaCodec( 6808): flushMediametrics
+D/CCodec  ( 6808): [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+D/CCodecConfig( 6808): no c2 equivalents for log-session-id
+D/CCodecConfig( 6808): no c2 equivalents for flags
+D/CCodecConfig( 6808): config failed => CORRUPTED
+D/CCodecConfig( 6808): c2 config diff is   c2::u32 raw.channel-count.value = 1
+D/CCodecConfig( 6808):   c2::u32 raw.sample-rate.value = 24000
+W/Codec2Client( 6808): query -- param skipped: index = 1107298332.
+D/CCodec  ( 6808): client requested max input size 4096, which is smaller than what component recommended (8192); overriding with component recommendation.
+W/CCodec  ( 6808): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+D/CCodec  ( 6808): encoding statistics level = 0
+D/CCodec  ( 6808): setup formats input: AMessage(what = 0x00000000) = {
+D/CCodec  ( 6808):   int32_t bitrate = 64000
+D/CCodec  ( 6808):   int32_t channel-count = 1
+D/CCodec  ( 6808):   int32_t max-input-size = 8192
+D/CCodec  ( 6808):   string mime = "audio/mpeg"
+D/CCodec  ( 6808):   int32_t sample-rate = 24000
+D/CCodec  ( 6808): }
+D/CCodec  ( 6808): setup formats output: AMessage(what = 0x00000000) = {
+D/CCodec  ( 6808):   int32_t channel-count = 1
+D/CCodec  ( 6808):   string mime = "audio/raw"
+D/CCodec  ( 6808):   int32_t sample-rate = 24000
+D/CCodec  ( 6808):   int32_t android._config-pcm-encoding = 2
+D/CCodec  ( 6808): }
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+D/MediaCodec( 6808): keep callback message for reclaim
+W/Codec2Client( 6808): query -- param skipped: index = 1342179345.
+W/Codec2Client( 6808): query -- param skipped: index = 2415921170.
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58a8e58 : 0(0 size) total buffers - 0(0 size) used buffers - 47/52 (recycle/alloc) - 5/100 (fetch/transfer)
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#521] Created input block pool with allocatorID 16 => poolID 23 - OK (0)
+D/BufferPoolAccessor2.0( 6808): Destruction - bufferpool2 0x7b5fa5854338 cached: 0/0M, 0/0% in use; allocs: 2219, 100% recycled; transfers: 4424, 100% unfetched
+I/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#521] Created output block pool with allocatorID 16 => poolID 38 - OK
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#521] Configured output block pool ids 38 => OK
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=62s step 2 bell
+I/flutter ( 6808): KALPAM_SHOT e09-shiva-pooja-step-02-bell
+D/EGL_emulation( 6808): app_time_stats: avg=4630.68ms min=4630.68ms max=4630.68ms count=1
+D/EGL_emulation( 6808): app_time_stats: avg=159.16ms min=113.25ms max=401.89ms count=7
+D/EGL_emulation( 6808): app_time_stats: avg=116.43ms min=104.42ms max=132.75ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.72ms min=113.64ms max=123.22ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.20ms min=113.63ms max=122.92ms count=9
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +68132ms start step 3/10 deepam manifest://audio.gs.shiva.step_03
+I/flutter ( 6808): KALPAM_VOICE +67880ms play assets/audio/guruswamy/step-03-deeparadhana.mp3 preloaded=true
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa581eb98 : 0(0 size) total buffers - 0(0 size) used buffers - 183/196 (recycle/alloc) - 17/376 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58a8e58 : 0(0 size) total buffers - 0(0 size) used buffers - 47/52 (recycle/alloc) - 5/100 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): evictor expired: 3, evicted: 2
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=67s step 3 deepam
+I/flutter ( 6808): KALPAM_SHOT e10-shiva-pooja-step-03-deepam
+D/EGL_emulation( 6808): app_time_stats: avg=118.01ms min=110.78ms max=132.29ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=4624.01ms min=4624.01ms max=4624.01ms count=1
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa57c8708 : 5(40960 size) total buffers - 1(8192 size) used buffers - 45/50 (recycle/alloc) - 9/96 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=156.82ms min=115.03ms max=397.82ms count=7
+D/EGL_emulation( 6808): app_time_stats: avg=116.65ms min=112.79ms max=119.31ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.68ms min=112.94ms max=120.56ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.01ms min=111.02ms max=122.68ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.41ms min=102.84ms max=124.69ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa57c8708 : 5(40960 size) total buffers - 1(8192 size) used buffers - 257/262 (recycle/alloc) - 9/520 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.50ms min=113.64ms max=119.29ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.55ms min=112.72ms max=118.89ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.83ms min=100.64ms max=132.31ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.59ms min=111.60ms max=122.29ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.48ms min=112.13ms max=121.02ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa57c8708 : 5(40960 size) total buffers - 1(8192 size) used buffers - 485/490 (recycle/alloc) - 9/976 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.88ms min=109.35ms max=124.04ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.35ms min=105.85ms max=126.22ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.21ms min=109.82ms max=120.31ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.82ms min=112.52ms max=121.97ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.20ms min=112.20ms max=119.37ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa57c8708 : 5(40960 size) total buffers - 1(8192 size) used buffers - 713/718 (recycle/alloc) - 9/1432 (fetch/transfer)
+D/EGL_emulation( 6808): app_time_stats: avg=116.54ms min=109.47ms max=125.15ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.73ms min=111.56ms max=120.25ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.59ms min=113.52ms max=122.37ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.61ms min=110.79ms max=121.06ms count=9
+D/AudioTrack( 6808): stop(25): called with 503424 frames delivered
+I/flutter ( 6808): KALPAM_VOICE +88953ms done assets/audio/guruswamy/step-03-deeparadhana.mp3
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +89209ms start step 4/10 pushpam placeholder://audio/voiceguide/pushpam
+I/ExoPlayerImpl( 6808): Release 4d1bee5 [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+D/MediaCodec( 6808): keep callback message for reclaim
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+W/Codec2Client( 6808): query -- param skipped: index = 1342179345.
+W/Codec2Client( 6808): query -- param skipped: index = 2415921170.
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#521] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#521] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#521] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#521] MediaCodec discarded an unknown buffer
+I/hw-BpHwBinder( 6808): onLastStrongRef automatically unlinking death recipients
+D/MediaCodec( 6808): flushMediametrics
+D/MediaCodec( 6808): flushMediametrics
+W/MediaCodec( 6808): no metrics handle found
+D/EGL_emulation( 6808): app_time_stats: avg=116.54ms min=107.13ms max=128.91ms count=9
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=88s step 4 pushpam
+I/flutter ( 6808): KALPAM_SHOT e11-shiva-pooja-step-04-pushpam
+D/EGL_emulation( 6808): app_time_stats: avg=21403.66ms min=21403.66ms max=21403.66ms count=1
+D/EGL_emulation( 6808): app_time_stats: avg=180.75ms min=103.55ms max=501.87ms count=6
+D/EGL_emulation( 6808): app_time_stats: avg=116.64ms min=113.30ms max=121.27ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.07ms min=113.35ms max=120.62ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.95ms min=102.10ms max=133.57ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa57c8708 : 0(0 size) total buffers - 0(0 size) used buffers - 877/882 (recycle/alloc) - 9/1750 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): evictor expired: 1, evicted: 1
+D/EGL_emulation( 6808): app_time_stats: avg=116.10ms min=77.87ms max=158.63ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.65ms min=110.46ms max=122.39ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.73ms min=113.31ms max=127.77ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.94ms min=106.46ms max=121.48ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.25ms min=113.74ms max=118.83ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.99ms min=113.30ms max=122.10ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.31ms min=99.17ms max=129.43ms count=9
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +101210ms start step 5/10 naivedyam placeholder://audio/voiceguide/naivedyam
+I/ExoPlayerImpl( 6808): Init 380caa4 [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+I/DMCodecAdapterFactory( 6808): Creating an asynchronous MediaCodec adapter for track type audio
+D/CCodec  ( 6808): allocate(c2.android.mp3.decoder)
+I/CCodec  ( 6808): setting up 'default' as default (vendor) store
+I/CCodec  ( 6808): Created component [c2.android.mp3.decoder]
+D/CCodecConfig( 6808): read media type: audio/mpeg
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.max-count.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.subscribed-indices.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: input.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: output.buffers.pool-ids.values
+D/ReflectedParamUpdater( 6808): extent() != 1 for single value type: algo.buffers.pool-ids.values
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+D/CCodecConfig( 6808): c2 config diff is Dict {
+D/CCodecConfig( 6808):   c2::u32 coded.bitrate.value = 64000
+D/CCodecConfig( 6808):   c2::u32 input.buffers.max-size.value = 8192
+D/CCodecConfig( 6808):   c2::u32 input.delay.value = 0
+D/CCodecConfig( 6808):   string input.media-type.value = "audio/mpeg"
+D/CCodecConfig( 6808):   string output.media-type.value = "audio/raw"
+D/CCodecConfig( 6808):   c2::u32 raw.channel-count.value = 2
+D/CCodecConfig( 6808):   c2::u32 raw.sample-rate.value = 44100
+D/CCodecConfig( 6808): }
+I/MediaCodec( 6808): MediaCodec will operate in async mode
+D/MediaCodec( 6808): flushMediametrics
+D/CCodec  ( 6808): [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+D/CCodecConfig( 6808): no c2 equivalents for log-session-id
+D/CCodecConfig( 6808): no c2 equivalents for flags
+D/CCodecConfig( 6808): config failed => CORRUPTED
+D/CCodecConfig( 6808): c2 config diff is   c2::u32 raw.channel-count.value = 1
+W/Codec2Client( 6808): query -- param skipped: index = 1107298332.
+D/CCodec  ( 6808): client requested max input size 4096, which is smaller than what component recommended (8192); overriding with component recommendation.
+W/CCodec  ( 6808): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+D/CCodec  ( 6808): encoding statistics level = 0
+D/CCodec  ( 6808): setup formats input: AMessage(what = 0x00000000) = {
+D/CCodec  ( 6808):   int32_t bitrate = 64000
+D/CCodec  ( 6808):   int32_t channel-count = 1
+D/CCodec  ( 6808):   int32_t max-input-size = 8192
+D/CCodec  ( 6808):   string mime = "audio/mpeg"
+D/CCodec  ( 6808):   int32_t sample-rate = 44100
+D/CCodec  ( 6808): }
+D/CCodec  ( 6808): setup formats output: AMessage(what = 0x00000000) = {
+D/CCodec  ( 6808):   int32_t channel-count = 1
+D/CCodec  ( 6808):   string mime = "audio/raw"
+D/CCodec  ( 6808):   int32_t sample-rate = 44100
+D/CCodec  ( 6808):   int32_t android._config-pcm-encoding = 2
+D/CCodec  ( 6808): }
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+D/MediaCodec( 6808): keep callback message for reclaim
+W/Codec2Client( 6808): query -- param skipped: index = 1342179345.
+W/Codec2Client( 6808): query -- param skipped: index = 2415921170.
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58a8e58 : 0(0 size) total buffers - 0(0 size) used buffers - 47/52 (recycle/alloc) - 5/100 (fetch/transfer)
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#413] Created input block pool with allocatorID 16 => poolID 24 - OK (0)
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa581eb98 : 0(0 size) total buffers - 0(0 size) used buffers - 183/196 (recycle/alloc) - 17/376 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): Destruction - bufferpool2 0x7b5fa581eb98 cached: 0/0M, 0/0% in use; allocs: 196, 93% recycled; transfers: 376, 95% unfetched
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa57c8708 : 0(0 size) total buffers - 0(0 size) used buffers - 877/882 (recycle/alloc) - 9/1750 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): Destruction - bufferpool2 0x7b5fa57c8708 cached: 0/0M, 0/0% in use; allocs: 882, 99% recycled; transfers: 1750, 99% unfetched
+I/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#413] Created output block pool with allocatorID 16 => poolID 39 - OK
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#413] Configured output block pool ids 39 => OK
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=100s step 5 naivedyam
+I/flutter ( 6808): KALPAM_SHOT e12-shiva-pooja-step-05-naivedyam
+D/EGL_emulation( 6808): app_time_stats: avg=12076.74ms min=12076.74ms max=12076.74ms count=1
+D/EGL_emulation( 6808): app_time_stats: avg=153.84ms min=112.65ms max=381.46ms count=8
+D/EGL_emulation( 6808): app_time_stats: avg=116.82ms min=107.92ms max=126.60ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.39ms min=113.70ms max=123.60ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.83ms min=113.85ms max=119.89ms count=9
+D/BufferPoolAccessor2.0( 6808): evictor expired: 2, evicted: 0
+D/EGL_emulation( 6808): app_time_stats: avg=116.45ms min=113.36ms max=120.13ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.47ms min=109.34ms max=123.33ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.76ms min=107.98ms max=122.16ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.71ms min=113.67ms max=120.57ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5743e78 : 5(40960 size) total buffers - 0(0 size) used buffers - 19/24 (recycle/alloc) - 10/46 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): evictor expired: 1, evicted: 1
+D/EGL_emulation( 6808): app_time_stats: avg=116.50ms min=111.82ms max=119.31ms count=9
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +111214ms start step 6/10 moolamantram manifest://audio.free.om_namah_shivaya
+I/flutter ( 6808): KALPAM_VOICE +110962ms play assets/audio/om-namah-shivaya.mp3 preloaded=true
+D/AudioTrack( 6808): getTimestamp_l(26): device stall time corrected using current time 889576189117
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58a8e58 : 0(0 size) total buffers - 0(0 size) used buffers - 47/52 (recycle/alloc) - 5/100 (fetch/transfer)
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=110s step 6 moolamantram
+I/flutter ( 6808): KALPAM_SHOT e13-shiva-pooja-step-06-moolamantram
+D/EGL_emulation( 6808): app_time_stats: avg=120.49ms min=114.78ms max=132.36ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=9866.62ms min=9866.62ms max=9866.62ms count=1
+D/EGL_emulation( 6808): app_time_stats: avg=154.66ms min=111.15ms max=383.19ms count=7
+D/EGL_emulation( 6808): app_time_stats: avg=116.64ms min=110.92ms max=121.95ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.67ms min=114.68ms max=123.32ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5743e78 : 4(32768 size) total buffers - 1(8192 size) used buffers - 178/187 (recycle/alloc) - 14/370 (fetch/transfer)
+D/AudioTrack( 6808): stop(26): called with 226368 frames delivered
+D/EGL_emulation( 6808): app_time_stats: avg=115.77ms min=107.29ms max=118.85ms count=9
+I/flutter ( 6808): KALPAM_VOICE +116145ms done assets/audio/om-namah-shivaya.mp3
+D/EGL_emulation( 6808): app_time_stats: avg=116.78ms min=109.16ms max=125.39ms count=9
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +117218ms start step 7/10 archana placeholder://audio/stotra/shiva_ashtottaram/sung
+I/ExoPlayerImpl( 6808): Release 380caa4 [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+D/MediaCodec( 6808): keep callback message for reclaim
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+W/Codec2Client( 6808): query -- param skipped: index = 1342179345.
+W/Codec2Client( 6808): query -- param skipped: index = 2415921170.
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#413] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#413] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#413] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#413] MediaCodec discarded an unknown buffer
+D/MediaCodec( 6808): flushMediametrics
+D/MediaCodec( 6808): flushMediametrics
+W/MediaCodec( 6808): no metrics handle found
+I/hw-BpHwBinder( 6808): onLastStrongRef automatically unlinking death recipients
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=116s step 7 archana
+I/flutter ( 6808): KALPAM_SHOT e14-shiva-pooja-step-07-archana
+D/EGL_emulation( 6808): app_time_stats: avg=5648.10ms min=5648.10ms max=5648.10ms count=1
+D/EGL_emulation( 6808): app_time_stats: avg=159.13ms min=115.77ms max=395.80ms count=7
+D/EGL_emulation( 6808): app_time_stats: avg=116.67ms min=111.39ms max=121.14ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.58ms min=104.78ms max=127.11ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.74ms min=110.57ms max=119.77ms count=9
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa5743e78 : 0(0 size) total buffers - 0(0 size) used buffers - 197/207 (recycle/alloc) - 14/394 (fetch/transfer)
+D/BufferPoolAccessor2.0( 6808): evictor expired: 1, evicted: 1
+D/EGL_emulation( 6808): app_time_stats: avg=116.56ms min=104.85ms max=128.26ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.75ms min=112.88ms max=122.71ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.45ms min=106.05ms max=125.07ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=118.41ms min=110.51ms max=131.05ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.19ms min=110.81ms max=120.19ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.21ms min=106.82ms max=135.01ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.06ms min=112.69ms max=120.34ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.69ms min=112.57ms max=124.22ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.99ms min=106.73ms max=124.78ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.24ms min=111.78ms max=122.83ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=118.11ms min=106.51ms max=130.13ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.87ms min=111.39ms max=120.65ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.64ms min=109.86ms max=123.37ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.16ms min=112.80ms max=119.92ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.20ms min=109.33ms max=123.69ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.40ms min=107.02ms max=124.18ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.68ms min=112.66ms max=120.67ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.86ms min=104.62ms max=131.79ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.35ms min=110.30ms max=125.22ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.76ms min=109.40ms max=124.79ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.48ms min=109.33ms max=124.54ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.80ms min=111.10ms max=122.98ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.63ms min=104.06ms max=130.46ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.99ms min=113.71ms max=120.39ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.55ms min=108.71ms max=123.53ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.66ms min=114.93ms max=119.11ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.40ms min=115.11ms max=123.54ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.60ms min=108.28ms max=123.17ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.74ms min=111.92ms max=120.81ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=118.23ms min=113.01ms max=127.23ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.97ms min=112.44ms max=121.61ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.62ms min=107.10ms max=126.12ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.55ms min=112.44ms max=121.54ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.80ms min=106.99ms max=124.27ms count=9
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +157226ms start step 8/10 aarti placeholder://audio/voiceguide/aarti
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=156s step 8 aarti
+I/flutter ( 6808): KALPAM_SHOT e15-shiva-pooja-step-08-aarti
+D/EGL_emulation( 6808): app_time_stats: avg=40360.98ms min=40360.98ms max=40360.98ms count=1
+D/EGL_emulation( 6808): app_time_stats: avg=154.66ms min=105.07ms max=372.90ms count=7
+D/EGL_emulation( 6808): app_time_stats: avg=116.52ms min=111.30ms max=123.28ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.42ms min=105.77ms max=124.24ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.62ms min=110.69ms max=123.00ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.66ms min=111.02ms max=122.90ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.93ms min=112.95ms max=119.80ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.63ms min=113.72ms max=120.43ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.68ms min=79.77ms max=155.68ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.74ms min=107.60ms max=124.40ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.10ms min=107.73ms max=125.13ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.76ms min=111.41ms max=120.45ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.73ms min=109.75ms max=124.01ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.72ms min=111.41ms max=124.30ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.52ms min=110.13ms max=127.85ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.77ms min=111.28ms max=119.57ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.73ms min=110.45ms max=124.82ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.48ms min=109.43ms max=124.00ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.91ms min=113.75ms max=122.21ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.06ms min=113.35ms max=122.47ms count=9
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +177232ms start step 9/10 namaskaram placeholder://audio/voiceguide/namaskaram
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=177s step 9 namaskaram
+I/flutter ( 6808): KALPAM_SHOT e16-shiva-pooja-step-09-namaskaram
+D/EGL_emulation( 6808): app_time_stats: avg=118.59ms min=109.56ms max=125.71ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=20347.37ms min=20347.37ms max=20347.37ms count=1
+D/EGL_emulation( 6808): app_time_stats: avg=151.59ms min=112.50ms max=359.15ms count=7
+D/EGL_emulation( 6808): app_time_stats: avg=116.35ms min=112.43ms max=118.33ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.74ms min=108.66ms max=124.37ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.51ms min=111.65ms max=121.54ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.61ms min=113.94ms max=120.06ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.85ms min=113.23ms max=119.76ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.50ms min=111.00ms max=122.60ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.60ms min=114.31ms max=120.98ms count=9
+I/flutter ( 6808): KALPAM_SEQ pooja:archana5 +187235ms start step 10/10 closing placeholder://audio/voiceguide/closing
+D/EGL_emulation( 6808): app_time_stats: avg=116.96ms min=98.21ms max=134.88ms count=9
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja t=187s step 10 closing
+I/flutter ( 6808): KALPAM_SHOT e17-shiva-pooja-step-10-closing
+D/EGL_emulation( 6808): app_time_stats: avg=9807.33ms min=9807.33ms max=9807.33ms count=1
+D/EGL_emulation( 6808): app_time_stats: avg=146.99ms min=107.60ms max=331.91ms count=7
+D/EGL_emulation( 6808): app_time_stats: avg=116.92ms min=112.93ms max=123.90ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.47ms min=107.69ms max=125.47ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=117.39ms min=114.91ms max=123.32ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.52ms min=112.44ms max=121.08ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.04ms min=111.97ms max=118.87ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.73ms min=107.92ms max=126.77ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.69ms min=112.64ms max=121.69ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.63ms min=113.44ms max=122.11ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.56ms min=92.64ms max=137.80ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.64ms min=112.36ms max=121.52ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.75ms min=114.74ms max=118.42ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.73ms min=110.59ms max=121.06ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.40ms min=112.27ms max=119.85ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.87ms min=113.02ms max=122.36ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.72ms min=111.88ms max=121.32ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.63ms min=113.44ms max=119.64ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.98ms min=114.28ms max=119.04ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.80ms min=111.60ms max=122.49ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=115.82ms min=109.27ms max=119.26ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.84ms min=115.00ms max=119.61ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.46ms min=111.92ms max=120.86ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.67ms min=114.08ms max=121.74ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.60ms min=110.60ms max=122.31ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.74ms min=110.48ms max=123.08ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.97ms min=108.65ms max=123.61ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.22ms min=109.60ms max=123.60ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=116.81ms min=111.56ms max=123.82ms count=9
+I/ExoPlayerImpl( 6808): Release 8a3051c [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+D/MediaCodec( 6808): keep callback message for reclaim
+I/CCodecConfig( 6808): query failed after returning 7 values (BAD_INDEX)
+D/BufferPoolAccessor2.0( 6808): bufferpool2 0x7b5fa58a8e58 : 1(8192 size) total buffers - 1(8192 size) used buffers - 47/53 (recycle/alloc) - 5/100 (fetch/transfer)
+W/Codec2Client( 6808): query -- param skipped: index = 1342179345.
+W/Codec2Client( 6808): query -- param skipped: index = 2415921170.
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#291] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#291] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#291] MediaCodec discarded an unknown buffer
+D/CCodecBufferChannel( 6808): [c2.android.mp3.decoder#291] MediaCodec discarded an unknown buffer
+I/hw-BpHwBinder( 6808): onLastStrongRef automatically unlinking death recipients
+D/BufferPoolAccessor2.0( 6808): Destruction - bufferpool2 0x7b5fa58a8e58 cached: 0/0M, 0/0% in use; allocs: 57, 82% recycled; transfers: 100, 95% unfetched
+D/MediaCodec( 6808): flushMediametrics
+D/MediaCodec( 6808): flushMediametrics
+W/MediaCodec( 6808): no metrics handle found
+I/flutter ( 6808): KALPAM_SHOT e18-shiva-pooja-complete
+D/EGL_emulation( 6808): app_time_stats: avg=29754.87ms min=29754.87ms max=29754.87ms count=1
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +0ms play assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 preloaded=false in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +53246ms done assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +53248ms play assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 preloaded=true in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +57863ms done assets/audio/guruswamy/step-05-prompt-guruswamy.mp3
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +67880ms play assets/audio/guruswamy/step-03-deeparadhana.mp3 preloaded=true in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +88953ms done assets/audio/guruswamy/step-03-deeparadhana.mp3
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +110962ms play assets/audio/om-namah-shivaya.mp3 preloaded=true in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +116145ms done assets/audio/om-namah-shivaya.mp3
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_QUEUE pooja:archana5 mode=watch repeat=off 10 steps, 4 recordings, repeated=none: 1.sankalpam=step_05a 1.sankalpam=step_05_prompt 3.deepam=step_03 6.moolamantram=om_namah_shivaya
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +0ms start step 1/10 sankalpam placeholder://audio/voiceguide/sankalpam
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +58118ms name pause start (5.0 s)
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +63126ms name pause end
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +63128ms start step 2/10 bell placeholder://audio/voiceguide/bell
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +68132ms start step 3/10 deepam manifest://audio.gs.shiva.step_03
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +89209ms start step 4/10 pushpam placeholder://audio/voiceguide/pushpam
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +101210ms start step 5/10 naivedyam placeholder://audio/voiceguide/naivedyam
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +111214ms start step 6/10 moolamantram manifest://audio.free.om_namah_shivaya
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +117218ms start step 7/10 archana placeholder://audio/stotra/shiva_ashtottaram/sung
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +157226ms start step 8/10 aarti placeholder://audio/voiceguide/aarti
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +177232ms start step 9/10 namaskaram placeholder://audio/voiceguide/namaskaram
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +187235ms start step 10/10 closing placeholder://audio/voiceguide/closing
+I/flutter ( 6808): KALPAM_AUDIT shiva pooja completed=true in 217s
+D/EGL_emulation( 6808): app_time_stats: avg=179.29ms min=107.39ms max=531.92ms count=7
+D/EGL_emulation( 6808): app_time_stats: avg=106.44ms min=24.24ms max=134.43ms count=10
+D/EGL_emulation( 6808): app_time_stats: avg=130.28ms min=115.10ms max=177.47ms count=8
+D/EGL_emulation( 6808): app_time_stats: avg=115.49ms min=109.64ms max=122.60ms count=9
+D/BufferPoolAccessor2.0( 6808): evictor expired: 1, evicted: 0
+I/flutter ( 6808): KALPAM_AUDIT ===== hanuman (2026-12-01) platform=android
+I/flutter ( 6808): KALPAM_CAPTURE hanuman-start t=2026-11-29T22:47:37.479273
+I/flutter ( 6808): KALPAM_AUDIT hanuman ritual plan 1. sankalpam-05a=assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT hanuman ritual plan 2. sankalpam-prompt=assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT hanuman ritual plan 3. name-pause=assets/audio/pause-5s.wav in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT hanuman ritual plan 4. mantram:moola_mantram_hanuman=silent-text 
+I/flutter ( 6808): KALPAM_AUDIT hanuman ritual plan 5. archana:16=silent 
+I/flutter ( 6808): KALPAM_AUDIT hanuman ritual plan 6. song:hanuman_chalisa=assets/audio/hanuman-chalisa.mp3 in-bundle=yes
+I/flutter ( 6808): KALPAM_AUDIT hanuman ritual plan 7. aarti=silent 
+D/EGL_emulation( 6808): app_time_stats: avg=114.00ms min=79.49ms max=129.79ms count=9
+D/EGL_emulation( 6808): app_time_stats: avg=99.99ms min=42.30ms max=233.11ms count=10
+D/EGL_emulation( 6808): app_time_stats: avg=95.93ms min=91.94ms max=114.93ms count=11
+D/EGL_emulation( 6808): app_time_stats: avg=95.18ms min=88.23ms max=109.37ms count=11
+D/EGL_emulation( 6808): app_time_stats: avg=96.22ms min=89.61ms max=118.77ms count=11
+I/flutter ( 6808): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 6808): The following StateError was thrown running a test:
+I/flutter ( 6808): Bad state: No element
+I/flutter ( 6808): 
+I/flutter ( 6808): When the exception was thrown, this was the stack:
+I/flutter ( 6808): #0      Iterable.single (dart:core/iterable.dart:694:25)
+I/flutter ( 6808): #1      WidgetController.element (package:flutter_test/src/controller.dart:887:30)
+I/flutter ( 6808): #2      WidgetController.dragUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2488:38)
+I/flutter ( 6808): <asynchronous suspension>
+I/flutter ( 6808): #3      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+I/flutter ( 6808): <asynchronous suspension>
+I/flutter ( 6808): #4      WidgetController.scrollUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2438:7)
+I/flutter ( 6808): <asynchronous suspension>
+I/flutter ( 6808): #5      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+I/flutter ( 6808): <asynchronous suspension>
+I/flutter ( 6808): #6      main.ritual (file:///home/runner/work/kalpam/kalpam/integration_test/everyday_flow_test.dart:82:5)
+I/flutter ( 6808): <asynchronous suspension>
+I/flutter ( 6808): #7      main.<anonymous closure> (file:///home/runner/work/kalpam/kalpam/integration_test/everyday_flow_test.dart:248:7)
+I/flutter ( 6808): <asynchronous suspension>
+I/flutter ( 6808): #8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 6808): <asynchronous suspension>
+I/flutter ( 6808): #9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 6808): <asynchronous suspension>
+I/flutter ( 6808): #10     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 6808): <asynchronous suspension>
+I/flutter ( 6808): 
+I/flutter ( 6808): The test description was:
+I/flutter ( 6808):   everyday flow sound audit: Shiva (Monday) and Hanuman (Tuesday)
+I/flutter ( 6808): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 6808): 09:06 +0: everyday flow sound audit: Shiva (Monday) and Hanuman (Tuesday) [E]
+I/flutter ( 6808):   Test failed. See exception logs above.
+I/flutter ( 6808):   The test description was: everyday flow sound audit: Shiva (Monday) and Hanuman (Tuesday)
+I/flutter ( 6808):   
+I/flutter ( 6808): 09:06 +0 -1: (tearDownAll)
+I/Choreographer( 6808): Skipped 43 frames!  The application may be doing too much work on its main thread.
+D/EGL_emulation( 6808): app_time_stats: avg=11342.67ms min=11342.67ms max=11342.67ms count=1
+I/flutter ( 6808): 09:06 +1 -1: Some tests failed.
+I/OpenGLRenderer( 6808): Davey! duration=732ms; Flags=0, FrameTimelineVsyncId=191027, IntendedVsync=1006732120131, Vsync=1007448786769, InputEventId=0, HandleInputStart=1007456795181, AnimationStart=1007456797976, PerformTraversalsStart=1007456799569, DrawStart=1007457445726, FrameDeadline=1006748786797, FrameInterval=1007456475604, FrameStartTime=16666666, SyncQueued=1007457738692, SyncStart=1007457761164, IssueDrawCommandsStart=1007457789157, SwapBuffers=1007458822195, FrameCompleted=1007464181761, DequeueBufferDuration=3916, QueueBufferDuration=464517, GpuCompleted=1007463962122, SwapBuffersCompleted=1007464181761, DisplayPresentTime=0, CommandSubmissionCompleted=1007458822195, 
+Failure Details:
+Failure in method: everyday flow sound audit: Shiva (Monday) and Hanuman (Tuesday)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:887:30)
+#2      WidgetController.dragUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2488:38)
+<asynchronous suspension>
+#3      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#4      WidgetController.scrollUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2438:7)
+<asynchronous suspension>
+#5      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#6      main.ritual (file:///home/runner/work/kalpam/kalpam/integration_test/everyday_flow_test.dart:82:5)
+<asynchronous suspension>
+#7      main.<anonymous closure> (file:///home/runner/work/kalpam/kalpam/integration_test/everyday_flow_test.dart:248:7)
+<asynchronous suspension>
+#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#10     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+<asynchronous suspension>
+
+The test description was:
+  everyday flow sound audit: Shiva (Monday) and Hanuman (Tuesday)
+═════════════════════════════════════════════════════════════════
+
+end of failure 1
+
+
+

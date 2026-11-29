@@ -1,0 +1,95 @@
+22:34:19 audio recording started (BlackHole 2ch)
+22:40:10 app: AUDIT bundle: 61 audio assets in the built app
+22:40:18 app: AUDIT ===== shiva (2026-11-30) platform=ios
+22:40:18 app: CAPTURE shiva-start t=2026-11-29T22:40:17.297573
+22:40:18 app: AUDIT shiva ritual plan 1. sankalpam-05a=assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 in-bundle=yes
+22:40:18 app: AUDIT shiva ritual plan 2. sankalpam-prompt=assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 in-bundle=yes
+22:40:18 app: AUDIT shiva ritual plan 3. name-pause=assets/audio/pause-5s.wav in-bundle=yes
+22:40:18 app: AUDIT shiva ritual plan 4. mantram=assets/audio/om-namah-shivaya.mp3 in-bundle=yes
+22:40:18 app: AUDIT shiva ritual plan 5. archana:16=silent 
+22:40:18 app: AUDIT shiva ritual plan 6. song:lingashtakam=assets/audio/lingashtakam.mp3 in-bundle=yes
+22:40:18 app: AUDIT shiva ritual plan 7. aarti=silent 
+22:40:21 app: SHOT e01-shiva-ritual-open
+22:40:22 app: AUDIT shiva ritual sankalpam play-button=true placeholder-chip=false
+22:40:22 app: INPUT shiva tap Play
+22:40:22 app: AUDIT shiva ritual t=1s now: ఉదయ నిత్య అర్చన | శ్రీ శివుడు | సంకల్పం | 1/4 | paused | 0s/0s
+22:40:27 app: AUDIT shiva ritual t=4s now: ఉదయ నిత్య అర్చన | శ్రీ శివుడు | సంకల్పం | 1/4 | playing | 2s/53s
+22:41:23 app: SHOT e02-shiva-ritual-name-pause
+22:41:33 app: AUDIT shiva ritual t=70s now: idle
+22:41:33 app: SHOT e03-shiva-ritual-archana
+22:41:36 app: INPUT shiva tap Recite Archana
+22:41:37 app: AUDIT shiva ritual t=74s now: అర్చన · 16 | శ్రీ శివుడు | Om Shivaya Namaha | 1/16 | playing | 1s/44s
+22:41:51 app: AUDIT shiva ritual t=88s now: లింగాష్టకం | శ్రీ శివుడు | లింగాష్టకం | 1/1 | playing | 0s/198s
+22:41:54 app: SHOT e04-shiva-ritual-day-song
+22:45:11 app: AUDIT shiva ritual t=288s now: idle
+22:45:13 app: INPUT shiva tap Next (silent step)
+22:45:18 app: SHOT e05-shiva-ritual-complete
+22:45:18 app: AUDIT shiva ritual complete=true in 296s
+22:45:22 app: INPUT shiva tap Daily Pooja
+22:45:25 app: SHOT e06-shiva-sannidhanam-setup
+22:45:25 app: INPUT shiva tap Begin (5-minute Archana, Watch Mode)
+22:45:27 app: AUDIT shiva pooja plan 1. sankalpam voice=placeholder://audio/voiceguide/sankalpam split=manifest://audio.gs.shiva.step_05a+manifest://audio.gs.shiva.step_05_prompt+pause+placeholder://none
+22:45:27 app: AUDIT shiva pooja plan 2. bell voice=placeholder://audio/voiceguide/bell
+22:45:27 app: AUDIT shiva pooja plan 3. deepam voice=manifest://audio.gs.shiva.step_03
+22:45:27 app: AUDIT shiva pooja plan 4. pushpam voice=placeholder://audio/voiceguide/pushpam
+22:45:27 app: AUDIT shiva pooja plan 5. naivedyam voice=placeholder://audio/voiceguide/naivedyam
+22:45:27 app: AUDIT shiva pooja plan 6. moolamantram voice=manifest://audio.free.om_namah_shivaya
+22:45:27 app: AUDIT shiva pooja plan 7. archana voice=placeholder://audio/stotra/shiva_ashtottaram/sung
+22:45:27 app: AUDIT shiva pooja plan 8. aarti voice=placeholder://audio/voiceguide/aarti
+22:45:27 app: AUDIT shiva pooja plan 9. namaskaram voice=placeholder://audio/voiceguide/namaskaram
+22:45:27 app: AUDIT shiva pooja plan 10. closing voice=placeholder://audio/voiceguide/closing
+22:45:28 app: AUDIT shiva pooja t=1s step 1 sankalpam
+22:45:28 app: SHOT e07-shiva-pooja-step-01-sankalpam
+22:46:25 app: SHOT e08-shiva-pooja-name-pause
+22:46:29 app: AUDIT shiva pooja t=62s step 2 bell
+22:46:29 app: SHOT e09-shiva-pooja-step-02-bell
+22:46:35 app: AUDIT shiva pooja t=68s step 3 deepam
+22:46:35 app: SHOT e10-shiva-pooja-step-03-deepam
+22:46:56 app: AUDIT shiva pooja t=89s step 4 pushpam
+22:46:56 app: SHOT e11-shiva-pooja-step-04-pushpam
+22:47:08 app: AUDIT shiva pooja t=101s step 5 naivedyam
+22:47:08 app: SHOT e12-shiva-pooja-step-05-naivedyam
+22:47:18 app: AUDIT shiva pooja t=111s step 6 moolamantram
+22:47:18 app: SHOT e13-shiva-pooja-step-06-moolamantram
+22:47:24 app: AUDIT shiva pooja t=117s step 7 archana
+22:47:24 app: SHOT e14-shiva-pooja-step-07-archana
+22:48:03 app: AUDIT shiva pooja t=157s step 8 aarti
+22:48:03 app: SHOT e15-shiva-pooja-step-08-aarti
+22:48:24 app: AUDIT shiva pooja t=177s step 9 namaskaram
+22:48:24 app: SHOT e16-shiva-pooja-step-09-namaskaram
+22:48:34 app: AUDIT shiva pooja t=187s step 10 closing
+22:48:34 app: SHOT e17-shiva-pooja-step-10-closing
+22:49:04 app: SHOT e18-shiva-pooja-complete
+22:49:04 app: AUDIT shiva pooja voice KALPAM_VOICE +0ms play assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 preloaded=false in-bundle=yes
+22:49:04 app: AUDIT shiva pooja voice KALPAM_VOICE +53291ms done assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3
+22:49:04 app: AUDIT shiva pooja voice KALPAM_VOICE +53298ms play assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 preloaded=true in-bundle=yes
+22:49:04 app: AUDIT shiva pooja voice KALPAM_VOICE +57982ms done assets/audio/guruswamy/step-05-prompt-guruswamy.mp3
+22:49:04 app: AUDIT shiva pooja voice KALPAM_VOICE +67998ms play assets/audio/guruswamy/step-03-deeparadhana.mp3 preloaded=true in-bundle=yes
+22:49:04 app: AUDIT shiva pooja voice KALPAM_VOICE +89131ms done assets/audio/guruswamy/step-03-deeparadhana.mp3
+22:49:04 app: AUDIT shiva pooja voice KALPAM_VOICE +111154ms play assets/audio/om-namah-shivaya.mp3 preloaded=true in-bundle=yes
+22:49:04 app: AUDIT shiva pooja voice KALPAM_VOICE +116444ms done assets/audio/om-namah-shivaya.mp3
+22:49:04 app: AUDIT shiva pooja log KALPAM_QUEUE pooja:archana5 mode=watch repeat=off 10 steps, 4 recordings, repeated=none: 1.sankalpam=step_05a 1.sankalpam=step_05_prompt 3.deepam=step_03 6.moolamantram=om_namah_shivaya
+22:49:04 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +0ms start step 1/10 sankalpam placeholder://audio/voiceguide/sankalpam
+22:49:04 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +58172ms name pause start (5.0 s)
+22:49:04 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +63177ms name pause end
+22:49:04 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +63178ms start step 2/10 bell placeholder://audio/voiceguide/bell
+22:49:04 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +68185ms start step 3/10 deepam manifest://audio.gs.shiva.step_03
+22:49:04 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +89322ms start step 4/10 pushpam placeholder://audio/voiceguide/pushpam
+22:49:04 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +101327ms start step 5/10 naivedyam placeholder://audio/voiceguide/naivedyam
+22:49:04 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +111336ms start step 6/10 moolamantram manifest://audio.free.om_namah_shivaya
+22:49:04 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +117342ms start step 7/10 archana placeholder://audio/stotra/shiva_ashtottaram/sung
+22:49:04 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +157347ms start step 8/10 aarti placeholder://audio/voiceguide/aarti
+22:49:04 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +177354ms start step 9/10 namaskaram placeholder://audio/voiceguide/namaskaram
+22:49:04 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +187359ms start step 10/10 closing placeholder://audio/voiceguide/closing
+22:49:04 app: AUDIT shiva pooja completed=true in 217s
+22:49:08 app: AUDIT ===== hanuman (2026-12-01) platform=ios
+22:49:08 app: CAPTURE hanuman-start t=2026-11-29T22:49:08.283855
+22:49:08 app: AUDIT hanuman ritual plan 1. sankalpam-05a=assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 in-bundle=yes
+22:49:08 app: AUDIT hanuman ritual plan 2. sankalpam-prompt=assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 in-bundle=yes
+22:49:08 app: AUDIT hanuman ritual plan 3. name-pause=assets/audio/pause-5s.wav in-bundle=yes
+22:49:08 app: AUDIT hanuman ritual plan 4. mantram:moola_mantram_hanuman=silent-text 
+22:49:09 app: AUDIT hanuman ritual plan 5. archana:16=silent 
+22:49:09 app: AUDIT hanuman ritual plan 6. song:hanuman_chalisa=assets/audio/hanuman-chalisa.mp3 in-bundle=yes
+22:49:09 app: AUDIT hanuman ritual plan 7. aarti=silent 
+22:49:50 muxed everyday-flow.mp4 (video + Simulator sound)
+audio check: 140 s recorded, 55 s with sound above the noise floor
