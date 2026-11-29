@@ -1,3 +1,4 @@
 2026-11-29T05:27:56Z sequence contract proof
 2026-11-29T05:29:24Z fetch skips pending
 run 2026-11-29T05:46:48Z proof test reaches Play reliably
+run 2026-11-29T06:14:11Z real segment starts and first sound

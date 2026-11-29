@@ -82,6 +82,7 @@ class SequenceProgram extends AudioProgram {
   bool _playing = false;
   bool _finished = false;
   bool _finishedReported = false;
+  bool _audible = false;
   int _index = 0;
   Timer? _clock;
   final _since = Stopwatch();
@@ -142,10 +143,19 @@ class SequenceProgram extends AudioProgram {
       _end();
       return;
     }
+    final pos = _player.position.inMilliseconds;
+    if (!_audible && pos > 0) {
+      // The first sound: the Play tap to here is the start-up time; the
+      // segment really began [pos] ms before this tick.
+      _audible = true;
+      _log('audible #${_player.index + 1} at=${_since.elapsedMilliseconds - pos}ms');
+    }
     final i = _player.index;
     if (i != _index) {
       _index = i;
-      _log('start #${i + 1} ${segments[i].id}');
+      // at= the real start (this tick minus how far the segment already is),
+      // so joins are measured without the 50 ms tick.
+      _log('start #${i + 1} ${segments[i].id} at=${_since.elapsedMilliseconds - pos}ms');
       onSegment?.call(i);
       notifyListeners();
     }

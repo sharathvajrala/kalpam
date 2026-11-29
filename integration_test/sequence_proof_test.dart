@@ -126,11 +126,17 @@ void main() {
       _log(l);
     }
     // Joins: each segment's start minus the previous one's start and length.
+    // Real starts: `at=` is the tick time minus the segment's position, so
+    // the 50 ms tick does not count; #1 starts at its first sound.
+    int at(String l) => int.parse(RegExp(r'at=(-?\d+)ms').firstMatch(l)!.group(1)!);
     final starts = <int, int>{};
     for (final l in p.log) {
-      final m = RegExp(r'start #(\d+) ').firstMatch(l);
-      if (m != null) starts.putIfAbsent(int.parse(m.group(1)!) - 1, () => _ms(l));
+      final m = RegExp(r'start #(\d+) .* at=').firstMatch(l);
+      if (m != null) starts.putIfAbsent(int.parse(m.group(1)!) - 1, () => at(l));
+      final a = RegExp(r'audible #1 ').firstMatch(l);
+      if (a != null) starts[0] = at(l);
     }
+    _log('KALPAM_PROOF ritual start-up (Play tap to first sound) ${starts[0] ?? '?'}ms');
     var maxJoin = 0;
     for (var i = 1; i < p.segments.length; i++) {
       final a = starts[i - 1], b = starts[i];
