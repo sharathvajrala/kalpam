@@ -50,9 +50,8 @@ Founder decision G (29 Nov): where no Guruswamy or licensed recording exists the
 no device voice, and never another god's recording.
 | id | item | status |
 |---|---|---|
-| moola_mantram_* (7 gods) | Moola mantram opening every everyday Archana, in Guruswamy's voice (Hanuman, Ganesha, Sai Baba, Lakshmi, Venkateswara, Surya, Ayyappa). Exact texts in `captures/guruswamy/text-requests.md` (section "Moola mantram"). Shiva plays `audio.free.om_namah_shivaya` (5 s) now | PENDING Guruswamy render |
-| moola_mantram_* Telugu | Telugu script of the founder's mantram texts (written by the builder from the founder's roman text) | PENDING verification |
-| moola mantram: Durga, Subrahmanya | No founder text given; their Archana has no opening mantram | PENDING founder text |
+| moola_mantram_* (9 gods) | Moola mantram opening every everyday Archana, in Guruswamy's voice (Hanuman, Ganesha, Sai Baba, Lakshmi, Venkateswara, Surya, Ayyappa, Durga, Subrahmanya). Exact texts in `captures/guruswamy/text-requests.md` (section "Moola mantram"). Shiva plays `audio.free.om_namah_shivaya` (5 s) now | PENDING Guruswamy render |
+| moola_mantram_* Telugu | Telugu script of the founder's mantram texts (written by the builder from the founder's roman text; Durga and Subrahmanya as given by the founder) | PENDING verification |
 | audio.gs.ayyappa.archana_closing | Archana closing render (Sarve Jana Sukhino Bhavantu + completion); manifest entry flagged `pending`, screen shows the line until it lands | PENDING Guruswamy render |
 | aarti recordings | Shiva, Hanuman, Ganesha, Sai Baba, Surya aarti steps are silent. The bundled Sanskrit aarti is a Govinda aarti, so it stays Venkateswara's only | PENDING licensed recordings |
 | Ganapathy chanting | Ganesha's Today chanting and evening chant use his Ashtottaram (silent text) until a Ganapathy chanting pack with a recording exists | PENDING content |

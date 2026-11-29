@@ -284,6 +284,9 @@ MOOLA = {
  "lakshmi": ("ఓం శ్రీం మహాలక్ష్మ్యై నమః", "Om Shreem Mahalakshmyai Namah", L("Salutations to Mahalakshmi", "మహాలక్ష్మికి నమస్కారం")),
  "venkateswara": ("ఓం నమో వేంకటేశాయ", "Om Namo Venkatesaya", L("Salutations to Venkatesa", "వేంకటేశునికి నమస్కారం")),
  "surya": ("ఓం సూర్యాయ నమః", "Om Suryaya Namah", L("Salutations to Surya", "సూర్యునికి నమస్కారం")),
+ # Founder-chosen, 29 Nov 2026 (Telugu as given by Sharath).
+ "durga": ("ఓం దుం దుర్గాయై నమః", "Om Dum Durgayai Namah", L("Salutations to Durga", "దుర్గకు నమస్కారం")),
+ "subrahmanya": ("ఓం శరవణభవాయ నమః", "Om Saravanabhavaya Namah", L("Salutations to Saravanabhava (Subrahmanya)", "శరవణభవునికి నమస్కారం")),
  "ayyappa": ("స్వామియే శరణం అయ్యప్ప", "Swamiye Saranam Ayyappa", L("Swamy, you are my refuge, Ayyappa", "స్వామీ, నీవే శరణం, అయ్యప్పా")),
 }
 for _g in MOOLA:

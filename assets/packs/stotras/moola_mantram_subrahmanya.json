@@ -1,0 +1,33 @@
+{
+ "schema": "kalpam.stotra/1",
+ "id": "moola_mantram_subrahmanya",
+ "version": 1,
+ "title": {
+  "en": "Moola mantram: Om Saravanabhavaya Namah",
+  "te": "మూల మంత్రం: ఓం శరవణభవాయ నమః"
+ },
+ "deityIds": [
+  "subrahmanya"
+ ],
+ "category": "moolamantram",
+ "parayanamDays": [],
+ "source": "Founder-specified opening mantram for the daily Archana (29 Nov 2026). Telugu script pending verification.",
+ "verifiedBy": null,
+ "complete": true,
+ "audio": {
+  "sung": "placeholder://audio/stotra/moola_mantram_subrahmanya/sung",
+  "alternates": [],
+  "learn": "placeholder://audio/stotra/moola_mantram_subrahmanya/learn"
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "te": "ఓం శరవణభవాయ నమః",
+   "translit": "Om Saravanabhavaya Namah",
+   "meaning": {
+    "en": "Salutations to Saravanabhava (Subrahmanya)",
+    "te": "శరవణభవునికి నమస్కారం"
+   }
+  }
+ ]
+}

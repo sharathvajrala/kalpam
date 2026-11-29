@@ -2187,6 +2187,15 @@
   "en": ""
  },
  {
+  "id": "audio.gs.stotra.moola_mantram_durga.001",
+  "file": "assets/audio/guruswamy/stotra-moola_mantram_durga-001.mp3",
+  "section": "Moola mantram (opens every everyday Archana)",
+  "where": "Moola mantram: Om Dum Durgayai Namah · line 1 of 1",
+  "te": "ఓం దుం దుర్గాయై నమః",
+  "translit": "Om Dum Durgayai Namah",
+  "en": ""
+ },
+ {
   "id": "audio.gs.stotra.moola_mantram_ganapathy.001",
   "file": "assets/audio/guruswamy/stotra-moola_mantram_ganapathy-001.mp3",
   "section": "Moola mantram (opens every everyday Archana)",
@@ -2220,6 +2229,15 @@
   "where": "Moola mantram: Om Sai Ram · line 1 of 1",
   "te": "ఓం సాయి రామ్",
   "translit": "Om Sai Ram",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.moola_mantram_subrahmanya.001",
+  "file": "assets/audio/guruswamy/stotra-moola_mantram_subrahmanya-001.mp3",
+  "section": "Moola mantram (opens every everyday Archana)",
+  "where": "Moola mantram: Om Saravanabhavaya Namah · line 1 of 1",
+  "te": "ఓం శరవణభవాయ నమః",
+  "translit": "Om Saravanabhavaya Namah",
   "en": ""
  },
  {

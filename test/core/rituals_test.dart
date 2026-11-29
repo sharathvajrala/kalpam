@@ -119,6 +119,7 @@ void main() {
       'shiva': 'Om Namah Shivaya', 'hanuman': 'Om Hanumate Namah', 'ganapathy': 'Om Gam Ganapataye Namah',
       'sai_baba': 'Om Sai Ram', 'lakshmi': 'Om Shreem Mahalakshmyai Namah', 'venkateswara': 'Om Namo Venkatesaya',
       'surya': 'Om Suryaya Namah', 'ayyappa': 'Swamiye Saranam Ayyappa',
+      'durga': 'Om Dum Durgayai Namah', 'subrahmanya': 'Om Saravanabhavaya Namah',
     };
     for (final e in want.entries) {
       final plan = planner.plan(repo.deities[e.key]!, RitualSlot.morning, form: ArchanaForm.short);

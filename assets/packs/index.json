@@ -196,6 +196,12 @@
    "schema": "kalpam.stotra/1"
   },
   {
+   "path": "stotras/moola_mantram_durga.json",
+   "id": "moola_mantram_durga",
+   "version": 1,
+   "schema": "kalpam.stotra/1"
+  },
+  {
    "path": "stotras/moola_mantram_ganapathy.json",
    "id": "moola_mantram_ganapathy",
    "version": 1,
@@ -222,6 +228,12 @@
   {
    "path": "stotras/moola_mantram_shiva.json",
    "id": "moola_mantram_shiva",
+   "version": 1,
+   "schema": "kalpam.stotra/1"
+  },
+  {
+   "path": "stotras/moola_mantram_subrahmanya.json",
+   "id": "moola_mantram_subrahmanya",
    "version": 1,
    "schema": "kalpam.stotra/1"
   },
