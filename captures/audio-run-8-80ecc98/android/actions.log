@@ -1,0 +1,5 @@
+tts_default_synth: null
+package:com.google.android.tts
+pulse client: 0	module-systemd-login.c	(null)
+pulse client: 6	protocol-native.c	pactl
+03:54:11.989 audio recording started
