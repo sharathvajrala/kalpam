@@ -169,9 +169,8 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('lyrics-to-follow')), findsOneWidget);
     expect(find.text("Guruswamy's voice for this is coming. Follow the text on screen."), findsNothing);
-    await t.tap(find.byKey(const ValueKey('bhajan-play')));
     await t.pump(const Duration(milliseconds: 200));
-    expect(KalpamAudio.instance.program!.playing, isTrue);
+    expect(KalpamAudio.instance.program!.playing, isTrue, reason: 'one tap: the player opens already playing');
     await t.tap(find.byKey(const ValueKey('bhajan-play')));
     KalpamApp.navigatorKey.currentState!.pop();
     await t.pumpAndSettle();

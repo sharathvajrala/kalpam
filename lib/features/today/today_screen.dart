@@ -36,9 +36,9 @@ class TodayScreen extends StatelessWidget {
         children: [
           const _GreetingHeader(),
           const SizedBox(height: 14),
+          if (app.elderMode) ...[const ElderTodayCard(), const SizedBox(height: 14)],
           const AyyappaPoojaTile(),
           const SizedBox(height: 14),
-          if (app.elderMode) ...[const ElderTodayCard(), const SizedBox(height: 14)],
           if (hero != null) FlagshipHero(state: hero),
           const SizedBox(height: 14),
           const MyGodCard(),

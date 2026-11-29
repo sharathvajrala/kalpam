@@ -36,11 +36,7 @@
    },
    "daily": {
     "kathaFromVratam": true,
-    "bhajanSet": [
-     "ayyappa_saranaghosham",
-     "ayyappa_padi_ghosham",
-     "ayyappa_swamy_namavali"
-    ],
+    "bhajanSet": [],
     "chanting": "ayyappa_saranam_108"
    },
    "milestones": [
@@ -591,9 +587,7 @@
    },
    "daily": {
     "kathaFromVratam": true,
-    "bhajanSet": [
-     "ayyappa_saranaghosham"
-    ],
+    "bhajanSet": [],
     "chanting": "ayyappa_saranam_108"
    },
    "milestones": [],

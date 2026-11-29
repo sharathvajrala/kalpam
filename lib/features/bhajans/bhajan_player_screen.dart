@@ -6,13 +6,14 @@ import '../../core/audio/audio_program.dart';
 import '../../core/audio/god_label.dart';
 import '../../core/audio/kalpam_audio.dart';
 import '../../core/chant/chant_engine.dart';
+import '../../core/content/localized.dart';
 import '../../core/content/models.dart';
 import '../../core/voice/recitation.dart';
 
 /// Bhajan player: big karaoke lyrics, playlist with auto-advance, loop
 /// (all) and repeat-one. Runs in the audio service, so the queue keeps
-/// advancing with the phone locked. Without a bundled recording the
-/// placeholder voice reads each line, and the screen says so.
+/// advancing with the phone locked. Every bhajan shipped has a recording
+/// (bhajans reset, 29 Nov 2026); it starts playing as the screen opens.
 class BhajanPlayerScreen extends StatefulWidget {
   const BhajanPlayerScreen({super.key, required this.bhajanId, this.playlistIds});
   final String bhajanId;
@@ -57,7 +58,7 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> {
         }
         return ChantProgram(
           id: 'bhajan:${b.id}',
-          engine: ChantEngine(lines: b.lyrics),
+          engine: ChantEngine(lines: b.lyrics.isNotEmpty ? b.lyrics : [TextLine(id: 'title', script: b.title.of(app.lang), translit: '', meaning: const LocalizedText({}))]),
           title: b.title.of(app.lang),
           artist: godLabel(repo, b.deityIds, app.lang),
           lang: app.lang,
@@ -66,7 +67,10 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> {
         );
       },
     )..addListener(_onChange);
-    KalpamAudio.instance.attach(_list);
+    // One tap: the player opens already playing (founder decision, 29 Nov 2026).
+    KalpamAudio.instance.attach(_list).then((_) {
+      if (mounted && _list.current.usesRecording) KalpamAudio.instance.play();
+    });
   }
 
   void _onChange() {

@@ -299,6 +299,15 @@ EXTRA_BHAJANS = {"venkateswara": ["govinda_namalu", "hare_rama_maha_mantra"], "s
                  "hanuman": ["sri_rama_jaya_rama"], "ganapathy": ["om_gam_ganapataye"],
                  "subrahmanya": ["haro_hara", "subrahmanya_ahvanam"], "lakshmi": ["lakshmi_aarti"], "durga": ["lakshmi_aarti"]}
 
+# Founder decision, 29 Nov 2026 (bhajans reset): the Bhajans tab holds only
+# the recordings delivered in PR 1. A bhajan without a bundled recording is
+# not shipped (no TTS-read bhajans, no placeholder tracks).
+SHIPPED_BHAJANS = {"shiva_panchakshari", "guru_stotram", "sai_saranam", "sai_baba_chalisa", "sai_telugu_songs",
+                   "lakshmi_aarti", "subrahmanya_ahvanam"}
+
+def keep_bhajans(ids):
+    return [b for b in ids if b in SHIPPED_BHAJANS]
+
 for d in DEITIES:
     write(f"deities/{d['id']}.json", {
         "schema": "kalpam.deity/1", "id": d["id"], "version": 1, "updatedAt": DATE, "minAppVersion": "1.0.0",
@@ -310,7 +319,7 @@ for d in DEITIES:
         "poojas": [pooja(d, p) for p in LENGTHS] + ([guruswamy_pooja(d)] if d["id"] in GS_BY_UPACHARA else []),
         "chantings": d["chantings"],
         "stotras": list(dict.fromkeys(d["stotras"] + [x for x in (RITUALS[d["id"]].get(k) for k in ("archana", "suprabhatam", "eveningChant")) if x] + [x for x in RITUALS[d["id"]].get("afterArchana", []) if x in RECORDED])),
-        "bhajans": d["bhajans"] + EXTRA_BHAJANS.get(d["id"], []),
+        "bhajans": keep_bhajans(d["bhajans"] + EXTRA_BHAJANS.get(d["id"], [])),
         "rituals": RITUALS[d["id"]],
         "status": "complete" if d["id"] == "ayyappa" else "phase_a_minimum",
     })
@@ -390,6 +399,8 @@ stotra("hanuman_chalisa", L("Hanuman Chalisa", "హనుమాన్ చాల�
 
 # --------------------------------------------------------------- bhajans (traditional chants; audio to be commissioned)
 def bhajan(bid, title, deities, lines, seasons, dur, source="Traditional chant (public domain). Lyrics pending verification; recording to be commissioned.", verified=False, track=None):
+    if bid not in SHIPPED_BHAJANS or not track:
+        return
     t = MANIFEST[track] if track else None
     write(f"bhajans/{bid}.json", {"schema": "kalpam.bhajan/1", "id": bid, "version": 1, "title": title, "deityIds": deities,
         "language": "te", "artist": t["artist"] if t else "commissioned", "audio": rec(track) if track else f"placeholder://audio/bhajan/{bid}",
@@ -518,7 +529,7 @@ def S(sid, deity, title, subtitle, start, end, peak_id, peak_at, peak_title, fmt
     return {"id": sid, "deityId": deity, "vratamId": vratam, "title": title, "subtitle": subtitle, "format": fmt, "malaDays": days,
             "start": start, "end": end, "teaserDays": 30, "priority": prio, "quiet": quiet,
             "peak": {"id": peak_id, "at": peak_at, "title": peak_title, "liveAarti": live},
-            "daily": {"kathaFromVratam": vratam is not None, "bhajanSet": list(bhajans), "chanting": chanting},
+            "daily": {"kathaFromVratam": vratam is not None, "bhajanSet": keep_bhajans(bhajans), "chanting": chanting},
             "milestones": [{"date": d, "name": n} for d, n in milestones], "next": nxt}
 
 CAL = [
@@ -739,7 +750,7 @@ for d in [
         "colors": d["colors"], "idolGlyph": d["glyph"],
         "art": {"icon": f"placeholder://art/{d['id']}/icon", "hero": f"placeholder://art/{d['id']}/hero"},
         "sanctum": {"closing": closing(d)},
-        "poojas": [], "chantings": d["chantings"], "stotras": d["stotras"], "bhajans": ["sai_namo_namah", "sai_saranam", "sai_baba_chalisa", "sai_telugu_songs", "guru_stotram"] if d["id"] == "sai_baba" else [],
+        "poojas": [], "chantings": d["chantings"], "stotras": d["stotras"], "bhajans": keep_bhajans(["sai_namo_namah", "sai_saranam", "sai_baba_chalisa", "sai_telugu_songs", "guru_stotram"]) if d["id"] == "sai_baba" else [],
         "rituals": RITUALS[d["id"]], "status": "light",
     })
 
