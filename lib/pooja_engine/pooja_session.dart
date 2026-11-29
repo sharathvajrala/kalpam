@@ -485,8 +485,9 @@ class PoojaSession extends ChangeNotifier {
   bool get silentStep =>
       !guided && mode == PoojaMode.handsOn && step.action != PoojaAction.none && step.upachara != 'sankalpam' && !_archanaVoiced(step);
 
-  /// The Archana keeps its recording in Hands-on (the names are the step).
-  bool _archanaVoiced(PoojaStep st) => st.upachara == 'archana' && !st.voice.isPlaceholder;
+  /// The Archana and the Pushpam (step 31, Mantrapushpam, founder 29 Nov
+  /// 2026) keep their recordings in Hands-on: the recording is the step.
+  bool _archanaVoiced(PoojaStep st) => (st.upachara == 'archana' || st.upachara == 'pushpam') && !st.voice.isPlaceholder;
 
   /// Hands-on Archana with a recording: it completes on the recording's end.
   bool get archanaHeard => mode == PoojaMode.handsOn && !guided && _archanaVoiced(step) && voicePlaying;
@@ -786,6 +787,11 @@ class PoojaSession extends ChangeNotifier {
       return false;
     }
     _tap(icon, 'performed');
+    if (step.upachara == 'pushpam' && archanaHeard) {
+      // The recording ends the step; the icon showers flowers meanwhile.
+      _runAction(icon);
+      return true;
+    }
     if (step.upachara == 'archana') {
       if (archanaHeard) {
         _runAction(icon);

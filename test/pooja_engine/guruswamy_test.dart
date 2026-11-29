@@ -60,7 +60,8 @@ void main() {
       for (final s in p.steps) {
         // Pushpam outside the Nitya Pooja has no recording: step 24 (the
         // 108-name Archana) plays only inside the Guruswamy Nitya Pooja.
-        final silent = {'bell', 'coconut', 'shankh'}.contains(s.upachara) || (p.id != 'guruswamy_nitya' && s.upachara == 'pushpam');
+        final silent = {'bell', 'coconut', 'shankh'}.contains(s.upachara) || (p.id != 'guruswamy_nitya' && p.id != 'nitya5' && s.upachara == 'pushpam');
+        if (p.id == 'nitya5' && s.upachara == 'pushpam') expect(s.voice.uri, endsWith('.step_31'), reason: 'founder 29 Nov: step 31 is its voice');
         if (p.id != 'guruswamy_nitya') expect(s.voice.uri, isNot(contains('step_24')), reason: '${p.id}/${s.upachara}');
         expect(s.voice.uri.startsWith('manifest://audio.gs.ayyappa.step_'), !silent, reason: '${p.id}/${s.upachara}');
         if (!silent) expect(File(files[s.voice.uri.substring(11)]!).existsSync(), isTrue);

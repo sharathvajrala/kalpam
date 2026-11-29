@@ -84,8 +84,10 @@ void main() {
     expect(s.sceneRecognizer, isNull, reason: 'no drag needed');
     await settle();
     expect(bridge.sentLog.where((m) => m.contains('aartiCircle')).length, 3);
-    expect(voice.log.length, spoken, reason: 'no spoken voice during Hands-on actions');
-    expect(voice.played.length, played, reason: 'no step recording during Hands-on actions');
+    // Only the Pushpam step keeps a recording (step 31, Mantrapushpam,
+    // founder 29 Nov 2026); every other action step is silent.
+    expect(voice.played.skip(played).toList(), ['manifest://audio.gs.ayyappa.step_31']);
+    expect(voice.log.length, spoken + 1, reason: 'no recording bundled in this test: shown, not spoken');
     expect(s.step.upachara, 'namaskaram');
     s.dispose();
   });

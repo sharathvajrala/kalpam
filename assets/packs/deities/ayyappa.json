@@ -171,10 +171,10 @@
       "en": "Om Sri Dharma Sasthre Namaha — pushpaih pujayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః పుష్పైః పూజయామి"
      },
-     "voice": "placeholder://audio/voiceguide/pushpam",
+     "voice": "manifest://audio.gs.ayyappa.step_31",
      "action": "shower",
      "target": 3,
-     "autoDurationSec": 3
+     "autoDurationSec": 17.59
     },
     {
      "upachara": "naivedyam",

@@ -162,13 +162,17 @@ def pooja(deity, pid):
               "autoDurationSec": auto}
         # Founder brief, 29 Nov 2026 (D13): the Archana pooja's timings are
         # the real ones. Sankalpam = 05a + prompt + 5.0 s pause + 05b as
-        # measured (96.46 s); the Pushpam step has no recording of its own
-        # (step 24 is Nitya-only) and lasts its 3 s flower shower.
+        # measured (96.46 s); the Pushpam step speaks step 31 (17.59 s),
+        # since step 24 is Nitya-only.
         if pid == "nitya5" and deity["id"] == "ayyappa":
             if u == "sankalpam":
                 st["autoDurationSec"] = 96.46
             elif u == "pushpam":
-                st["autoDurationSec"] = 3
+                # Founder, 29 Nov 2026 15:16 UTC: Guruswamy's step 31
+                # (Mantrapushpam) is this step's voice; no silent step.
+                # One-file-once holds per session (nitya5 has no step 31).
+                st["voice"] = rec("audio.gs.ayyappa.step_31")
+                st["autoDurationSec"] = 17.59
         if u == "abhishekam":
             st["options"] = deity["liquids"]
         add_split(deity["id"], st)
