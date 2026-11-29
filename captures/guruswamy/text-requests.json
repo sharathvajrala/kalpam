@@ -3,10 +3,19 @@
   "id": "audio.gs.pooja.bell.01",
   "file": "assets/audio/guruswamy/pooja-bell-01.mp3",
   "section": "Sannidhanam pooja steps",
-  "where": "ayyappa/nitya5 #2, ayyappa/nitya15 #3, ayyappa/shodasha #3, durga/nitya5 #2, durga/nitya15 #3, durga/shodasha #3, ganapathy/nitya5 #2, ganapathy/nitya15 #3, ganapathy/shodasha #3, hanuman/nitya5 #2, hanuman/nitya15 #3, hanuman/shodasha #3, lakshmi/nitya5 #2, lakshmi/nitya15 #3, lakshmi/shodasha #3, shiva/nitya5 #2, shiva/nitya15 #3, shiva/shodasha #3, subrahmanya/nitya5 #2, subrahmanya/nitya15 #3, subrahmanya/shodasha #3, venkateswara/nitya5 #2, venkateswara/nitya15 #3, venkateswara/shodasha #3",
+  "where": "ayyappa/nitya5 #2, ayyappa/nitya15 #3, ayyappa/shodasha #3, durga/nitya5 #2, durga/nitya15 #3, durga/shodasha #3, ganapathy/nitya5 #2, ganapathy/nitya15 #3, ganapathy/shodasha #3, hanuman/nitya5 #2, hanuman/nitya15 #3, hanuman/shodasha #3, lakshmi/nitya5 #2, lakshmi/nitya15 #3, lakshmi/shodasha #3, sai_baba/nitya5 #2, shiva/nitya5 #2, shiva/nitya15 #3, shiva/shodasha #3, subrahmanya/nitya5 #2, subrahmanya/nitya15 #3, subrahmanya/shodasha #3, surya/nitya5 #2, venkateswara/nitya5 #2, venkateswara/nitya15 #3, venkateswara/shodasha #3",
   "te": "గంట మోగించండి: ఫోన్ ఊపండి (లేదా గంటను తాకండి).",
   "translit": "",
   "en": "Ring the bell: shake your phone (or tap the bell)."
+ },
+ {
+  "id": "audio.gs.pooja.pushpam.01",
+  "file": "assets/audio/guruswamy/pooja-pushpam-01.mp3",
+  "section": "Sannidhanam pooja steps",
+  "where": "ayyappa/nitya15 #6, ayyappa/shodasha #13",
+  "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ ధర్మశాస్త్రే నమః పుష్పైః పూజయామి",
+  "translit": "",
+  "en": "Shower flowers: swipe up three times. Om Sri Dharma Sasthre Namaha — pushpaih pujayami"
  },
  {
   "id": "audio.gs.pooja.coconut.01",
@@ -30,7 +39,7 @@
   "id": "audio.gs.pooja.sankalpam.01",
   "file": "assets/audio/guruswamy/pooja-sankalpam-01.mp3",
   "section": "Sannidhanam pooja steps",
-  "where": "durga/nitya5 #1, durga/nitya15 #1, durga/shodasha #1, ganapathy/nitya5 #1, ganapathy/nitya15 #1, ganapathy/shodasha #1, hanuman/nitya5 #1, hanuman/nitya15 #1, hanuman/shodasha #1, lakshmi/nitya5 #1, lakshmi/nitya15 #1, lakshmi/shodasha #1, shiva/nitya5 #1, shiva/nitya15 #1, shiva/shodasha #1, subrahmanya/nitya5 #1, subrahmanya/nitya15 #1, subrahmanya/shodasha #1, venkateswara/nitya5 #1, venkateswara/nitya15 #1, venkateswara/shodasha #1",
+  "where": "durga/nitya5 #1, durga/nitya15 #1, durga/shodasha #1, ganapathy/nitya5 #1, ganapathy/nitya15 #1, ganapathy/shodasha #1, hanuman/nitya5 #1, hanuman/nitya15 #1, hanuman/shodasha #1, lakshmi/nitya5 #1, lakshmi/nitya15 #1, lakshmi/shodasha #1, sai_baba/nitya5 #1, shiva/nitya5 #1, shiva/nitya15 #1, shiva/shodasha #1, subrahmanya/nitya5 #1, subrahmanya/nitya15 #1, subrahmanya/shodasha #1, surya/nitya5 #1, venkateswara/nitya5 #1, venkateswara/nitya15 #1, venkateswara/shodasha #1",
   "te": "కుడి అరచేతిలో అక్షతలు పట్టుకుని మీ సంకల్పం వినండి.",
   "translit": "",
   "en": "Hold akshatas in your right palm and listen to your Sankalpam."
@@ -45,8 +54,8 @@
   "en": "Light the deepam. Tap the wick. Om Sri Durgayai Namaha — deepam darshayami"
  },
  {
-  "id": "audio.gs.pooja.pushpam.01",
-  "file": "assets/audio/guruswamy/pooja-pushpam-01.mp3",
+  "id": "audio.gs.pooja.pushpam.02",
+  "file": "assets/audio/guruswamy/pooja-pushpam-02.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "durga/nitya5 #4, durga/nitya15 #6, durga/shodasha #13",
   "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ దుర్గాయై నమః పుష్పైః పూజయామి",
@@ -84,7 +93,7 @@
   "id": "audio.gs.pooja.closing.01",
   "file": "assets/audio/guruswamy/pooja-closing-01.mp3",
   "section": "Sannidhanam pooja steps",
-  "where": "durga/nitya5 #8, durga/nitya15 #15, durga/shodasha #24, ganapathy/nitya5 #8, ganapathy/nitya15 #15, ganapathy/shodasha #24, hanuman/nitya5 #8, hanuman/nitya15 #15, hanuman/shodasha #24, lakshmi/nitya5 #8, lakshmi/nitya15 #15, lakshmi/shodasha #24, shiva/nitya5 #8, shiva/nitya15 #15, shiva/shodasha #24, subrahmanya/nitya5 #8, subrahmanya/nitya15 #15, subrahmanya/shodasha #24, venkateswara/nitya5 #8, venkateswara/nitya15 #15, venkateswara/shodasha #24",
+  "where": "durga/nitya5 #8, durga/nitya15 #15, durga/shodasha #24, ganapathy/nitya5 #8, ganapathy/nitya15 #15, ganapathy/shodasha #24, hanuman/nitya5 #8, hanuman/nitya15 #15, hanuman/shodasha #24, lakshmi/nitya5 #8, lakshmi/nitya15 #15, lakshmi/shodasha #24, sai_baba/nitya5 #8, shiva/nitya5 #8, shiva/nitya15 #15, shiva/shodasha #24, subrahmanya/nitya5 #8, subrahmanya/nitya15 #15, subrahmanya/shodasha #24, surya/nitya5 #8, venkateswara/nitya5 #8, venkateswara/nitya15 #15, venkateswara/shodasha #24",
   "te": "స్వామి ఆశీస్సులు స్వీకరించండి.",
   "translit": "",
   "en": "Receive the Lord's blessings."
@@ -234,8 +243,8 @@
   "en": "Light the deepam. Tap the wick. Om Sri Mahaganadhipataye Namaha — deepam darshayami"
  },
  {
-  "id": "audio.gs.pooja.pushpam.02",
-  "file": "assets/audio/guruswamy/pooja-pushpam-02.mp3",
+  "id": "audio.gs.pooja.pushpam.03",
+  "file": "assets/audio/guruswamy/pooja-pushpam-03.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "ganapathy/nitya5 #4, ganapathy/nitya15 #6, ganapathy/shodasha #13",
   "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ మహాగణాధిపతయే నమః పుష్పైః పూజయామి",
@@ -414,8 +423,8 @@
   "en": "Light the deepam. Tap the wick. Om Sri Anjaneyaya Namaha — deepam darshayami"
  },
  {
-  "id": "audio.gs.pooja.pushpam.03",
-  "file": "assets/audio/guruswamy/pooja-pushpam-03.mp3",
+  "id": "audio.gs.pooja.pushpam.04",
+  "file": "assets/audio/guruswamy/pooja-pushpam-04.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "hanuman/nitya5 #4, hanuman/nitya15 #6, hanuman/shodasha #13",
   "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ ఆంజనేయాయ నమః పుష్పైః పూజయామి",
@@ -594,8 +603,8 @@
   "en": "Light the deepam. Tap the wick. Om Sri Mahalakshmyai Namaha — deepam darshayami"
  },
  {
-  "id": "audio.gs.pooja.pushpam.04",
-  "file": "assets/audio/guruswamy/pooja-pushpam-04.mp3",
+  "id": "audio.gs.pooja.pushpam.05",
+  "file": "assets/audio/guruswamy/pooja-pushpam-05.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "lakshmi/nitya5 #4, lakshmi/nitya15 #6, lakshmi/shodasha #13",
   "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః పుష్పైః పూజయామి",
@@ -768,14 +777,59 @@
   "id": "audio.gs.pooja.deepam.05",
   "file": "assets/audio/guruswamy/pooja-deepam-05.mp3",
   "section": "Sannidhanam pooja steps",
+  "where": "sai_baba/nitya5 #3",
+  "te": "దీపం వెలిగించండి. వత్తిని తాకండి. ఓం సాయి రామ్ దీపం దర్శయామి",
+  "translit": "",
+  "en": "Light the deepam. Tap the wick. Om Sai Ram — deepam darshayami"
+ },
+ {
+  "id": "audio.gs.pooja.pushpam.06",
+  "file": "assets/audio/guruswamy/pooja-pushpam-06.mp3",
+  "section": "Sannidhanam pooja steps",
+  "where": "sai_baba/nitya5 #4",
+  "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం సాయి రామ్ పుష్పైః పూజయామి",
+  "translit": "",
+  "en": "Shower flowers: swipe up three times. Om Sai Ram — pushpaih pujayami"
+ },
+ {
+  "id": "audio.gs.pooja.naivedyam.05",
+  "file": "assets/audio/guruswamy/pooja-naivedyam-05.mp3",
+  "section": "Sannidhanam pooja steps",
+  "where": "sai_baba/nitya5 #5",
+  "te": "నైవేద్యం సమర్పించండి. ఓం సాయి రామ్ నైవేద్యం సమర్పయామి",
+  "translit": "",
+  "en": "Place the naivedyam before the Lord. Om Sai Ram — naivedyam samarpayami"
+ },
+ {
+  "id": "audio.gs.pooja.aarti.05",
+  "file": "assets/audio/guruswamy/pooja-aarti-05.mp3",
+  "section": "Sannidhanam pooja steps",
+  "where": "sai_baba/nitya5 #6",
+  "te": "హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం సాయి రామ్ నీరాజనం సమర్పయామి",
+  "translit": "",
+  "en": "Wave the aarti plate in three clockwise circles. Om Sai Ram — nirajanam samarpayami"
+ },
+ {
+  "id": "audio.gs.pooja.namaskaram.05",
+  "file": "assets/audio/guruswamy/pooja-namaskaram-05.mp3",
+  "section": "Sannidhanam pooja steps",
+  "where": "sai_baba/nitya5 #7",
+  "te": "సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం సాయి రామ్ నమస్కరోమి",
+  "translit": "",
+  "en": "Bow down and offer your prayer. Om Sai Ram — namaskaromi"
+ },
+ {
+  "id": "audio.gs.pooja.deepam.06",
+  "file": "assets/audio/guruswamy/pooja-deepam-06.mp3",
+  "section": "Sannidhanam pooja steps",
   "where": "shiva/nitya5 #3, shiva/nitya15 #8, shiva/shodasha #15",
   "te": "దీపం వెలిగించండి. వత్తిని తాకండి. ఓం నమః శివాయ దీపం దర్శయామి",
   "translit": "",
   "en": "Light the deepam. Tap the wick. Om Namah Shivaya — deepam darshayami"
  },
  {
-  "id": "audio.gs.pooja.pushpam.05",
-  "file": "assets/audio/guruswamy/pooja-pushpam-05.mp3",
+  "id": "audio.gs.pooja.pushpam.07",
+  "file": "assets/audio/guruswamy/pooja-pushpam-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/nitya5 #4, shiva/nitya15 #6, shiva/shodasha #13",
   "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం నమః శివాయ పుష్పైః పూజయామి",
@@ -783,8 +837,8 @@
   "en": "Shower flowers: swipe up three times. Om Namah Shivaya — pushpaih pujayami"
  },
  {
-  "id": "audio.gs.pooja.naivedyam.05",
-  "file": "assets/audio/guruswamy/pooja-naivedyam-05.mp3",
+  "id": "audio.gs.pooja.naivedyam.06",
+  "file": "assets/audio/guruswamy/pooja-naivedyam-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/nitya5 #5, shiva/nitya15 #9, shiva/shodasha #16",
   "te": "నైవేద్యం సమర్పించండి. ఓం నమః శివాయ నైవేద్యం సమర్పయామి",
@@ -792,8 +846,8 @@
   "en": "Place the naivedyam before the Lord. Om Namah Shivaya — naivedyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.aarti.05",
-  "file": "assets/audio/guruswamy/pooja-aarti-05.mp3",
+  "id": "audio.gs.pooja.aarti.06",
+  "file": "assets/audio/guruswamy/pooja-aarti-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/nitya5 #6, shiva/nitya15 #11, shiva/shodasha #19",
   "te": "హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం నమః శివాయ నీరాజనం సమర్పయామి",
@@ -801,8 +855,8 @@
   "en": "Wave the aarti plate in three clockwise circles. Om Namah Shivaya — nirajanam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.namaskaram.05",
-  "file": "assets/audio/guruswamy/pooja-namaskaram-05.mp3",
+  "id": "audio.gs.pooja.namaskaram.06",
+  "file": "assets/audio/guruswamy/pooja-namaskaram-06.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "shiva/nitya5 #7, shiva/nitya15 #14, shiva/shodasha #23",
   "te": "సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం నమః శివాయ నమస్కరోమి",
@@ -945,8 +999,8 @@
   "en": "Offer flowers with folded hands. Om Namah Shivaya — mantrapushpam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.deepam.06",
-  "file": "assets/audio/guruswamy/pooja-deepam-06.mp3",
+  "id": "audio.gs.pooja.deepam.07",
+  "file": "assets/audio/guruswamy/pooja-deepam-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/nitya5 #3, subrahmanya/nitya15 #8, subrahmanya/shodasha #15",
   "te": "దీపం వెలిగించండి. వత్తిని తాకండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః దీపం దర్శయామి",
@@ -954,8 +1008,8 @@
   "en": "Light the deepam. Tap the wick. Om Sri Subrahmanyaya Namaha — deepam darshayami"
  },
  {
-  "id": "audio.gs.pooja.pushpam.06",
-  "file": "assets/audio/guruswamy/pooja-pushpam-06.mp3",
+  "id": "audio.gs.pooja.pushpam.08",
+  "file": "assets/audio/guruswamy/pooja-pushpam-08.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/nitya5 #4, subrahmanya/nitya15 #6, subrahmanya/shodasha #13",
   "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః పుష్పైః పూజయామి",
@@ -963,8 +1017,8 @@
   "en": "Shower flowers: swipe up three times. Om Sri Subrahmanyaya Namaha — pushpaih pujayami"
  },
  {
-  "id": "audio.gs.pooja.naivedyam.06",
-  "file": "assets/audio/guruswamy/pooja-naivedyam-06.mp3",
+  "id": "audio.gs.pooja.naivedyam.07",
+  "file": "assets/audio/guruswamy/pooja-naivedyam-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/nitya5 #5, subrahmanya/nitya15 #9, subrahmanya/shodasha #16",
   "te": "నైవేద్యం సమర్పించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః నైవేద్యం సమర్పయామి",
@@ -972,8 +1026,8 @@
   "en": "Place the naivedyam before the Lord. Om Sri Subrahmanyaya Namaha — naivedyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.aarti.06",
-  "file": "assets/audio/guruswamy/pooja-aarti-06.mp3",
+  "id": "audio.gs.pooja.aarti.07",
+  "file": "assets/audio/guruswamy/pooja-aarti-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/nitya5 #6, subrahmanya/nitya15 #11, subrahmanya/shodasha #19",
   "te": "హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః నీరాజనం సమర్పయామి",
@@ -981,8 +1035,8 @@
   "en": "Wave the aarti plate in three clockwise circles. Om Sri Subrahmanyaya Namaha — nirajanam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.namaskaram.06",
-  "file": "assets/audio/guruswamy/pooja-namaskaram-06.mp3",
+  "id": "audio.gs.pooja.namaskaram.07",
+  "file": "assets/audio/guruswamy/pooja-namaskaram-07.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "subrahmanya/nitya5 #7, subrahmanya/nitya15 #14, subrahmanya/shodasha #23",
   "te": "సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః నమస్కరోమి",
@@ -1125,8 +1179,53 @@
   "en": "Offer flowers with folded hands. Om Sri Subrahmanyaya Namaha — mantrapushpam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.deepam.07",
-  "file": "assets/audio/guruswamy/pooja-deepam-07.mp3",
+  "id": "audio.gs.pooja.deepam.08",
+  "file": "assets/audio/guruswamy/pooja-deepam-08.mp3",
+  "section": "Sannidhanam pooja steps",
+  "where": "surya/nitya5 #3",
+  "te": "దీపం వెలిగించండి. వత్తిని తాకండి. ఓం సూర్యాయ నమః దీపం దర్శయామి",
+  "translit": "",
+  "en": "Light the deepam. Tap the wick. Om Suryaya Namaha — deepam darshayami"
+ },
+ {
+  "id": "audio.gs.pooja.pushpam.09",
+  "file": "assets/audio/guruswamy/pooja-pushpam-09.mp3",
+  "section": "Sannidhanam pooja steps",
+  "where": "surya/nitya5 #4",
+  "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం సూర్యాయ నమః పుష్పైః పూజయామి",
+  "translit": "",
+  "en": "Shower flowers: swipe up three times. Om Suryaya Namaha — pushpaih pujayami"
+ },
+ {
+  "id": "audio.gs.pooja.naivedyam.08",
+  "file": "assets/audio/guruswamy/pooja-naivedyam-08.mp3",
+  "section": "Sannidhanam pooja steps",
+  "where": "surya/nitya5 #5",
+  "te": "నైవేద్యం సమర్పించండి. ఓం సూర్యాయ నమః నైవేద్యం సమర్పయామి",
+  "translit": "",
+  "en": "Place the naivedyam before the Lord. Om Suryaya Namaha — naivedyam samarpayami"
+ },
+ {
+  "id": "audio.gs.pooja.aarti.08",
+  "file": "assets/audio/guruswamy/pooja-aarti-08.mp3",
+  "section": "Sannidhanam pooja steps",
+  "where": "surya/nitya5 #6",
+  "te": "హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం సూర్యాయ నమః నీరాజనం సమర్పయామి",
+  "translit": "",
+  "en": "Wave the aarti plate in three clockwise circles. Om Suryaya Namaha — nirajanam samarpayami"
+ },
+ {
+  "id": "audio.gs.pooja.namaskaram.08",
+  "file": "assets/audio/guruswamy/pooja-namaskaram-08.mp3",
+  "section": "Sannidhanam pooja steps",
+  "where": "surya/nitya5 #7",
+  "te": "సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం సూర్యాయ నమః నమస్కరోమి",
+  "translit": "",
+  "en": "Bow down and offer your prayer. Om Suryaya Namaha — namaskaromi"
+ },
+ {
+  "id": "audio.gs.pooja.deepam.09",
+  "file": "assets/audio/guruswamy/pooja-deepam-09.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/nitya5 #3, venkateswara/nitya15 #8, venkateswara/shodasha #15",
   "te": "దీపం వెలిగించండి. వత్తిని తాకండి. ఓం నమో వేంకటేశాయ దీపం దర్శయామి",
@@ -1134,8 +1233,8 @@
   "en": "Light the deepam. Tap the wick. Om Namo Venkatesaya — deepam darshayami"
  },
  {
-  "id": "audio.gs.pooja.pushpam.07",
-  "file": "assets/audio/guruswamy/pooja-pushpam-07.mp3",
+  "id": "audio.gs.pooja.pushpam.10",
+  "file": "assets/audio/guruswamy/pooja-pushpam-10.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/nitya5 #4, venkateswara/nitya15 #6, venkateswara/shodasha #13",
   "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం నమో వేంకటేశాయ పుష్పైః పూజయామి",
@@ -1143,8 +1242,8 @@
   "en": "Shower flowers: swipe up three times. Om Namo Venkatesaya — pushpaih pujayami"
  },
  {
-  "id": "audio.gs.pooja.naivedyam.07",
-  "file": "assets/audio/guruswamy/pooja-naivedyam-07.mp3",
+  "id": "audio.gs.pooja.naivedyam.09",
+  "file": "assets/audio/guruswamy/pooja-naivedyam-09.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/nitya5 #5, venkateswara/nitya15 #9, venkateswara/shodasha #16",
   "te": "నైవేద్యం సమర్పించండి. ఓం నమో వేంకటేశాయ నైవేద్యం సమర్పయామి",
@@ -1152,8 +1251,8 @@
   "en": "Place the naivedyam before the Lord. Om Namo Venkatesaya — naivedyam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.aarti.07",
-  "file": "assets/audio/guruswamy/pooja-aarti-07.mp3",
+  "id": "audio.gs.pooja.aarti.09",
+  "file": "assets/audio/guruswamy/pooja-aarti-09.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/nitya5 #6, venkateswara/nitya15 #11, venkateswara/shodasha #19",
   "te": "హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం నమో వేంకటేశాయ నీరాజనం సమర్పయామి",
@@ -1161,8 +1260,8 @@
   "en": "Wave the aarti plate in three clockwise circles. Om Namo Venkatesaya — nirajanam samarpayami"
  },
  {
-  "id": "audio.gs.pooja.namaskaram.07",
-  "file": "assets/audio/guruswamy/pooja-namaskaram-07.mp3",
+  "id": "audio.gs.pooja.namaskaram.09",
+  "file": "assets/audio/guruswamy/pooja-namaskaram-09.mp3",
   "section": "Sannidhanam pooja steps",
   "where": "venkateswara/nitya5 #7, venkateswara/nitya15 #14, venkateswara/shodasha #23",
   "te": "సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం నమో వేంకటేశాయ నమస్కరోమి",
@@ -1338,6 +1437,114 @@
   "where": "Aditya Hridayam · line 4 of 4",
   "te": "ఉపాగమ్యాబ్రవీద్రామమగస్త్యో భగవాన్ ఋషిః",
   "translit": "Upagamyabravid ramam agastyo bhagavan rishih",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.ayyappa_saranam_108.001",
+  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-001.mp3",
+  "section": "Archana names (ashtottaram / namavali)",
+  "where": "Ayyappa 108 Saranams · line 1 of 12",
+  "te": "స్వామియే శరణం అయ్యప్ప",
+  "translit": "Swamiye saranam Ayyappa",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.ayyappa_saranam_108.002",
+  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-002.mp3",
+  "section": "Archana names (ashtottaram / namavali)",
+  "where": "Ayyappa 108 Saranams · line 2 of 12",
+  "te": "హరిహర సుతనే శరణం అయ్యప్ప",
+  "translit": "Harihara sutane saranam Ayyappa",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.ayyappa_saranam_108.003",
+  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-003.mp3",
+  "section": "Archana names (ashtottaram / namavali)",
+  "where": "Ayyappa 108 Saranams · line 3 of 12",
+  "te": "అన్నదాన ప్రభువే శరణం అయ్యప్ప",
+  "translit": "Annadana prabhuve saranam Ayyappa",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.ayyappa_saranam_108.004",
+  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-004.mp3",
+  "section": "Archana names (ashtottaram / namavali)",
+  "where": "Ayyappa 108 Saranams · line 4 of 12",
+  "te": "ఆరియంగావు అయ్యావే శరణం అయ్యప్ప",
+  "translit": "Ariyangavu ayyave saranam Ayyappa",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.ayyappa_saranam_108.005",
+  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-005.mp3",
+  "section": "Archana names (ashtottaram / namavali)",
+  "where": "Ayyappa 108 Saranams · line 5 of 12",
+  "te": "అచ్చన్‌కోవిల్ అరసే శరణం అయ్యప్ప",
+  "translit": "Achankovil arase saranam Ayyappa",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.ayyappa_saranam_108.006",
+  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-006.mp3",
+  "section": "Archana names (ashtottaram / namavali)",
+  "where": "Ayyappa 108 Saranams · line 6 of 12",
+  "te": "కుళత్తుపుళ బాలకనే శరణం అయ్యప్ప",
+  "translit": "Kulathupuzha balakane saranam Ayyappa",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.ayyappa_saranam_108.007",
+  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-007.mp3",
+  "section": "Archana names (ashtottaram / namavali)",
+  "where": "Ayyappa 108 Saranams · line 7 of 12",
+  "te": "ఎరుమేలి శాస్తావే శరణం అయ్యప్ప",
+  "translit": "Erumeli sasthave saranam Ayyappa",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.ayyappa_saranam_108.008",
+  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-008.mp3",
+  "section": "Archana names (ashtottaram / namavali)",
+  "where": "Ayyappa 108 Saranams · line 8 of 12",
+  "te": "వావర్ స్వామియే శరణం అయ్యప్ప",
+  "translit": "Vavar swamiye saranam Ayyappa",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.ayyappa_saranam_108.009",
+  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-009.mp3",
+  "section": "Archana names (ashtottaram / namavali)",
+  "where": "Ayyappa 108 Saranams · line 9 of 12",
+  "te": "కన్నిమూల గణపతి భగవానే శరణం అయ్యప్ప",
+  "translit": "Kannimoola Ganapathi bhagavane saranam Ayyappa",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.ayyappa_saranam_108.010",
+  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-010.mp3",
+  "section": "Archana names (ashtottaram / namavali)",
+  "where": "Ayyappa 108 Saranams · line 10 of 12",
+  "te": "మాళికప్పురత్తు మంజమ్మ దేవియే శరణం అయ్యప్ప",
+  "translit": "Malikappurathu Manjamma deviye saranam Ayyappa",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.ayyappa_saranam_108.011",
+  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-011.mp3",
+  "section": "Archana names (ashtottaram / namavali)",
+  "where": "Ayyappa 108 Saranams · line 11 of 12",
+  "te": "పదునెట్టాంపడియే శరణం అయ్యప్ప",
+  "translit": "Pathinettampadiye saranam Ayyappa",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.ayyappa_saranam_108.012",
+  "file": "assets/audio/guruswamy/stotra-ayyappa_saranam_108-012.mp3",
+  "section": "Archana names (ashtottaram / namavali)",
+  "where": "Ayyappa 108 Saranams · line 12 of 12",
+  "te": "మకరజ్యోతియే శరణం అయ్యప్ప",
+  "translit": "Makarajyothiye saranam Ayyappa",
   "en": ""
  },
  {
@@ -2706,267 +2913,6 @@
   "where": "Sri Venkatesa Suprabhatam · line 4 of 4",
   "te": "ఉత్తిష్ఠ కమలాకాంత త్రైలోక్యం మంగళం కురు",
   "translit": "Uttishtha kamalakanta trailokyam mangalam kuru",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.ayyappa_padi_ghosham.001",
-  "file": "assets/audio/guruswamy/bhajan-ayyappa_padi_ghosham-001.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Padi Ghosham — the 18 steps · line 1",
-  "te": "ఒన్నాం తిరుప్పడి శరణం పొన్నయ్యప్పా",
-  "translit": "Onnam thiruppadi saranam ponnayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.ayyappa_padi_ghosham.002",
-  "file": "assets/audio/guruswamy/bhajan-ayyappa_padi_ghosham-002.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Padi Ghosham — the 18 steps · line 2",
-  "te": "రండాం తిరుప్పడి శరణం పొన్నయ్యప్పా",
-  "translit": "Randam thiruppadi saranam ponnayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.ayyappa_padi_ghosham.003",
-  "file": "assets/audio/guruswamy/bhajan-ayyappa_padi_ghosham-003.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Padi Ghosham — the 18 steps · line 3",
-  "te": "మూన్నాం తిరుప్పడి శరణం పొన్నయ్యప్పా",
-  "translit": "Moonnam thiruppadi saranam ponnayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.ayyappa_padi_ghosham.004",
-  "file": "assets/audio/guruswamy/bhajan-ayyappa_padi_ghosham-004.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Padi Ghosham — the 18 steps · line 4",
-  "te": "నాలాం తిరుప్పడి శరణం పొన్నయ్యప్పా",
-  "translit": "Nalam thiruppadi saranam ponnayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.ayyappa_padi_ghosham.005",
-  "file": "assets/audio/guruswamy/bhajan-ayyappa_padi_ghosham-005.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Padi Ghosham — the 18 steps · line 5",
-  "te": "అంజాం తిరుప్పడి శరణం పొన్నయ్యప్పా",
-  "translit": "Anjam thiruppadi saranam ponnayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.ayyappa_saranaghosham.001",
-  "file": "assets/audio/guruswamy/bhajan-ayyappa_saranaghosham-001.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Saranaghosham (call and response) · line 1",
-  "te": "స్వామియే — శరణం అయ్యప్ప",
-  "translit": "Swamiye — Saranam Ayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.ayyappa_saranaghosham.002",
-  "file": "assets/audio/guruswamy/bhajan-ayyappa_saranaghosham-002.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Saranaghosham (call and response) · line 2",
-  "te": "హరిహర సుతనే — శరణం అయ్యప్ప",
-  "translit": "Harihara sutane — Saranam Ayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.ayyappa_saranaghosham.003",
-  "file": "assets/audio/guruswamy/bhajan-ayyappa_saranaghosham-003.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Saranaghosham (call and response) · line 3",
-  "te": "కలియుగ వరదనే — శరణం అయ్యప్ప",
-  "translit": "Kaliyuga varadane — Saranam Ayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.ayyappa_saranaghosham.004",
-  "file": "assets/audio/guruswamy/bhajan-ayyappa_saranaghosham-004.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Saranaghosham (call and response) · line 4",
-  "te": "పంబా వాసనే — శరణం అయ్యప్ప",
-  "translit": "Pamba vasane — Saranam Ayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.ayyappa_saranaghosham.005",
-  "file": "assets/audio/guruswamy/bhajan-ayyappa_saranaghosham-005.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Saranaghosham (call and response) · line 5",
-  "te": "శబరిగిరీశనే — శరణం అయ్యప్ప",
-  "translit": "Sabarigirisane — Saranam Ayyappa",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.ayyappa_swamy_namavali.001",
-  "file": "assets/audio/guruswamy/bhajan-ayyappa_swamy_namavali-001.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Swamy Namavali · line 1",
-  "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః",
-  "translit": "Om Sri Dharma Sasthre Namaha",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.ayyappa_swamy_namavali.002",
-  "file": "assets/audio/guruswamy/bhajan-ayyappa_swamy_namavali-002.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Swamy Namavali · line 2",
-  "te": "ఓం హరిహర పుత్రాయ నమః",
-  "translit": "Om Harihara Putraya Namaha",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.ayyappa_swamy_namavali.003",
-  "file": "assets/audio/guruswamy/bhajan-ayyappa_swamy_namavali-003.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Swamy Namavali · line 3",
-  "te": "ఓం మణికంఠాయ నమః",
-  "translit": "Om Manikanthaya Namaha",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.ayyappa_swamy_namavali.004",
-  "file": "assets/audio/guruswamy/bhajan-ayyappa_swamy_namavali-004.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Swamy Namavali · line 4",
-  "te": "ఓం భూతనాథాయ నమః",
-  "translit": "Om Bhutanathaya Namaha",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.ayyappa_swamy_namavali.005",
-  "file": "assets/audio/guruswamy/bhajan-ayyappa_swamy_namavali-005.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Swamy Namavali · line 5",
-  "te": "ఓం శబరిగిరీశాయ నమః",
-  "translit": "Om Sabarigirishaya Namaha",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.govinda_namalu.001",
-  "file": "assets/audio/guruswamy/bhajan-govinda_namalu-001.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Govinda Namalu · line 1",
-  "te": "శ్రీనివాసా గోవిందా శ్రీ వేంకటేశా గోవిందా",
-  "translit": "Srinivasa Govinda Sri Venkatesa Govinda",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.govinda_namalu.002",
-  "file": "assets/audio/guruswamy/bhajan-govinda_namalu-002.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Govinda Namalu · line 2",
-  "te": "భక్తవత్సల గోవిందా భాగవతప్రియ గోవిందా",
-  "translit": "Bhaktavatsala Govinda Bhagavatapriya Govinda",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.govinda_namalu.003",
-  "file": "assets/audio/guruswamy/bhajan-govinda_namalu-003.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Govinda Namalu · line 3",
-  "te": "నిత్యనిర్మల గోవిందా నీలమేఘశ్యామ గోవిందా",
-  "translit": "Nityanirmala Govinda Nilameghashyama Govinda",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.govinda_namalu.004",
-  "file": "assets/audio/guruswamy/bhajan-govinda_namalu-004.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Govinda Namalu · line 4",
-  "te": "గోవిందా హరి గోవిందా గోకులనందన గోవిందా",
-  "translit": "Govinda Hari Govinda Gokulanandana Govinda",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.hare_rama_maha_mantra.001",
-  "file": "assets/audio/guruswamy/bhajan-hare_rama_maha_mantra-001.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Hare Rama Hare Krishna · line 1",
-  "te": "హరే రామ హరే రామ రామ రామ హరే హరే",
-  "translit": "Hare Rama Hare Rama Rama Rama Hare Hare",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.hare_rama_maha_mantra.002",
-  "file": "assets/audio/guruswamy/bhajan-hare_rama_maha_mantra-002.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Hare Rama Hare Krishna · line 2",
-  "te": "హరే కృష్ణ హరే కృష్ణ కృష్ణ కృష్ణ హరే హరే",
-  "translit": "Hare Krishna Hare Krishna Krishna Krishna Hare Hare",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.haro_hara.001",
-  "file": "assets/audio/guruswamy/bhajan-haro_hara-001.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Haro Hara · line 1",
-  "te": "హరోం హర హర హరోం హర",
-  "translit": "Harom Hara Hara Harom Hara",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.haro_hara.002",
-  "file": "assets/audio/guruswamy/bhajan-haro_hara-002.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Haro Hara · line 2",
-  "te": "వేల్ మురుగా వేల్ వేల్ మురుగా",
-  "translit": "Vel Muruga Vel Vel Muruga",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.om_gam_ganapataye.001",
-  "file": "assets/audio/guruswamy/bhajan-om_gam_ganapataye-001.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Om Gam Ganapataye Namaha · line 1",
-  "te": "ఓం గం గణపతయే నమః",
-  "translit": "Om Gam Ganapataye Namaha",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.om_gam_ganapataye.002",
-  "file": "assets/audio/guruswamy/bhajan-om_gam_ganapataye-002.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Om Gam Ganapataye Namaha · line 2",
-  "te": "గణపతి బప్పా మోరియా",
-  "translit": "Ganapati Bappa Moriya",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.sai_namo_namah.001",
-  "file": "assets/audio/guruswamy/bhajan-sai_namo_namah-001.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Om Sai Namo Namah · line 1",
-  "te": "ఓం సాయి నమో నమః శ్రీ సాయి నమో నమః",
-  "translit": "Om Sai Namo Namah Sri Sai Namo Namah",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.sai_namo_namah.002",
-  "file": "assets/audio/guruswamy/bhajan-sai_namo_namah-002.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Om Sai Namo Namah · line 2",
-  "te": "జయ జయ సాయి నమో నమః సద్గురు సాయి నమో నమః",
-  "translit": "Jaya Jaya Sai Namo Namah Sadguru Sai Namo Namah",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.sri_rama_jaya_rama.001",
-  "file": "assets/audio/guruswamy/bhajan-sri_rama_jaya_rama-001.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Sri Rama Jaya Rama · line 1",
-  "te": "శ్రీ రామ జయ రామ జయ జయ రామ",
-  "translit": "Sri Rama Jaya Rama Jaya Jaya Rama",
-  "en": ""
- },
- {
-  "id": "audio.gs.bhajan.sri_rama_jaya_rama.002",
-  "file": "assets/audio/guruswamy/bhajan-sri_rama_jaya_rama-002.mp3",
-  "section": "Bhajans (no recording yet)",
-  "where": "Sri Rama Jaya Rama · line 2",
-  "te": "సీతా రామ జయ సీతా రామ",
-  "translit": "Sita Rama Jaya Sita Rama",
   "en": ""
  },
  {

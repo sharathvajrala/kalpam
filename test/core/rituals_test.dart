@@ -5,6 +5,8 @@ import 'package:kalpam/app/app_state.dart';
 import 'package:kalpam/core/content/pack_repository.dart';
 import 'package:kalpam/core/profile/family_profile.dart';
 import 'package:kalpam/core/rituals/daily_rituals.dart';
+import 'package:kalpam/features/sannidhanam/pooja_setup_screen.dart';
+import 'package:kalpam/pooja_engine/pooja_session.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -19,12 +21,48 @@ void main() {
   }
 
   test('founder weekday map drives Day God mode', () async {
-    const expected = {23: 'shiva', 24: 'hanuman', 25: 'ayyappa', 26: 'sai_baba', 27: 'lakshmi', 28: 'venkateswara', 29: 'surya'};
+    const expected = {23: 'shiva', 24: 'hanuman', 25: 'ganapathy', 26: 'sai_baba', 27: 'lakshmi', 28: 'venkateswara', 29: 'surya'};
     for (final e in expected.entries) {
       final s = await state('2026-11-${e.key}T07:00:00+05:30', {'deity': 'day'});
       expect(s.dayGodMode, isTrue);
       expect(s.deity.id, e.value, reason: 'Nov ${e.key}');
     }
+  });
+
+  test('Wednesday is Ganesha (29 Nov 2026); Ayyappa leads only when chosen', () async {
+    final wed = await state('2026-12-02T07:00:00+05:30', {'deity': 'day'});
+    expect(wed.deity.id, 'ganapathy');
+    expect(wed.sankalpam(deity: wed.deity, vratam: null).full, contains('Ganapathy'));
+    final plan = wed.ritualPlan(RitualSlot.morning);
+    expect(plan.archana!.names.length, 16);
+    // The Ganapathy signature song is wired; its step appears once a
+    // recording is bundled (no placeholder song).
+    expect(wed.deity.rituals.afterArchana, ['om_gam_ganapataye']);
+    final pinned = await state('2026-12-02T07:00:00+05:30', {'deity': 'ayyappa', 'godPinned': true});
+    expect(pinned.deity.id, 'ayyappa');
+    expect(DailyRitualPlanner(repo).daySongs(pinned.deity).map((x) => x.id), ['harivarasanam']);
+  });
+
+  test('every Day God opens its own plate sanctum with the 5-minute Archana and the icon bar', () {
+    for (final id in ['surya', 'shiva', 'hanuman', 'ganapathy', 'sai_baba', 'lakshmi', 'venkateswara']) {
+      expect(PoojaSetupBodyGate.openFor(id), id);
+      expect(DeityPlate.assetFor(id), 'assets/plates/$id.jpg');
+      expect(File(DeityPlate.assetFor(id)!).existsSync(), isTrue, reason: id);
+      expect(File('unity/kalpam-unity/Assets/Kalpam/Resources/Plates/$id/layout.json').existsSync(), isTrue, reason: id);
+      final choices = PoojaChoices.of(repo, repo.deities[id]!);
+      expect(choices.first.id, PoojaChoices.archanaId, reason: id);
+      final steps = choices.first.vidhanam.steps;
+      expect(steps.map((s) => s.upachara), contains('archana'), reason: id);
+      // the same icons as Ayyappa's Archana pooja, every step voiced only by
+      // Guruswamy files (silent until they exist)
+      final icons = {for (final s in steps) PoojaSession.iconFor(s)}..remove(null);
+      expect(icons, containsAll(['deepam', 'pushpam', 'naivedyam', 'aarti', 'bell']), reason: id);
+      for (final s in steps) {
+        expect(s.voice.isPlaceholder || s.voice.uri.startsWith('manifest://audio.gs.'), isTrue, reason: '$id ${s.upachara}');
+      }
+    }
+    // Rituals stay on the guided screen for every god but Ayyappa.
+    expect(PoojaSetupBodyGate.ritualSanctums, {'ayyappa'});
   });
 
   test('the Sankalpam names the day\'s god and that god\'s purpose', () async {

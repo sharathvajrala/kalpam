@@ -50,12 +50,21 @@ void main() {
     AudioManifest.instance = AudioManifest(const {}, const {});
   });
 
-  Future<AppState> boot(WidgetTester t, String date, {String lang = 'en'}) async {
+  /// [god] pins a god (Ayyappa now leads only when chosen or pinned: since
+  /// 29 Nov 2026 Wednesday's Day God is Ganesha).
+  Future<AppState> boot(WidgetTester t, String date, {String lang = 'en', String? god}) async {
     t.view.physicalSize = const Size(1170, 2532);
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
     VoiceGuide.spokenLog = [];
-    SharedPreferences.setMockInitialValues({'onboarded': true, 'lang': lang, 'city': 'hyderabad', 'archanaFormLast': 'short'});
+    SharedPreferences.setMockInitialValues({
+      'onboarded': true,
+      'lang': lang,
+      'city': 'hyderabad',
+      'archanaFormLast': 'short',
+      'deity': ?god,
+      if (god != null) 'godPinned': true,
+    });
     final repo = await t.runAsync(() => PackRepository.load((p) => File(p).readAsString()));
     final fixed = DateTime.parse(date);
     final state = AppState(repo: repo!, prefs: await SharedPreferences.getInstance(), clock: () => fixed);
@@ -105,7 +114,7 @@ void main() {
   });
 
   testWidgets('Morning queue: Guruswamy\'s closing file, once bundled, plays after the Archana and before the song', (t) async {
-    final state = await boot(t, '2026-12-02T06:30:00+05:30');
+    final state = await boot(t, '2026-12-02T06:30:00+05:30', god: 'ayyappa');
     final q = RitualScreen.morningQueue(state.ritualPlan(RitualSlot.morning), lookupAppLocalizations(const Locale('en')))!;
     expect(
       [for (final s in q) s.id],
@@ -128,7 +137,7 @@ void main() {
     // Guruswamy's closing file is still being rendered: not in this build.
     final m = allBundled();
     AudioManifest.instance = AudioManifest(m.tracks, {...m.bundled}..remove('assets/audio/guruswamy/archana-closing-guruswamy.mp3'));
-    final state = await boot(t, '2026-12-02T06:30:00+05:30'); // Wednesday, Ayyappa
+    final state = await boot(t, '2026-12-02T06:30:00+05:30', god: 'ayyappa'); // Ayyappa pinned
     expect(state.deity.id, 'ayyappa');
     await t.runAsync(() => state.saveFamilyProfile(name: 'Sharath', gotra: 'Bharadwaja'));
     await t.scrollUntilVisible(find.byKey(const ValueKey('rituals-card')), 300);
@@ -234,7 +243,7 @@ void main() {
   });
 
   testWidgets('Wednesday: the Ayyappa Archana plays the Guruswamy recording, not TTS', (t) async {
-    final state = await boot(t, '2026-12-02T06:30:00+05:30'); // Wednesday, Ayyappa
+    final state = await boot(t, '2026-12-02T06:30:00+05:30', god: 'ayyappa'); // Ayyappa pinned
     expect(state.deity.id, 'ayyappa');
     await t.scrollUntilVisible(find.byKey(const ValueKey('rituals-card')), 300);
     await t.ensureVisible(find.byKey(const ValueKey('ritual-morning')));

@@ -549,7 +549,7 @@ class _RitualScreenState extends State<RitualScreen> {
     final app = context.app;
     final tt = Theme.of(context).textTheme;
     final plan = app.ritualPlan(widget.slot);
-    final sanctumOpen = PoojaSetupBodyGate.openSanctums.contains(plan.deity.id) && !_complete && _step == 0;
+    final sanctumOpen = PoojaSetupBodyGate.ritualSanctums.contains(plan.deity.id) && !_complete && _step == 0;
     final title = widget.slot == RitualSlot.morning ? (AppLocalizations l) => l.morningRitual : (AppLocalizations l) => l.eveningRitual;
 
     return Scaffold(

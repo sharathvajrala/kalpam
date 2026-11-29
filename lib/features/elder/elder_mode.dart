@@ -68,7 +68,7 @@ void startTodaysPooja(BuildContext context) {
   final slot = currentSlot(app);
   final plan = app.ritualPlan(slot);
   final nav = Navigator.of(context);
-  if (PoojaSetupBodyGate.openSanctums.contains(plan.deity.id)) {
+  if (PoojaSetupBodyGate.ritualSanctums.contains(plan.deity.id)) {
     nav.push(MaterialPageRoute(
       fullscreenDialog: true,
       builder: (_) => PoojaScreen(
@@ -142,7 +142,7 @@ class ElderTodayCard extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final slot = currentSlot(app);
     final plan = app.ritualPlan(slot);
-    final inSanctum = PoojaSetupBodyGate.openSanctums.contains(plan.deity.id);
+    final inSanctum = PoojaSetupBodyGate.ritualSanctums.contains(plan.deity.id);
     final done = app.ritualDone(slot);
     final god = context.t(plan.deity.name);
     return GoldCard(

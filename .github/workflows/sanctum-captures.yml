@@ -31,6 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       unity: ${{ steps.u.outputs.unity }}
+      target: ${{ steps.u.outputs.target }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -44,6 +45,10 @@ jobs:
           else
             echo "unity=false" >> $GITHUB_OUTPUT
           fi
+          # "target=day_gods" runs integration_test/day_gods_test.dart (Day God
+          # plate sanctums); the default is the Ayyappa sanctum_test.dart.
+          T=$(grep -o "target=[a-z_]*" .github/sanctum-run.txt 2>/dev/null | head -1 | cut -d= -f2)
+          echo "target=${T:-sanctum}" >> $GITHUB_OUTPUT
           cat $GITHUB_OUTPUT
 
   unity:
@@ -106,7 +111,7 @@ jobs:
           set -o pipefail
           # Build first with the full Xcode log, so a link failure shows which
           # target and which architecture failed (flutter drive hides that).
-          flutter build ios --simulator --debug $DART_DEFINES --target integration_test/sanctum_test.dart -v > captures/ios/build-verbose.log 2>&1
+          flutter build ios --simulator --debug $DART_DEFINES --target integration_test/${{ needs.setup.outputs.target }}_test.dart -v > captures/ios/build-verbose.log 2>&1
           if [ $? -ne 0 ]; then
             echo "::group::Link failure detail"
             grep -n -B3 -A30 "Undefined symbol\|Undefined symbols" captures/ios/build-verbose.log | cut -c1-400 | head -200
@@ -117,7 +122,7 @@ jobs:
             rm -f captures/ios/build-verbose.log
           fi
           CAPTURE_DIR=ios flutter drive -d "$UDID" $DART_DEFINES \
-            --driver test_driver/integration_test.dart --target integration_test/sanctum_test.dart 2>&1 \
+            --driver test_driver/integration_test.dart --target integration_test/${{ needs.setup.outputs.target }}_test.dart 2>&1 \
             | while IFS= read -r line; do
                 echo "$line"
                 case "$line" in
@@ -200,7 +205,7 @@ jobs:
           ram-size: 4096M
           disable-animations: false
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: ./tool/ci_android_sanctum.sh
+          script: SANCTUM_TARGET=${{ needs.setup.outputs.target }} ./tool/ci_android_sanctum.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -249,7 +254,7 @@ jobs:
           ls -laR dl | grep mp4 || true
           git config --global user.name "kalpam-captures"
           git config --global user.email "actions@users.noreply.github.com"
-          DEST_NAME="sanctum-${{ github.run_number }}-${GITHUB_SHA::7}${{ needs.setup.outputs.unity == 'true' && '-unity' || '-standin' }}"
+          DEST_NAME="${{ needs.setup.outputs.target == 'sanctum' && 'sanctum' || needs.setup.outputs.target }}-${{ github.run_number }}-${GITHUB_SHA::7}${{ needs.setup.outputs.unity == 'true' && '-unity' || '-standin' }}"
           for attempt in 1 2 3 4; do
             rm -rf out
             git clone --depth 1 --branch captures "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" out 2>/dev/null || {

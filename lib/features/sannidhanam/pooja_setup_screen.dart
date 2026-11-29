@@ -11,11 +11,17 @@ import '../../pooja_engine/sanctum_bridge.dart';
 import 'placeholder_sanctum.dart';
 import 'pooja_screen.dart';
 
-/// Only the Ayyappa sanctum opens until it has been reviewed (build addendum:
-/// demo the engine with Ayyappa before any other god).
+/// Gods whose painted plate sanctum opens in the Sannidhanam: Ayyappa plus
+/// the seven Day Gods (plates v2, 29 Nov 2026). Every one runs the same
+/// 8-icon flow and Watch Mode; the plate only changes the look.
 class PoojaSetupBodyGate {
-  static const openSanctums = {'ayyappa'};
+  static const openSanctums = {'ayyappa', 'surya', 'shiva', 'hanuman', 'ganapathy', 'sai_baba', 'lakshmi', 'venkateswara'};
   static String openFor(String deityId) => openSanctums.contains(deityId) ? deityId : 'ayyappa';
+
+  /// Gods whose morning ritual runs inside the sanctum (one-tap Today pooja,
+  /// Elder Mode). Only Ayyappa, whose ritual is the Guruswamy sequence; the
+  /// other Day Gods keep the guided ritual screen, which plays their day song.
+  static const ritualSanctums = {'ayyappa'};
 }
 
 /// Pushed from Today ("Daily Pooja"); the Sannidhanam tab shows the same body.
@@ -180,9 +186,11 @@ class PoojaChoices {
   /// when there is one (Ayyappa: Guruswamy's 16-name Archana), else the full
   /// recording, else shown silently.
   static PoojaStep? archanaStep(PackRepository repo, DeityPack d) {
-    for (final id in [...d.stotras, ...d.chantings]) {
+    // The god's own ritual archana first (Surya: the Dwadasa namavali).
+    final own = d.rituals.archana;
+    for (final id in [?own, ...d.stotras, ...d.chantings]) {
       final s = repo.stotras[id];
-      if (s == null || !(s.category == 'ashtottaram' || s.category == 'saranam')) continue;
+      if (s == null || !(id == own || s.category == 'ashtottaram' || s.category == 'saranam')) continue;
       final rec = !s.shortSung.isPlaceholder ? s.shortSung : s.sung;
       final names = s.lines.length > 16 && !s.shortSung.isPlaceholder ? s.lines.take(16).toList() : s.lines;
       final step = PoojaStep.archana(
@@ -233,14 +241,14 @@ class PoojaChoices {
   }
 }
 
-/// The god's painted sanctum plate (Ayyappa today); other gods keep the
-/// stand-in until the team supplies their plates.
+/// The god's painted sanctum plate (Ayyappa + the Day God plates v2); any
+/// other god keeps the stand-in until its plate arrives.
 class DeityPlate extends StatelessWidget {
   const DeityPlate({super.key, required this.deity, required this.fallback});
   final DeityPack deity;
   final Widget fallback;
 
-  static const plates = {'ayyappa'};
+  static const plates = PoojaSetupBodyGate.openSanctums;
   static String? assetFor(String id) => plates.contains(id) ? 'assets/plates/$id.jpg' : null;
 
   @override

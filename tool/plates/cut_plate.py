@@ -14,6 +14,7 @@ painted flames to bring alive, and the plate anchors (idol chest, feet,
 peetham top, step, floor, lamps) the 3D ritual items are placed from.
 
 Usage: python3 tool/plates/cut_plate.py ayyappa path/to/hero.png
+       python3 tool/plates/cut_plate.py shiva "" path/to/day-god-plates/   (uses CONFIG src)
 Every god gets its own CONFIG entry (polygons and rows are per plate).
 Needs: numpy, opencv-python-headless, scipy.
 """
@@ -65,6 +66,117 @@ CONFIG = {
     },
 }
 
+# Day God plates v2 (Puppy, 29 Nov 2026): painted in the hero plate's
+# composition (same arch, peetham, steps, deepam stands, curtains), so each
+# god inherits the Ayyappa cut and overrides only the idol polygons and the
+# anchors the 3D items use. Coordinates read off each plate at 1120 x 2240.
+# "rig" holds per-god placement for the real-3D items (PlateSanctum.cs):
+# lap = the collider flowers settle on in front of the idol (Shiva: the
+# yoni), bell = where the ghanta hangs (Shiva: left, clear of the trishul).
+BASE_ANCHORS = CONFIG["ayyappa"]["anchors"]
+
+
+# The prabhavali's dragon brackets and the pillars under them (same place on
+# every v2 plate): background unless a god's hand passes in front.
+PRABHAVALI_BGD = [[(140, 620), (300, 620), (300, 850), (140, 850)], [(820, 620), (980, 620), (980, 850), (820, 850)],
+                  [(140, 850), (235, 850), (235, 1170), (140, 1170)], [(885, 850), (980, 850), (980, 1170), (885, 1170)]]
+
+
+def god(src, probable, sure, crown, anchors, rig=None, extra_sure=(), extra_probable=(), bgd=None, **kw):
+    c = dict(CONFIG["ayyappa"])
+    c.update(src=src, idol_probable=probable, idol_sure=sure, crown_tip=crown, extra_sure=list(extra_sure),
+             extra_probable=list(extra_probable), bgd=PRABHAVALI_BGD if bgd is None else bgd,
+             anchors={**BASE_ANCHORS, **anchors}, rig=rig or {}, **kw)
+    return c
+
+
+CONFIG.update({
+    "ganapathy": god(
+        "plate-ganesha.webp",
+        [(500, 480), (630, 480), (700, 600), (760, 700), (780, 1000), (820, 1100), (890, 1180), (910, 1450),
+         (960, 1800), (960, 1890), (180, 1890), (170, 1600), (220, 1450), (240, 1180), (330, 1100), (340, 1000),
+         (360, 700), (420, 600)],
+        [(540, 540), (600, 540), (650, 700), (740, 780), (770, 900), (860, 1200), (880, 1450), (900, 1800),
+         (220, 1800), (240, 1450), (260, 1200), (370, 900), (400, 780), (490, 700)],
+        [(536, 492), (592, 492), (600, 560), (528, 560)],
+        {"idolFace": (564, 790), "idolChest": (564, 1000), "idolFeet": (564, 1566)},
+        rig={"lap": (560, 1320), "lapWidth": 0.62},
+        bgd=[[(140, 620), (340, 620), (340, 755), (215, 755), (200, 1010), (140, 1010)],
+             [(780, 620), (980, 620), (980, 1010), (950, 1010), (950, 755), (780, 755)],
+             [(140, 1010), (240, 1010), (240, 1180), (140, 1180)], [(890, 1010), (980, 1010), (980, 1180), (890, 1180)]],
+        extra_probable=[[(212, 758), (348, 758), (348, 1012), (206, 1012)], [(782, 758), (948, 758), (948, 1012), (782, 1012)]],
+        extra_sure=[[(255, 785), (315, 785), (315, 825), (255, 825)], [(262, 885), (325, 885), (325, 975), (262, 975)],
+                    [(852, 885), (902, 885), (902, 975), (852, 975)]]),
+    "shiva": god(
+        "plate-shiva.webp",
+        [(470, 725), (650, 725), (680, 840), (700, 940), (790, 1060), (800, 1290), (990, 1320), (990, 1640),
+         (980, 1890), (150, 1890), (140, 1640), (150, 1320), (400, 1290), (410, 1060), (440, 940), (450, 840)],
+        # the Lingam's shaft, the yoni and peetham (hood and neck below as extras)
+        [(470, 1010), (650, 1010), (660, 1300), (940, 1390), (940, 1600), (900, 1800), (220, 1800), (190, 1600),
+         (190, 1390), (460, 1300)],
+        [(536, 745), (604, 745), (612, 800), (528, 800)],
+        {"idolFace": (560, 900), "idolChest": (560, 1110), "idolFeet": (560, 1345)},
+        rig={"lap": (560, 1390), "lapWidth": 0.78, "torsoWidth": 0.12, "bell": (0.14, 0.44), "aartiRadius": (0.3, 0.4)},
+        # the halo seen between the hood and the neck, and between the shaft
+        # and the cobra's body, stays on the wall
+        bgd=PRABHAVALI_BGD + [[(486, 915), (528, 915), (528, 982), (486, 982)], [(600, 915), (648, 915), (648, 982), (600, 982)],
+                              [(652, 1170), (684, 1170), (684, 1280), (652, 1280)],
+                              [(140, 1430), (250, 1430), (250, 1590), (140, 1590)], [(880, 1430), (990, 1430), (990, 1590), (880, 1590)]],
+        extra_sure=[[(515, 790), (605, 790), (612, 880), (508, 880)], [(540, 880), (585, 880), (585, 1000), (540, 1000)],
+                    [(700, 1080), (740, 1080), (740, 1260), (700, 1260)]]),
+    "hanuman": god(
+        "plate-hanuman.webp",
+        [(500, 465), (620, 465), (700, 530), (820, 540), (840, 800), (860, 1100), (900, 1400), (940, 1600),
+         (960, 1890), (180, 1890), (180, 1600), (240, 1400), (260, 1100), (290, 800), (300, 495), (460, 495)],
+        [(530, 520), (600, 520), (640, 760), (760, 860), (780, 1300), (700, 1560), (900, 1800), (220, 1800),
+         (440, 1560), (360, 1300), (380, 860), (480, 760)],
+        [(534, 472), (590, 472), (600, 540), (524, 540)],
+        {"idolFace": (561, 680), "idolChest": (564, 880), "idolFeet": (564, 1610)},
+        rig={"lap": (560, 1250), "lapWidth": 0.4},
+        extra_sure=[[(360, 540), (420, 540), (420, 900), (380, 900)]],
+        extra_probable=[[(300, 495), (470, 495), (470, 1000), (300, 1000)], [(660, 540), (830, 540), (830, 1190), (660, 1190)]]),
+    "surya": god(
+        "plate-surya.webp",
+        [(520, 455), (600, 455), (680, 560), (700, 700), (860, 700), (870, 980), (820, 1000), (800, 1300),
+         (790, 1520), (990, 1530), (990, 1890), (140, 1890), (140, 1530), (330, 1520), (320, 1300), (290, 1000),
+         (270, 980), (280, 700), (440, 700), (460, 560)],
+        [(530, 520), (590, 520), (640, 740), (760, 800), (760, 1500), (940, 1600), (940, 1800), (190, 1800),
+         (190, 1600), (370, 1500), (370, 800), (480, 740)],
+        [(530, 466), (584, 466), (592, 530), (522, 530)],
+        {"idolFace": (556, 694), "idolChest": (556, 880), "idolFeet": (564, 1550), "peethamTop": (560, 1590)},
+        rig={"lap": (560, 1250), "lapWidth": 0.4}),
+    "sai_baba": god(
+        "plate-saibaba.webp",
+        [(500, 555), (620, 555), (700, 640), (760, 800), (820, 1000), (860, 1200), (900, 1400), (960, 1600),
+         (960, 1890), (160, 1890), (160, 1440), (220, 1300), (260, 1000), (300, 800), (420, 640)],
+        [(520, 600), (600, 600), (660, 760), (800, 1150), (840, 1300), (800, 1600), (900, 1800), (220, 1800),
+         (240, 1600), (330, 1300), (300, 1100), (420, 760)],
+        [(520, 566), (596, 566), (604, 620), (512, 620)],
+        {"idolFace": (556, 700), "idolChest": (556, 930), "idolFeet": (600, 1566)},
+        rig={"lap": (600, 1200), "lapWidth": 0.6}),
+    "lakshmi": god(
+        "plate-lakshmi.webp",
+        [(510, 500), (610, 500), (700, 600), (720, 780), (860, 800), (870, 1000), (940, 1270), (1000, 1500),
+         (990, 1890), (150, 1890), (150, 1500), (190, 1270), (260, 1000), (270, 800), (410, 780), (420, 600)],
+        [(530, 540), (590, 540), (640, 700), (760, 860), (800, 1100), (900, 1350), (940, 1560), (900, 1800),
+         (220, 1800), (220, 1560), (300, 1350), (360, 1100), (400, 860), (480, 700)],
+        [(530, 512), (586, 512), (596, 570), (522, 570)],
+        {"idolFace": (556, 720), "idolChest": (556, 910), "idolFeet": (564, 1534)},
+        rig={"lap": (560, 1320), "lapWidth": 0.75}),
+    "venkateswara": god(
+        "plate-venkateswara.webp",
+        [(510, 450), (610, 450), (680, 600), (830, 640), (840, 900), (820, 1100), (820, 1400), (940, 1580),
+         (960, 1890), (170, 1890), (170, 1580), (300, 1400), (300, 1100), (290, 900), (300, 640), (440, 600)],
+        [(530, 500), (590, 500), (630, 700), (720, 800), (740, 1100), (700, 1560), (900, 1800), (220, 1800),
+         (420, 1560), (380, 1100), (400, 800), (490, 700)],
+        [(536, 460), (588, 460), (598, 530), (526, 530)],
+        {"idolFace": (561, 694), "idolChest": (564, 880), "idolFeet": (560, 1580)},
+        rig={"lap": (560, 1250), "lapWidth": 0.4},
+        # the raised upper hands with chakra and shankha stay with the idol
+        extra_probable=[[(300, 640), (440, 640), (440, 905), (300, 905)], [(690, 640), (830, 640), (830, 905), (690, 905)]],
+        extra_sure=[[(315, 805), (360, 805), (360, 880), (315, 880)], [(770, 805), (815, 805), (815, 880), (770, 880)]]),
+})
+
 
 def feather(mask, px):
     m = mask.astype(np.float32) / 255.0
@@ -81,6 +193,14 @@ def idol_mask(im, c):
     cv2.fillPoly(mask, [np.array(c["idol_probable"])], cv2.GC_PR_FGD)
     cv2.fillPoly(mask, [np.array(c["idol_sure"])], cv2.GC_FGD)
     cv2.fillPoly(mask, [np.array(c["crown_tip"])], cv2.GC_FGD)
+    # the prabhavali's dragons and pillars stay on the wall layer, except
+    # where the god's own hands and attributes pass in front of them
+    for poly in c.get("bgd", []):
+        cv2.fillPoly(mask, [np.array(poly)], cv2.GC_BGD)
+    for poly in c.get("extra_probable", []):
+        cv2.fillPoly(mask, [np.array(poly)], cv2.GC_PR_FGD)
+    for poly in c.get("extra_sure", []):
+        cv2.fillPoly(mask, [np.array(poly)], cv2.GC_FGD)
     bgd = np.zeros((1, 65)); fgd = np.zeros((1, 65))
     cv2.grabCut(im, mask, None, bgd, fgd, 6, cv2.GC_INIT_WITH_MASK)
     m = np.where((mask == 1) | (mask == 3), 255, 0).astype(np.uint8)
@@ -261,8 +381,9 @@ def flames(im, layer_of):
 
 
 def main():
-    god, path = sys.argv[1], sys.argv[2]
+    god = sys.argv[1]
     c = CONFIG[god]
+    path = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else os.path.join(sys.argv[3] if len(sys.argv) > 3 else ".", c["src"])
     im = cv2.imread(path)
     if im is None:
         raise SystemExit("cannot read " + path)
@@ -343,8 +464,16 @@ def main():
     anchors = {k: [round(x / W, 4), round(y / H, 4)] for k, (x, y) in c["anchors"].items()}
     anchors["lampL"] = [round(axes[0] / W, 4), round(1430 / H, 4)]
     anchors["lampR"] = [round(axes[1] / W, 4), round(1430 / H, 4)]
+    rig = {}
+    for k, v in c.get("rig", {}).items():
+        if isinstance(v, tuple) and len(v) == 2 and max(v) > 1.5:  # plate pixels
+            rig[k] = [round(v[0] / W, 4), round(v[1] / H, 4)]
+        elif isinstance(v, tuple):
+            rig[k] = [round(x, 4) for x in v]
+        else:
+            rig[k] = v
     layout = {
-        "god": god, "plateAspect": W / H, "camera": c["camera"], "layers": layers,
+        "god": god, "plateAspect": W / H, "camera": c["camera"], "layers": layers, "rig": rig,
         "flames": flames(im, layer_of), "anchors": anchors,
         "source": "Kalpam plate (project-generated art, cleared for in-app use)",
     }

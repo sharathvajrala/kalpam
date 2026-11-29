@@ -75,6 +75,10 @@ namespace Kalpam.Sanctum
             var layout = MiniJson.Parse(layoutText.text) as Dictionary<string, object>;
             var camCfg = layout["camera"] as Dictionary<string, object>;
             var anchors = layout["anchors"] as Dictionary<string, object>;
+            // Per-god placement of the real-3D items (Day God plates v2): the
+            // lap / yoni collider flowers settle on, the bell's side, the
+            // aarti circle. Missing keys keep the Ayyappa values.
+            var rigCfg = layout.TryGetValue("rig", out var ro) ? ro as Dictionary<string, object> : null;
 
             var view = new PlateView
             {
@@ -199,8 +203,10 @@ namespace Kalpam.Sanctum
             rig.DeepamFlameObj.position = rig.DeepamFlame;
             rig.DeepamFlameObj.localScale = Vector3.one * 0.55f;
 
-            // Bell: hangs on the right, in front of the pillar.
-            rig.BellPivot.position = view.ToWorld(0.86f, 0.44f, dFront + 0.1f);
+            // Bell: hangs on the right, in front of the pillar (Shiva: on the
+            // left, clear of the trishul).
+            Vector2 bellAt = UV(rigCfg, "bell", new Vector2(0.86f, 0.44f));
+            rig.BellPivot.position = view.ToWorld(bellAt, dFront + 0.1f);
             rig.BellPivot.localScale = Vector3.one * 0.55f;
 
             // Coconut and shankh on the floor either side of the deepam.
@@ -216,12 +222,12 @@ namespace Kalpam.Sanctum
             rig.PourFrom = rig.IdolCenter + new Vector3(0.05f, 0.62f, -0.12f);
 
             // Aarti: rests in front of the lap; follows the finger on a plane in front of the idol.
-            rig.PlateRest = view.ToWorld(0.5f, 0.64f, dIdol - 0.55f);
+            rig.PlateRest = view.ToWorld(UV(rigCfg, "plateRest", new Vector2(0.5f, 0.64f)), dIdol - 0.55f);
             rig.PlatePlaneZ = view.ToWorld(chest, dIdol - 0.5f).z;
             rig.PlateMin = new Vector3(-0.5f, rig.IdolFeet.y - 0.1f, 0);
             rig.PlateMax = new Vector3(0.5f, rig.IdolCenter.y + 0.65f, 0);
             rig.AartiCenter = rig.IdolCenter + new Vector3(0, 0.02f, -0.3f);
-            rig.AartiRadius = new Vector2(0.34f, 0.42f);
+            rig.AartiRadius = UV(rigCfg, "aartiRadius", new Vector2(0.34f, 0.42f));
             rig.AartiPlate.position = rig.PlateRest;
 
             // Naivedyam tray: lifted from the floor onto the peetham at the feet.
@@ -254,14 +260,16 @@ namespace Kalpam.Sanctum
             rig.Yagnopavitam = yag.transform;
 
             // ---------------------------------------------------- colliders
-            BuildColliders(rig, view, dIdol, dFront, feet, peetham, step);
+            BuildColliders(rig, view, dIdol, dFront, feet, peetham, step, chest,
+                UV(rigCfg, "lap", new Vector2(0.5f, 0.6f)), F(rigCfg, "lapWidth", 0.55f), F(rigCfg, "torsoWidth", 0.13f));
             Debug.Log($"[Kalpam] plate sanctum {god}: {layers.Count} layers, {(flames?.Count ?? 0)} living flames");
             return rig;
         }
 
         static float Get(Dictionary<string, float> d, string k, float f) => d.TryGetValue(k, out var v) ? v : f;
 
-        static void BuildColliders(SanctumRig rig, PlateView view, float dIdol, float dFront, Vector2 feet, Vector2 peetham, Vector2 step)
+        static void BuildColliders(SanctumRig rig, PlateView view, float dIdol, float dFront, Vector2 feet, Vector2 peetham, Vector2 step,
+            Vector2 chest, Vector2 lapAt, float lapWidth, float torsoWidth)
         {
             var root = new GameObject("Colliders").transform;
             root.SetParent(rig.Root, false);
@@ -286,21 +294,22 @@ namespace Kalpam.Sanctum
             // peetham top, level with the painted rim, out to just in front of the feet
             float py = view.ToWorld(peetham, dIdol - 0.4f).y;
             Box(new Vector3(0, (py + sy) * 0.5f, idolZ - 0.2f), new Vector3(idolW * 0.72f, Mathf.Max(0.05f, py - sy), 0.6f));
-            // lap: a capsule across the raised knees
+            // lap: a capsule across the raised knees (Shiva: the yoni rim;
+            // standing gods: a narrow one at the thighs)
             var lap = new GameObject("lap");
             lap.transform.SetParent(root, false);
-            lap.transform.position = view.ToWorld(0.5f, 0.6f, dIdol - 0.1f);
+            lap.transform.position = view.ToWorld(lapAt, dIdol - 0.1f);
             var cap = lap.AddComponent<CapsuleCollider>();
             cap.direction = 0;
             cap.radius = 0.12f;
-            cap.height = idolW * 0.55f;
+            cap.height = idolW * lapWidth;
             rig.Colliders.Add(cap);
             // torso
             var torso = new GameObject("torso");
             torso.transform.SetParent(root, false);
-            torso.transform.position = view.ToWorld(0.5f, 0.42f, dIdol);
+            torso.transform.position = view.ToWorld(chest.x, chest.y - 0.008f, dIdol);
             var tc = torso.AddComponent<CapsuleCollider>();
-            tc.radius = idolW * 0.13f;
+            tc.radius = idolW * torsoWidth;
             tc.height = 0.75f;
             rig.Colliders.Add(tc);
             // behind the idol, so flowers stay in the sanctum
