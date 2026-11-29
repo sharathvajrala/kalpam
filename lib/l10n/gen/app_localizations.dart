@@ -626,12 +626,6 @@ abstract class AppLocalizations {
   /// **'Stopped. Press play to continue from this step.'**
   String get poojaStopped;
 
-  /// No description provided for @moolaMantram.
-  ///
-  /// In en, this message translates to:
-  /// **'Moola Mantram'**
-  String get moolaMantram;
-
   /// No description provided for @playRitual.
   ///
   /// In en, this message translates to:
@@ -2239,6 +2233,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today\'s song'**
   String get daySong;
+
+  /// No description provided for @moolaMantram.
+  ///
+  /// In en, this message translates to:
+  /// **'Moola Mantram'**
+  String get moolaMantram;
 
   /// No description provided for @daySongDesc.
   ///
