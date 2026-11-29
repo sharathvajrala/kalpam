@@ -1,0 +1,200 @@
+11-29 21:20:19.975  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:20:19.975  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:20:19.975  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:20:19.975  6661  6909 I Unity   : 
+11-29 21:20:21.017  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:20:21.017  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:20:21.017  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:20:21.017  6661  6909 I Unity   : 
+11-29 21:20:22.184  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:20:22.184  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:20:22.184  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:20:22.184  6661  6909 I Unity   : 
+11-29 21:20:23.417  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:20:23.417  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:20:23.417  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:20:23.417  6661  6909 I Unity   : 
+11-29 21:20:24.574  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:20:24.574  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:20:24.574  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:20:24.574  6661  6909 I Unity   : 
+11-29 21:20:25.640  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:20:25.640  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:20:25.640  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:20:25.640  6661  6909 I Unity   : 
+11-29 21:20:26.940  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:20:26.940  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:20:26.940  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:20:26.940  6661  6909 I Unity   : 
+11-29 21:20:27.858  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:20:27.858  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:20:27.858  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:20:27.858  6661  6909 I Unity   : 
+11-29 21:20:28.996  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:20:28.996  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:20:28.996  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:20:28.996  6661  6909 I Unity   : 
+11-29 21:20:54.060  6661  6909 I Unity   : [Kalpam] loadSanctum sai_baba god=sai_baba re-dressed archana=16 devotee='' gotram=''
+11-29 21:20:54.060  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:20:54.060  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:LoadSanctum(Dictionary`2)
+11-29 21:20:54.060  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 21:20:54.060  6661  6909 I Unity   : 
+11-29 21:22:28.095  6661  6909 I Unity   : [Kalpam] plate sanctum lakshmi: 5 layers, 70 living flames
+11-29 21:22:28.095  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:22:28.095  6661  6909 I Unity   : Kalpam.Sanctum.PlateSanctum:Build(Transform, SanctumDressing, Int32)
+11-29 21:22:28.095  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Build(SanctumDressing)
+11-29 21:22:28.095  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:LoadSanctum(Dictionary`2)
+11-29 21:22:28.095  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 21:22:28.095  6661  6909 I Unity   : 
+11-29 21:22:28.105  6661  6909 I Unity   : [Kalpam] loadSanctum sanctum_lakshmi god=lakshmi re-dressed archana=16 devotee='' gotram=''
+11-29 21:22:28.105  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:22:28.105  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:LoadSanctum(Dictionary`2)
+11-29 21:22:28.105  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 21:22:28.105  6661  6909 I Unity   : 
+11-29 21:22:57.516  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:22:57.516  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:22:57.516  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:22:57.516  6661  6909 I Unity   : 
+11-29 21:22:58.755  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:22:58.755  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:22:58.755  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:22:58.755  6661  6909 I Unity   : 
+11-29 21:22:59.704  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:22:59.704  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:22:59.704  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:22:59.704  6661  6909 I Unity   : 
+11-29 21:23:00.801  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:23:00.801  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:23:00.801  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:23:00.801  6661  6909 I Unity   : 
+11-29 21:23:02.092  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:23:02.092  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:23:02.092  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:23:02.092  6661  6909 I Unity   : 
+11-29 21:23:03.084  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:23:03.084  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:23:03.084  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:23:03.084  6661  6909 I Unity   : 
+11-29 21:23:04.097  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:23:04.097  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:23:04.097  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:23:04.097  6661  6909 I Unity   : 
+11-29 21:23:05.602  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:23:05.602  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:23:05.602  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:23:05.602  6661  6909 I Unity   : 
+11-29 21:23:06.587  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:23:06.587  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:23:06.587  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:23:06.587  6661  6909 I Unity   : 
+11-29 21:23:31.214  6661  6909 I Unity   : [Kalpam] loadSanctum sanctum_lakshmi god=lakshmi re-dressed archana=16 devotee='' gotram=''
+11-29 21:23:31.214  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:23:31.214  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:LoadSanctum(Dictionary`2)
+11-29 21:23:31.214  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 21:23:31.214  6661  6909 I Unity   : 
+11-29 21:25:06.019  6661  6909 I Unity   : [Kalpam] plate sanctum venkateswara: 5 layers, 52 living flames
+11-29 21:25:06.019  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:25:06.019  6661  6909 I Unity   : Kalpam.Sanctum.PlateSanctum:Build(Transform, SanctumDressing, Int32)
+11-29 21:25:06.019  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Build(SanctumDressing)
+11-29 21:25:06.019  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:LoadSanctum(Dictionary`2)
+11-29 21:25:06.019  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 21:25:06.019  6661  6909 I Unity   : 
+11-29 21:25:06.101  6661  6909 I Unity   : [Kalpam] loadSanctum sanctum_venkateswara god=venkateswara re-dressed archana=16 devotee='' gotram=''
+11-29 21:25:06.101  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:25:06.101  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:LoadSanctum(Dictionary`2)
+11-29 21:25:06.101  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 21:25:06.101  6661  6909 I Unity   : 
+11-29 21:25:35.464  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:25:35.464  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:25:35.464  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:25:35.464  6661  6909 I Unity   : 
+11-29 21:25:36.672  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:25:36.672  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:25:36.672  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:25:36.672  6661  6909 I Unity   : 
+11-29 21:25:37.601  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:25:37.601  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:25:37.601  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:25:37.601  6661  6909 I Unity   : 
+11-29 21:25:38.741  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:25:38.741  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:25:38.741  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:25:38.741  6661  6909 I Unity   : 
+11-29 21:25:39.752  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:25:39.752  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:25:39.752  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:25:39.752  6661  6909 I Unity   : 
+11-29 21:25:41.066  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:25:41.066  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:25:41.066  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:25:41.066  6661  6909 I Unity   : 
+11-29 21:25:42.431  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:25:42.431  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:25:42.431  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:25:42.431  6661  6909 I Unity   : 
+11-29 21:25:43.495  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:25:43.495  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:25:43.495  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:25:43.495  6661  6909 I Unity   : 
+11-29 21:25:44.655  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:25:44.655  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:25:44.655  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:25:44.655  6661  6909 I Unity   : 
+11-29 21:26:09.777  6661  6909 I Unity   : [Kalpam] loadSanctum sanctum_venkateswara god=venkateswara re-dressed archana=16 devotee='' gotram=''
+11-29 21:26:09.777  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:26:09.777  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:LoadSanctum(Dictionary`2)
+11-29 21:26:09.777  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 21:26:09.777  6661  6909 I Unity   : 
+11-29 21:27:44.202  6661  6909 I Unity   : [Kalpam] plate sanctum surya: 5 layers, 60 living flames
+11-29 21:27:44.202  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:27:44.202  6661  6909 I Unity   : Kalpam.Sanctum.PlateSanctum:Build(Transform, SanctumDressing, Int32)
+11-29 21:27:44.202  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Build(SanctumDressing)
+11-29 21:27:44.202  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:LoadSanctum(Dictionary`2)
+11-29 21:27:44.202  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 21:27:44.202  6661  6909 I Unity   : 
+11-29 21:27:44.209  6661  6909 I Unity   : [Kalpam] loadSanctum surya god=surya re-dressed archana=12 devotee='' gotram=''
+11-29 21:27:44.209  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:27:44.209  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:LoadSanctum(Dictionary`2)
+11-29 21:27:44.209  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 21:27:44.209  6661  6909 I Unity   : 
+11-29 21:28:13.608  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:28:13.608  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:28:13.608  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:28:13.608  6661  6909 I Unity   : 
+11-29 21:28:14.648  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:28:14.648  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:28:14.648  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:28:14.648  6661  6909 I Unity   : 
+11-29 21:28:15.732  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:28:15.732  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:28:15.732  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:28:15.732  6661  6909 I Unity   : 
+11-29 21:28:16.780  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:28:16.780  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:28:16.780  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:28:16.780  6661  6909 I Unity   : 
+11-29 21:28:18.073  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:28:18.073  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:28:18.073  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:28:18.073  6661  6909 I Unity   : 
+11-29 21:28:19.155  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:28:19.155  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:28:19.155  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:28:19.155  6661  6909 I Unity   : 
+11-29 21:28:20.204  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:28:20.204  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:28:20.204  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:28:20.204  6661  6909 I Unity   : 
+11-29 21:28:21.382  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:28:21.382  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:28:21.382  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:28:21.382  6661  6909 I Unity   : 
+11-29 21:28:22.485  6661  6909 I Unity   : [Kalpam] dhoop rate=13.5 alive=0
+11-29 21:28:22.485  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:28:22.485  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:Update()
+11-29 21:28:22.485  6661  6909 I Unity   : 
+11-29 21:28:47.205  6661  6909 I Unity   : [Kalpam] loadSanctum surya god=surya re-dressed archana=12 devotee='' gotram=''
+11-29 21:28:47.205  6661  6909 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+11-29 21:28:47.205  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:LoadSanctum(Dictionary`2)
+11-29 21:28:47.205  6661  6909 I Unity   : Kalpam.Sanctum.SanctumApp:OnFlutterMessage(String)
+11-29 21:28:47.205  6661  6909 I Unity   : 
