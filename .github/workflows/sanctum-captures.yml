@@ -222,7 +222,13 @@ jobs:
           # GitHub refuses files over 100 MB: re-encode long recordings, and
           # pull stills from the iOS recording (flutter drive does not relay
           # the iOS app's KALPAM_SHOT markers, so the simulator gets none).
-          sudo apt-get install -y -qq ffmpeg > /dev/null
+          # (refresh the package index first: a stale one 404s on security updates)
+          sudo apt-get update -qq > /dev/null || true
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null || sudo apt-get install -y -qq --fix-missing ffmpeg > /dev/null || true
+          if ! command -v ffmpeg > /dev/null; then
+            echo "::warning::ffmpeg unavailable: recordings over 90 MB are left out of this publish."
+            find dl -name '*.mp4' -size +90M -print -delete
+          fi
           find dl -name '*.mp4' -size +90M | while read -r v; do
             d=$(dirname "$v"); b=$(basename "$v" .mp4)
             if [ ! -d "$d/frames" ]; then
