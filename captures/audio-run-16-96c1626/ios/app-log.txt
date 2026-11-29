@@ -1,0 +1,207 @@
+KALPAM_REPORT platform=ios ui=te systemControls=true
+KALPAM_REPORT voice te: Geeta [te-IN] - Telugu UI: te-IN voice; gender: female; quality: default; 1 candidate(s)
+KALPAM_REPORT voice en: Rishi [en-IN] - English UI: en-IN voice; gender: male; quality: default; 1 candidate(s)
+KALPAM_REPORT bundled recordings: audio.free.gayatri_mantra, audio.free.guru_stotram, audio.free.lakshmi_aarti, audio.free.aarti_sanskrit_female, audio.free.om_chanting, audio.free.om_namah_shivaya, audio.free.subrahmanya_chant, audio.free.maha_mrityunjaya, audio.free.lingashtakam, audio.free.shankh_conch, audio.free.om_single, audio.cc.hanuman_chalisa, audio.cc.harivarasanam_sailaja, audio.cc.harivarasanam_alt, audio.cc.vishnu_sahasranamam, audio.cc.vishnu_sahasranamam_alt, audio.cc.lalitha_sahasranamam, audio.cc.lalitha_sahasranamam_alt, audio.cc.lalitha_sahasranamam_peetika, audio.cc.sai_saranam, audio.cc.sai_baba_chalisa_telugu, audio.cc.sai_telugu_songs, audio.gs.ayyappa.archana_108, audio.gs.ayyappa.step_01, audio.gs.ayyappa.step_02, audio.gs.ayyappa.step_03, audio.gs.ayyappa.step_04, audio.gs.ayyappa.step_05, audio.gs.ayyappa.step_06, audio.gs.ayyappa.step_07, audio.gs.ayyappa.step_08, audio.gs.ayyappa.step_09, audio.gs.ayyappa.step_10, audio.gs.ayyappa.step_11, audio.gs.ayyappa.step_12, audio.gs.ayyappa.step_13, audio.gs.ayyappa.step_14, audio.gs.ayyappa.step_15, audio.gs.ayyappa.step_16, audio.gs.ayyappa.step_17, audio.gs.ayyappa.step_18, audio.gs.ayyappa.step_19, audio.gs.ayyappa.step_20, audio.gs.ayyappa.step_21, audio.gs.ayyappa.step_22, audio.gs.ayyappa.step_23, audio.gs.ayyappa.step_24, audio.gs.ayyappa.step_25, audio.gs.ayyappa.step_26, audio.gs.ayyappa.step_27, audio.gs.ayyappa.step_28, audio.gs.ayyappa.step_29, audio.gs.ayyappa.step_30, audio.gs.ayyappa.step_31, audio.gs.ayyappa.step_32, audio.gs.ayyappa.step_33, audio.gs.ayyappa.step_34, audio.gs.ayyappa.step_35, audio.gs.ayyappa.step_36, audio.gs.ayyappa.step_05a, audio.gs.ayyappa.step_05b, audio.gs.ayyappa.step_05_prompt, audio.gs.ayyappa.archana_16
+KALPAM_CAPTURE ritual-open t=2026-11-29T05:45:38.792874
+KALPAM_REPORT on open (before any tap): idle
+KALPAM_CAPTURE sankalpam-play t=2026-11-29T05:45:42.941537
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | paused
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 2/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 2/6 | playing
+KALPAM_REPORT sankalpam name pause shown (no tap; 05b follows by itself)
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 3/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+KALPAM_REPORT sankalpam finished (pause shown=true), Archana playing by itself
+KALPAM_CAPTURE sankalpam-done t=2026-11-29T05:47:21.343387
+KALPAM_REPORT archana: 12 names (short)
+KALPAM_CAPTURE archana-start t=2026-11-29T05:47:21.347478
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 5s/36s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 7s/36s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 9s/36s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 11s/36s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 13s/36s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 16s/36s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 18s/36s
+KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 20s/36s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 23s/36s
+KALPAM_REPORT back in app: queue on 5/6 (అర్చన), screen shows "కన్నిమూల గణపతి భగవానే శరణం అయ్యప్ప"
+KALPAM_CAPTURE back-in-app t=2026-11-29T05:48:12.132162
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 15s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 17s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 19s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 21s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 23s/305s
+KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 25s/305s
+KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 27s/305s
+KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 30s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 32s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 34s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 36s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 38s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 40s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 42s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 44s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 46s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 48s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 51s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 53s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 55s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 57s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 59s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 61s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 63s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 65s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 67s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 70s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 72s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 74s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 76s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 78s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 80s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 82s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 84s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 86s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 88s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 91s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 93s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 95s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 97s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 99s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 101s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 103s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 105s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 107s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 110s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 112s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 114s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 116s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 118s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 120s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 122s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 124s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 126s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 129s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 131s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 133s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 135s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 137s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 139s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 141s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 143s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 145s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 147s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 150s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 152s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 154s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 156s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 158s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 160s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 162s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 164s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 166s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 168s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 171s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 173s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 175s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 177s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 179s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 181s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 183s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 185s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 188s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 190s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 192s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 194s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 196s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 198s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 200s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 202s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 204s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 207s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 209s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 211s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 213s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 215s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 217s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 219s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 221s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 223s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 226s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 228s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 230s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 232s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 234s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 236s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 238s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 240s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 242s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 244s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 247s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 249s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 251s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 253s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 255s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 257s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 259s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 261s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 263s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 266s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 268s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 270s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 272s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 274s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 276s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 278s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 280s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 282s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 284s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 287s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 289s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 291s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 293s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 295s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 297s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 299s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 301s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 303s/305s
+KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 305s/305s
+KALPAM_REPORT ritual queue finished=true wentBackground=true repeat=Repeat.none
+KALPAM_CAPTURE archana-done t=2026-11-29T05:53:04.031931
+KALPAM_CAPTURE end t=2026-11-29T05:53:10.856734

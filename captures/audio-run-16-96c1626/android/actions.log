@@ -1,0 +1,40 @@
+tts_default_synth: null
+package:com.google.android.tts
+pulse client: 0	module-systemd-login.c	(null)
+pulse client: 6	protocol-native.c	pactl
+05:32:42.743 audio recording started
+05:39:40.461 app: REPORT platform=android ui=te systemControls=true
+05:39:40.472 app: REPORT voice te: te-in-x-tem-network [te-IN] - Telugu UI: te-IN voice; gender: not reported by Android; quality: high; 5 candidate(s) (none downloaded yet)
+05:39:40.486 app: REPORT voice en: en-in-x-ena-network [en-IN] - English UI: en-IN voice; gender: not reported by Android; quality: high; 11 candidate(s) (none downloaded yet)
+05:39:40.496 app: REPORT bundled recordings: audio.free.gayatri_mantra, audio.free.guru_stotram, audio.free.lakshmi_aarti, audio.free.aarti_sanskrit_female, audio.free.om_chanting, audio.free.om_namah_shivaya, audio.free.subrahmanya_chant, audio.free.maha_mrityunjaya, audio.free.lingashtakam, audio.free.shankh_conch, audio.free.om_single, audio.cc.hanuman_chalisa, audio.cc.harivarasanam_sailaja, audio.cc.harivarasanam_alt, audio.cc.vishnu_sahasranamam, audio.cc.vishnu_sahasranamam_alt, audio.cc.lalitha_sahasranamam, audio.cc.lalitha_sahasranamam_alt, audio.cc.lalitha_sahasranamam_peetika, audio.cc.sai_saranam, audio.cc.sai_baba_chalisa_telugu, audio.cc.sai_telugu_songs, audio.gs.ayyappa.archana_108, audio.gs.ayyappa.step_01, audio.gs.ayyappa.step_02, audio.gs.ayyappa.step_03, audio.gs.ayyappa.step_04, audio.gs.ayyappa.step_05, audio.gs.ayyappa.step_06, audio.gs.ayyappa.step_07, audio.gs.ayyappa.step_08, audio.gs.ayyappa.step_09, audio.gs.ayyappa.step_10, audio.gs.ayyappa.step_11, audio.gs.ayyappa.step_12, audio.gs.ayya
+05:39:50.232 app: CAPTURE ritual-open t=2026-11-29T05:39:49.689478
+05:39:53.284 app: REPORT on open (before any tap): idle
+05:39:54.392 app: CAPTURE sankalpam-play t=2026-11-29T05:39:53.859345
+05:40:52.846 app: REPORT sankalpam name pause shown (no tap; 05b follows by itself)
+05:41:31.821 app: REPORT sankalpam finished (pause shown=true), Archana playing by itself
+05:41:31.828 app: CAPTURE sankalpam-done t=2026-11-29T05:41:31.294859
+05:41:31.833 app: REPORT archana: 12 names (short)
+05:41:31.841 app: CAPTURE archana-start t=2026-11-29T05:41:31.300710
+05:41:36.841 archana started: locking in 3 s
+05:41:39.924 PHONE LOCKED (screen off)
+05:41:44.155 screen woken: lock screen showing
+05:41:53.142 screenshot l1-lock-screen-playing
+05:42:09.190 lock-screen button 'pause' not found in UI dump; sent media key 'pause' to the media session instead
+05:42:12.828 screenshot l2-lock-screen-paused
+05:42:18.110 LOCK SCREEN BUTTON tapped: 'Play' at 933,828
+05:42:27.655 screenshot l3-lock-screen-resumed
+05:42:41.218 LOCK SCREEN BUTTON tapped: 'Next track' at 975,996
+05:42:50.868 screenshot l4-lock-screen-next-name
+05:42:51.157 screen off again (still locked)
+05:42:54.732 UNLOCKED: back in the app
+05:42:58.771 INCOMING CALL (simulated)
+05:42:59.201 app: REPORT back in app: queue on 6/6 (హరివరాసనం), screen shows "(Archana over)"
+05:43:00.571 app: CAPTURE back-in-app t=2026-11-29T05:43:00.016972
+05:43:01.754 screenshot l5-during-call
+05:43:05.786 CALL ENDED
+05:43:09.657 screenshot l6-after-call
+05:47:42.703 app: REPORT ritual queue finished=true wentBackground=true repeat=Repeat.none
+05:47:42.739 app: CAPTURE archana-done t=2026-11-29T05:47:42.208161
+05:47:49.124 app: CAPTURE end t=2026-11-29T05:47:48.592655
+wrote captures/android/archana-locked.mp4
+audio check: 914 s recorded, 0 s with sound above the noise floor

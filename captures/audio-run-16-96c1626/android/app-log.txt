@@ -1,0 +1,247 @@
+I/flutter ( 6446): KALPAM_VOICE lang=te platform=android voices=421 chosen=te-in-x-tem-network [te-IN] - Telugu UI: te-IN voice; gender: not reported by Android; quality: high; 5 candidate(s) (none downloaded yet)
+I/flutter ( 6446): KALPAM_VOICES_IN kn-in-x-knm-network|kn-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; en-in-x-end-network|en-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; te-in-x-tem-network|te-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; ml-IN-language|ml-IN|-|high|networkTimeoutMs	notInstalled	legacySetLanguageVoice	networkRetriesCount; hi-in-x-hid-network|hi-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; en-in-x-ene-local|en-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; bn-in-x-bin-network|bn-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; bn-IN-language|bn-IN|-|high|networkTimeoutMs	notInstalled	legacySetLanguageVoice	networkRetriesCount; bn-in-x-bnx-network|bn-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; pa-in-x-pac-local|pa-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; en-in-x-ahp-network|en-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; kn-in-x-knf-local|kn-IN|-|high|networkTimeoutMs	no
+I/flutter ( 6446): KALPAM_VOICE lang=en platform=android voices=421 chosen=en-in-x-ena-network [en-IN] - English UI: en-IN voice; gender: not reported by Android; quality: high; 11 candidate(s) (none downloaded yet)
+I/flutter ( 6446): KALPAM_VOICES_IN kn-in-x-knm-network|kn-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; en-in-x-end-network|en-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; te-in-x-tem-network|te-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; ml-IN-language|ml-IN|-|high|networkTimeoutMs	notInstalled	legacySetLanguageVoice	networkRetriesCount; hi-in-x-hid-network|hi-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; en-in-x-ene-local|en-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; bn-in-x-bin-network|bn-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; bn-IN-language|bn-IN|-|high|networkTimeoutMs	notInstalled	legacySetLanguageVoice	networkRetriesCount; bn-in-x-bnx-network|bn-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; pa-in-x-pac-local|pa-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; en-in-x-ahp-network|en-IN|-|high|networkTimeoutMs	notInstalled	networkRetriesCount; kn-in-x-knf-local|kn-IN|-|high|networkTimeoutMs	no
+I/flutter ( 6446): KALPAM_REPORT platform=android ui=te systemControls=true
+I/flutter ( 6446): KALPAM_REPORT voice te: te-in-x-tem-network [te-IN] - Telugu UI: te-IN voice; gender: not reported by Android; quality: high; 5 candidate(s) (none downloaded yet)
+I/flutter ( 6446): KALPAM_REPORT voice en: en-in-x-ena-network [en-IN] - English UI: en-IN voice; gender: not reported by Android; quality: high; 11 candidate(s) (none downloaded yet)
+I/flutter ( 6446): KALPAM_REPORT bundled recordings: audio.free.gayatri_mantra, audio.free.guru_stotram, audio.free.lakshmi_aarti, audio.free.aarti_sanskrit_female, audio.free.om_chanting, audio.free.om_namah_shivaya, audio.free.subrahmanya_chant, audio.free.maha_mrityunjaya, audio.free.lingashtakam, audio.free.shankh_conch, audio.free.om_single, audio.cc.hanuman_chalisa, audio.cc.harivarasanam_sailaja, audio.cc.harivarasanam_alt, audio.cc.vishnu_sahasranamam, audio.cc.vishnu_sahasranamam_alt, audio.cc.lalitha_sahasranamam, audio.cc.lalitha_sahasranamam_alt, audio.cc.lalitha_sahasranamam_peetika, audio.cc.sai_saranam, audio.cc.sai_baba_chalisa_telugu, audio.cc.sai_telugu_songs, audio.gs.ayyappa.archana_108, audio.gs.ayyappa.step_01, audio.gs.ayyappa.step_02, audio.gs.ayyappa.step_03, audio.gs.ayyappa.step_04, audio.gs.ayyappa.step_05, audio.gs.ayyappa.step_06, audio.gs.ayyappa.step_07, audio.gs.ayyappa.step_08, audio.gs.ayyappa.step_09, audio.gs.ayyappa.step_10, audio.gs.ayyappa.step_11, audio.gs.ayyappa.step_12, audio.gs.ayya
+I/flutter ( 6446): KALPAM_CAPTURE ritual-open t=2026-11-29T05:39:49.689478
+I/flutter ( 6446): KALPAM_REPORT on open (before any tap): idle
+I/flutter ( 6446): KALPAM_QUEUE ritual:ayyappa repeat=off shuffle=off 6 segments: 1.sankalpam-05a 2.sankalpam-prompt 3.name-pause 4.sankalpam-05b 5.archana-16 6.song:harivarasanam
+I/flutter ( 6446): KALPAM_CAPTURE sankalpam-play t=2026-11-29T05:39:53.859345
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | paused
+I/flutter ( 6446): KALPAM_SEQ ritual:ayyappa +0ms start #1 sankalpam-05a
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/6 | playing
+I/flutter ( 6446): KALPAM_SEQ ritual:ayyappa +53463ms start #2 sankalpam-prompt
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 2/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 2/6 | playing
+I/flutter ( 6446): KALPAM_SEQ ritual:ayyappa +57906ms start #3 name-pause
+I/flutter ( 6446): KALPAM_SANKALPAM name pause: Bharadwaja గోత్రోద్భవస్య Rama నామధేయస్య (5.0 s)
+I/flutter ( 6446): KALPAM_VOICE sankalpam name line: te-in-x-tem-network [te-IN] - male te-IN voice (te-in-x-tem)
+I/flutter ( 6446): KALPAM_REPORT sankalpam name pause shown (no tap; 05b follows by itself)
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 3/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 3/6 | playing
+I/flutter ( 6446): KALPAM_SEQ ritual:ayyappa +63053ms start #4 sankalpam-05b
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+I/flutter ( 6446): KALPAM_NOW_PLAYING sankalpam ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 4/6 | playing
+I/flutter ( 6446): KALPAM_SEQ ritual:ayyappa +97204ms start #5 archana-16
+I/flutter ( 6446): KALPAM_REPORT sankalpam finished (pause shown=true), Archana playing by itself
+I/flutter ( 6446): KALPAM_CAPTURE sankalpam-done t=2026-11-29T05:41:31.294859
+I/flutter ( 6446): KALPAM_REPORT archana: 12 names (short)
+I/flutter ( 6446): KALPAM_CAPTURE archana-start t=2026-11-29T05:41:31.300710
+I/flutter ( 6446): KALPAM_CAPTURE lock-now t=2026-11-29T05:41:36.309334
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 5s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 7s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 9s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 11s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 13s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 15s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 17s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 19s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 21s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 23s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 24s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 26s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 28s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 30s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 31s/36s
+I/flutter ( 6446): KALPAM_SEQ ritual:ayyappa +134707ms paused in #5
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | paused | 33s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | paused | 34s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | paused | 34s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | paused | 34s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | paused | 34s/36s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 35s/36s
+I/flutter ( 6446): KALPAM_SEQ ritual:ayyappa +146307ms start #6 song:harivarasanam
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 1s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 3s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 5s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 7s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 8s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 10s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 12s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 14s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 16s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 17s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 19s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 21s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 22s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 24s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 26s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 27s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING BACKGROUND ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 29s/305s
+I/flutter ( 6446): KALPAM_REPORT back in app: queue on 6/6 (హరివరాసనం), screen shows "(Archana over)"
+I/flutter ( 6446): KALPAM_SEQ ritual:ayyappa +185122ms paused in #6
+I/flutter ( 6446): KALPAM_CAPTURE back-in-app t=2026-11-29T05:43:00.016972
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | paused | 31s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | paused | 31s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | paused | 31s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 32s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 33s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 35s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 37s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 39s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 41s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 43s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 45s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 47s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 49s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 51s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 53s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 55s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 58s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 60s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 62s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 64s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 66s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 68s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 70s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 72s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 74s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 77s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 79s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 81s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 83s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 85s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 87s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 89s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 91s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 94s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 96s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 98s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 100s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 102s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 104s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 106s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 108s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 111s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 113s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 115s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 117s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 119s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 121s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 123s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 125s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 127s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 129s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 131s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 134s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 136s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 138s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 140s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 142s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 144s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 146s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 148s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 150s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 153s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 155s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 157s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 159s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 161s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 163s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 165s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 167s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 169s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 171s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 174s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 176s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 178s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 180s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 182s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 184s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 186s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 189s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 191s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 193s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 195s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 197s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 199s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 201s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 203s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 205s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 207s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 210s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 212s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 214s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 216s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 218s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 220s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 222s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 224s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 226s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 228s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 231s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 233s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 235s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 237s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 239s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 241s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 243s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 245s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 247s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 249s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 252s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 254s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 256s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 258s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 260s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 262s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 264s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 266s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 268s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 270s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 273s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 275s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 277s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 279s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 281s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 283s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 285s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 287s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 289s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 291s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 294s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 296s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 298s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 300s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 302s/305s
+I/flutter ( 6446): KALPAM_NOW_PLAYING fg ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 6/6 | playing | 304s/305s
+I/flutter ( 6446): KALPAM_SEQ ritual:ayyappa +467823ms end of queue
+I/flutter ( 6446): KALPAM_REPORT ritual queue finished=true wentBackground=true repeat=Repeat.none
+I/flutter ( 6446): KALPAM_CAPTURE archana-done t=2026-11-29T05:47:42.208161
+I/flutter ( 6446): KALPAM_CAPTURE end t=2026-11-29T05:47:48.592655
