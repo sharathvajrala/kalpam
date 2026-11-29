@@ -308,12 +308,28 @@ class ChantProgram extends AudioProgram {
     engine.syncTo(i, s - _startOf(i));
   }
 
+  /// Plays of the recording asked for (the Bhajans ×11 / ×21 / ×108
+  /// selector); null loops per [repeat]. [pass] is the one sounding now.
+  int? maxPasses;
+  int pass = 1;
+  bool _looping = false;
+
   Future<void> _recordingEnded() async {
-    if (_repeat != Repeat.none) {
-      await _player!.seek(Duration.zero);
-      if (engine.countRepeatsOnMala) engine.japa.tap();
-      engine.syncTo(0, 0);
-      await _player!.play();
+    if (_looping) return;
+    final again = maxPasses != null ? pass < maxPasses! : _repeat != Repeat.none;
+    if (again) {
+      // Seamless: the same loaded track goes back to its start at once.
+      _looping = true;
+      try {
+        await _player!.seek(Duration.zero);
+        pass++;
+        if (engine.countRepeatsOnMala) engine.japa.tap();
+        engine.syncTo(0, 0);
+        await _player!.play();
+        notifyListeners();
+      } finally {
+        _looping = false;
+      }
       return;
     }
     _stopClock();
@@ -471,12 +487,36 @@ class PlaylistProgram extends AudioProgram {
   Repeat _repeat = Repeat.none;
   bool _finished = false;
 
+  /// ×N selector: the current song plays N times, then everything stops
+  /// (no advance). Null: loop per [repeat] until the devotee stops it.
+  int? _passes;
+  int? get passes => _passes;
+  set passes(int? n) {
+    _passes = n;
+    current
+      ..maxPasses = n
+      ..pass = 1;
+    _applyRepeat();
+    notifyListeners();
+  }
+
+  /// The pass of the current song sounding now (1-based).
+  int get pass => current.pass;
+
+  /// A single song loops itself (no reload, so the join is seamless).
+  /// (Recordings only; a read-aloud chant's own repeat means "this line".)
+  void _applyRepeat() => current.repeat =
+      current.usesRecording && _passes == null && (_repeat == Repeat.one || (_repeat == Repeat.all && titles.length == 1))
+      ? Repeat.one
+      : Repeat.none;
+
   void _load(int i) {
     _index = i;
     current = build(i)
-      ..repeat = Repeat.none
+      ..maxPasses = _passes
       ..onFinished = _itemFinished
       ..addListener(notifyListeners);
+    _applyRepeat();
   }
 
   Future<void> _goTo(int i, {required bool autoplay}) async {
@@ -494,6 +534,13 @@ class PlaylistProgram extends AudioProgram {
   void _itemFinished() {
     // Outside the engine's own notification, so the old engine can go.
     scheduleMicrotask(() async {
+      if (_passes != null) {
+        // ×N done: stop here, ready to start again from this song.
+        _finished = true;
+        notifyListeners();
+        onFinished?.call();
+        return;
+      }
       if (_repeat == Repeat.one) return _goTo(_index, autoplay: true);
       if (_index + 1 < titles.length) return _goTo(_index + 1, autoplay: true);
       if (_repeat == Repeat.all) return _goTo(0, autoplay: true);
@@ -527,12 +574,13 @@ class PlaylistProgram extends AudioProgram {
   @override
   set repeat(Repeat r) {
     _repeat = r;
+    _applyRepeat();
     notifyListeners();
   }
 
   @override
   Future<void> play() async {
-    if (_finished) return _goTo(0, autoplay: true);
+    if (_finished) return _goTo(_passes != null ? _index : 0, autoplay: true);
     await current.play();
   }
 

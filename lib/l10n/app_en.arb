@@ -147,6 +147,8 @@
  "seekForward10": "Forward 10 seconds",
  "stopPooja": "Stop pooja",
  "preparingSanctum": "Preparing your Sannidhanam…",
+ "loopForever": "Loop",
+ "playsLabel": "Plays",
  "poojaStopped": "Stopped. Press play to continue from this step.",
  "playRitual": "Play the morning ritual",
  "sankalpamCompleted": "Sankalpam completed",

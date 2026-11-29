@@ -14,7 +14,40 @@ DATE = "2026-11-27"
 def L(en, te, **more):
     d = {"en": en, "te": te}; d.update(more); return d
 
+LYRICS = ROOT.parent.parent / "content" / "lyrics"
+
+def song_lyrics(sid):
+    """content/lyrics/<id>.md (supplied by Puppy) -> {"verses": [[line]], ...}.
+    The letters are kept exactly as written; numbered verses under
+    "## Verses", then the "## Closing" lines as a last verse."""
+    f = LYRICS / f"{sid}.md"
+    if not f.exists():
+        return None
+    verses, section, cur = [], None, None
+    for raw in f.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if line.startswith("## "):
+            section = line[3:].strip().lower(); cur = None
+            if section.startswith("closing"):
+                cur = []; verses.append(cur)
+            continue
+        if section is None or not line:
+            continue
+        if section.startswith("verses"):
+            head = line.split(". ", 1)
+            if head[0].isdigit() and len(head) == 2:
+                cur = [head[1].strip()]; verses.append(cur)
+            elif cur is not None:
+                cur.append(line)
+        elif section.startswith("closing"):
+            cur.append(line)
+    verses = [v for v in verses if v]
+    script = "iast" if "IAST" in f.read_text(encoding="utf-8") else "te"
+    return {"script": script, "source": f"content/lyrics/{sid}.md", "verses": verses} if verses else None
+
 def write(rel, obj):
+    if rel.startswith(("stotras/", "bhajans/")) and isinstance(obj, dict) and (sl := song_lyrics(obj.get("id", ""))):
+        obj = {**obj, "songLyrics": sl}
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

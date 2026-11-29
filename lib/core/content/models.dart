@@ -482,6 +482,7 @@ class StotraItem {
     required this.complete,
     this.alternates = const [],
     this.shortSung = MediaRef.none,
+    this.songLyrics,
   });
   final String id;
   final int version;
@@ -503,6 +504,10 @@ class StotraItem {
   /// false while only a verified sample is bundled (ASSETS_TODO.md).
   final bool complete;
 
+  /// The song's exact text for the Bhajans player, only when supplied in
+  /// `content/lyrics/<id>.md` (never the sample [lines]).
+  final SongLyrics? songLyrics;
+
   factory StotraItem.fromJson(Json j) {
     _checkSchema(j, 'kalpam.stotra');
     final audio = (j['audio'] as Map?)?.cast<String, dynamic>() ?? {};
@@ -520,6 +525,7 @@ class StotraItem {
       shortSung: _media(audio['short']),
       lines: _list(j['lines'], TextLine.fromJson),
       complete: j['complete'] as bool? ?? false,
+      songLyrics: SongLyrics.fromJson(j['songLyrics']),
     );
   }
 }
@@ -538,6 +544,7 @@ class BhajanItem {
     required this.licenseHolder,
     this.source = '',
     this.lyricsVerified = false,
+    this.songLyrics,
   });
   final String id;
   final int version;
@@ -553,6 +560,9 @@ class BhajanItem {
   final List<TextLine> lyrics;
   final List<String> seasons;
   final String? licenseHolder;
+
+  /// The song's exact text, only when supplied in `content/lyrics/<id>.md`.
+  final SongLyrics? songLyrics;
 
   factory BhajanItem.fromJson(Json j) {
     _checkSchema(j, 'kalpam.bhajan');
@@ -574,7 +584,36 @@ class BhajanItem {
       licenseHolder: lic?['holder'] as String?,
       source: j['source'] as String? ?? '',
       lyricsVerified: j['lyricsVerified'] as bool? ?? false,
+      songLyrics: SongLyrics.fromJson(j['songLyrics']),
     );
+  }
+}
+
+/// A song's text as supplied (`content/lyrics/<id>.md`, built into the pack
+/// by tool/build_packs.py): verses of lines plus the closing lines, letters
+/// exactly as written. Without line timings the player paces it by verse.
+class SongLyrics {
+  const SongLyrics({required this.verses, this.script = 'iast', this.source = ''});
+  final List<List<String>> verses;
+  final String script;
+  final String source;
+
+  static SongLyrics? fromJson(Object? j) {
+    if (j is! Map) return null;
+    final verses = [
+      for (final v in (j['verses'] as List? ?? const []))
+        [for (final l in (v as List)) l.toString()],
+    ].where((v) => v.isNotEmpty).toList();
+    if (verses.isEmpty) return null;
+    return SongLyrics(verses: verses, script: j['script'] as String? ?? 'iast', source: j['source'] as String? ?? '');
+  }
+
+  /// The verse sounding at [position] of a [duration]-long recording, with
+  /// the verses spread evenly over it (verse-paced: no per-line guessing).
+  int verseAt(Duration position, Duration duration) {
+    final d = duration.inMilliseconds;
+    if (d <= 0) return 0;
+    return (position.inMilliseconds * verses.length ~/ d).clamp(0, verses.length - 1);
   }
 }
 

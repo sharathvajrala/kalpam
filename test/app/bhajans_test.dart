@@ -51,6 +51,20 @@ void main() {
     await t.pump(const Duration(milliseconds: 300));
     expect(KalpamAudio.instance.program!.playing, isTrue, reason: 'one tap: already playing');
     expect(VoiceGuide.spokenLog, isEmpty);
+    await t.pump(const Duration(milliseconds: 400));
+    // Puppy's text (content/lyrics/harivarasanam.md), letters exactly as supplied.
+    expect(find.byKey(const Key('bhajan-lyrics')), findsOneWidget);
+    expect(find.text('harivarāsanaṃ viśvamohanaṃ'), findsOneWidget);
+    expect(find.byKey(const ValueKey('bhajan-current-verse')), findsOneWidget);
+    expect(find.text('Harivarasanam vishwamohanam'), findsNothing, reason: 'old sample lyrics never come back');
+    // Loop is the default (no count); ×11 shows the current play.
+    expect(find.byKey(const ValueKey('bhajan-pass')), findsNothing);
+    await t.tap(find.byKey(const ValueKey('bhajan-count-11')));
+    await t.pump(const Duration(milliseconds: 100));
+    expect(find.text('1 / 11'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('bhajan-count-loop')));
+    await t.pump(const Duration(milliseconds: 100));
+    expect(find.byKey(const ValueKey('bhajan-pass')), findsNothing);
     KalpamApp.navigatorKey.currentState!.pop();
     await t.pumpAndSettle();
 
@@ -61,6 +75,9 @@ void main() {
       await t.pump(const Duration(milliseconds: 100));
     }
     expect(KalpamAudio.instance.program!.playing, isTrue, reason: 'one tap: already playing');
+    // No supplied text: title and god only, no lyrics placeholder.
+    expect(find.byKey(const Key('bhajan-lyrics')), findsNothing);
+    expect(find.byKey(const ValueKey('bhajan-title')), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('bhajan-play')));
     await t.pump(const Duration(milliseconds: 100));
     expect(KalpamAudio.instance.program!.playing, isFalse, reason: 'the button pauses');

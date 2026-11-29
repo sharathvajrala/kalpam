@@ -4,7 +4,6 @@ import '../../app/app_scope.dart';
 import '../../app/theme.dart';
 import '../../core/content/models.dart';
 import '../../core/voice/recitation.dart';
-import '../grantham/chant_player_screen.dart';
 import 'bhajan_player_screen.dart';
 
 /// Bhajans tab: only real recordings (bhajans reset, founder decision of
@@ -124,7 +123,8 @@ class _BhajanTile extends StatelessWidget {
   }
 }
 
-/// A recorded song or stotra: one tap opens the chant player, already playing.
+/// A recorded song or stotra: one tap opens the bhajan player, already
+/// playing (title + god, plus the text only where it was supplied).
 class _SongTile extends StatelessWidget {
   const _SongTile({required this.stotra});
   final StotraItem stotra;
@@ -133,7 +133,7 @@ class _SongTile extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     return InkWell(
       key: ValueKey('song-${stotra.id}'),
-      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ChantPlayerScreen(stotraId: stotra.id))),
+      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => BhajanPlayerScreen(stotraId: stotra.id))),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Row(children: [

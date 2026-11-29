@@ -81,5 +81,63 @@
     "te": "శరణం అయ్యప్ప"
    }
   }
- ]
+ ],
+ "songLyrics": {
+  "script": "iast",
+  "source": "content/lyrics/harivarasanam.md",
+  "verses": [
+   [
+    "harivarāsanaṃ viśvamohanaṃ",
+    "haridadhīśvaraṃ ārādhyapādukam",
+    "arivimardanaṃ nityanartanaṃ",
+    "hariharātmajaṃ devamāśraye"
+   ],
+   [
+    "śaraṇakīrtanaṃ bhaktamānasaṃ",
+    "bharaṇalōlupaṃ nartanālasaṃ",
+    "aruṇabhāsuraṃ bhūtanāyakaṃ",
+    "hariharātmajaṃ devamāśraye"
+   ],
+   [
+    "praṇayasatyakaṃ prāṇanāyakaṃ",
+    "praṇatakalpakaṃ suprabhāñcitaṃ",
+    "praṇavamandiraṃ kīrtanapriyaṃ",
+    "hariharātmajaṃ devamāśraye"
+   ],
+   [
+    "turagavāhanaṃ sundarānanaṃ",
+    "varagadāyudhaṃ vedavarṇitaṃ",
+    "gurukṛpākaraṃ kīrtanapriyaṃ",
+    "hariharātmajaṃ devamāśraye"
+   ],
+   [
+    "tribhuvanārcitaṃ devatātmakaṃ",
+    "trinayanaprabhuṃ divyadeśikaṃ",
+    "tridaśapūjitaṃ cintitapradaṃ",
+    "hariharātmajaṃ devamāśraye"
+   ],
+   [
+    "bhavabhayāpahaṃ bhāvukāvahaṃ",
+    "bhuvanamōhanaṃ bhūtibhūṣaṇaṃ",
+    "dhavalavāhanaṃ divyavāraṇaṃ",
+    "hariharātmajaṃ devamāśraye"
+   ],
+   [
+    "kalamṛdusmitaṃ sundarānanaṃ",
+    "kalabhakōmalaṃ gātramōhanaṃ",
+    "kalabhakeśarī vājivāhanaṃ",
+    "hariharātmajaṃ devamāśraye"
+   ],
+   [
+    "śritajanapriyaṃ cintitapradaṃ",
+    "śrutivibhūṣaṇaṃ sādhujīvanaṃ",
+    "śrutimanōharaṃ gītalālasaṃ",
+    "hariharātmajaṃ devamāśraye"
+   ],
+   [
+    "śaraṇaṃ ayyappā svāmi śaraṇaṃ ayyappā",
+    "śaraṇaṃ ayyappā svāmi śaraṇaṃ ayyappā"
+   ]
+  ]
+ }
 }

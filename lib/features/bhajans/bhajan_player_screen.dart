@@ -10,27 +10,49 @@ import '../../core/content/localized.dart';
 import '../../core/content/models.dart';
 import '../../core/voice/recitation.dart';
 
+/// One song in the Bhajans tab: a bhajan or a recorded stotra / keertana.
+class _Song {
+  _Song({required this.id, required this.title, required this.deityIds, required this.audio, this.lyrics});
+  final String id;
+  final LocalizedText title;
+  final List<String> deityIds;
+  final MediaRef audio;
+
+  /// Only text supplied in `content/lyrics/<id>.md`; never sample lyrics.
+  final SongLyrics? lyrics;
+}
+
 /// Bhajan player (founder's brief, 29 Nov 2026): the recording plays from
-/// one tap and loops until the devotee stops it (a single bhajan loops
-/// itself, a playlist loops the playlist; the loop button overrides). It
-/// shows the title, the god and play/pause/stop/previous/next, nothing
-/// else: no lyrics, transliteration or line sync, because the words did
-/// not match the recordings. Runs in the audio service, so it keeps playing
-/// with the phone locked.
+/// one tap. With no count chosen it loops seamlessly until the devotee
+/// pauses or stops it; ×11 / ×21 / ×108 plays the song exactly that many
+/// times and then stops, showing the current play ("3 / 11"). A song whose
+/// text was supplied (content/lyrics, e.g. Harivarasanam) shows its exact
+/// letters with the current verse following the audio, paced evenly by
+/// verse; every other song shows title and god only. Runs in the audio
+/// service, so it keeps playing with the phone locked.
 class BhajanPlayerScreen extends StatefulWidget {
-  const BhajanPlayerScreen({super.key, required this.bhajanId, this.playlistIds});
-  final String bhajanId;
+  const BhajanPlayerScreen({super.key, this.bhajanId, this.playlistIds, this.stotraId}) : assert(bhajanId != null || stotraId != null);
+  final String? bhajanId;
+
+  /// A recorded song from a god's stotras (Bhajans tab), played alone.
+  final String? stotraId;
 
   /// The queue (e.g. the season playlist); defaults to just this bhajan.
   final List<String>? playlistIds;
+
+  static const counts = [11, 21, 108];
 
   @override
   State<BhajanPlayerScreen> createState() => _BhajanPlayerScreenState();
 }
 
 class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> {
-  late final List<BhajanItem> _items;
+  late final List<_Song> _items;
   late final PlaylistProgram _list;
+  final _scroll = ScrollController();
+  final _verseKeys = <GlobalKey>[];
+  int _shownVerse = -1;
+  int _shownSong = -1;
   bool _stopped = false;
 
   @override
@@ -38,51 +60,90 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> {
     super.initState();
     final app = AppScope.read(context);
     final repo = app.repo;
-    final ids = (widget.playlistIds ?? [widget.bhajanId]).where(repo.bhajans.containsKey).toList();
-    if (!ids.contains(widget.bhajanId)) ids.insert(0, widget.bhajanId);
-    _items = ids.map((id) => repo.bhajans[id]!).toList();
+    var start = 0;
+    if (widget.stotraId case final sid?) {
+      final st = repo.stotras[sid]!;
+      _items = [_Song(id: st.id, title: st.title, deityIds: st.deityIds, audio: st.sung, lyrics: st.songLyrics)];
+    } else {
+      final first = widget.bhajanId!;
+      final ids = (widget.playlistIds ?? [first]).where(repo.bhajans.containsKey).toList();
+      if (!ids.contains(first)) ids.insert(0, first);
+      _items = [
+        for (final id in ids)
+          if (repo.bhajans[id] case final b?) _Song(id: b.id, title: b.title, deityIds: b.deityIds, audio: b.audio, lyrics: b.songLyrics),
+      ];
+      start = ids.indexOf(first);
+    }
+    String god(_Song s) => godLabel(repo, s.deityIds, app.lang);
     _list =
         PlaylistProgram(
-            id: 'bhajans:${ids.join(',')}',
-            titles: [for (final b in _items) b.title.of(app.lang)],
-            artists: [for (final b in _items) godLabel(repo, b.deityIds, app.lang)],
-            start: ids.indexOf(widget.bhajanId),
+            id: 'bhajans:${_items.map((s) => s.id).join(',')}',
+            titles: [for (final s in _items) s.title.of(app.lang)],
+            artists: [for (final s in _items) god(s)],
+            start: start,
             build: (i) {
-              final b = _items[i];
-              final rec = Recitation.recordingFor(b.audio);
+              final s = _items[i];
+              final rec = Recitation.recordingFor(s.audio);
               if (rec != null) {
                 return recordingProgram(
-                  id: 'bhajan:${b.id}',
-                  title: b.title.of(app.lang),
-                  artist: godLabel(repo, b.deityIds, app.lang),
+                  id: 'bhajan:${s.id}',
+                  title: s.title.of(app.lang),
+                  artist: god(s),
                   lang: app.lang,
                   asset: rec,
                   player: recordingPlayer,
                 );
               }
-              // Only recorded bhajans ship; this stays silent if one ever lacks it.
+              // Only recorded songs are listed; this stays silent if one ever lacks it.
               return ChantProgram(
-                id: 'bhajan:${b.id}',
+                id: 'bhajan:${s.id}',
                 engine: ChantEngine(
-                  lines: [TextLine(id: 'title', script: b.title.of(app.lang), translit: '', meaning: const LocalizedText({}))],
+                  lines: [TextLine(id: 'title', script: s.title.of(app.lang), translit: '', meaning: const LocalizedText({}))],
                 ),
-                title: b.title.of(app.lang),
-                artist: godLabel(repo, b.deityIds, app.lang),
+                title: s.title.of(app.lang),
+                artist: god(s),
                 lang: app.lang,
               );
             },
           )
-          // Loops until the devotee stops it (founder decision, 29 Nov 2026).
-          ..repeat = ids.length > 1 ? Repeat.all : Repeat.one
+          // No count chosen: loops until the devotee stops it (founder decision, 29 Nov 2026).
+          ..repeat = _items.length > 1 ? Repeat.all : Repeat.one
           ..addListener(_onChange);
+    for (final _ in _items.expand((s) => s.lyrics?.verses ?? const <List<String>>[])) {
+      _verseKeys.add(GlobalKey());
+    }
     // One tap: the player opens already playing (founder decision, 29 Nov 2026).
     KalpamAudio.instance.attach(_list).then((_) {
       if (mounted && _list.current.usesRecording) KalpamAudio.instance.play();
     });
   }
 
+  _Song get _song => _items[_list.queueIndex];
+
+  int get _verse => _song.lyrics?.verseAt(_list.position, _list.duration) ?? -1;
+
   void _onChange() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    final v = _verse;
+    if (v >= 0 && (v != _shownVerse || _list.queueIndex != _shownSong)) {
+      _shownVerse = v;
+      _shownSong = _list.queueIndex;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final ctx = _verseKeys.isEmpty ? null : _verseKeys[_keyIndex(v)].currentContext;
+        if (ctx != null && ctx.mounted) Scrollable.ensureVisible(ctx, alignment: 0.25, duration: const Duration(milliseconds: 450));
+      });
+      debugPrint('KALPAM_LYRICS ${_song.id} verse ${v + 1}/${_song.lyrics!.verses.length} at ${_list.position.inMilliseconds}ms');
+    }
+    setState(() {});
+  }
+
+  /// Index into [_verseKeys] of verse [v] of the current song.
+  int _keyIndex(int v) {
+    var k = 0;
+    for (var i = 0; i < _list.queueIndex; i++) {
+      k += _items[i].lyrics?.verses.length ?? 0;
+    }
+    return k + v;
   }
 
   void _toggle() {
@@ -98,16 +159,16 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> {
     if (mounted) setState(() => _stopped = true);
   }
 
-  /// Loop this bhajan → loop the playlist → off → loop this bhajan.
-  void _cycleRepeat() => _list.repeat = switch (_list.repeat) {
-    Repeat.one => _items.length > 1 ? Repeat.all : Repeat.none,
-    Repeat.all => Repeat.none,
-    Repeat.none => Repeat.one,
-  };
+  /// Loop (null) or exactly ×N plays; counting starts again from 1.
+  void _setCount(int? n) {
+    _list.passes = n;
+    debugPrint('KALPAM_REPEAT ${_song.id} plays=${n ?? 'loop'}');
+  }
 
   @override
   void dispose() {
     _list.removeListener(_onChange);
+    _scroll.dispose();
     KalpamAudio.instance.detach(_list).whenComplete(_list.dispose);
     super.dispose();
   }
@@ -115,41 +176,84 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> {
   @override
   Widget build(BuildContext context) {
     final tt = Theme.of(context).textTheme;
-    final b = _items[_list.queueIndex];
+    final s = _song;
     final app = AppScope.of(context);
-    return Scaffold(
-      appBar: AppBar(title: BiL(b.title, style: tt.titleLarge)),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.music_note, size: 72, color: K.gold),
-              const SizedBox(height: 16),
-              Text(
-                b.title.of(app.lang),
-                key: const ValueKey('bhajan-title'),
-                textAlign: TextAlign.center,
-                style: tt.headlineSmall?.copyWith(color: K.maroon, fontFamily: K.teluguSerif),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                godLabel(app.repo, b.deityIds, app.lang),
-                key: const ValueKey('bhajan-god'),
-                textAlign: TextAlign.center,
-                style: tt.titleMedium?.copyWith(color: K.inkSoft),
-              ),
-            ],
-          ),
-        ),
+    final header = [
+      const Icon(Icons.music_note, size: 72, color: K.gold),
+      const SizedBox(height: 16),
+      Text(
+        s.title.of(app.lang),
+        key: const ValueKey('bhajan-title'),
+        textAlign: TextAlign.center,
+        style: tt.headlineSmall?.copyWith(color: K.maroon, fontFamily: K.teluguSerif),
       ),
+      const SizedBox(height: 8),
+      Text(
+        godLabel(app.repo, s.deityIds, app.lang),
+        key: const ValueKey('bhajan-god'),
+        textAlign: TextAlign.center,
+        style: tt.titleMedium?.copyWith(color: K.inkSoft),
+      ),
+    ];
+    final lyrics = s.lyrics;
+    return Scaffold(
+      appBar: AppBar(title: BiL(s.title, style: tt.titleLarge)),
+      body: lyrics == null
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Column(mainAxisSize: MainAxisSize.min, children: header),
+              ),
+            )
+          : ListView(
+              key: const Key('bhajan-lyrics'),
+              controller: _scroll,
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+              children: [
+                ...header,
+                const SizedBox(height: 20),
+                for (final (v, lines) in lyrics.verses.indexed) _verseCard(context, v, lines),
+              ],
+            ),
       bottomNavigationBar: _controls(context),
     );
   }
 
+  Widget _verseCard(BuildContext context, int v, List<String> lines) {
+    final tt = Theme.of(context).textTheme;
+    final current = v == _verse;
+    return AnimatedContainer(
+      key: _verseKeys[_keyIndex(v)],
+      duration: const Duration(milliseconds: 300),
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      decoration: BoxDecoration(
+        color: current ? K.goldSoft.withValues(alpha: 0.35) : Colors.transparent,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: current ? K.gold : Colors.transparent),
+      ),
+      child: Column(
+        key: current ? const ValueKey('bhajan-current-verse') : null,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final l in lines)
+            Text(
+              l,
+              style: tt.titleMedium?.copyWith(
+                height: 1.5,
+                color: current ? K.maroon : K.ink.withValues(alpha: 0.7),
+                fontWeight: current ? FontWeight.w700 : FontWeight.w400,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _controls(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
     final d = _list.duration.inMilliseconds;
+    final n = _list.passes;
     return Container(
       decoration: const BoxDecoration(
         color: K.maroonDeep,
@@ -170,20 +274,19 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> {
                 valueColor: const AlwaysStoppedAnimation(K.goldBright),
               ),
             ),
-            const SizedBox(height: 8),
+            if (n != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  '${_list.pass.clamp(1, n)} / $n',
+                  key: const ValueKey('bhajan-pass'),
+                  style: tt.titleMedium?.copyWith(color: K.goldBright, fontWeight: FontWeight.w700),
+                ),
+              ),
+            const SizedBox(height: 4),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                IconButton(
-                  key: const ValueKey('bhajan-loop'),
-                  tooltip: context.l.loopPlaylist,
-                  onPressed: _cycleRepeat,
-                  icon: Icon(
-                    _list.repeat == Repeat.one ? Icons.repeat_one : Icons.repeat,
-                    color: _list.repeat == Repeat.none ? Colors.white38 : K.goldBright,
-                  ),
-                ),
-                const Spacer(),
                 IconButton(
                   onPressed: _items.length > 1 ? _list.previous : null,
                   icon: const Icon(Icons.skip_previous, color: K.goldSoft, size: 32),
@@ -212,8 +315,30 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> {
                   onPressed: _items.length > 1 ? _list.next : null,
                   icon: const Icon(Icons.skip_next, color: K.goldSoft, size: 32),
                 ),
-                const Spacer(),
-                const SizedBox(width: 48),
+              ],
+            ),
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 6,
+              children: [
+                Text(context.l.playsLabel, style: tt.labelMedium?.copyWith(color: Colors.white70)),
+                ChoiceChip(
+                  key: const ValueKey('bhajan-count-loop'),
+                  selected: n == null,
+                  onSelected: (_) => _setCount(null),
+                  avatar: const Icon(Icons.repeat, size: 16),
+                  label: Text(context.l.loopForever),
+                  visualDensity: VisualDensity.compact,
+                ),
+                for (final c in BhajanPlayerScreen.counts)
+                  ChoiceChip(
+                    key: ValueKey('bhajan-count-$c'),
+                    selected: n == c,
+                    onSelected: (_) => _setCount(c),
+                    label: Text('×$c'),
+                    visualDensity: VisualDensity.compact,
+                  ),
               ],
             ),
           ],
