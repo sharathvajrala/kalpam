@@ -1005,7 +1005,10 @@
   "suprabhatam": null,
   "archana": "ganapathy_ashtottaram",
   "shortCount": 16,
-  "eveningChant": null
+  "eveningChant": null,
+  "afterArchana": [
+   "om_gam_ganapataye"
+  ]
  },
  "status": "phase_a_minimum"
 }

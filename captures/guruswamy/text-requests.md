@@ -5,28 +5,28 @@ wired to the manifest id shown. Lines that already have a real recording are not
 
 | Section | Files |
 |---|---|
-| Sannidhanam pooja steps | 145 |
+| Sannidhanam pooja steps | 156 |
 | Chant-along stotras | 26 |
-| Archana names (ashtottaram / namavali) | 130 |
-| Bhajans (no recording yet) | 29 |
+| Archana names (ashtottaram / namavali) | 142 |
 | Sankalpam fragments (joined by the app) | 148 |
 | Spoken app phrases | 3 |
-| **Total** | **481** |
+| **Total** | **475** |
 
 ## Sannidhanam pooja steps
 
 | File | Where it plays | Telugu | Transliteration / English |
 |---|---|---|---|
-| `pooja-bell-01.mp3` | ayyappa/nitya5 #2, ayyappa/nitya15 #3, ayyappa/shodasha #3, durga/nitya5 #2, durga/nitya15 #3, durga/shodasha #3, ganapathy/nitya5 #2, ganapathy/nitya15 #3, ganapathy/shodasha #3, hanuman/nitya5 #2, hanuman/nitya15 #3, hanuman/shodasha #3, lakshmi/nitya5 #2, lakshmi/nitya15 #3, lakshmi/shodasha #3, shiva/nitya5 #2, shiva/nitya15 #3, shiva/shodasha #3, subrahmanya/nitya5 #2, subrahmanya/nitya15 #3, subrahmanya/shodasha #3, venkateswara/nitya5 #2, venkateswara/nitya15 #3, venkateswara/shodasha #3 | గంట మోగించండి: ఫోన్ ఊపండి (లేదా గంటను తాకండి). | Ring the bell: shake your phone (or tap the bell). |
+| `pooja-bell-01.mp3` | ayyappa/nitya5 #2, ayyappa/nitya15 #3, ayyappa/shodasha #3, durga/nitya5 #2, durga/nitya15 #3, durga/shodasha #3, ganapathy/nitya5 #2, ganapathy/nitya15 #3, ganapathy/shodasha #3, hanuman/nitya5 #2, hanuman/nitya15 #3, hanuman/shodasha #3, lakshmi/nitya5 #2, lakshmi/nitya15 #3, lakshmi/shodasha #3, sai_baba/nitya5 #2, shiva/nitya5 #2, shiva/nitya15 #3, shiva/shodasha #3, subrahmanya/nitya5 #2, subrahmanya/nitya15 #3, subrahmanya/shodasha #3, surya/nitya5 #2, venkateswara/nitya5 #2, venkateswara/nitya15 #3, venkateswara/shodasha #3 | గంట మోగించండి: ఫోన్ ఊపండి (లేదా గంటను తాకండి). | Ring the bell: shake your phone (or tap the bell). |
+| `pooja-pushpam-01.mp3` | ayyappa/nitya15 #6, ayyappa/shodasha #13 | పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ ధర్మశాస్త్రే నమః పుష్పైః పూజయామి | Shower flowers: swipe up three times. Om Sri Dharma Sasthre Namaha — pushpaih pujayami |
 | `pooja-coconut-01.mp3` | ayyappa/nitya15 #10, ayyappa/shodasha #18 | కొబ్బరికాయ కొట్టండి: గట్టిగా కిందికి స్వైప్ చేయండి. ఓం శ్రీ ధర్మశాస్త్రే నమః నారికేళం సమర్పయామి | Break the coconut: swipe down firmly. Om Sri Dharma Sasthre Namaha — narikelam samarpayami |
 | `pooja-shankh-01.mp3` | ayyappa/nitya15 #12, ayyappa/shodasha #20, durga/nitya15 #12, durga/shodasha #20, ganapathy/nitya15 #12, ganapathy/shodasha #20, hanuman/nitya15 #12, hanuman/shodasha #20, lakshmi/nitya15 #12, lakshmi/shodasha #20, shiva/nitya15 #12, shiva/shodasha #20, subrahmanya/nitya15 #12, subrahmanya/shodasha #20, venkateswara/nitya15 #12, venkateswara/shodasha #20 | మైక్‌లోకి ఊదండి లేదా శంఖాన్ని నొక్కి పట్టుకోండి. | Blow into the microphone, or press and hold the shankh. |
-| `pooja-sankalpam-01.mp3` | durga/nitya5 #1, durga/nitya15 #1, durga/shodasha #1, ganapathy/nitya5 #1, ganapathy/nitya15 #1, ganapathy/shodasha #1, hanuman/nitya5 #1, hanuman/nitya15 #1, hanuman/shodasha #1, lakshmi/nitya5 #1, lakshmi/nitya15 #1, lakshmi/shodasha #1, shiva/nitya5 #1, shiva/nitya15 #1, shiva/shodasha #1, subrahmanya/nitya5 #1, subrahmanya/nitya15 #1, subrahmanya/shodasha #1, venkateswara/nitya5 #1, venkateswara/nitya15 #1, venkateswara/shodasha #1 | కుడి అరచేతిలో అక్షతలు పట్టుకుని మీ సంకల్పం వినండి. | Hold akshatas in your right palm and listen to your Sankalpam. |
+| `pooja-sankalpam-01.mp3` | durga/nitya5 #1, durga/nitya15 #1, durga/shodasha #1, ganapathy/nitya5 #1, ganapathy/nitya15 #1, ganapathy/shodasha #1, hanuman/nitya5 #1, hanuman/nitya15 #1, hanuman/shodasha #1, lakshmi/nitya5 #1, lakshmi/nitya15 #1, lakshmi/shodasha #1, sai_baba/nitya5 #1, shiva/nitya5 #1, shiva/nitya15 #1, shiva/shodasha #1, subrahmanya/nitya5 #1, subrahmanya/nitya15 #1, subrahmanya/shodasha #1, surya/nitya5 #1, venkateswara/nitya5 #1, venkateswara/nitya15 #1, venkateswara/shodasha #1 | కుడి అరచేతిలో అక్షతలు పట్టుకుని మీ సంకల్పం వినండి. | Hold akshatas in your right palm and listen to your Sankalpam. |
 | `pooja-deepam-01.mp3` | durga/nitya5 #3, durga/nitya15 #8, durga/shodasha #15 | దీపం వెలిగించండి. వత్తిని తాకండి. ఓం శ్రీ దుర్గాయై నమః దీపం దర్శయామి | Light the deepam. Tap the wick. Om Sri Durgayai Namaha — deepam darshayami |
-| `pooja-pushpam-01.mp3` | durga/nitya5 #4, durga/nitya15 #6, durga/shodasha #13 | పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ దుర్గాయై నమః పుష్పైః పూజయామి | Shower flowers: swipe up three times. Om Sri Durgayai Namaha — pushpaih pujayami |
+| `pooja-pushpam-02.mp3` | durga/nitya5 #4, durga/nitya15 #6, durga/shodasha #13 | పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ దుర్గాయై నమః పుష్పైః పూజయామి | Shower flowers: swipe up three times. Om Sri Durgayai Namaha — pushpaih pujayami |
 | `pooja-naivedyam-01.mp3` | durga/nitya5 #5, durga/nitya15 #9, durga/shodasha #16 | నైవేద్యం సమర్పించండి. ఓం శ్రీ దుర్గాయై నమః నైవేద్యం సమర్పయామి | Place the naivedyam before the Lord. Om Sri Durgayai Namaha — naivedyam samarpayami |
 | `pooja-aarti-01.mp3` | durga/nitya5 #6, durga/nitya15 #11, durga/shodasha #19 | హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం శ్రీ దుర్గాయై నమః నీరాజనం సమర్పయామి | Wave the aarti plate in three clockwise circles. Om Sri Durgayai Namaha — nirajanam samarpayami |
 | `pooja-namaskaram-01.mp3` | durga/nitya5 #7, durga/nitya15 #14, durga/shodasha #23 | సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం శ్రీ దుర్గాయై నమః నమస్కరోమి | Bow down and offer your prayer. Om Sri Durgayai Namaha — namaskaromi |
-| `pooja-closing-01.mp3` | durga/nitya5 #8, durga/nitya15 #15, durga/shodasha #24, ganapathy/nitya5 #8, ganapathy/nitya15 #15, ganapathy/shodasha #24, hanuman/nitya5 #8, hanuman/nitya15 #15, hanuman/shodasha #24, lakshmi/nitya5 #8, lakshmi/nitya15 #15, lakshmi/shodasha #24, shiva/nitya5 #8, shiva/nitya15 #15, shiva/shodasha #24, subrahmanya/nitya5 #8, subrahmanya/nitya15 #15, subrahmanya/shodasha #24, venkateswara/nitya5 #8, venkateswara/nitya15 #15, venkateswara/shodasha #24 | స్వామి ఆశీస్సులు స్వీకరించండి. | Receive the Lord's blessings. |
+| `pooja-closing-01.mp3` | durga/nitya5 #8, durga/nitya15 #15, durga/shodasha #24, ganapathy/nitya5 #8, ganapathy/nitya15 #15, ganapathy/shodasha #24, hanuman/nitya5 #8, hanuman/nitya15 #15, hanuman/shodasha #24, lakshmi/nitya5 #8, lakshmi/nitya15 #15, lakshmi/shodasha #24, sai_baba/nitya5 #8, shiva/nitya5 #8, shiva/nitya15 #15, shiva/shodasha #24, subrahmanya/nitya5 #8, subrahmanya/nitya15 #15, subrahmanya/shodasha #24, surya/nitya5 #8, venkateswara/nitya5 #8, venkateswara/nitya15 #15, venkateswara/shodasha #24 | స్వామి ఆశీస్సులు స్వీకరించండి. | Receive the Lord's blessings. |
 | `pooja-dhyanam-01.mp3` | durga/nitya15 #2, durga/shodasha #2 | చేతులు జోడించి స్వామి రూపాన్ని ధ్యానించండి. సర్వమంగళ మాంగల్యే శివే సర్వార్థ సాధికే | Fold your hands and meditate on the form of the Lord. Sarva mangala mangalye shive sarvartha sadhike |
 | `pooja-abhishekam-01.mp3` | durga/nitya15 #4, durga/shodasha #9 | ద్రవ్యాన్ని ఎంచుకుని పాత్రను వంచి అభిషేకం చేయండి. ఓం శ్రీ దుర్గాయై నమః స్నపయామి | Choose the offering and tilt the vessel to pour it over the Lord. Om Sri Durgayai Namaha — snapayami |
 | `pooja-gandham-01.mp3` | durga/nitya15 #5, durga/shodasha #12 | గంధం, కుంకుమ అలంకరించండి. ఓం శ్రీ దుర్గాయై నమః గంధం సమర్పయామి | Apply sandal paste and kumkum. Tap the forehead of the idol. Om Sri Durgayai Namaha — gandham samarpayami |
@@ -43,7 +43,7 @@ wired to the manifest id shown. Lines that already have a real recording are not
 | `pooja-tambulam-01.mp3` | durga/shodasha #17 | తాంబూలం సమర్పించండి. ఓం శ్రీ దుర్గాయై నమః తాంబూలం సమర్పయామి | Offer betel leaves and nuts. Om Sri Durgayai Namaha — tambulam samarpayami |
 | `pooja-mantrapushpam-01.mp3` | durga/shodasha #21 | చేతులు జోడించి మంత్రపుష్పం సమర్పించండి. ఓం శ్రీ దుర్గాయై నమః మంత్రపుష్పం సమర్పయామి | Offer flowers with folded hands. Om Sri Durgayai Namaha — mantrapushpam samarpayami |
 | `pooja-deepam-02.mp3` | ganapathy/nitya5 #3, ganapathy/nitya15 #8, ganapathy/shodasha #15 | దీపం వెలిగించండి. వత్తిని తాకండి. ఓం శ్రీ మహాగణాధిపతయే నమః దీపం దర్శయామి | Light the deepam. Tap the wick. Om Sri Mahaganadhipataye Namaha — deepam darshayami |
-| `pooja-pushpam-02.mp3` | ganapathy/nitya5 #4, ganapathy/nitya15 #6, ganapathy/shodasha #13 | పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ మహాగణాధిపతయే నమః పుష్పైః పూజయామి | Shower flowers: swipe up three times. Om Sri Mahaganadhipataye Namaha — pushpaih pujayami |
+| `pooja-pushpam-03.mp3` | ganapathy/nitya5 #4, ganapathy/nitya15 #6, ganapathy/shodasha #13 | పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ మహాగణాధిపతయే నమః పుష్పైః పూజయామి | Shower flowers: swipe up three times. Om Sri Mahaganadhipataye Namaha — pushpaih pujayami |
 | `pooja-naivedyam-02.mp3` | ganapathy/nitya5 #5, ganapathy/nitya15 #9, ganapathy/shodasha #16 | నైవేద్యం సమర్పించండి. ఓం శ్రీ మహాగణాధిపతయే నమః నైవేద్యం సమర్పయామి | Place the naivedyam before the Lord. Om Sri Mahaganadhipataye Namaha — naivedyam samarpayami |
 | `pooja-aarti-02.mp3` | ganapathy/nitya5 #6, ganapathy/nitya15 #11, ganapathy/shodasha #19 | హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం శ్రీ మహాగణాధిపతయే నమః నీరాజనం సమర్పయామి | Wave the aarti plate in three clockwise circles. Om Sri Mahaganadhipataye Namaha — nirajanam samarpayami |
 | `pooja-namaskaram-02.mp3` | ganapathy/nitya5 #7, ganapathy/nitya15 #14, ganapathy/shodasha #23 | సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం శ్రీ మహాగణాధిపతయే నమః నమస్కరోమి | Bow down and offer your prayer. Om Sri Mahaganadhipataye Namaha — namaskaromi |
@@ -63,7 +63,7 @@ wired to the manifest id shown. Lines that already have a real recording are not
 | `pooja-tambulam-02.mp3` | ganapathy/shodasha #17 | తాంబూలం సమర్పించండి. ఓం శ్రీ మహాగణాధిపతయే నమః తాంబూలం సమర్పయామి | Offer betel leaves and nuts. Om Sri Mahaganadhipataye Namaha — tambulam samarpayami |
 | `pooja-mantrapushpam-02.mp3` | ganapathy/shodasha #21 | చేతులు జోడించి మంత్రపుష్పం సమర్పించండి. ఓం శ్రీ మహాగణాధిపతయే నమః మంత్రపుష్పం సమర్పయామి | Offer flowers with folded hands. Om Sri Mahaganadhipataye Namaha — mantrapushpam samarpayami |
 | `pooja-deepam-03.mp3` | hanuman/nitya5 #3, hanuman/nitya15 #8, hanuman/shodasha #15 | దీపం వెలిగించండి. వత్తిని తాకండి. ఓం శ్రీ ఆంజనేయాయ నమః దీపం దర్శయామి | Light the deepam. Tap the wick. Om Sri Anjaneyaya Namaha — deepam darshayami |
-| `pooja-pushpam-03.mp3` | hanuman/nitya5 #4, hanuman/nitya15 #6, hanuman/shodasha #13 | పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ ఆంజనేయాయ నమః పుష్పైః పూజయామి | Shower flowers: swipe up three times. Om Sri Anjaneyaya Namaha — pushpaih pujayami |
+| `pooja-pushpam-04.mp3` | hanuman/nitya5 #4, hanuman/nitya15 #6, hanuman/shodasha #13 | పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ ఆంజనేయాయ నమః పుష్పైః పూజయామి | Shower flowers: swipe up three times. Om Sri Anjaneyaya Namaha — pushpaih pujayami |
 | `pooja-naivedyam-03.mp3` | hanuman/nitya5 #5, hanuman/nitya15 #9, hanuman/shodasha #16 | నైవేద్యం సమర్పించండి. ఓం శ్రీ ఆంజనేయాయ నమః నైవేద్యం సమర్పయామి | Place the naivedyam before the Lord. Om Sri Anjaneyaya Namaha — naivedyam samarpayami |
 | `pooja-aarti-03.mp3` | hanuman/nitya5 #6, hanuman/nitya15 #11, hanuman/shodasha #19 | హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం శ్రీ ఆంజనేయాయ నమః నీరాజనం సమర్పయామి | Wave the aarti plate in three clockwise circles. Om Sri Anjaneyaya Namaha — nirajanam samarpayami |
 | `pooja-namaskaram-03.mp3` | hanuman/nitya5 #7, hanuman/nitya15 #14, hanuman/shodasha #23 | సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం శ్రీ ఆంజనేయాయ నమః నమస్కరోమి | Bow down and offer your prayer. Om Sri Anjaneyaya Namaha — namaskaromi |
@@ -83,7 +83,7 @@ wired to the manifest id shown. Lines that already have a real recording are not
 | `pooja-tambulam-03.mp3` | hanuman/shodasha #17 | తాంబూలం సమర్పించండి. ఓం శ్రీ ఆంజనేయాయ నమః తాంబూలం సమర్పయామి | Offer betel leaves and nuts. Om Sri Anjaneyaya Namaha — tambulam samarpayami |
 | `pooja-mantrapushpam-03.mp3` | hanuman/shodasha #21 | చేతులు జోడించి మంత్రపుష్పం సమర్పించండి. ఓం శ్రీ ఆంజనేయాయ నమః మంత్రపుష్పం సమర్పయామి | Offer flowers with folded hands. Om Sri Anjaneyaya Namaha — mantrapushpam samarpayami |
 | `pooja-deepam-04.mp3` | lakshmi/nitya5 #3, lakshmi/nitya15 #8, lakshmi/shodasha #15 | దీపం వెలిగించండి. వత్తిని తాకండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః దీపం దర్శయామి | Light the deepam. Tap the wick. Om Sri Mahalakshmyai Namaha — deepam darshayami |
-| `pooja-pushpam-04.mp3` | lakshmi/nitya5 #4, lakshmi/nitya15 #6, lakshmi/shodasha #13 | పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః పుష్పైః పూజయామి | Shower flowers: swipe up three times. Om Sri Mahalakshmyai Namaha — pushpaih pujayami |
+| `pooja-pushpam-05.mp3` | lakshmi/nitya5 #4, lakshmi/nitya15 #6, lakshmi/shodasha #13 | పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః పుష్పైః పూజయామి | Shower flowers: swipe up three times. Om Sri Mahalakshmyai Namaha — pushpaih pujayami |
 | `pooja-naivedyam-04.mp3` | lakshmi/nitya5 #5, lakshmi/nitya15 #9, lakshmi/shodasha #16 | నైవేద్యం సమర్పించండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః నైవేద్యం సమర్పయామి | Place the naivedyam before the Lord. Om Sri Mahalakshmyai Namaha — naivedyam samarpayami |
 | `pooja-aarti-04.mp3` | lakshmi/nitya5 #6, lakshmi/nitya15 #11, lakshmi/shodasha #19 | హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః నీరాజనం సమర్పయామి | Wave the aarti plate in three clockwise circles. Om Sri Mahalakshmyai Namaha — nirajanam samarpayami |
 | `pooja-namaskaram-04.mp3` | lakshmi/nitya5 #7, lakshmi/nitya15 #14, lakshmi/shodasha #23 | సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః నమస్కరోమి | Bow down and offer your prayer. Om Sri Mahalakshmyai Namaha — namaskaromi |
@@ -102,11 +102,16 @@ wired to the manifest id shown. Lines that already have a real recording are not
 | `pooja-yagnopavitam-04.mp3` | lakshmi/shodasha #11 | యజ్ఞోపవీతం సమర్పించండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః యజ్ఞోపవీతం సమర్పయామి | Offer the sacred thread. Om Sri Mahalakshmyai Namaha — yagnopavitam samarpayami |
 | `pooja-tambulam-04.mp3` | lakshmi/shodasha #17 | తాంబూలం సమర్పించండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః తాంబూలం సమర్పయామి | Offer betel leaves and nuts. Om Sri Mahalakshmyai Namaha — tambulam samarpayami |
 | `pooja-mantrapushpam-04.mp3` | lakshmi/shodasha #21 | చేతులు జోడించి మంత్రపుష్పం సమర్పించండి. ఓం శ్రీ మహాలక్ష్మ్యై నమః మంత్రపుష్పం సమర్పయామి | Offer flowers with folded hands. Om Sri Mahalakshmyai Namaha — mantrapushpam samarpayami |
-| `pooja-deepam-05.mp3` | shiva/nitya5 #3, shiva/nitya15 #8, shiva/shodasha #15 | దీపం వెలిగించండి. వత్తిని తాకండి. ఓం నమః శివాయ దీపం దర్శయామి | Light the deepam. Tap the wick. Om Namah Shivaya — deepam darshayami |
-| `pooja-pushpam-05.mp3` | shiva/nitya5 #4, shiva/nitya15 #6, shiva/shodasha #13 | పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం నమః శివాయ పుష్పైః పూజయామి | Shower flowers: swipe up three times. Om Namah Shivaya — pushpaih pujayami |
-| `pooja-naivedyam-05.mp3` | shiva/nitya5 #5, shiva/nitya15 #9, shiva/shodasha #16 | నైవేద్యం సమర్పించండి. ఓం నమః శివాయ నైవేద్యం సమర్పయామి | Place the naivedyam before the Lord. Om Namah Shivaya — naivedyam samarpayami |
-| `pooja-aarti-05.mp3` | shiva/nitya5 #6, shiva/nitya15 #11, shiva/shodasha #19 | హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం నమః శివాయ నీరాజనం సమర్పయామి | Wave the aarti plate in three clockwise circles. Om Namah Shivaya — nirajanam samarpayami |
-| `pooja-namaskaram-05.mp3` | shiva/nitya5 #7, shiva/nitya15 #14, shiva/shodasha #23 | సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం నమః శివాయ నమస్కరోమి | Bow down and offer your prayer. Om Namah Shivaya — namaskaromi |
+| `pooja-deepam-05.mp3` | sai_baba/nitya5 #3 | దీపం వెలిగించండి. వత్తిని తాకండి. ఓం సాయి రామ్ దీపం దర్శయామి | Light the deepam. Tap the wick. Om Sai Ram — deepam darshayami |
+| `pooja-pushpam-06.mp3` | sai_baba/nitya5 #4 | పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం సాయి రామ్ పుష్పైః పూజయామి | Shower flowers: swipe up three times. Om Sai Ram — pushpaih pujayami |
+| `pooja-naivedyam-05.mp3` | sai_baba/nitya5 #5 | నైవేద్యం సమర్పించండి. ఓం సాయి రామ్ నైవేద్యం సమర్పయామి | Place the naivedyam before the Lord. Om Sai Ram — naivedyam samarpayami |
+| `pooja-aarti-05.mp3` | sai_baba/nitya5 #6 | హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం సాయి రామ్ నీరాజనం సమర్పయామి | Wave the aarti plate in three clockwise circles. Om Sai Ram — nirajanam samarpayami |
+| `pooja-namaskaram-05.mp3` | sai_baba/nitya5 #7 | సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం సాయి రామ్ నమస్కరోమి | Bow down and offer your prayer. Om Sai Ram — namaskaromi |
+| `pooja-deepam-06.mp3` | shiva/nitya5 #3, shiva/nitya15 #8, shiva/shodasha #15 | దీపం వెలిగించండి. వత్తిని తాకండి. ఓం నమః శివాయ దీపం దర్శయామి | Light the deepam. Tap the wick. Om Namah Shivaya — deepam darshayami |
+| `pooja-pushpam-07.mp3` | shiva/nitya5 #4, shiva/nitya15 #6, shiva/shodasha #13 | పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం నమః శివాయ పుష్పైః పూజయామి | Shower flowers: swipe up three times. Om Namah Shivaya — pushpaih pujayami |
+| `pooja-naivedyam-06.mp3` | shiva/nitya5 #5, shiva/nitya15 #9, shiva/shodasha #16 | నైవేద్యం సమర్పించండి. ఓం నమః శివాయ నైవేద్యం సమర్పయామి | Place the naivedyam before the Lord. Om Namah Shivaya — naivedyam samarpayami |
+| `pooja-aarti-06.mp3` | shiva/nitya5 #6, shiva/nitya15 #11, shiva/shodasha #19 | హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం నమః శివాయ నీరాజనం సమర్పయామి | Wave the aarti plate in three clockwise circles. Om Namah Shivaya — nirajanam samarpayami |
+| `pooja-namaskaram-06.mp3` | shiva/nitya5 #7, shiva/nitya15 #14, shiva/shodasha #23 | సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం నమః శివాయ నమస్కరోమి | Bow down and offer your prayer. Om Namah Shivaya — namaskaromi |
 | `pooja-dhyanam-05.mp3` | shiva/nitya15 #2, shiva/shodasha #2 | చేతులు జోడించి స్వామి రూపాన్ని ధ్యానించండి. ధ్యాయేన్నిత్యం మహేశం రజతగిరినిభం చారుచంద్రావతంసం | Fold your hands and meditate on the form of the Lord. Dhyayen nityam mahesham rajatagiri nibham charu chandravatamsam |
 | `pooja-abhishekam-05.mp3` | shiva/nitya15 #4, shiva/shodasha #9 | ద్రవ్యాన్ని ఎంచుకుని పాత్రను వంచి అభిషేకం చేయండి. ఓం నమః శివాయ స్నపయామి | Choose the offering and tilt the vessel to pour it over the Lord. Om Namah Shivaya — snapayami |
 | `pooja-gandham-05.mp3` | shiva/nitya15 #5, shiva/shodasha #12 | గంధం, కుంకుమ అలంకరించండి. ఓం నమః శివాయ గంధం సమర్పయామి | Apply sandal paste and kumkum. Tap the forehead of the idol. Om Namah Shivaya — gandham samarpayami |
@@ -122,11 +127,11 @@ wired to the manifest id shown. Lines that already have a real recording are not
 | `pooja-yagnopavitam-05.mp3` | shiva/shodasha #11 | యజ్ఞోపవీతం సమర్పించండి. ఓం నమః శివాయ యజ్ఞోపవీతం సమర్పయామి | Offer the sacred thread. Om Namah Shivaya — yagnopavitam samarpayami |
 | `pooja-tambulam-05.mp3` | shiva/shodasha #17 | తాంబూలం సమర్పించండి. ఓం నమః శివాయ తాంబూలం సమర్పయామి | Offer betel leaves and nuts. Om Namah Shivaya — tambulam samarpayami |
 | `pooja-mantrapushpam-05.mp3` | shiva/shodasha #21 | చేతులు జోడించి మంత్రపుష్పం సమర్పించండి. ఓం నమః శివాయ మంత్రపుష్పం సమర్పయామి | Offer flowers with folded hands. Om Namah Shivaya — mantrapushpam samarpayami |
-| `pooja-deepam-06.mp3` | subrahmanya/nitya5 #3, subrahmanya/nitya15 #8, subrahmanya/shodasha #15 | దీపం వెలిగించండి. వత్తిని తాకండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః దీపం దర్శయామి | Light the deepam. Tap the wick. Om Sri Subrahmanyaya Namaha — deepam darshayami |
-| `pooja-pushpam-06.mp3` | subrahmanya/nitya5 #4, subrahmanya/nitya15 #6, subrahmanya/shodasha #13 | పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః పుష్పైః పూజయామి | Shower flowers: swipe up three times. Om Sri Subrahmanyaya Namaha — pushpaih pujayami |
-| `pooja-naivedyam-06.mp3` | subrahmanya/nitya5 #5, subrahmanya/nitya15 #9, subrahmanya/shodasha #16 | నైవేద్యం సమర్పించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః నైవేద్యం సమర్పయామి | Place the naivedyam before the Lord. Om Sri Subrahmanyaya Namaha — naivedyam samarpayami |
-| `pooja-aarti-06.mp3` | subrahmanya/nitya5 #6, subrahmanya/nitya15 #11, subrahmanya/shodasha #19 | హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః నీరాజనం సమర్పయామి | Wave the aarti plate in three clockwise circles. Om Sri Subrahmanyaya Namaha — nirajanam samarpayami |
-| `pooja-namaskaram-06.mp3` | subrahmanya/nitya5 #7, subrahmanya/nitya15 #14, subrahmanya/shodasha #23 | సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః నమస్కరోమి | Bow down and offer your prayer. Om Sri Subrahmanyaya Namaha — namaskaromi |
+| `pooja-deepam-07.mp3` | subrahmanya/nitya5 #3, subrahmanya/nitya15 #8, subrahmanya/shodasha #15 | దీపం వెలిగించండి. వత్తిని తాకండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః దీపం దర్శయామి | Light the deepam. Tap the wick. Om Sri Subrahmanyaya Namaha — deepam darshayami |
+| `pooja-pushpam-08.mp3` | subrahmanya/nitya5 #4, subrahmanya/nitya15 #6, subrahmanya/shodasha #13 | పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః పుష్పైః పూజయామి | Shower flowers: swipe up three times. Om Sri Subrahmanyaya Namaha — pushpaih pujayami |
+| `pooja-naivedyam-07.mp3` | subrahmanya/nitya5 #5, subrahmanya/nitya15 #9, subrahmanya/shodasha #16 | నైవేద్యం సమర్పించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః నైవేద్యం సమర్పయామి | Place the naivedyam before the Lord. Om Sri Subrahmanyaya Namaha — naivedyam samarpayami |
+| `pooja-aarti-07.mp3` | subrahmanya/nitya5 #6, subrahmanya/nitya15 #11, subrahmanya/shodasha #19 | హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః నీరాజనం సమర్పయామి | Wave the aarti plate in three clockwise circles. Om Sri Subrahmanyaya Namaha — nirajanam samarpayami |
+| `pooja-namaskaram-07.mp3` | subrahmanya/nitya5 #7, subrahmanya/nitya15 #14, subrahmanya/shodasha #23 | సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః నమస్కరోమి | Bow down and offer your prayer. Om Sri Subrahmanyaya Namaha — namaskaromi |
 | `pooja-dhyanam-06.mp3` | subrahmanya/nitya15 #2, subrahmanya/shodasha #2 | చేతులు జోడించి స్వామి రూపాన్ని ధ్యానించండి. షడాననం కుంకుమ రక్తవర్ణం మహామతిం దివ్య మయూర వాహనమ్ | Fold your hands and meditate on the form of the Lord. Shadananam kumkuma raktavarnam mahamatim divya mayura vahanam |
 | `pooja-abhishekam-06.mp3` | subrahmanya/nitya15 #4, subrahmanya/shodasha #9 | ద్రవ్యాన్ని ఎంచుకుని పాత్రను వంచి అభిషేకం చేయండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః స్నపయామి | Choose the offering and tilt the vessel to pour it over the Lord. Om Sri Subrahmanyaya Namaha — snapayami |
 | `pooja-gandham-06.mp3` | subrahmanya/nitya15 #5, subrahmanya/shodasha #12 | గంధం, కుంకుమ అలంకరించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః గంధం సమర్పయామి | Apply sandal paste and kumkum. Tap the forehead of the idol. Om Sri Subrahmanyaya Namaha — gandham samarpayami |
@@ -142,11 +147,16 @@ wired to the manifest id shown. Lines that already have a real recording are not
 | `pooja-yagnopavitam-06.mp3` | subrahmanya/shodasha #11 | యజ్ఞోపవీతం సమర్పించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః యజ్ఞోపవీతం సమర్పయామి | Offer the sacred thread. Om Sri Subrahmanyaya Namaha — yagnopavitam samarpayami |
 | `pooja-tambulam-06.mp3` | subrahmanya/shodasha #17 | తాంబూలం సమర్పించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః తాంబూలం సమర్పయామి | Offer betel leaves and nuts. Om Sri Subrahmanyaya Namaha — tambulam samarpayami |
 | `pooja-mantrapushpam-06.mp3` | subrahmanya/shodasha #21 | చేతులు జోడించి మంత్రపుష్పం సమర్పించండి. ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః మంత్రపుష్పం సమర్పయామి | Offer flowers with folded hands. Om Sri Subrahmanyaya Namaha — mantrapushpam samarpayami |
-| `pooja-deepam-07.mp3` | venkateswara/nitya5 #3, venkateswara/nitya15 #8, venkateswara/shodasha #15 | దీపం వెలిగించండి. వత్తిని తాకండి. ఓం నమో వేంకటేశాయ దీపం దర్శయామి | Light the deepam. Tap the wick. Om Namo Venkatesaya — deepam darshayami |
-| `pooja-pushpam-07.mp3` | venkateswara/nitya5 #4, venkateswara/nitya15 #6, venkateswara/shodasha #13 | పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం నమో వేంకటేశాయ పుష్పైః పూజయామి | Shower flowers: swipe up three times. Om Namo Venkatesaya — pushpaih pujayami |
-| `pooja-naivedyam-07.mp3` | venkateswara/nitya5 #5, venkateswara/nitya15 #9, venkateswara/shodasha #16 | నైవేద్యం సమర్పించండి. ఓం నమో వేంకటేశాయ నైవేద్యం సమర్పయామి | Place the naivedyam before the Lord. Om Namo Venkatesaya — naivedyam samarpayami |
-| `pooja-aarti-07.mp3` | venkateswara/nitya5 #6, venkateswara/nitya15 #11, venkateswara/shodasha #19 | హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం నమో వేంకటేశాయ నీరాజనం సమర్పయామి | Wave the aarti plate in three clockwise circles. Om Namo Venkatesaya — nirajanam samarpayami |
-| `pooja-namaskaram-07.mp3` | venkateswara/nitya5 #7, venkateswara/nitya15 #14, venkateswara/shodasha #23 | సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం నమో వేంకటేశాయ నమస్కరోమి | Bow down and offer your prayer. Om Namo Venkatesaya — namaskaromi |
+| `pooja-deepam-08.mp3` | surya/nitya5 #3 | దీపం వెలిగించండి. వత్తిని తాకండి. ఓం సూర్యాయ నమః దీపం దర్శయామి | Light the deepam. Tap the wick. Om Suryaya Namaha — deepam darshayami |
+| `pooja-pushpam-09.mp3` | surya/nitya5 #4 | పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం సూర్యాయ నమః పుష్పైః పూజయామి | Shower flowers: swipe up three times. Om Suryaya Namaha — pushpaih pujayami |
+| `pooja-naivedyam-08.mp3` | surya/nitya5 #5 | నైవేద్యం సమర్పించండి. ఓం సూర్యాయ నమః నైవేద్యం సమర్పయామి | Place the naivedyam before the Lord. Om Suryaya Namaha — naivedyam samarpayami |
+| `pooja-aarti-08.mp3` | surya/nitya5 #6 | హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం సూర్యాయ నమః నీరాజనం సమర్పయామి | Wave the aarti plate in three clockwise circles. Om Suryaya Namaha — nirajanam samarpayami |
+| `pooja-namaskaram-08.mp3` | surya/nitya5 #7 | సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం సూర్యాయ నమః నమస్కరోమి | Bow down and offer your prayer. Om Suryaya Namaha — namaskaromi |
+| `pooja-deepam-09.mp3` | venkateswara/nitya5 #3, venkateswara/nitya15 #8, venkateswara/shodasha #15 | దీపం వెలిగించండి. వత్తిని తాకండి. ఓం నమో వేంకటేశాయ దీపం దర్శయామి | Light the deepam. Tap the wick. Om Namo Venkatesaya — deepam darshayami |
+| `pooja-pushpam-10.mp3` | venkateswara/nitya5 #4, venkateswara/nitya15 #6, venkateswara/shodasha #13 | పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి. ఓం నమో వేంకటేశాయ పుష్పైః పూజయామి | Shower flowers: swipe up three times. Om Namo Venkatesaya — pushpaih pujayami |
+| `pooja-naivedyam-09.mp3` | venkateswara/nitya5 #5, venkateswara/nitya15 #9, venkateswara/shodasha #16 | నైవేద్యం సమర్పించండి. ఓం నమో వేంకటేశాయ నైవేద్యం సమర్పయామి | Place the naivedyam before the Lord. Om Namo Venkatesaya — naivedyam samarpayami |
+| `pooja-aarti-09.mp3` | venkateswara/nitya5 #6, venkateswara/nitya15 #11, venkateswara/shodasha #19 | హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి. ఓం నమో వేంకటేశాయ నీరాజనం సమర్పయామి | Wave the aarti plate in three clockwise circles. Om Namo Venkatesaya — nirajanam samarpayami |
+| `pooja-namaskaram-09.mp3` | venkateswara/nitya5 #7, venkateswara/nitya15 #14, venkateswara/shodasha #23 | సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి. ఓం నమో వేంకటేశాయ నమస్కరోమి | Bow down and offer your prayer. Om Namo Venkatesaya — namaskaromi |
 | `pooja-dhyanam-07.mp3` | venkateswara/nitya15 #2, venkateswara/shodasha #2 | చేతులు జోడించి స్వామి రూపాన్ని ధ్యానించండి. శాంతాకారం భుజగశయనం పద్మనాభం సురేశం | Fold your hands and meditate on the form of the Lord. Shantakaram bhujagashayanam padmanabham suresham |
 | `pooja-abhishekam-07.mp3` | venkateswara/nitya15 #4, venkateswara/shodasha #9 | ద్రవ్యాన్ని ఎంచుకుని పాత్రను వంచి అభిషేకం చేయండి. ఓం నమో వేంకటేశాయ స్నపయామి | Choose the offering and tilt the vessel to pour it over the Lord. Om Namo Venkatesaya — snapayami |
 | `pooja-gandham-07.mp3` | venkateswara/nitya15 #5, venkateswara/shodasha #12 | గంధం, కుంకుమ అలంకరించండి. ఓం నమో వేంకటేశాయ గంధం సమర్పయామి | Apply sandal paste and kumkum. Tap the forehead of the idol. Om Namo Venkatesaya — gandham samarpayami |
@@ -198,6 +208,18 @@ wired to the manifest id shown. Lines that already have a real recording are not
 
 | File | Where it plays | Telugu | Transliteration / English |
 |---|---|---|---|
+| `stotra-ayyappa_saranam_108-001.mp3` | Ayyappa 108 Saranams · line 1 of 12 | స్వామియే శరణం అయ్యప్ప | Swamiye saranam Ayyappa |
+| `stotra-ayyappa_saranam_108-002.mp3` | Ayyappa 108 Saranams · line 2 of 12 | హరిహర సుతనే శరణం అయ్యప్ప | Harihara sutane saranam Ayyappa |
+| `stotra-ayyappa_saranam_108-003.mp3` | Ayyappa 108 Saranams · line 3 of 12 | అన్నదాన ప్రభువే శరణం అయ్యప్ప | Annadana prabhuve saranam Ayyappa |
+| `stotra-ayyappa_saranam_108-004.mp3` | Ayyappa 108 Saranams · line 4 of 12 | ఆరియంగావు అయ్యావే శరణం అయ్యప్ప | Ariyangavu ayyave saranam Ayyappa |
+| `stotra-ayyappa_saranam_108-005.mp3` | Ayyappa 108 Saranams · line 5 of 12 | అచ్చన్‌కోవిల్ అరసే శరణం అయ్యప్ప | Achankovil arase saranam Ayyappa |
+| `stotra-ayyappa_saranam_108-006.mp3` | Ayyappa 108 Saranams · line 6 of 12 | కుళత్తుపుళ బాలకనే శరణం అయ్యప్ప | Kulathupuzha balakane saranam Ayyappa |
+| `stotra-ayyappa_saranam_108-007.mp3` | Ayyappa 108 Saranams · line 7 of 12 | ఎరుమేలి శాస్తావే శరణం అయ్యప్ప | Erumeli sasthave saranam Ayyappa |
+| `stotra-ayyappa_saranam_108-008.mp3` | Ayyappa 108 Saranams · line 8 of 12 | వావర్ స్వామియే శరణం అయ్యప్ప | Vavar swamiye saranam Ayyappa |
+| `stotra-ayyappa_saranam_108-009.mp3` | Ayyappa 108 Saranams · line 9 of 12 | కన్నిమూల గణపతి భగవానే శరణం అయ్యప్ప | Kannimoola Ganapathi bhagavane saranam Ayyappa |
+| `stotra-ayyappa_saranam_108-010.mp3` | Ayyappa 108 Saranams · line 10 of 12 | మాళికప్పురత్తు మంజమ్మ దేవియే శరణం అయ్యప్ప | Malikappurathu Manjamma deviye saranam Ayyappa |
+| `stotra-ayyappa_saranam_108-011.mp3` | Ayyappa 108 Saranams · line 11 of 12 | పదునెట్టాంపడియే శరణం అయ్యప్ప | Pathinettampadiye saranam Ayyappa |
+| `stotra-ayyappa_saranam_108-012.mp3` | Ayyappa 108 Saranams · line 12 of 12 | మకరజ్యోతియే శరణం అయ్యప్ప | Makarajyothiye saranam Ayyappa |
 | `stotra-durga_ashtottaram-001.mp3` | Durga Ashtottaram · line 1 of 16 | ఓం దుర్గాయై నమః | Om Durgayai Namaha |
 | `stotra-durga_ashtottaram-002.mp3` | Durga Ashtottaram · line 2 of 16 | ఓం శివాయై నమః | Om Shivayai Namaha |
 | `stotra-durga_ashtottaram-003.mp3` | Durga Ashtottaram · line 3 of 16 | ఓం మహాలక్ష్మ్యై నమః | Om Mahalakshmyai Namaha |
@@ -328,40 +350,6 @@ wired to the manifest id shown. Lines that already have a real recording are not
 | `stotra-venkateswara_ashtottaram-014.mp3` | Venkateswara Ashtottaram · line 14 of 16 | ఓం అమృతాయ నమః | Om Amrutaya Namaha |
 | `stotra-venkateswara_ashtottaram-015.mp3` | Venkateswara Ashtottaram · line 15 of 16 | ఓం మాధవాయ నమః | Om Madhavaya Namaha |
 | `stotra-venkateswara_ashtottaram-016.mp3` | Venkateswara Ashtottaram · line 16 of 16 | ఓం కృష్ణాయ నమః | Om Krishnaya Namaha |
-
-## Bhajans (no recording yet)
-
-| File | Where it plays | Telugu | Transliteration / English |
-|---|---|---|---|
-| `bhajan-ayyappa_padi_ghosham-001.mp3` | Padi Ghosham — the 18 steps · line 1 | ఒన్నాం తిరుప్పడి శరణం పొన్నయ్యప్పా | Onnam thiruppadi saranam ponnayyappa |
-| `bhajan-ayyappa_padi_ghosham-002.mp3` | Padi Ghosham — the 18 steps · line 2 | రండాం తిరుప్పడి శరణం పొన్నయ్యప్పా | Randam thiruppadi saranam ponnayyappa |
-| `bhajan-ayyappa_padi_ghosham-003.mp3` | Padi Ghosham — the 18 steps · line 3 | మూన్నాం తిరుప్పడి శరణం పొన్నయ్యప్పా | Moonnam thiruppadi saranam ponnayyappa |
-| `bhajan-ayyappa_padi_ghosham-004.mp3` | Padi Ghosham — the 18 steps · line 4 | నాలాం తిరుప్పడి శరణం పొన్నయ్యప్పా | Nalam thiruppadi saranam ponnayyappa |
-| `bhajan-ayyappa_padi_ghosham-005.mp3` | Padi Ghosham — the 18 steps · line 5 | అంజాం తిరుప్పడి శరణం పొన్నయ్యప్పా | Anjam thiruppadi saranam ponnayyappa |
-| `bhajan-ayyappa_saranaghosham-001.mp3` | Saranaghosham (call and response) · line 1 | స్వామియే — శరణం అయ్యప్ప | Swamiye — Saranam Ayyappa |
-| `bhajan-ayyappa_saranaghosham-002.mp3` | Saranaghosham (call and response) · line 2 | హరిహర సుతనే — శరణం అయ్యప్ప | Harihara sutane — Saranam Ayyappa |
-| `bhajan-ayyappa_saranaghosham-003.mp3` | Saranaghosham (call and response) · line 3 | కలియుగ వరదనే — శరణం అయ్యప్ప | Kaliyuga varadane — Saranam Ayyappa |
-| `bhajan-ayyappa_saranaghosham-004.mp3` | Saranaghosham (call and response) · line 4 | పంబా వాసనే — శరణం అయ్యప్ప | Pamba vasane — Saranam Ayyappa |
-| `bhajan-ayyappa_saranaghosham-005.mp3` | Saranaghosham (call and response) · line 5 | శబరిగిరీశనే — శరణం అయ్యప్ప | Sabarigirisane — Saranam Ayyappa |
-| `bhajan-ayyappa_swamy_namavali-001.mp3` | Swamy Namavali · line 1 | ఓం శ్రీ ధర్మశాస్త్రే నమః | Om Sri Dharma Sasthre Namaha |
-| `bhajan-ayyappa_swamy_namavali-002.mp3` | Swamy Namavali · line 2 | ఓం హరిహర పుత్రాయ నమః | Om Harihara Putraya Namaha |
-| `bhajan-ayyappa_swamy_namavali-003.mp3` | Swamy Namavali · line 3 | ఓం మణికంఠాయ నమః | Om Manikanthaya Namaha |
-| `bhajan-ayyappa_swamy_namavali-004.mp3` | Swamy Namavali · line 4 | ఓం భూతనాథాయ నమః | Om Bhutanathaya Namaha |
-| `bhajan-ayyappa_swamy_namavali-005.mp3` | Swamy Namavali · line 5 | ఓం శబరిగిరీశాయ నమః | Om Sabarigirishaya Namaha |
-| `bhajan-govinda_namalu-001.mp3` | Govinda Namalu · line 1 | శ్రీనివాసా గోవిందా శ్రీ వేంకటేశా గోవిందా | Srinivasa Govinda Sri Venkatesa Govinda |
-| `bhajan-govinda_namalu-002.mp3` | Govinda Namalu · line 2 | భక్తవత్సల గోవిందా భాగవతప్రియ గోవిందా | Bhaktavatsala Govinda Bhagavatapriya Govinda |
-| `bhajan-govinda_namalu-003.mp3` | Govinda Namalu · line 3 | నిత్యనిర్మల గోవిందా నీలమేఘశ్యామ గోవిందా | Nityanirmala Govinda Nilameghashyama Govinda |
-| `bhajan-govinda_namalu-004.mp3` | Govinda Namalu · line 4 | గోవిందా హరి గోవిందా గోకులనందన గోవిందా | Govinda Hari Govinda Gokulanandana Govinda |
-| `bhajan-hare_rama_maha_mantra-001.mp3` | Hare Rama Hare Krishna · line 1 | హరే రామ హరే రామ రామ రామ హరే హరే | Hare Rama Hare Rama Rama Rama Hare Hare |
-| `bhajan-hare_rama_maha_mantra-002.mp3` | Hare Rama Hare Krishna · line 2 | హరే కృష్ణ హరే కృష్ణ కృష్ణ కృష్ణ హరే హరే | Hare Krishna Hare Krishna Krishna Krishna Hare Hare |
-| `bhajan-haro_hara-001.mp3` | Haro Hara · line 1 | హరోం హర హర హరోం హర | Harom Hara Hara Harom Hara |
-| `bhajan-haro_hara-002.mp3` | Haro Hara · line 2 | వేల్ మురుగా వేల్ వేల్ మురుగా | Vel Muruga Vel Vel Muruga |
-| `bhajan-om_gam_ganapataye-001.mp3` | Om Gam Ganapataye Namaha · line 1 | ఓం గం గణపతయే నమః | Om Gam Ganapataye Namaha |
-| `bhajan-om_gam_ganapataye-002.mp3` | Om Gam Ganapataye Namaha · line 2 | గణపతి బప్పా మోరియా | Ganapati Bappa Moriya |
-| `bhajan-sai_namo_namah-001.mp3` | Om Sai Namo Namah · line 1 | ఓం సాయి నమో నమః శ్రీ సాయి నమో నమః | Om Sai Namo Namah Sri Sai Namo Namah |
-| `bhajan-sai_namo_namah-002.mp3` | Om Sai Namo Namah · line 2 | జయ జయ సాయి నమో నమః సద్గురు సాయి నమో నమః | Jaya Jaya Sai Namo Namah Sadguru Sai Namo Namah |
-| `bhajan-sri_rama_jaya_rama-001.mp3` | Sri Rama Jaya Rama · line 1 | శ్రీ రామ జయ రామ జయ జయ రామ | Sri Rama Jaya Rama Jaya Jaya Rama |
-| `bhajan-sri_rama_jaya_rama-002.mp3` | Sri Rama Jaya Rama · line 2 | సీతా రామ జయ సీతా రామ | Sita Rama Jaya Sita Rama |
 
 ## Sankalpam fragments (joined by the app)
 

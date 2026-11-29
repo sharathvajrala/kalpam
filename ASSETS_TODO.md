@@ -22,6 +22,29 @@ That makes it real and running, but the art is still a stand-in for the commissi
 | sfx.sanctum.bell / .shankh / .crack | Synthesised in code (SanctumAudio.cs) | PLACEHOLDER: replace with licensed recordings |
 | 3d.textures | None (gamma vertex colour only) | TODO: 1×2048² atlas when real art lands |
 
+### Day God plate sanctums (plates v2 from Puppy, 29 Nov 2026)
+Painted plates cut into the 2.5D layer rig by `tool/plates/cut_plate.py` (Resources/Plates/<god>/); the
+interactive items stay real 3D and are re-anchored per god from each layout.json. Source plates:
+`/mnt/project-files/kalpam/plates/` and `project-docs/plates/day-god-plates-v2/`.
+| god (weekday) | plate | status |
+|---|---|---|
+| surya (Sun) | plate-surya.webp | cut; AWAITING founder frame approval |
+| shiva (Mon) | plate-shiva.webp (Lingam) | cut; AWAITING founder frame approval |
+| hanuman (Tue) | plate-hanuman.webp (Bajrang Bali, standing) | cut; AWAITING founder frame approval |
+| ganapathy (Wed) | plate-ganesha.webp | cut; AWAITING founder frame approval |
+| sai_baba (Thu) | plate-saibaba.webp | cut; AWAITING founder frame approval |
+| lakshmi (Fri) | plate-lakshmi.webp | cut; AWAITING founder frame approval |
+| venkateswara (Sat) | plate-venkateswara.webp | plate approved 28 Nov; cut AWAITING frame approval |
+| subrahmanya | (plate to follow from Puppy) | stand-in sanctum |
+
+## Day God voice and song gaps (29 Nov 2026)
+Male voice is Guruswamy files only. These gods have none yet, so their Sannidhanam steps, Sankalpam and
+Archana show the text silently (see `project-docs/plates/GANESHA-GURUSWAMY-TEXT.md` for the Wednesday list).
+| id | item | status |
+|---|---|---|
+| audio.gs.ganapathy.* | Ganesha Sankalpam, 5-minute pooja steps and 16-name Archana in Guruswamy's voice | PENDING Guruswamy render |
+| audio.*.om_gam_ganapataye | Ganapathy signature song after the Wednesday Archana (`afterArchana`) | PENDING licensed recording; the song step appears only once it is bundled |
+
 ## Licensed / commissioned audio (NEVER scraped; each needs a license block in the pack)
 | id | item | needed by |
 |---|---|---|

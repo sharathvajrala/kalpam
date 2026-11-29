@@ -249,7 +249,10 @@ RITUALS = {
  "ayyappa": {"purpose": L("for the strength to keep my vows and the well-being of my family", "మమ వ్రత నియమ పాలన శక్తి సిద్ధ్యర్థం, సకుటుంబస్య క్షేమ స్థైర్య సిద్ధ్యర్థం"),
              "suprabhatam": None, "archana": "ayyappa_saranam_108", "shortCount": 16, "eveningChant": "harivarasanam", "afterArchana": ["harivarasanam"]},
  "ganapathy": {"purpose": L("for the removal of all obstacles and success in every good undertaking", "సర్వ విఘ్న నివారణార్థం, సర్వ కార్య సిద్ధ్యర్థం"),
-               "suprabhatam": None, "archana": "ganapathy_ashtottaram", "shortCount": 16, "eveningChant": None},
+               "suprabhatam": None, "archana": "ganapathy_ashtottaram", "shortCount": 16, "eveningChant": None,
+               # Founder, 29 Nov 2026: the Ganapathy signature song after the
+               # Wednesday Archana. Plays once its recording is bundled.
+               "afterArchana": ["om_gam_ganapataye"]},
  "shiva": {"purpose": L("for peace of mind and freedom from sorrow", "మనశ్శాంతి సిద్ధ్యర్థం, సర్వ దుఃఖ నివారణార్థం"),
            "suprabhatam": None, "archana": "shiva_ashtottaram", "shortCount": 16, "eveningChant": "lingashtakam", "afterArchana": ["lingashtakam"]},
  "venkateswara": {"purpose": L("for prosperity and the protection of my family", "సకుటుంబస్య ఐశ్వర్యాభివృద్ధ్యర్థం, రక్షణ సిద్ధ్యర్థం"),
@@ -597,7 +600,9 @@ CAL = [
 ]
 write("flagship/calendar.json", {"schema": "kalpam.flagship/1", "id": "calendar", "version": 1, "updatedAt": DATE, "seasons": CAL,
   # Founder-frozen weekday map (Day God mode uses the first god of each day).
-  "weeklyGods": {"1": ["shiva"], "2": ["hanuman"], "3": ["ayyappa"], "4": ["sai_baba"], "5": ["lakshmi", "durga"], "6": ["venkateswara"], "7": ["surya"]},
+  # 29 Nov 2026: Wednesday is GANESHA (was Ayyappa); Ayyappa leads only when
+  # chosen or pinned.
+  "weeklyGods": {"1": ["shiva"], "2": ["hanuman"], "3": ["ganapathy"], "4": ["sai_baba"], "5": ["lakshmi", "durga"], "6": ["venkateswara"], "7": ["surya"]},
   "parayanam": {"vishnu_sahasranamam": [4, 6], "lalitha_sahasranamam": [5], "hanuman_chalisa": [2, 6]},
   "recurring": [
     {"id": "ekadashi", "name": L("Ekadashi", "ఏకాదశి"), "tithis": [11, 26], "deityId": "venkateswara"},
@@ -773,7 +778,11 @@ for d in [
         "colors": d["colors"], "idolGlyph": d["glyph"],
         "art": {"icon": f"placeholder://art/{d['id']}/icon", "hero": f"placeholder://art/{d['id']}/hero"},
         "sanctum": {"closing": closing(d)},
-        "poojas": [], "chantings": d["chantings"], "stotras": d["stotras"], "bhajans": keep_bhajans(["sai_namo_namah", "sai_saranam", "sai_baba_chalisa", "sai_telugu_songs", "guru_stotram"]) if d["id"] == "sai_baba" else [],
+        # Day God plates v2 (29 Nov 2026): every Day God sanctum runs the same
+        # 8-icon flow, so the light packs carry the 5-minute nitya pooja too
+        # (mantra = the pack's own greeting; voice slots stay silent until
+        # Guruswamy files exist).
+        "poojas": [pooja({**d, "mantra": d["greeting"]}, "nitya5")], "chantings": d["chantings"], "stotras": d["stotras"], "bhajans": keep_bhajans(["sai_namo_namah", "sai_saranam", "sai_baba_chalisa", "sai_telugu_songs", "guru_stotram"]) if d["id"] == "sai_baba" else [],
         "rituals": RITUALS[d["id"]], "status": "light",
     })
 

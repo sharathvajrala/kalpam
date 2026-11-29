@@ -197,12 +197,20 @@ jobs:
           set -e
           git config --global user.name "kalpam-captures"
           git config --global user.email "actions@users.noreply.github.com"
-          git clone --depth 1 --branch captures "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub 2>/dev/null || {
-            mkdir pub && cd pub && git init -q -b captures && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" && cd ..; }
-          DEST="pub/captures/unity-demo-${{ github.run_id }}-${GITHUB_SHA::7}"
-          mkdir -p "$DEST"
-          cp out/* "$DEST"/ 2>/dev/null || true
-          cd pub
-          git add -A
-          git commit -qm "Unity sanctum demo recording (run ${{ github.run_id }}, ${GITHUB_SHA::7})" || echo "nothing to commit"
-          git push -q origin captures
+          # Other runs publish to the same branch: re-clone and retry when a
+          # push is rejected because the branch moved.
+          for attempt in 1 2 3 4; do
+            rm -rf pub
+            git clone --depth 1 --branch captures "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub 2>/dev/null || {
+              mkdir pub && cd pub && git init -q -b captures && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" && cd ..; }
+            DEST="pub/captures/unity-demo-${{ github.run_id }}-${GITHUB_SHA::7}"
+            mkdir -p "$DEST"
+            cp out/* "$DEST"/ 2>/dev/null || true
+            cd pub
+            git add -A
+            git commit -qm "Unity sanctum demo recording (run ${{ github.run_id }}, ${GITHUB_SHA::7})" || { echo "nothing to commit"; exit 0; }
+            if git push -q origin captures; then exit 0; fi
+            cd ..
+            sleep $((attempt * 7))
+          done
+          exit 1

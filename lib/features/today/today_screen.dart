@@ -587,7 +587,7 @@ class _SecondarySeasonCard extends StatelessWidget {
 /// Daily Pooja for a god: the sanctum where one is open, otherwise (light
 /// packs such as Sai Baba and Surya) the guided morning ritual.
 void openDailyPooja(BuildContext context, DeityPack d) {
-  if (d.isLight) {
+  if (d.isLight && !PoojaSetupBodyGate.openSanctums.contains(d.id)) {
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => const RitualScreen(slot: RitualSlot.morning)));
     return;
   }

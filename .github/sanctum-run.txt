@@ -1,4 +1,5 @@
-unity=true run=29
+unity=true run=30 target=day_gods
+run 2026-11-29T17:14:28Z retry demo publish (captures branch race)
 2026-11-29T04:29:55Z name-pause aware perform
 2026-11-29T04:43:55Z 5 s name pause, no tap
 2026-11-29T05:11:29Z tolerant icon taps
@@ -8,3 +9,4 @@ run 2026-11-29T15:10:58Z brief 29 Nov: dhoop smoke, stopAll, low tier fps, icon 
 run 2026-11-29T15:19:20Z Pushpam = step 31
 run 2026-11-29T15:21:45Z D11 insets, D12 preparing line
 run 2026-11-29T15:55:35Z three choices: scroll either way
+run 2026-11-29T17:02:10Z day god plates v2: 7 sanctums, pushpam + aarathi frames
