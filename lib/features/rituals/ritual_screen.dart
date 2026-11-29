@@ -39,7 +39,8 @@ class RitualScreen extends StatefulWidget {
     for (final v in d.poojas) {
       for (final st in v.steps) {
         if (st.upachara != 'sankalpam') continue;
-        if (Recitation.recordingFor(st.voiceBeforeName) != null && Recitation.recordingFor(st.voiceAfterName) != null) return st;
+        // 05a and the prompt are god-neutral; 05b is the god's own half.
+        if (Recitation.recordingFor(st.voiceBeforeName) != null) return st;
         if (whole == null && Recitation.recordingFor(st.voice) != null) whole = st;
       }
     }
@@ -55,7 +56,7 @@ class RitualScreen extends StatefulWidget {
     final st = recordedSankalpam(plan.deity);
     final a = st == null ? null : Recitation.recordingFor(st.voiceBeforeName);
     final b = st == null ? null : Recitation.recordingFor(st.voiceAfterName);
-    if (a == null || b == null) return null;
+    if (a == null) return null;
     final prompt = Recitation.recordingFor(st!.voiceNamePrompt);
     final archana = plan.archana;
     final archanaRec = archana == null ? null : Recitation.recordingFor(archana.stotra?.shortSung ?? MediaRef.none);
@@ -63,16 +64,22 @@ class RitualScreen extends StatefulWidget {
     // the queue once its recording is bundled.
     final mantram = stepRecording(plan.steps.where((s) => s.kind == RitualStepKind.mantram).firstOrNull);
     final closing = Recitation.recordingFor(closingRef(plan.deity));
+    // An Archana with no recording yet stays the devotee's own (names on
+    // screen, one flower each): the queue then covers the Sankalpam and the
+    // mantram, and the ritual goes on step by step from the Archana.
+    final upToArchana = archana != null && archanaRec == null;
     return [
       Segment(id: 'sankalpam-05a', title: l.sankalpam, asset: a),
       if (prompt != null) Segment(id: 'sankalpam-prompt', title: l.sankalpam, asset: prompt),
       Segment(id: 'name-pause', title: l.sankalpam, asset: pauseAsset),
-      Segment(id: 'sankalpam-05b', title: l.sankalpam, asset: b),
+      // The god's own 05b; until its Guruswamy render lands the queue goes
+      // on from the pause and the rest of the Sankalpam stays on screen.
+      if (b != null) Segment(id: 'sankalpam-05b', title: l.sankalpam, asset: b),
       if (mantram != null) Segment(id: 'mantram', title: l.moolaMantram, asset: Recitation.recordingFor(mantram.audio)!),
       if (archanaRec != null) Segment(id: 'archana-16', title: l.archana, asset: archanaRec),
-      if (closing != null) Segment(id: 'archana-closing', title: l.archana, asset: closing),
+      if (closing != null && !upToArchana) Segment(id: 'archana-closing', title: l.archana, asset: closing),
       for (final st in plan.steps)
-        if (st.kind == RitualStepKind.song)
+        if (st.kind == RitualStepKind.song && !upToArchana)
           for (final x in _bundled(st.songs)) Segment(id: 'song:${x.id}', title: x.title.of(l.localeName), asset: Recitation.recordingFor(x.audio)!),
     ];
   }
@@ -93,6 +100,19 @@ class RitualScreen extends StatefulWidget {
   /// when the ritual opens (playback proof per weekday god).
   static List<String> audioPlan(RitualPlan plan, AppLocalizations l) {
     final queue = morningQueue(plan, l);
+    final at = plan.steps.indexWhere((s) => s.kind == RitualStepKind.archana);
+    if (queue != null && at >= 0 && !queue.any((s) => s.id == 'archana-16')) {
+      // The queue covers the Sankalpam (and mantram); the ritual goes on step
+      // by step from the Archana, which has no recording yet.
+      final rest = _stepPlan(plan, plan.steps.skip(at).toList());
+      final m = plan.steps.where((s) => s.kind == RitualStepKind.mantram).firstOrNull;
+      return [
+        for (final s in queue) '${s.id}=${s.asset}',
+        // No recording: its line is shown at the top of the Archana.
+        if (m != null && !queue.any((s) => s.id == 'mantram')) 'mantram:${m.stotra!.id}=silent-text',
+        ...rest,
+      ];
+    }
     if (queue != null) {
       final out = [for (final s in queue) '${s.id}=${s.asset}'];
       // A moola mantram with no recording is not queued (no dead air): its
@@ -102,10 +122,14 @@ class RitualScreen extends StatefulWidget {
       if (m != null && !out.any((x) => x.startsWith('mantram')) && at >= 0) out.insert(at, 'mantram:${m.stotra!.id}=silent-text');
       return out;
     }
+    return _stepPlan(plan, plan.steps);
+  }
+
+  static List<String> _stepPlan(RitualPlan plan, List<RitualStep> steps) {
     String? rec(MediaRef r) => Recitation.recordingFor(r);
     final d = plan.deity;
     final out = <String>[];
-    for (final st in plan.steps) {
+    for (final st in steps) {
       final k = st.kind.name;
       switch (st.kind) {
         case RitualStepKind.suprabhatam || RitualStepKind.chant || RitualStepKind.mantram:
@@ -320,6 +344,20 @@ class _RitualScreenState extends State<RitualScreen> {
     p.onFinished = () {
       if (!mounted || !identical(_seq, p)) return;
       _seqTicker?.cancel();
+      // The queue stopped before an Archana that has no recording yet: the
+      // ritual goes on from the Archana, step by step.
+      final at = plan.steps.indexWhere((s) => s.kind == RitualStepKind.archana);
+      if (at >= 0 && !p.segments.any((s) => s.id == 'archana-16') && _step <= at) {
+        _endSequence();
+        setState(() {
+          _step = at;
+          _offered = 0;
+          _namePause = false;
+          _sankalpamOn = false;
+        });
+        _guide();
+        return;
+      }
       setState(() {
         _complete = true;
         _namePause = false;
@@ -380,7 +418,7 @@ class _RitualScreenState extends State<RitualScreen> {
       } else if (id.startsWith('song:')) {
         _step = _stepOf(plan, RitualStepKind.song);
       }
-      if (prev == 'sankalpam-05b') _banner = l.sankalpamCompleted;
+      if (prev == 'sankalpam-05b' || (prev == 'name-pause' && id != 'sankalpam-05b')) _banner = l.sankalpamCompleted;
       // The closing slot: Guruswamy's file when bundled, else the line on
       // screen as the Archana's last name ends.
       if (id == 'archana-closing') _banner = l.archanaCompletedClosing;
@@ -425,7 +463,7 @@ class _RitualScreenState extends State<RitualScreen> {
     final god = plan.deity.name.of(app.lang);
     setState(() => _sankalpamOn = true);
     final a = Recitation.recordingFor(st.voiceBeforeName), b = Recitation.recordingFor(st.voiceAfterName);
-    if (a == null || b == null) {
+    if (a == null) {
       debugPrint('KALPAM_SANKALPAM whole step 05');
       await _playPart('sankalpam:${plan.deity.id}', l.sankalpam, god, Recitation.recordingFor(st.voice)!);
     } else {
@@ -450,8 +488,12 @@ class _RitualScreenState extends State<RitualScreen> {
       _resumeName = null;
       if (stale()) return;
       setState(() => _namePause = false);
-      debugPrint('KALPAM_SANKALPAM 05b start');
-      await _playPart('sankalpam:${plan.deity.id}:b', l.sankalpam, god, b);
+      if (b != null) {
+        debugPrint('KALPAM_SANKALPAM 05b start');
+        await _playPart('sankalpam:${plan.deity.id}:b', l.sankalpam, god, b);
+      } else {
+        debugPrint('KALPAM_SANKALPAM 05b for ${plan.deity.id} not rendered yet: text on screen');
+      }
     }
     if (stale()) return;
     debugPrint('KALPAM_SANKALPAM done');

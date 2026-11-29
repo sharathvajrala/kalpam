@@ -185,8 +185,8 @@ class PoojaSession extends ChangeNotifier {
     if (!guided && mode == PoojaMode.handsOn && st.action != PoojaAction.none && st.upachara != 'sankalpam' && !_archanaVoiced(st)) {
       return const [];
     }
-    if (st.upachara == 'sankalpam' && !st.voiceBeforeName.isPlaceholder && !st.voiceAfterName.isPlaceholder) {
-      return [st.voiceBeforeName.uri, if (!st.voiceNamePrompt.isPlaceholder) st.voiceNamePrompt.uri, st.voiceAfterName.uri];
+    if (st.upachara == 'sankalpam' && !st.voiceBeforeName.isPlaceholder) {
+      return [st.voiceBeforeName.uri, if (!st.voiceNamePrompt.isPlaceholder) st.voiceNamePrompt.uri, if (!st.voiceAfterName.isPlaceholder) st.voiceAfterName.uri];
     }
     return st.voice.isPlaceholder ? const [] : [st.voice.uri];
   }
@@ -295,7 +295,9 @@ class PoojaSession extends ChangeNotifier {
     for (final (i, st) in vidhanam.steps.indexed) {
       final t = st.title.of(lang);
       final a5 = a(st.voiceBeforeName), b5 = a(st.voiceAfterName);
-      if (st.upachara == 'sankalpam' && a5 != null && b5 != null) {
+      // 05b is the god's own half: until its render lands the queue goes
+      // on from the pause (its text stays on screen).
+      if (st.upachara == 'sankalpam' && a5 != null) {
         add(i, 'sankalpam-05a', t, a5);
         add(i, 'sankalpam-prompt', t, a(st.voiceNamePrompt));
         add(i, 'name-pause', t, pauseAsset);
@@ -435,11 +437,12 @@ class PoojaSession extends ChangeNotifier {
     }
   }
 
-  /// 05a, the gotram-and-name pause, then 05b. Null when either half is
-  /// not bundled (the whole-step recording plays instead).
+  /// 05a, the gotram-and-name pause, then 05b. Null when 05a is not
+  /// bundled (the whole-step recording plays instead). 05b is the god's own
+  /// half; until its render lands the step ends after the pause.
   Future<void>? _splitSankalpam() {
     final s = step;
-    if (s.voiceBeforeName.isPlaceholder || s.voiceAfterName.isPlaceholder) return null;
+    if (s.voiceBeforeName.isPlaceholder) return null;
     final a = _play(s.voiceBeforeName);
     if (a == null) return null;
     final pv = voice;
@@ -473,7 +476,7 @@ class PoojaSession extends ChangeNotifier {
       _resumeName = null;
       if (stale()) return;
       notifyListeners();
-      final b = _play(s.voiceAfterName);
+      final b = s.voiceAfterName.isPlaceholder ? null : _play(s.voiceAfterName);
       if (b != null) await b;
     }();
   }

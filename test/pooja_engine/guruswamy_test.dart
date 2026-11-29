@@ -241,15 +241,28 @@ void main() {
       for (final t in (manifest['tracks'] as List).cast<Map<String, dynamic>>())
         if ((t['id'] as String).startsWith('audio.gs.') && t['pending'] != true) t,
     ];
-    // Slots waiting for Guruswamy's file (shown as text until it lands).
+    // Slots waiting for Guruswamy's file (shown as text until it lands):
+    // Ayyappa's closing and moola mantram, and every other god's own slots
+    // on the Ayyappa template (tool/gs_slots.py, project-docs/GURUSWAMY-RENDER-LIST.md).
     final pending = [
       for (final t in (manifest['tracks'] as List).cast<Map<String, dynamic>>())
-        if (t['pending'] == true) t['id'],
+        if (t['pending'] == true) t,
     ];
-    expect(pending, ['audio.gs.ayyappa.archana_closing']);
+    for (final t in pending) {
+      expect(t['id'] as String, startsWith('audio.gs.'));
+      expect(File(t['file'] as String).existsSync(), isFalse, reason: '${t['id']}: file present, clear pending');
+    }
+    expect(pending.where((t) => (t['id'] as String).startsWith('audio.gs.ayyappa.')).map((t) => t['id']).toSet(),
+        {'audio.gs.ayyappa.archana_closing', 'audio.gs.ayyappa.moola_mantram'});
     final onDisk = Directory('assets/audio/guruswamy').listSync().whereType<File>().map((f) => f.path).toSet();
     expect(onDisk, {for (final t in gs) t['file'] as String});
-    expect(gs.length, 40, reason: 'archana_108 removed: it was step 24 under a second name');
+    // Other gods' live slots are the god-neutral ones, sharing Ayyappa's file.
+    for (final t in gs.where((t) => !(t['id'] as String).startsWith('audio.gs.ayyappa.'))) {
+      expect(t['id'] as String, anyOf(endsWith('.step_05a'), endsWith('.step_05_prompt')), reason: 'only god-neutral files are shared');
+      expect(t['file'], startsWith('assets/audio/guruswamy/step-05'));
+    }
+    expect(gs.where((t) => (t['id'] as String).startsWith('audio.gs.ayyappa.')).length, 40,
+        reason: 'archana_108 removed: it was step 24 under a second name');
     expect(gs.any((t) => t['id'] == 'audio.gs.ayyappa.archana_108'), isFalse);
     for (final t in gs) {
       expect((t['encoding'] as String), contains('0.17'), reason: t['id'] as String);
