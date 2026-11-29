@@ -20,6 +20,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:kalpam/app/app.dart';
 import 'package:kalpam/app/app_state.dart';
 import 'package:kalpam/core/audio/audio_manifest.dart';
+import 'package:kalpam/core/audio/audio_program.dart';
 import 'package:kalpam/core/audio/kalpam_audio.dart';
 import 'package:kalpam/core/audio/sequence_program.dart';
 import 'package:kalpam/core/content/pack_repository.dart';
@@ -138,7 +139,8 @@ void main() {
     // Joins: each segment's start minus the previous one's start and length.
     // Real starts: `at=` is the tick time minus the segment's position, so
     // the 50 ms tick does not count; #1 starts at its first sound.
-    int at(String l) => int.parse(RegExp(r'at=(-?\d+)ms').firstMatch(l)!.group(1)!);
+    // Wall clock of each start (the player's own position stamp can lag on iOS).
+    int at(String l) => int.parse(RegExp(r' \+(\d+)ms ').firstMatch(l)!.group(1)!);
     final starts = <int, int>{};
     for (final l in p.log) {
       final m = RegExp(r'start #(\d+) .* at=').firstMatch(l);
@@ -310,7 +312,8 @@ void main() {
 /// Joins of a gapless queue: each segment's real start minus the previous
 /// one's start and length.
 void _joins(String name, SequenceProgram p) {
-  int at(String l) => int.parse(RegExp(r'at=(-?\d+)ms').firstMatch(l)!.group(1)!);
+  // Wall clock of each start (the player's own position stamp can lag on iOS).
+  int at(String l) => int.parse(RegExp(r' \+(\d+)ms ').firstMatch(l)!.group(1)!);
   final starts = <int, int>{};
   for (final l in p.log) {
     final m = RegExp(r'start #(\d+) .* at=').firstMatch(l);
@@ -422,13 +425,16 @@ Future<void> _interactions(WidgetTester t, IntegrationTestWidgetsFlutterBinding 
       _log('KALPAM_PROOF ritual −10 s: → ${p.position.inMilliseconds}ms, segment still ${p.segment.id}');
     }
     final stop = find.byKey(const Key('ritual-stop'));
+    // The first phase already completed this morning's ritual, so the
+    // check is that Stop does not change the mark.
+    final doneBefore = state.ritualDone(RitualSlot.morning);
     await t.ensureVisible(stop);
     final stopAt = DateTime.now();
     await t.tap(stop);
     await wait(t, 1000);
     _log(
       'KALPAM_STOP ritual during the Archana: silent=${!(audio.program?.playing ?? false)} within '
-      '${DateTime.now().difference(stopAt).inMilliseconds}ms, marked done=${state.ritualDone(RitualSlot.morning)} (must be false)',
+      '${DateTime.now().difference(stopAt).inMilliseconds}ms, done before=$doneBefore after=${state.ritualDone(RitualSlot.morning)} (Stop must not mark it)',
     );
   } else {
     _log('KALPAM_PROOF ritual Play not found for the interaction run');
@@ -450,7 +456,11 @@ Future<void> _interactions(WidgetTester t, IntegrationTestWidgetsFlutterBinding 
     await wait(t, 500);
   }
   final s = PoojaScreen.debugSession.value!;
-  final v = s.voice as TtsVoice;
+  // The probe follows whichever player sounds the pooja: the gapless queue
+  // for the Daily Pooja, the step voice otherwise.
+  final tv = s.voice as TtsVoice;
+  final v = _PoojaProbe(s.sequenced ? () => audio.program : null, tv);
+  _log('KALPAM_PROOF pooja chosen=${s.vidhanam.id} sequenced=${s.sequenced}');
   String vpos() => '${v.position.inMilliseconds}ms';
   await wait(t, 6000);
   _log('KALPAM_PROOF pooja step ${s.stepIndex + 1} ${s.step.upachara} voice playing=${v.playingNow}');
@@ -550,4 +560,14 @@ Future<void> _reveal(WidgetTester t, Finder f, Finder list) async {
   } catch (_) {
     await t.scrollUntilVisible(f, 200, scrollable: list, maxScrolls: 30);
   }
+}
+
+/// Pooja playback as heard: the sequence program when the pooja is
+/// sequenced (Daily Pooja), else the step voice.
+class _PoojaProbe {
+  _PoojaProbe(this.program, this.voice);
+  final AudioProgram? Function()? program;
+  final TtsVoice voice;
+  bool get playingNow => program != null ? (program!()?.playing ?? false) : voice.playingNow;
+  Duration get position => program != null ? (program!()?.position ?? Duration.zero) : voice.position;
 }

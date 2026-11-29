@@ -282,6 +282,12 @@ class AppLocalizationsTe extends AppLocalizations {
   String get preparingSanctum => 'మీ సన్నిధానం సిద్ధమవుతోంది…';
 
   @override
+  String get loopForever => 'నిరంతరం';
+
+  @override
+  String get playsLabel => 'ఎన్నిసార్లు';
+
+  @override
   String get poojaStopped =>
       'ఆపబడింది. ఈ ఉపచారం నుండి కొనసాగించడానికి ప్లే నొక్కండి.';
 

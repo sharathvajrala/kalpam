@@ -284,6 +284,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get preparingSanctum => 'Preparing your Sannidhanam…';
 
   @override
+  String get loopForever => 'Loop';
+
+  @override
+  String get playsLabel => 'Plays';
+
+  @override
   String get poojaStopped => 'Stopped. Press play to continue from this step.';
 
   @override

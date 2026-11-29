@@ -608,6 +608,18 @@ abstract class AppLocalizations {
   /// **'Preparing your Sannidhanam…'**
   String get preparingSanctum;
 
+  /// No description provided for @loopForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Loop'**
+  String get loopForever;
+
+  /// No description provided for @playsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays'**
+  String get playsLabel;
+
   /// No description provided for @poojaStopped.
   ///
   /// In en, this message translates to:
