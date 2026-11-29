@@ -1,0 +1,59 @@
+tts_default_synth: null
+package:com.google.android.tts
+pulse client: 0	module-systemd-login.c	(null)
+pulse client: 6	protocol-native.c	pactl
+15:59:13.743 audio recording started
+16:06:57.807 app: PROOF platform=android god=ayyappa
+16:07:03.721 app: PROOF ritual screen open=true
+16:07:04.043 app: INPUT tap Play (the only input of the ritual)
+16:14:29.161 app: PROOF ritual start-up (Play tap to first sound) 9ms
+16:14:29.175 app: PROOF ritual segments=6/6 each-once=true pause=5.05s (file 5000ms) maxJoin=2846ms inputs=1
+16:14:34.715 app: INPUT tap Begin (the only input of the pooja)
+16:14:35.775 app: PROOF pooja guided=true iconBar=true
+16:26:09.384 app: INPUT icon deepam step 24 pushpam -> effect
+16:26:09.400 app: INPUT icon deepam during step 24 (optional; effect=deepam, step still 24)
+16:26:10.706 app: INPUT icon bell step 24 pushpam -> sound
+16:26:10.718 app: INPUT icon bell during step 24 (optional; effect=bell, step still 24)
+16:26:12.090 app: INPUT icon dhoopam step 24 pushpam -> effect
+16:26:12.101 app: INPUT icon dhoopam during step 24 (optional; effect=dhoopam, step still 24)
+16:26:13.091 app: INPUT icon naivedyam step 24 pushpam -> busy
+16:26:13.107 app: INPUT icon naivedyam during step 24 (optional; effect=dhoopam, step still 24)
+16:37:39.377 app: INPUT icon deepam step 24 pushpam -> effect
+16:37:39.384 app: INPUT icon bell step 24 pushpam -> sound
+16:37:39.391 app: INPUT icon dhoopam step 24 pushpam -> effect
+16:37:39.399 app: INPUT icon naivedyam step 24 pushpam -> busy
+16:37:39.598 app: PROOF pooja completed=true recordings=38 unique=38 archana16=false archana108=false pause=5.00s maxJoin=202ms
+16:37:46.119 app: INPUT tap Begin (the only input of the Daily Pooja)
+16:37:46.692 app: PROOF daily sequenced=true segments=39
+16:57:52.025 app: PROOF daily runtime 1205.3s
+16:57:52.506 app: PROOF daily segments=39/39 unique-files=39/39 pause=5.09s maxJoin=218ms watchdog=0
+16:59:40.771 app: PROOF ritual in the Archana: segment=archana-16
+16:59:40.784 app: PROOF ritual-archana call: begin at 4534ms
+16:59:45.935 app: PROOF ritual-archana call: paused=true held=true at 4569ms
+16:59:48.986 app: PROOF ritual-archana call end (no resume hint): resumed=true at 6984ms (no tap)
+16:59:50.039 app: PROOF ritual-archana ping: still playing=true dipped=true at 8038ms
+16:59:54.588 app: PROOF ritual-archana ping over (no end signal): volume back=true playing=true
+17:00:05.710 app: PROOF ritual-archana lock (app in background 10 s): before 12595ms, after 22636ms, playing=true, back in front playing=true lockscreen="ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | అర్చన | 5/6 | playing | 23s/36s"
+17:00:06.461 app: PROOF ritual +10 s: 23726ms → 34327ms, segment still archana-16
+17:00:07.122 app: PROOF ritual −10 s: → 24820ms, segment still archana-16
+17:00:17.992 app: PROOF pooja step 1 prarthana voice playing=false
+17:00:18.012 app: PROOF pooja-step call: begin at 0ms
+17:00:23.159 app: PROOF pooja-step call: paused=true held=true at 0ms
+17:00:26.189 app: PROOF pooja-step call end (no resume hint): resumed=false at 0ms (no tap)
+17:00:27.253 app: PROOF pooja-step ping: still playing=false dipped=true at 0ms
+17:00:31.826 app: PROOF pooja-step ping over (no end signal): volume back=true playing=false
+17:00:42.942 app: PROOF pooja-step lock (app in background 10 s): before 0ms, after 0ms, playing=false, back in front playing=false lockscreen="దైనిక పూజ | స్వామి అయ్యప్ప | ఆచమనం | 2/39 | playing | 8s/74s"
+17:00:43.663 app: PROOF pooja +10 s: 0ms → 0ms, step still 2 (was 2)
+17:00:44.390 app: PROOF pooja −10 s: → 0ms, step still 2
+17:00:44.418 app: INPUT icon deepam step 2 achamanam -> effect
+17:00:44.493 app: PROOF second tap: deepam -> effect, running=deepam
+17:00:44.527 app: INPUT icon pushpam step 2 achamanam -> busy
+17:00:44.597 app: PROOF second tap: pushpam while deepam runs -> busy (inert, hint "please wait / Stop")
+17:00:44.642 app: INPUT icon bell step 2 achamanam -> sound
+17:00:44.744 app: PROOF second tap: bell while deepam runs -> sound (sounds)
+17:00:44.771 app: INPUT icon dhoopam step 2 achamanam -> busy
+17:00:49.981 app: PROOF pooja Resume: status=running step=2 voice playing=false
+17:00:55.561 app: PROOF bhajan guru_stotram: one tap (opened) playing=true repeat=one lyrics shown=false
+17:00:58.054 app: CAPTURE end t=2026-11-29T17:00:57.867416
+wrote captures/android/archana-locked.mp4
+audio check: 3715 s recorded, 0 s with sound above the noise floor
