@@ -170,7 +170,7 @@ namespace Kalpam.Sanctum
                     float u = F(fl, "u", 0.5f), v = F(fl, "v", 0.5f), r = F(fl, "r", 0.02f);
                     Vector3 p = view.ToWorld(u, v, fd - 0.02f);
                     float size = Mathf.Max(r, 0.012f) * 2f * view.TanHalf * fd * 3.2f;
-                    halo.Quad(Matrix4x4.TRS(p, view.CamRot, Vector3.one), size, size * 1.15f, new Color(1f, 0.62f, 0.26f, 0.42f));
+                    halo.Quad(Matrix4x4.TRS(p, view.CamRot, Vector3.one), size, size * 1.15f, new Color(1f, 0.62f, 0.26f, 0.22f));
                 }
             }
             var haloGo = MeshKit.Spawn("PaintedFlameGlow", root, halo.ToMesh("PaintedFlameGlow"), rig.GlowDiscMat);
@@ -189,7 +189,7 @@ namespace Kalpam.Sanctum
             // The devotee's deepam, on the floor in front of the steps.
             var deepamObj = root.Find("Deepam");
             Vector3 deepamBase = view.ToWorld(deepam, dFront - 0.25f);
-            const float deepamScale = 0.6f;
+            const float deepamScale = 0.42f;
             if (deepamObj != null)
             {
                 deepamObj.position = deepamBase;
@@ -197,22 +197,22 @@ namespace Kalpam.Sanctum
             }
             rig.DeepamFlame = deepamBase + new Vector3(0, 0.165f * deepamScale, 0);
             rig.DeepamFlameObj.position = rig.DeepamFlame;
-            rig.DeepamFlameObj.localScale = Vector3.one * 0.75f;
+            rig.DeepamFlameObj.localScale = Vector3.one * 0.55f;
 
             // Bell: hangs on the right, in front of the pillar.
             rig.BellPivot.position = view.ToWorld(0.86f, 0.44f, dFront + 0.1f);
-            rig.BellPivot.localScale = Vector3.one * 0.7f;
+            rig.BellPivot.localScale = Vector3.one * 0.55f;
 
             // Coconut and shankh on the floor either side of the deepam.
-            rig.CoconutHome.position = view.ToWorld(0.3f, 0.955f, dFront - 0.3f) + Vector3.up * 0.05f;
+            rig.CoconutHome.position = view.ToWorld(0.3f, 0.955f, dFront - 0.3f) + Vector3.up * 0.03f;
             rig.Coconut.position = rig.CoconutHome.position;
-            rig.Coconut.localScale = Vector3.one * 0.75f;
+            rig.Coconut.localScale = Vector3.one * 0.45f;
             rig.ShankhHome = root.InverseTransformPoint(view.ToWorld(0.7f, 0.955f, dFront - 0.3f) + Vector3.up * 0.04f);
-            rig.Shankh.localScale = Vector3.one * 0.75f;
+            rig.Shankh.localScale = Vector3.one * 0.45f;
 
             // Kindi on the offering step beside the peetham.
             rig.KindiHome = root.InverseTransformPoint(view.ToWorld(0.25f, step.y, dIdol - 0.55f));
-            rig.Kindi.localScale = Vector3.one * 0.85f;
+            rig.Kindi.localScale = Vector3.one * 0.5f;
             rig.PourFrom = rig.IdolCenter + new Vector3(0.05f, 0.62f, -0.12f);
 
             // Aarti: rests in front of the lap; follows the finger on a plane in front of the idol.
@@ -227,7 +227,7 @@ namespace Kalpam.Sanctum
             // Naivedyam tray: lifted from the floor onto the peetham at the feet.
             rig.TrayStart = root.InverseTransformPoint(view.ToWorld(0.5f, 0.97f, dFront - 0.35f));
             rig.TrayEnd = root.InverseTransformPoint(view.ToWorld(peetham, dIdol - 0.4f) + Vector3.up * 0.02f);
-            rig.Tray.localScale = Vector3.one * 0.85f;
+            rig.Tray.localScale = Vector3.one * 0.6f;
 
             // Flowers tossed from the devotee's hands at the bottom of the view.
             rig.TossFrom = view.ToWorld(0.5f, 0.9f, dFront - 0.5f);
@@ -342,7 +342,7 @@ namespace Kalpam.Sanctum
         {
             float t = Time.time;
             float k = 0.85f + 0.15f * (Mathf.PerlinNoise(t * 3.1f, 0.7f) - 0.5f) * 2f + 0.05f * Mathf.Sin(t * 11f);
-            _mpb.SetColor(ColorId, new Color(1f, 0.6f, 0.25f, 0.6f) * k);
+            _mpb.SetColor(ColorId, new Color(1f, 0.6f, 0.25f, 0.45f) * k);
             _mr.SetPropertyBlock(_mpb);
         }
     }

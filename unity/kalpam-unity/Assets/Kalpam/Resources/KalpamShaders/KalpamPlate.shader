@@ -12,8 +12,8 @@ Shader "Kalpam/Plate"
     Properties
     {
         _MainTex ("Plate layer", 2D) = "white" {}
-        _Exposure ("Exposure", Range(0.5, 2)) = 1
-        _LampGain ("Lamp glow gain", Range(0, 2)) = 0.55
+        _Exposure ("Exposure", Range(0.5, 2)) = 0.97
+        _LampGain ("Lamp glow gain", Range(0, 2)) = 0.22
         _Wet ("Wet (abhishekam)", Range(0,1)) = 0
         _Cutoff ("Depth cutoff", Range(0,1)) = 0.35
     }
@@ -72,7 +72,7 @@ Shader "Kalpam/Plate"
                 // Mood: ambient relative to the sanctum's resting light
                 // (0.68, 0.54, 0.44), kept within a painterly range.
                 half amb = dot(_KAmbient.rgb, half3(0.333, 0.333, 0.333)) / 0.553;
-                half mood = clamp(lerp(1.0, amb, 0.7), 0.6, 1.25);
+                half mood = clamp(lerp(1.0, amb, 0.5), 0.7, 1.06);
                 half3 col = t.rgb * mood * _Exposure;
 
                 // Warm light from the real flames in front of the plate.
@@ -86,7 +86,7 @@ Shader "Kalpam/Plate"
                 }
                 half lum = dot(t.rgb, half3(0.3, 0.59, 0.11));
                 // brighter on light stone and gold, a warm rim on dark stone
-                col += t.rgb * glow * _LampGain + glow * 0.06 * (1.0 - lum);
+                col += t.rgb * glow * _LampGain + glow * 0.035 * (1.0 - lum);
 
                 // Abhishekam: a wet sheen running down the dark stone.
                 half streak = 0.5 + 0.5 * sin(i.uv.x * 180.0 + i.uv.y * 9.0 - _Time.y * 2.0);
