@@ -64,7 +64,9 @@ standard text.
 - Display: line-by-line following the song; highlight the current line.
   Verse timings to be taken from the recording; if exact timings are not
   available, scroll by verse at an even pace rather than guessing per-line.
-- Telugu script: render from this IAST; Puppy verifies the Telugu against
-  the same sources before it is treated as final.
+- Telugu script: supplied by Puppy in the companion file
+  harivarasanam-te.md (same folder), rendered from this IAST and checked
+  word by word. If the two ever disagree, this IAST file wins and Puppy
+  corrects the Telugu.
 - Do NOT use any older in-app sample lyrics for this song — this file is
   the only lyrics source for Harivarasanam.
