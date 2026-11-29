@@ -36,7 +36,7 @@ SLOTS = {
 
 # Recordings whose words name no god (checked against the CI transcripts,
 # captures/transcripts-*): every god plays Ayyappa's file for these.
-SHARED = {"step_05a", "step_05_prompt"}
+SHARED = {"step_05a", "step_05_prompt", "step_03"}
 
 
 def main():

@@ -258,8 +258,8 @@ void main() {
     expect(onDisk, {for (final t in gs) t['file'] as String});
     // Other gods' live slots are the god-neutral ones, sharing Ayyappa's file.
     for (final t in gs.where((t) => !(t['id'] as String).startsWith('audio.gs.ayyappa.'))) {
-      expect(t['id'] as String, anyOf(endsWith('.step_05a'), endsWith('.step_05_prompt')), reason: 'only god-neutral files are shared');
-      expect(t['file'], startsWith('assets/audio/guruswamy/step-05'));
+      expect(t['id'] as String, anyOf(endsWith('.step_05a'), endsWith('.step_05_prompt'), endsWith('.step_03')), reason: 'only god-neutral files are shared');
+      expect(t['file'], startsWith('assets/audio/guruswamy/step-0'));
     }
     expect(gs.where((t) => (t['id'] as String).startsWith('audio.gs.ayyappa.')).length, 40,
         reason: 'archana_108 removed: it was step 24 under a second name');
