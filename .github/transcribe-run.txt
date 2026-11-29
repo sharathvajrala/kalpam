@@ -4,3 +4,4 @@ file assets/audio/guruswamy/step-05-prompt-guruswamy.mp3
 file assets/audio/guruswamy/step-05b-sankalpam-after-name.mp3
 file assets/audio/guruswamy/step-05-sankalpam.mp3
 file assets/audio/guruswamy/archana-16-names-guruswamy.mp3
+retry 21:40:30 decode with ffmpeg
