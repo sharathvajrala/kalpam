@@ -83,4 +83,9 @@ echo "== Exported UnityFramework class symbol:"
 nm -gU "$HYB/UnityFramework" 2>/dev/null | grep 'OBJC_CLASS_\$_UnityFramework$' || echo "::warning::UnityFramework class symbol not exported by $HYB/UnityFramework"
 if [ -n "${GITHUB_ENV:-}" ]; then
   echo "FLUTTER_XCODE_OTHER_LDFLAGS=\$(inherited) -F$(dirname "$HYB") -framework UnityFramework" >> "$GITHUB_ENV"
+  # Unity builds UnityFramework for arm64 only (device, and the Apple-silicon
+  # Simulator). A generic simulator build also asks for x86_64, which has no
+  # UnityFramework slice ("Undefined symbols for architecture x86_64").
+  echo "FLUTTER_XCODE_ARCHS=arm64" >> "$GITHUB_ENV"
+  echo "FLUTTER_XCODE_EXCLUDED_ARCHS=x86_64" >> "$GITHUB_ENV"
 fi
