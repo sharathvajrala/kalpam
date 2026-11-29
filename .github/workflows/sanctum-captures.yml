@@ -104,6 +104,18 @@ jobs:
           sleep 3
           set +e
           set -o pipefail
+          # Build first with the full Xcode log, so a link failure shows which
+          # target and which architecture failed (flutter drive hides that).
+          flutter build ios --simulator --debug $DART_DEFINES --target integration_test/sanctum_test.dart -v > captures/ios/build-verbose.log 2>&1
+          if [ $? -ne 0 ]; then
+            echo "::group::Link failure detail"
+            grep -n -B3 -A30 "Undefined symbol\|Undefined symbols" captures/ios/build-verbose.log | cut -c1-400 | head -200
+            grep -n "Ld \|-framework UnityFramework\|UnityFrameworkHybrid" captures/ios/build-verbose.log | cut -c1-600 | head -40
+            echo "::endgroup::"
+            gzip -f captures/ios/build-verbose.log
+          else
+            rm -f captures/ios/build-verbose.log
+          fi
           CAPTURE_DIR=ios flutter drive -d "$UDID" $DART_DEFINES \
             --driver test_driver/integration_test.dart --target integration_test/sanctum_test.dart 2>&1 \
             | while IFS= read -r line; do
