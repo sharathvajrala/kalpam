@@ -36,9 +36,32 @@ fi
 case "$SDK" in iphonesimulator) SLICE=ios-arm64_x86_64-simulator ;; *) SLICE=ios-arm64 ;; esac
 DIR="$STUB/$SLICE"
 test -d "$DIR/UnityFramework.framework/Modules" || { echo "::error::No UnityFramework stub at $DIR"; exit 1; }
+# The plugin's stub binary has no code, so the app link fails with
+# "Undefined symbol: _OBJC_CLASS_$_UnityFramework". Give the stub an empty
+# UnityFramework class. The stand-in sanctum never creates a Unity view, so
+# the plugin never calls into it.
+if command -v xcrun >/dev/null; then
+  W=$(mktemp -d)
+  printf '#import <Foundation/Foundation.h>\n@interface UnityFramework : NSObject\n@end\n@implementation UnityFramework\n@end\n' > "$W/stub.m"
+  case "$SDK" in
+    iphonesimulator) TARGETS="arm64-apple-ios13.0-simulator x86_64-apple-ios13.0-simulator" ;;
+    *) TARGETS="arm64-apple-ios13.0" ;;
+  esac
+  OBJS=()
+  for tg in $TARGETS; do
+    xcrun -sdk "$SDK" clang -target "$tg" -fobjc-arc -c "$W/stub.m" -o "$W/$tg.o"
+    xcrun -sdk "$SDK" libtool -static -o "$W/$tg.a" "$W/$tg.o"
+    OBJS+=("$W/$tg.a")
+  done
+  BIN="$DIR/UnityFramework.framework/UnityFramework"
+  if [ "${#OBJS[@]}" -gt 1 ]; then xcrun lipo -create "${OBJS[@]}" -output "$BIN"; else cp "${OBJS[0]}" "$BIN"; fi
+  echo "== Stub UnityFramework class compiled into $BIN"
+  xcrun nm "$BIN" | grep 'OBJC_CLASS_\$_UnityFramework' || true
+fi
 echo "== Stub UnityFramework on the search path: $DIR"
 if [ -n "${GITHUB_ENV:-}" ]; then
   echo "FLUTTER_XCODE_SWIFT_ENABLE_EXPLICIT_MODULES=NO" >> "$GITHUB_ENV"
   echo "FLUTTER_XCODE__EXPERIMENTAL_SWIFT_EXPLICIT_MODULES=NO" >> "$GITHUB_ENV"
   echo "FLUTTER_XCODE_FRAMEWORK_SEARCH_PATHS=$DIR \$(inherited)" >> "$GITHUB_ENV"
+  echo "FLUTTER_XCODE_OTHER_LDFLAGS=\$(inherited) -F$DIR -framework UnityFramework" >> "$GITHUB_ENV"
 fi
