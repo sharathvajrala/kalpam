@@ -469,9 +469,41 @@ class _ModeSwitch extends StatelessWidget {
 /// The upachara icon bar (Hands-on): Deepam, Pushpam, Abhishekam, Dhoopam,
 /// Aarathi, Bell, Shankham, Coconut, Naivedyam, and "Offer" for a step
 /// without an icon of its own. The icon the step waits for glows.
-class UpacharaBar extends StatelessWidget {
+class UpacharaBar extends StatefulWidget {
   const UpacharaBar({super.key, required this.session});
   final PoojaSession session;
+
+  @override
+  State<UpacharaBar> createState() => _UpacharaBarState();
+}
+
+class _UpacharaBarState extends State<UpacharaBar> {
+  static const _itemWidth = 68.0;
+  final _scroll = ScrollController();
+  String? _shown;
+
+  PoojaSession get session => widget.session;
+
+  /// Keeps the glowing icon on screen: when the step changes, the bar
+  /// slides to it, so an elderly devotee never has to hunt for it.
+  void _reveal(String? expected, List<String> ids) {
+    if (expected == null || expected == _shown) return;
+    _shown = expected;
+    final i = ids.indexOf(expected);
+    if (i < 0) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_scroll.hasClients) return;
+      final pos = _scroll.position;
+      final target = (i * _itemWidth - (pos.viewportDimension - _itemWidth) / 2).clamp(0.0, pos.maxScrollExtent);
+      _scroll.animateTo(target, duration: const Duration(milliseconds: 350), curve: Curves.easeOut);
+    });
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   static const _glyph = {
     'deepam': '\u{1FA94}', // diya lamp
@@ -502,10 +534,12 @@ class UpacharaBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final expected = session.expectedIcon;
     final ids = [...PoojaSession.icons, if (expected == PoojaSession.offerIcon) PoojaSession.offerIcon];
+    _reveal(expected, ids);
     return SizedBox(
       height: 84,
       child: ListView(
         key: const Key('upachara-bar'),
+        controller: _scroll,
         scrollDirection: Axis.horizontal,
         children: [
           for (final id in ids)

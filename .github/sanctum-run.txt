@@ -3,3 +3,4 @@ unity=true run=29
 2026-11-29T04:43:55Z 5 s name pause, no tap
 2026-11-29T05:11:29Z tolerant icon taps
 2026-11-29T05:27:56Z sequence contract
+run 2026-11-29T06:08:55Z icon bar follows the glowing icon

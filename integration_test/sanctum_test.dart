@@ -112,7 +112,12 @@ void main() {
     final target = find.byKey(Key('icon-$icon'));
     try {
       if (target.evaluate().isEmpty) {
-        await t.drag(bar.first, const Offset(-120, 0));
+        // The bar slides to the glowing icon by itself; if it is still off
+        // screen, scroll toward it (left of the visible icons → drag right).
+        final visible = [for (final id in PoojaSession.icons) if (find.byKey(Key('icon-$id')).evaluate().isNotEmpty) PoojaSession.icons.indexOf(id)];
+        final want = PoojaSession.icons.indexOf(icon);
+        final leftOf = visible.isNotEmpty && want >= 0 && want < visible.first;
+        await t.drag(bar.first, Offset(leftOf ? 200 : -120, 0));
         await wait(t, 300);
         return;
       }
@@ -201,6 +206,12 @@ void main() {
       final before = s.stepIndex;
       await perform(t, s);
       tries = s.stepIndex == before ? tries + 1 : 0;
+      if (tries > 0 && tries % 10 == 0) {
+        // ignore: avoid_print
+        print('KALPAM_STALL step=${s.stepIndex + 1} ${s.step.upachara} expected=${s.expectedIcon} pause=${s.namePause} '
+            'waitVoice=${s.waitingForVoice} actions=${s.actionsDone}/${s.step.target} free=${s.lastFreeEffect} '
+            'bar=${find.byKey(const Key('upachara-bar')).evaluate().length} icon=${find.byKey(Key('icon-$up')).evaluate().length}');
+      }
       if (tries > 40) fail('Step "$up" did not advance after 40 attempts');
       if (s.stepIndex != before || s.status == PoojaStatus.completed) {
         final name = shots.remove(up);
