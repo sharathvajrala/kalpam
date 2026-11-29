@@ -107,10 +107,23 @@ void main() {
       await wait(t, 500);
       return;
     }
-    final k = Key('icon-$icon');
-    await t.scrollUntilVisible(find.byKey(k), 120, scrollable: bar.first);
-    await wait(t, 250);
-    await t.tap(find.byKey(k));
+    // The strip can change under us (the Sankalpam pause, a step change),
+    // so take one small step at a time and let the loop call again.
+    final target = find.byKey(Key('icon-$icon'));
+    try {
+      if (target.evaluate().isEmpty) {
+        await t.drag(bar.first, const Offset(-120, 0));
+        await wait(t, 300);
+        return;
+      }
+      await t.ensureVisible(target);
+      await wait(t, 250);
+      if (target.evaluate().isEmpty || s.expectedIcon != icon) return;
+      await t.tap(target);
+    } on StateError {
+      await wait(t, 500);
+      return;
+    }
     await wait(t, 900);
     if (icon == 'aarti') {
       for (var i = 0; i < s.step.target && s.step.upachara == 'aarti'; i++) {
