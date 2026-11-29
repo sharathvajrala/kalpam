@@ -220,7 +220,7 @@ void main() {
     await wait(t, 2000);
   }
 
-  testWidgets('everyday flow sound audit: Shiva (Monday) and Hanuman (Tuesday)', (t) async {
+  testWidgets('everyday flow sound audit: Shiva (Monday) and Ayyappa (chosen god)', (t) async {
     try {
       _captureLog.writeAsStringSync('');
     } catch (_) {}
@@ -231,12 +231,14 @@ void main() {
     await KalpamAudio.init();
     PoojaScreen.debugUseSensors = false;
     final repo = await PackRepository.load(rootBundle.loadString);
-    // Monday 30 Nov 2026 (Shiva), Tuesday 1 Dec 2026 (Hanuman), 6:35 AM IST.
+    // Monday 30 Nov 2026 (Shiva, the Day God), then Tuesday 1 Dec 2026 with
+    // Ayyappa chosen and pinned (his saranam x3 openings), 6:35 AM IST.
     for (final day in ['2026-11-30', '2026-12-01']) {
       final fixed = DateTime.parse('${day}T06:35:00+05:30');
       SharedPreferences.setMockInitialValues({
         'onboarded': true, 'lang': 'te', 'city': 'hyderabad', 'archanaFormLast': 'short',
         'remindMorning': '06:30', 'remindEvening': '18:30',
+        if (day == '2026-12-01') ...{'deity': 'ayyappa', 'godPinned': true},
       });
       final state = AppState(repo: repo, prefs: await SharedPreferences.getInstance(), clock: () => fixed);
       await state.saveFamilyProfile(name: 'Rama', gotra: 'Bharadwaja');

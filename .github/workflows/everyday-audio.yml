@@ -123,6 +123,12 @@ jobs:
           pactl load-module module-null-sink sink_name=cap sink_properties=device.description=cap
           pactl set-default-sink cap
           pactl info | grep -i "default sink"
+      - name: scrcpy (records the phone's own playback sound)
+        run: |
+          curl -fsSL -o /tmp/scrcpy.tgz https://github.com/Genymobile/scrcpy/releases/download/v3.1/scrcpy-linux-x86_64-v3.1.tar.gz
+          mkdir -p /tmp/scrcpy && tar -xzf /tmp/scrcpy.tgz -C /tmp/scrcpy --strip-components=1
+          echo "SCRCPY_BIN=/tmp/scrcpy/scrcpy" >> "$GITHUB_ENV"
+          /tmp/scrcpy/scrcpy --version || true
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -145,7 +151,6 @@ jobs:
           KALPAM_CLIP: everyday-flow
           QEMU_AUDIO_DRV: pa
           PULSE_SINK: cap
-          PULSE_SERVER: unix:/tmp/kalpam-pulse.sock
         with:
           api-level: 34
           target: google_apis_playstore
@@ -184,7 +189,7 @@ jobs:
           [ -d dl/everyday-ios-${{ github.run_number }} ] && cp -r dl/everyday-ios-${{ github.run_number }} "$DEST/ios"
           [ -d dl/everyday-android-${{ github.run_number }} ] && cp -r dl/everyday-android-${{ github.run_number }} "$DEST/android"
           # Keep the branch light: raw segments / audio stay in the run artifact only.
-          find "$DEST" \( -name 'audio-[0-9].mp4' -o -name 'audio.wav' -o -name 'run.mp4' -o -name 'ui-*.xml' \) -delete || true
+          find "$DEST" \( -name 'device-run.mkv' -o -name 'device-audio.wav' -o -name 'audio-[0-9].mp4' -o -name 'audio.wav' -o -name 'run.mp4' -o -name 'ui-*.xml' \) -delete || true
           cd out
           git add -A
           git commit -qm "Everyday flow sound audit, run ${{ github.run_number }} (${GITHUB_SHA::7})" || echo "nothing to commit"
