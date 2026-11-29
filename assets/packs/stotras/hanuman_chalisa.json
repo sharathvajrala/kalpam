@@ -18,9 +18,18 @@
  "verifiedBy": null,
  "complete": false,
  "audio": {
-  "sung": "placeholder://audio/stotra/hanuman_chalisa/sung",
+  "sung": "manifest://audio.cc.hanuman_chalisa",
+  "alternates": [],
   "learn": "placeholder://audio/stotra/hanuman_chalisa/learn"
  },
+ "license": [
+  {
+   "holder": "Sanatan Ai Cinematics (YouTube)",
+   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
+   "source": "https://www.youtube.com/watch?v=5W7WOMBWP0s",
+   "track": "audio.cc.hanuman_chalisa"
+  }
+ ],
  "lines": [
   {
    "id": "l1",

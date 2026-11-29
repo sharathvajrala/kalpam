@@ -2,10 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_scope.dart';
 import '../../app/theme.dart';
-import '../../core/audio/audio_manifest.dart';
 import '../../core/audio/music_bed.dart';
 import '../../core/audio/voice_select.dart';
 import '../../core/voice/voice_guide.dart';
+import 'audio_credits_screen.dart';
 
 /// Settings: "Background music during chanting" (default on) with its
 /// volume, the bed track, the chanting voice in use, and audio credits
@@ -94,20 +94,13 @@ class _AudioCardState extends State<AudioCard> {
             );
           },
         ),
-        ExpansionTile(
+        ListTile(
           key: const ValueKey('audio-credits'),
-          tilePadding: EdgeInsets.zero,
-          childrenPadding: const EdgeInsets.only(bottom: 8),
-          expandedCrossAxisAlignment: CrossAxisAlignment.start,
+          contentPadding: EdgeInsets.zero,
           title: Text(l.audioCredits, style: tt.titleSmall),
-          children: [
-            Text(l.droneCredit, style: tt.bodySmall),
-            for (final t in AudioManifest.instance.bundledTracks)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text('${t.credit}\n${t.sourcePage}', style: tt.bodySmall),
-              ),
-          ],
+          subtitle: Text('${l.droneCredit}\n${l.audioCreditsDesc}'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AudioCreditsScreen())),
         ),
       ]),
     );

@@ -41,15 +41,30 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> {
       titles: [for (final b in _items) b.title.of(app.lang)],
       artists: [for (final b in _items) godLabel(repo, b.deityIds, app.lang)],
       start: ids.indexOf(widget.bhajanId),
-      build: (i) => ChantProgram(
-        id: 'bhajan:${_items[i].id}',
-        engine: ChantEngine(lines: _items[i].lyrics),
-        title: _items[i].title.of(app.lang),
-        artist: godLabel(repo, _items[i].deityIds, app.lang),
-        lang: app.lang,
-        recordingAsset: Recitation.recordingFor(_items[i].audio),
-        player: recordingPlayer,
-      ),
+      build: (i) {
+        final b = _items[i];
+        final rec = Recitation.recordingFor(b.audio);
+        // A recording whose lyrics are still being verified plays in full.
+        if (rec != null && b.lyrics.isEmpty) {
+          return recordingProgram(
+            id: 'bhajan:${b.id}',
+            title: b.title.of(app.lang),
+            artist: godLabel(repo, b.deityIds, app.lang),
+            lang: app.lang,
+            asset: rec,
+            player: recordingPlayer,
+          );
+        }
+        return ChantProgram(
+          id: 'bhajan:${b.id}',
+          engine: ChantEngine(lines: b.lyrics),
+          title: b.title.of(app.lang),
+          artist: godLabel(repo, b.deityIds, app.lang),
+          lang: app.lang,
+          recordingAsset: rec,
+          player: recordingPlayer,
+        );
+      },
     )..addListener(_onChange);
     KalpamAudio.instance.attach(_list);
   }
@@ -87,12 +102,14 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> {
             if (_items.length > 1)
               Text(context.l.bhajanOf(_list.queueIndex + 1, _items.length), style: tt.labelMedium?.copyWith(color: K.gold)),
             Text(context.l.aboutMin((b.durationSec / 60).round()), style: tt.bodySmall?.copyWith(color: K.inkSoft)),
-            if (!b.lyricsVerified) PlaceholderChip(context.l.lyricsSample),
+            if (!b.lyricsVerified && b.lyrics.isNotEmpty) PlaceholderChip(context.l.lyricsSample),
             if (!_list.current.usesRecording) PlaceholderChip(context.l.placeholderVoice),
           ]),
           const SizedBox(height: 12),
           Bi((l) => l.lyrics, style: tt.titleMedium?.copyWith(color: K.maroon)),
           const SizedBox(height: 8),
+          if (b.lyrics.isEmpty)
+            Text(context.l.lyricsToFollow, key: const ValueKey('lyrics-to-follow'), style: tt.bodyMedium?.copyWith(color: K.inkSoft)),
           for (final (i, line) in b.lyrics.indexed) _lyric(context, i, line),
           const SizedBox(height: 8),
           Text(b.source, style: tt.bodySmall?.copyWith(color: K.inkSoft)),

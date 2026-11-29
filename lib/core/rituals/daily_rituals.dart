@@ -16,10 +16,18 @@ enum RitualSlot { morning, evening }
 
 enum ArchanaForm { full, short }
 
-enum RitualStepKind { sankalpam, suprabhatam, chant, offering, deepam, archana, aarti, closing }
+enum RitualStepKind { sankalpam, suprabhatam, chant, offering, deepam, archana, song, aarti, closing }
+
+/// A recording played as a ritual step (the day's song after the Archana).
+class RitualSong {
+  const RitualSong({required this.id, required this.title, required this.audio});
+  final String id;
+  final LocalizedText title;
+  final MediaRef audio;
+}
 
 class RitualStep {
-  const RitualStep(this.kind, {this.stotra, this.names = const [], this.offering});
+  const RitualStep(this.kind, {this.stotra, this.names = const [], this.offering, this.songs = const []});
   final RitualStepKind kind;
 
   /// Suprabhatam / chant text.
@@ -30,6 +38,9 @@ class RitualStep {
 
   /// e.g. 'arghyam' for Surya.
   final String? offering;
+
+  /// The day's song(s) after the Archana, in order.
+  final List<RitualSong> songs;
 }
 
 class RitualPlan {
@@ -60,6 +71,16 @@ class DailyRitualPlanner {
     return s.lines.take(n).toList();
   }
 
+  /// The after-Archana songs for [deity] (stotras or bhajans), with the
+  /// recording slot of each. Which of them are bundled is the screen's call.
+  List<RitualSong> daySongs(DeityPack deity) => [
+        for (final id in deity.rituals.afterArchana)
+          if (repo.stotras[id] case final s?)
+            RitualSong(id: id, title: s.title, audio: s.sung)
+          else if (repo.bhajans[id] case final b?)
+            RitualSong(id: id, title: b.title, audio: b.audio),
+      ];
+
   RitualPlan plan(DeityPack deity, RitualSlot slot, {ArchanaForm form = ArchanaForm.full}) {
     final r = deity.rituals;
     StotraItem? st(String? id) => id == null ? null : repo.stotras[id];
@@ -76,6 +97,9 @@ class DailyRitualPlanner {
       final names = archanaNames(deity, form);
       // The namavali's own recording slot (audio.sung) goes with the step.
       if (names.isNotEmpty) steps.add(RitualStep(RitualStepKind.archana, names: names, stotra: st(r.archana)));
+      // The day's song: its real recording plays straight after the Archana.
+      final songs = daySongs(deity);
+      if (songs.isNotEmpty) steps.add(RitualStep(RitualStepKind.song, songs: songs));
       steps.add(const RitualStep(RitualStepKind.aarti));
     } else {
       steps.add(const RitualStep(RitualStepKind.deepam));
@@ -113,7 +137,7 @@ class DailyRitualPlanner {
         case RitualStepKind.suprabhatam || RitualStepKind.chant:
           final t = s.stotra!;
           // The closing already plays this chant (Ayyappa: Harivarasanam).
-          if (d.closingAudio.uri.endsWith('/${t.id}')) continue;
+          if (d.closingAudio.uri.endsWith('/${t.id}') || d.closingAudio.uri == t.sung.uri) continue;
           out.add(PoojaStep(
             upachara: 'chant',
             title: t.title,
@@ -134,6 +158,10 @@ class DailyRitualPlanner {
             instruction: const LocalizedText({'en': 'Offer one flower for each name.', 'te': 'ప్రతి నామానికి ఒక పుష్పం సమర్పించండి.'}),
             names: s.names,
           ));
+        case RitualStepKind.song:
+          // The sanctum's own closing plays the god's chant; the day's song
+          // stays a ritual-screen step.
+          continue;
         case RitualStepKind.aarti:
           add(up('aarti'));
         case RitualStepKind.closing:

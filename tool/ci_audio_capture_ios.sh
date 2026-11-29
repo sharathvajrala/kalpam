@@ -7,6 +7,10 @@
 # What a Simulator cannot do is logged plainly in actions.log.
 set -uo pipefail
 OUT=captures/ios
+# Which test to drive and what to call the muxed clip (defaults: the
+# background-audio archana proof).
+TARGET="${KALPAM_TARGET:-integration_test/audio_background_test.dart}"
+CLIP="${KALPAM_CLIP:-archana-locked}"
 mkdir -p "$OUT"
 LOG="$OUT/actions.log"
 : > "$LOG"
@@ -82,7 +86,7 @@ watch_markers() {
 : > "$OUT/app-log.txt"
 watch_markers &
 WATCH=$!
-flutter drive -d "$UDID" --driver test_driver/integration_test.dart --target integration_test/audio_background_test.dart \
+flutter drive -d "$UDID" --driver test_driver/integration_test.dart --target "$TARGET" \
   --dart-define=KALPAM_LANG="${KALPAM_LANG:-te}" > "$DRIVE_LOG" 2>&1
 STATUS=$?
 sleep 3
@@ -94,8 +98,8 @@ sleep 4
 # Mux: the audio slice that played while the video was recording.
 OFF=$(python3 -c "print(max(0.0, $VIDEO_T0 - $AUDIO_T0))")
 if [ -s "$OUT/audio.wav" ] && [ -s "$OUT/run.mp4" ]; then
-  ffmpeg -loglevel error -y -i "$OUT/run.mp4" -ss "$OFF" -i "$OUT/audio.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -shortest "$OUT/archana-locked.mp4" \
-    && act "muxed archana-locked.mp4 (video + Simulator sound)"
+  ffmpeg -loglevel error -y -i "$OUT/run.mp4" -ss "$OFF" -i "$OUT/audio.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -shortest "$OUT/$CLIP.mp4" \
+    && act "muxed $CLIP.mp4 (video + Simulator sound)"
   python3 - "$OUT/audio.wav" <<'PY' | tee -a "$LOG"
 import sys, wave, struct, math
 w = wave.open(sys.argv[1]); n = w.getnframes(); ch = w.getnchannels(); sw = w.getsampwidth()
@@ -113,7 +117,7 @@ print(f"audio check: {total} s recorded, {loud} s with sound above the noise flo
 PY
 else
   act "no audio file recorded (ffmpeg could not open BlackHole: likely no microphone permission on this runner)"
-  cp "$OUT/run.mp4" "$OUT/archana-locked-video-only.mp4" 2>/dev/null || true
+  cp "$OUT/run.mp4" "$OUT/$CLIP-video-only.mp4" 2>/dev/null || true
 fi
 echo "----- flutter drive log (tail) -----"; grep -vE "^\s*$" "$DRIVE_LOG" | tail -70
 ls -la "$OUT"

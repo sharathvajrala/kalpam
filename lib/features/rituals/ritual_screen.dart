@@ -47,6 +47,11 @@ class _RitualScreenState extends State<RitualScreen> {
   bool _reciting = false;
   Timer? _bedOut;
 
+  /// The day's song after the Archana (or the god's aarti): real
+  /// recordings, played in order through the audio service.
+  PlaylistProgram? _songs;
+  List<RitualSong> _songItems = const [];
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -62,6 +67,7 @@ class _RitualScreenState extends State<RitualScreen> {
   void dispose() {
     _bedOut?.cancel();
     _endVoice();
+    _endSongs();
     MusicBed.instance.release(this);
     Recitation.stop();
     super.dispose();
@@ -80,11 +86,73 @@ class _RitualScreenState extends State<RitualScreen> {
     });
   }
 
+  void _endSongs() {
+    final p = _songs;
+    _songs = null;
+    if (p == null) return;
+    p.onFinished = null;
+    p.removeListener(_onSongs);
+    KalpamAudio.instance.detach(p).whenComplete(p.dispose);
+  }
+
+  void _onSongs() {
+    if (mounted) setState(() {});
+  }
+
+  /// Recordings of [songs] that are in this build.
+  static List<RitualSong> _bundled(List<RitualSong> songs) =>
+      [for (final x in songs) if (Recitation.recordingFor(x.audio) != null) x];
+
+  /// The god's own aarti recording for the aarti step (not when the day's
+  /// song already played it, e.g. Friday's Lakshmi Aarti).
+  RitualSong? _aartiRecording(RitualPlan plan) {
+    final d = plan.deity;
+    if (d.closingType != 'aarti' || Recitation.recordingFor(d.closingAudio) == null) return null;
+    final played = {for (final st in plan.steps) for (final x in st.songs) x.audio.uri};
+    if (played.contains(d.closingAudio.uri)) return null;
+    return RitualSong(id: 'aarti_${d.id}', title: d.closingName, audio: d.closingAudio);
+  }
+
+  /// Plays [items] (bundled recordings) one after another, then moves on.
+  /// A sung recording carries its own accompaniment, so the bed steps
+  /// aside while it plays and comes back for the next guided step.
+  Future<void> _startRecordings(RitualPlan plan, List<RitualSong> items, String id) async {
+    if (items.isEmpty) return;
+    final app = AppScope.read(context);
+    _endVoice();
+    _endSongs();
+    final god = plan.deity.name.of(app.lang);
+    final list = PlaylistProgram(
+      id: '$id:${plan.deity.id}',
+      titles: [for (final x in items) x.title.of(app.lang)],
+      artists: [for (final _ in items) god],
+      build: (i) => recordingProgram(
+        id: 'song:${items[i].id}',
+        title: items[i].title.of(app.lang),
+        artist: god,
+        lang: app.lang,
+        asset: Recitation.recordingFor(items[i].audio)!,
+        player: recordingPlayer,
+      ),
+    )..addListener(_onSongs);
+    list.onFinished = () {
+      if (!mounted || !identical(_songs, list)) return;
+      _next(plan);
+    };
+    _songs = list;
+    _songItems = items;
+    debugPrint('KALPAM_RITUAL recording ${items.map((x) => x.id).join(', ')} for ${plan.deity.id}');
+    await MusicBed.instance.release(this);
+    await KalpamAudio.instance.attach(list);
+    await KalpamAudio.instance.play();
+    if (mounted) setState(() {});
+  }
+
   void _onVoice() {
     final v = _voice;
     if (v == null || !mounted) return;
     setState(() {
-      if (_reciting) _offered = v.engine.lineIndex;
+      if (_reciting && !v.usesRecording) _offered = v.engine.lineIndex;
     });
   }
 
@@ -133,6 +201,16 @@ class _RitualScreenState extends State<RitualScreen> {
       _speakSankalpam(plan);
       return;
     }
+    // The day's song flows straight on from the Archana; the god's aarti
+    // plays during the aarti step. Both are real recordings, never TTS.
+    if (current?.kind == RitualStepKind.song && _bundled(current!.songs).isNotEmpty) {
+      _startRecordings(plan, _bundled(current.songs), 'daysong');
+      return;
+    }
+    if (current?.kind == RitualStepKind.aarti && _aartiRecording(plan) != null) {
+      _startRecordings(plan, [_aartiRecording(plan)!], 'aarti');
+      return;
+    }
     if (!app.elderMode) return;
     if (_complete) {
       _speak('${l.ritualComplete}. ${l.poojaCompleteMsg(plan.deity.name.of(app.lang))}');
@@ -143,6 +221,7 @@ class _RitualScreenState extends State<RitualScreen> {
       RitualStepKind.sankalpam => app.sankalpam(deity: plan.deity, vratam: null).full,
       RitualStepKind.suprabhatam || RitualStepKind.chant => '${_title(l, st)}. ${st.stotra!.lines.map((x) => x.script).join(' ')}',
       RitualStepKind.archana => '${l.archana}. ${l.offerFlower}.',
+      RitualStepKind.song => '${l.daySong}. ${l.recordingPending}',
       RitualStepKind.offering => '${l.arghyam}. ${l.arghyamDesc}',
       RitualStepKind.deepam => '${l.deepam}. ${l.deepamDesc}',
       RitualStepKind.aarti => '${l.aarti}. ${l.aartiDesc}',
@@ -162,17 +241,31 @@ class _RitualScreenState extends State<RitualScreen> {
   Future<void> _startRecite(RitualPlan plan, RitualStep s) async {
     final app = AppScope.read(context);
     final l = lookupAppLocalizations(Locale(app.lang));
-    final engine = ChantEngine(lines: s.names)..seekLine(_offered);
-    final p = ChantProgram(
-      id: 'archana:${plan.deity.id}:${s.names.length}',
-      engine: engine,
-      title: '${l.archana} · ${s.names.length}',
-      artist: plan.deity.name.of(app.lang),
-      lang: app.lang,
-      recordingAsset: Recitation.recordingFor(s.stotra?.sung ?? MediaRef.none),
-      player: recordingPlayer,
-      pauseAfterLine: Delivery.namePause,
-    );
+    // Short form (fewer names than the full namavali): the short recording
+    // when there is one (Guruswamy Archana 16), else the full one.
+    final short = app.archanaFormFor(app.today) == ArchanaForm.short;
+    final rec = (short ? Recitation.recordingFor(s.stotra?.shortSung ?? MediaRef.none) : null) ??
+        Recitation.recordingFor(s.stotra?.sung ?? MediaRef.none);
+    // A Guruswamy Archana recording is the whole archana (its own lead-in
+    // and every name): it plays from the start while the devotee offers
+    // flowers at their own pace.
+    final ChantProgram p = rec != null
+        ? recordingProgram(
+            id: 'archana:${plan.deity.id}:recording',
+            title: s.stotra!.title.of(app.lang),
+            artist: plan.deity.name.of(app.lang),
+            lang: app.lang,
+            asset: rec,
+            player: recordingPlayer,
+          )
+        : ChantProgram(
+            id: 'archana:${plan.deity.id}:${s.names.length}',
+            engine: ChantEngine(lines: s.names)..seekLine(_offered),
+            title: '${l.archana} · ${s.names.length}',
+            artist: plan.deity.name.of(app.lang),
+            lang: app.lang,
+            pauseAfterLine: Delivery.namePause,
+          );
     await _startVoice(p, onDone: () => _next(plan));
     if (mounted) setState(() => _reciting = true);
   }
@@ -184,6 +277,10 @@ class _RitualScreenState extends State<RitualScreen> {
 
   void _next(RitualPlan plan) {
     _endVoice();
+    if (_songs != null) {
+      _endSongs();
+      MusicBed.instance.hold(this);
+    }
     if (_step < plan.steps.length - 1) {
       setState(() {
         _step++;
@@ -205,6 +302,7 @@ class _RitualScreenState extends State<RitualScreen> {
         RitualStepKind.offering => l.arghyam,
         RitualStepKind.deepam => l.deepam,
         RitualStepKind.archana => l.archana,
+        RitualStepKind.song => l.daySong,
         RitualStepKind.aarti => l.aarti,
         RitualStepKind.closing => l.closingPrayer,
       };
@@ -216,6 +314,7 @@ class _RitualScreenState extends State<RitualScreen> {
         RitualStepKind.offering => Icons.water_drop_outlined,
         RitualStepKind.deepam => Icons.local_fire_department_outlined,
         RitualStepKind.archana => Icons.local_florist_outlined,
+        RitualStepKind.song => Icons.music_note_outlined,
         RitualStepKind.aarti => Icons.brightness_7_outlined,
         RitualStepKind.closing => Icons.self_improvement,
       };
@@ -397,8 +496,21 @@ class _RitualScreenState extends State<RitualScreen> {
         ]);
       case RitualStepKind.deepam:
         body = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(context.l.deepamDesc, style: tt.bodyMedium), _actions(context, plan)]);
+      case RitualStepKind.song:
+        final ready = _bundled(s.songs);
+        body = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(context.l.daySongDesc, style: tt.bodySmall?.copyWith(color: K.inkSoft)),
+          for (final x in s.songs) _songTile(context, x, ready.contains(x)),
+          if (ready.isEmpty) PlaceholderChip(context.l.recordingPending) else _songControls(context),
+          _actions(context, plan),
+        ]);
       case RitualStepKind.aarti:
-        body = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(context.l.aartiDesc, style: tt.bodyMedium), _actions(context, plan)]);
+        final rec = _aartiRecording(plan);
+        body = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(context.l.aartiDesc, style: tt.bodyMedium),
+          if (rec != null) ...[_songTile(context, rec, true), _songControls(context)],
+          _actions(context, plan),
+        ]);
       case RitualStepKind.closing:
         body = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(context.l.closingDesc, style: tt.bodyMedium),
@@ -411,6 +523,37 @@ class _RitualScreenState extends State<RitualScreen> {
       color: K.card,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [header, const SizedBox(height: 12), body]),
     );
+  }
+
+  Widget _songTile(BuildContext context, RitualSong x, bool bundled) {
+    final tt = Theme.of(context).textTheme;
+    final list = _songs;
+    final now = list != null && _songItems.indexOf(x) == list.queueIndex && !list.finished;
+    return ListTile(
+      key: ValueKey('song-${x.id}'),
+      contentPadding: EdgeInsets.zero,
+      dense: true,
+      leading: Icon(now ? Icons.graphic_eq : Icons.music_note_outlined, color: now ? K.maroon : K.gold),
+      title: Text(context.t(x.title), style: tt.titleSmall?.copyWith(fontWeight: now ? FontWeight.w700 : null)),
+      subtitle: bundled ? null : Text(context.l.recordingPending, style: tt.bodySmall?.copyWith(color: K.inkSoft)),
+    );
+  }
+
+  Widget _songControls(BuildContext context) {
+    final list = _songs;
+    final playing = list?.playing ?? false;
+    return Row(children: [
+      FilledButton.icon(
+        key: const Key('song-play'),
+        style: FilledButton.styleFrom(minimumSize: const Size(140, 48), backgroundColor: K.saffron),
+        onPressed: list == null ? () => _guide() : () => playing ? KalpamAudio.instance.pause() : KalpamAudio.instance.play(),
+        icon: Icon(playing ? Icons.pause : Icons.play_arrow),
+        label: Text(playing ? context.l.pause : context.l.listen),
+      ),
+      const SizedBox(width: 8),
+      if (list != null && list.queueIndex + 1 < list.queueTitles.length)
+        TextButton(key: const Key('song-next'), onPressed: list.next, child: Text(context.l.nextSong)),
+    ]);
   }
 
   Widget _actions(BuildContext context, RitualPlan plan, {String? listen}) {

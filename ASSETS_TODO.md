@@ -74,7 +74,7 @@ Every item below shows a "Sample" flag in the library and a "Sample text" chip i
 | text.{god}_ashtottaram | first 16 names each | full 108 per god, verified |
 | text.{god}_suprabhatam | Venkatesa opening only | others pending verification + licence check |
 | audio.stotra.*.sung / learn | none (placeholder) | commissioned recordings with per-line cue points (tSung / tLearn); the player already reads cue points |
-| player.background_playback | DONE 28 Nov 2026 (lib/core/audio): audio_service + just_audio, lock-screen controls, background chant sync + japa | per-line cue points for every recording (Lingashtakam's lines are spread across the recording by syllable count until cue points land) |
+| player.background_playback | DONE 28 Nov 2026 (lib/core/audio): audio_service + just_audio, lock-screen controls, background chant sync + japa | per-line cue points for every recording (Lingashtakam's lines are spread across the recording by syllable count until cue points land); proof recording of the Android emulator's SOUND is still missing (CI emulator audio never reached the capture sink; behaviour proven by logs + lock-screen screenshots only) |
 | player.offline_downloads | text packs are bundled (offline today) | audio pack download manager with the recordings |
 
 ## Bhajans core (added 27 Nov 2026)
@@ -87,7 +87,43 @@ Every item below shows a "Sample" flag in the library and a "Sample text" chip i
 | bhajans for Lakshmi, Durga, Surya | none | Phase B packs |
 | offline audio downloads | lyrics already offline; free recordings bundled | download manager for the commissioned packs (background / lock-screen playback is done, 28 Nov 2026) |
 
-## Device TTS is a PLACEHOLDER everywhere (founder decision, 28 Nov 2026)
+## Guruswamy voice: every male voice is a pre-rendered MP3; device TTS is OFF (founder decision, 28 Nov 2026, 23:03 UTC)
+
+All spoken pooja / chant / guidance audio is "Guruswamy" (project-files kalpam/audio/guruswamy/VOICE-SPEC.md):
+an Indian male voice at 125% pace over a real tanpura (CC0, Sankalp Gulati, Freesound 153262) about 10 dB under it.
+It cannot be synthesized in the app. `VoiceGuide.deviceTts = false`: lines without a Guruswamy file are SHOWN, not
+spoken, with the label `placeholderVoice` ("Guruswamy's voice for this is coming. Follow the text on screen.").
+
+- WIRED (bundled in assets/audio/guruswamy/, manifest ids audio.gs.ayyappa.*):
+  - The Ayyappa Archana (stotra ayyappa_saranam_108 → archana-108-names-guruswamy.mp3). It plays whole in the
+    morning ritual while flowers are offered at the devotee's pace.
+  - Every step of every Ayyappa pooja (nitya5, nitya15, shodasha) plays the matching vidhanam step. Bell, coconut
+    and shankh have no step, so they are silent.
+  - New Ayyappa pooja "Nitya Pooja with Guruswamy" (guruswamy_nitya): all 36 steps.
+  - A finished step waits for Guruswamy to finish speaking it.
+- NOT BUNDLED: ayyappa-nitya-pooja-full-voiceover.mp3 (21 min, 7.6 MB). It is the same audio as the 36 steps, and
+  Play's 200 MB download cap leaves no room for it.
+- OPEN:
+  - The on-screen text for the 36 steps is the step title plus the generic upachara instruction. The words
+    Guruswamy speaks are in ayyappa-nitya-pooja-vidhanam-tts-script.md, which is not in the repo; add it so the
+    screen can show them.
+  - Sankalpam (founder decision, revised 28 Nov 23:52 UTC):
+    - Play step-05a, then step-05-prompt-guruswamy.mp3 (Guruswamy asks for the gotram and name), then pause.
+    - The pause shows "{gotram} గోత్రోద్భవస్య {name} నామధేయస్య" in Telugu plus its transliteration. Without a saved
+      name and gotram it shows the prompt line instead.
+    - On Android, a male Telugu device voice (te-in-x-tem) speaks the filled phrase. This is the one approved
+      exception, and the app never imitates Guruswamy. On iOS nothing is spoken: the devotee says it.
+    - Step-05b resumes on a tap or after 6 s. Until 05a and 05b are bundled, the whole step-05 plays.
+    - Files received and bundled 29 Nov 2026 (00:53 UTC re-mix): 05a, 05b and the prompt.
+  - Ayyappa Archana Short 16 plays archana-16-names-guruswamy.mp3 (stotra audio.short); Full plays the 108.
+  - 29 Nov 2026: the whole set was re-mixed with the tanpura at 0.17 gain (VOICE-SPEC.md). The 41 bundled files are
+    byte-identical to project-files kalpam/audio/guruswamy/, and no older copies remain (test guruswamy_test).
+  - Every other god, the ritual Sankalpam, chant-along stotras, bhajans without a recording, and Elder Mode
+    read-outs are now silent until their Guruswamy files arrive. Elder Mode's spoken "today" digest is built at
+    run time, so it cannot be pre-rendered as one file.
+  - Exact text for every missing file: captures/guruswamy/text-requests.md (`python3 tool/guruswamy_requests.py`).
+
+## (Superseded 28 Nov 23:03 UTC by the Guruswamy section above) Device TTS is a PLACEHOLDER everywhere (founder decision, 28 Nov 2026)
 
 The founder rejected device TTS voices for pooja and chanting. Nothing read by TTS ships as final.
 Every screen below shows the label "Placeholder voice (device TTS). Licensed recording coming."
@@ -101,14 +137,24 @@ English UI, warmest female voice available (lib/core/audio/voice_select.dart), r
 device has no te-IN voice the en-IN voice reads the transliteration (and the English Sankalpam). This
 is still TTS: still PLACEHOLDER, still labelled, still to be replaced by recordings.
 
-Recordings wired from assets/audio/manifest.json (play instead of TTS once the MP3 is bundled):
-| Item | Track | Note |
-|---|---|---|
-| Lingashtakam (stotra) | audio.free.lingashtakam (CC0) | pack text is still the 4-line sample; needs full 8 verses + cue points |
-| Music bed option "Om chanting" | audio.free.om_chanting (CC BY 3.0, deepbimali; credited in Settings → Audio credits) | |
-| Music bed default "Tanpura drone" | assets/audio/bed/tanpura-drone.wav | original, synthesised by tool/make_drone.py; no licence needed |
-The other manifest tracks (Gayatri, Guru Stotram, Lakshmi Aarti, Sanskrit Aarti, Om Namah Shivaya,
-Subrahmanya, Maha Mrityunjaya, shankh, single Om) have no matching item in the app yet.
+Recordings wired from assets/audio/manifest.json (play instead of TTS once the MP3 is bundled).
+All 22 manifest tracks are wired; the track-by-track list, with what is bundled, is
+captures/audio-wiring.md (regenerate: `python3 tool/audio_wiring_report.py`).
+- 11 Wikimedia / Internet Archive tracks: bundled and live.
+- 11 YouTube CC-BY tracks (audio.cc.*): bundled 28 Nov (fetched on a home connection; every page showed the CC-BY licence).
+  GitHub Actions is refused by YouTube ("Sign in to confirm you're not a bot"): re-run
+  tool/fetch_audio.py from a normal connection. It reads each page's licence first and refuses anything not CC.
+- App size (28 Nov, founder choice): the 6 tracks over 10 min are 64 kbps mono (manifest `encoding`), the rest 128 kbps. Bundled audio 174 MB; Play's base download cap is 200 MB, so any new long recording must be a download (or Play asset pack), not bundled.
+- Hanuman Chalisa (audio.cc.hanuman_chalisa) is from an AI-assisted channel: founder to approve the voice.
+- Stotra texts for Hanuman Chalisa, Vishnu / Lalitha Sahasranamam, Lingashtakam, Harivarasanam are still
+  samples (opening portion). With a full recording the line highlight is spread over the sample lines by
+  syllable count: needs the full verified text + per-line cue points.
+- Recording-only songs (lyrics to follow, verification pending): Guru Stotram, Sai Saranam, Sai Baba
+  Chalisa (Telugu), Sai Telugu songs compilation (one long track; split later), Lakshmi Aarti,
+  Subrahmanya Ahvanam.
+- Gayatri and Maha Mrityunjaya mantra texts added (full mantra, pending pandit verification).
+- The Sanskrit female aarti is a Govinda aarti: used as Venkateswara's closing only.
+- Om (single) and shankh play in the Sannidhanam (sanctum_sounds.dart, 3D Sannidhanam branch).
 
 | Screen | What TTS reads today | Recording slot that replaces it |
 |---|---|---|

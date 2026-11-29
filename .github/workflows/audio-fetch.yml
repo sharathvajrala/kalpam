@@ -1,0 +1,48 @@
+# Fetches every recording in assets/audio/manifest.json (Wikimedia / Internet
+# Archive downloads, YouTube via yt-dlp with the CC-BY licence checked on the
+# video page first), converts to 128 kbps MP3, fills in duration + sha in the
+# manifest and commits both to the branch. Trigger: push of
+# .github/audio-fetch.txt, or by hand.
+name: Audio fetch
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/audio-fetch.txt
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 -m pip install -q -U "yt-dlp[default]"
+          yt-dlp --version
+      - name: Download, check licences, convert
+        id: fetch
+        continue-on-error: true
+        run: python3 tool/fetch_audio.py
+      - name: Commit the recordings and the manifest
+        run: |
+          git config user.name "kalpam-audio"
+          git config user.email "actions@users.noreply.github.com"
+          mkdir -p captures/audio-fetch
+          cp tool/out/fetch-report.json captures/audio-fetch/fetch-report.json
+          git add assets/audio/*.mp3 assets/audio/manifest.json captures/audio-fetch/fetch-report.json
+          if git diff --cached --quiet; then echo "nothing new"; else
+            git commit -qm "Audio fetch results: recordings whose page licence checked out, manifest duration + sha, fetch report (CI)"
+            for i in 1 2 3; do git pull -q --rebase origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done
+          fi
+          ls -la assets/audio
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fetch-report
+          path: tool/out/fetch-report.json

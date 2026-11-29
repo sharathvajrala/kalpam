@@ -1,0 +1,23 @@
+KALPAM_REPORT bundled recordings (63): audio.free.gayatri_mantra, audio.free.guru_stotram, audio.free.lakshmi_aarti, audio.free.aarti_sanskrit_female, audio.free.om_chanting, audio.free.om_namah_shivaya, audio.free.subrahmanya_chant, audio.free.maha_mrityunjaya, audio.free.lingashtakam, audio.free.shankh_conch, audio.free.om_single, audio.cc.hanuman_chalisa, audio.cc.harivarasanam_sailaja, audio.cc.harivarasanam_alt, audio.cc.vishnu_sahasranamam, audio.cc.vishnu_sahasranamam_alt, audio.cc.lalitha_sahasranamam, audio.cc.lalitha_sahasranamam_alt, audio.cc.lalitha_sahasranamam_peetika, audio.cc.sai_saranam, audio.cc.sai_baba_chalisa_telugu, audio.cc.sai_telugu_songs, audio.gs.ayyappa.archana_108, audio.gs.ayyappa.step_01, audio.gs.ayyappa.step_02, audio.gs.ayyappa.step_03, audio.gs.ayyappa.step_04, audio.gs.ayyappa.step_05, audio.gs.ayyappa.step_06, audio.gs.ayyappa.step_07, audio.gs.ayyappa.step_08, audio.gs.ayyappa.step_09, audio.gs.ayyappa.step_10, audio.gs.ayyappa.step_11, audio.gs.ayyappa.step_12, audio.gs.ayyappa.step_13, audio.gs.ayyappa.step_14, audio.gs.ayyappa.step_15, audio.gs.ayyappa.step_16, audio.gs.ayyappa.step_17, audio.gs.ayyappa.step_18, audio.gs.ayyappa.step_19, audio.gs.ayyappa.step_20, audio.gs.ayyappa.step_21, audio.gs.ayyappa.step_22, audio.gs.ayyappa.step_23, audio.gs.ayyappa.step_24, audio.gs.ayyappa.step_25, audio.gs.ayyappa.step_26, audio.gs.ayyappa.step_27, audio.gs.ayyappa.step_28, audio.gs.ayyappa.step_29, audio.gs.ayyappa.step_30, audio.gs.ayyappa.step_31, audio.gs.ayyappa.step_32, audio.gs.ayyappa.step_33, audio.gs.ayyappa.step_34, audio.gs.ayyappa.step_35, audio.gs.ayyappa.step_36, audio.gs.ayyappa.step_05a, audio.gs.ayyappa.step_05b, audio.gs.ayyappa.step_05_prompt, audio.gs.ayyappa.archana_16
+KALPAM_REPORT hanuman_chalisa recording: assets/audio/hanuman-chalisa.mp3
+KALPAM_REPORT vishnu_sahasranamam recording: assets/audio/vishnu-sahasranamam.mp3
+KALPAM_REPORT harivarasanam recording: assets/audio/harivarasanam.mp3
+KALPAM_REPORT lalitha_sahasranamam recording: assets/audio/lalitha-sahasranamam.mp3
+KALPAM_REPORT lingashtakam recording: assets/audio/lingashtakam.mp3
+KALPAM_CAPTURE ritual-open t=2026-11-29T03:21:23.602821
+KALPAM_CAPTURE archana-start t=2026-11-29T03:21:28.378683
+KALPAM_REPORT screenshot d01-archana-reciting
+KALPAM_CAPTURE archana-done t=2026-11-29T03:21:43.427420
+KALPAM_REPORT after archana: లింగాష్టకం | శ్రీ శివుడు | లింగాష్టకం | 1/1 | playing | 1s/198s | bed 0% bedActive=false
+KALPAM_REPORT screenshot d02-day-song-lingashtakam-playing
+KALPAM_REPORT day song: లింగాష్టకం | శ్రీ శివుడు | లింగాష్టకం | 1/1 | playing | 26s/198s | bed 0%
+KALPAM_CAPTURE day-song-heard t=2026-11-29T03:22:10.052846
+KALPAM_REPORT hanuman_chalisa playing: హనుమాన్ చాలీసా | శ్రీ ఆంజనేయస్వామి | Shri guru charana saroja raja nija manu mukura sudhari | 1/8 | playing | 8s/377s | bed 0%
+KALPAM_REPORT screenshot d03-hanuman_chalisa-playing
+KALPAM_CAPTURE hanuman_chalisa-heard t=2026-11-29T03:22:22.287295
+KALPAM_REPORT vishnu_sahasranamam playing: విష్ణు సహస్రనామం | శ్రీ వేంకటేశ్వరుడు | Shuklambaradharam vishnum shashivarnam chaturbhujam | 1/6 | playing | 8s/3376s | bed 0%
+KALPAM_REPORT screenshot d04-vishnu_sahasranamam-playing
+KALPAM_CAPTURE vishnu_sahasranamam-heard t=2026-11-29T03:22:34.267675
+KALPAM_REPORT screenshot d05-audio-credits-top
+KALPAM_REPORT screenshot d06-audio-credits-youtube-cc-by
+KALPAM_CAPTURE end t=2026-11-29T03:22:53.747675

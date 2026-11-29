@@ -130,3 +130,17 @@ VoiceChoice selectVoice(List<Map<String, String>> voices, {required String uiLan
     speaksTelugu: false,
   );
 }
+
+
+/// The male Telugu device voice for the one founder-approved device-voice
+/// line (the Sankalpam's filled gotram-and-name phrase, Android only):
+/// Google's te-in-x-tem. Null when the device has none (the line is then
+/// shown, not spoken).
+VoiceChoice? selectMaleTeluguVoice(List<Map<String, String>> voices) {
+  final c = voices.where((v) => _norm(v['name']).startsWith('te-in-x-tem')).toList()
+    ..sort((a, b) => (_installed(b) ? 1 : 0).compareTo(_installed(a) ? 1 : 0));
+  if (c.isEmpty) return null;
+  final v = c.first;
+  return VoiceChoice(voice: {'name': v['name'] ?? '', 'locale': v['locale'] ?? 'te-IN'}, locale: v['locale'] ?? 'te-IN',
+      reason: 'male te-IN voice (te-in-x-tem)', speaksTelugu: true);
+}

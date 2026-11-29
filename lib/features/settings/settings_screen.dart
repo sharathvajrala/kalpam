@@ -10,6 +10,7 @@ import '../common/god_picker.dart';
 import '../common/profile_form.dart';
 import '../today/city_picker_screen.dart';
 import 'audio_card.dart';
+import 'audio_credits_screen.dart';
 import 'notifications_card.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -108,6 +109,23 @@ class SettingsScreen extends StatelessWidget {
         const NotificationsCard(),
         const SizedBox(height: 12),
         const _DataCard(),
+        const SizedBox(height: 12),
+        GoldCard(
+          key: const ValueKey('about-card'),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Bi((l) => l.aboutKalpam, style: tt.titleMedium?.copyWith(color: K.maroon)),
+            ListTile(
+              key: const ValueKey('about-audio-credits'),
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.library_music_outlined, color: K.maroon),
+              title: Text(l.audioCredits),
+              subtitle: Text(l.audioCreditsDesc),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AudioCreditsScreen())),
+            ),
+          ]),
+        ),
         const SizedBox(height: 20),
         Center(child: Text('Kalpam 1.0.0 · ${l.tagline}', style: tt.bodySmall, textAlign: TextAlign.center)),
       ]),

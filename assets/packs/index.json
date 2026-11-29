@@ -28,6 +28,12 @@
    "schema": "kalpam.bhajan/1"
   },
   {
+   "path": "bhajans/guru_stotram.json",
+   "id": "guru_stotram",
+   "version": 1,
+   "schema": "kalpam.bhajan/1"
+  },
+  {
    "path": "bhajans/hare_rama_maha_mantra.json",
    "id": "hare_rama_maha_mantra",
    "version": 1,
@@ -40,14 +46,38 @@
    "schema": "kalpam.bhajan/1"
   },
   {
+   "path": "bhajans/lakshmi_aarti.json",
+   "id": "lakshmi_aarti",
+   "version": 1,
+   "schema": "kalpam.bhajan/1"
+  },
+  {
    "path": "bhajans/om_gam_ganapataye.json",
    "id": "om_gam_ganapataye",
    "version": 1,
    "schema": "kalpam.bhajan/1"
   },
   {
+   "path": "bhajans/sai_baba_chalisa.json",
+   "id": "sai_baba_chalisa",
+   "version": 1,
+   "schema": "kalpam.bhajan/1"
+  },
+  {
    "path": "bhajans/sai_namo_namah.json",
    "id": "sai_namo_namah",
+   "version": 1,
+   "schema": "kalpam.bhajan/1"
+  },
+  {
+   "path": "bhajans/sai_saranam.json",
+   "id": "sai_saranam",
+   "version": 1,
+   "schema": "kalpam.bhajan/1"
+  },
+  {
+   "path": "bhajans/sai_telugu_songs.json",
+   "id": "sai_telugu_songs",
    "version": 1,
    "schema": "kalpam.bhajan/1"
   },
@@ -60,6 +90,12 @@
   {
    "path": "bhajans/sri_rama_jaya_rama.json",
    "id": "sri_rama_jaya_rama",
+   "version": 1,
+   "schema": "kalpam.bhajan/1"
+  },
+  {
+   "path": "bhajans/subrahmanya_ahvanam.json",
+   "id": "subrahmanya_ahvanam",
    "version": 1,
    "schema": "kalpam.bhajan/1"
   },
@@ -154,6 +190,12 @@
    "schema": "kalpam.stotra/1"
   },
   {
+   "path": "stotras/gayatri_mantra.json",
+   "id": "gayatri_mantra",
+   "version": 1,
+   "schema": "kalpam.stotra/1"
+  },
+  {
    "path": "stotras/hanuman_ashtottaram.json",
    "id": "hanuman_ashtottaram",
    "version": 1,
@@ -186,6 +228,12 @@
   {
    "path": "stotras/lingashtakam.json",
    "id": "lingashtakam",
+   "version": 1,
+   "schema": "kalpam.stotra/1"
+  },
+  {
+   "path": "stotras/maha_mrityunjaya.json",
+   "id": "maha_mrityunjaya",
    "version": 1,
    "schema": "kalpam.stotra/1"
   },

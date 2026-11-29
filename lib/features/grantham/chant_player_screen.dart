@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/app_scope.dart';
 import '../../app/app_state.dart';
 import '../../app/theme.dart';
+import '../../core/audio/audio_manifest.dart';
 import '../../core/audio/audio_program.dart';
 import '../../core/audio/god_label.dart';
 import '../../core/audio/kalpam_audio.dart';
@@ -32,7 +33,12 @@ class ChantPlayerScreen extends StatefulWidget {
 class _ChantPlayerScreenState extends State<ChantPlayerScreen> {
   late final StotraItem _stotra;
   late final ChantEngine _engine;
-  late final ChantProgram _program;
+  late ChantProgram _program;
+
+  /// Bundled recordings of this stotra: the primary first, then alternate
+  /// renditions (e.g. Vishnu Sahasranamam by Tangirala, then Shubhakrith).
+  late final List<String> _recordings;
+  int _rendition = 0;
   bool _meaning = true;
   late final AppState _app;
   final _lineKeys = <GlobalKey>[];
@@ -49,19 +55,49 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> {
       mode: app.elderMode ? ChantMode.learn : ChantMode.sung,
       japa: JapaCounter(target: app.japaTarget(_stotra.id), initial: app.japaCount(_stotra.id)),
     );
+    _recordings = [
+      for (final r in [_stotra.sung, ..._stotra.alternates]) ?Recitation.recordingFor(r),
+    ];
     // The bundled recording when there is one; otherwise the placeholder
     // voice reads each line (flagged on screen).
-    _program = ChantProgram(
-      id: 'stotra:${_stotra.id}',
-      engine: _engine,
-      title: _stotra.title.of(app.lang),
-      artist: godLabel(app.repo, _stotra.deityIds, app.lang),
-      lang: app.lang,
-      recordingAsset: Recitation.recordingFor(_stotra.sung),
-      player: recordingPlayer,
-    )..addListener(_onEngine);
+    _program = _make()..addListener(_onEngine);
     _engine.japa.addListener(_saveJapa);
     KalpamAudio.instance.attach(_program);
+  }
+
+  ChantProgram _make() => ChantProgram(
+        id: 'stotra:${_stotra.id}#$_rendition',
+        engine: _engine,
+        title: _stotra.title.of(_app.lang),
+        artist: godLabel(_app.repo, _stotra.deityIds, _app.lang),
+        lang: _app.lang,
+        recordingAsset: _recordings.isEmpty ? null : _recordings[_rendition],
+        player: recordingPlayer,
+      );
+
+  /// The artist of a bundled recording (from the audio manifest).
+  static String? _artist(String asset) {
+    for (final t in AudioManifest.instance.tracks.values) {
+      if (t.file == asset) return t.artist.split(' (').first.split(' - ').first;
+    }
+    return null;
+  }
+
+  /// Switches to another recorded rendition, from the start.
+  Future<void> _useRendition(int i) async {
+    if (i == _rendition) return;
+    final old = _program;
+    final wasPlaying = old.playing;
+    old.removeListener(_onEngine);
+    await KalpamAudio.instance.detach(old);
+    old.dispose();
+    _engine.seekLine(0);
+    setState(() {
+      _rendition = i;
+      _program = _make()..addListener(_onEngine);
+    });
+    await KalpamAudio.instance.attach(_program);
+    if (wasPlaying) await KalpamAudio.instance.play();
   }
 
   void _toggle() => _program.playing ? KalpamAudio.instance.pause() : KalpamAudio.instance.play();
@@ -130,6 +166,19 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> {
             if (!_stotra.complete) PlaceholderChip(context.l.sampleText),
             if (!_program.usesRecording) PlaceholderChip(context.l.placeholderVoice),
           ]),
+          if (_recordings.length > 1) ...[
+            const SizedBox(height: 10),
+            Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+              Text(context.l.recordingLabel, style: tt.labelLarge),
+              for (var i = 0; i < _recordings.length; i++)
+                ChoiceChip(
+                  key: ValueKey('rendition-$i'),
+                  selected: i == _rendition,
+                  onSelected: (_) => _useRendition(i),
+                  label: Text(_artist(_recordings[i]) ?? context.l.recordingN(i + 1)),
+                ),
+            ]),
+          ],
           const SizedBox(height: 12),
           for (final (i, line) in _stotra.lines.indexed) _line(context, i, line),
           const SizedBox(height: 8),

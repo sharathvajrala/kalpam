@@ -1337,8 +1337,14 @@ abstract class AppLocalizations {
   /// No description provided for @placeholderVoice.
   ///
   /// In en, this message translates to:
-  /// **'Placeholder voice (device TTS). Licensed recording coming.'**
+  /// **'Guruswamy\'s voice for this is coming. Follow the text on screen.'**
   String get placeholderVoice;
+
+  /// No description provided for @guruswamyFinishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Guruswamy is finishing this step…'**
+  String get guruswamyFinishing;
 
   /// No description provided for @morningIncludes.
   ///
@@ -2083,6 +2089,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today\'s rituals are complete. Blessings.'**
   String get digestAllDone;
+
+  /// No description provided for @daySong.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s song'**
+  String get daySong;
+
+  /// No description provided for @daySongDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A real recording plays after the Archana.'**
+  String get daySongDesc;
+
+  /// No description provided for @recordingPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording to come. Mark done to continue.'**
+  String get recordingPending;
+
+  /// No description provided for @lyricsToFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyrics to follow after verification. The recording plays in full.'**
+  String get lyricsToFollow;
+
+  /// No description provided for @recordingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording'**
+  String get recordingLabel;
+
+  /// No description provided for @recordingN.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {n}'**
+  String recordingN(int n);
+
+  /// No description provided for @nextSong.
+  ///
+  /// In en, this message translates to:
+  /// **'Next song'**
+  String get nextSong;
+
+  /// No description provided for @aboutKalpam.
+  ///
+  /// In en, this message translates to:
+  /// **'About Kalpam'**
+  String get aboutKalpam;
+
+  /// No description provided for @audioCreditsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Every recording, its artist and licence'**
+  String get audioCreditsDesc;
 
   /// No description provided for @elderModeOnboard.
   ///

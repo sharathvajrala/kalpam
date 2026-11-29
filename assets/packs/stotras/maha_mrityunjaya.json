@@ -1,0 +1,70 @@
+{
+ "schema": "kalpam.stotra/1",
+ "id": "maha_mrityunjaya",
+ "version": 1,
+ "title": {
+  "en": "Maha Mrityunjaya Mantram",
+  "te": "మహా మృత్యుంజయ మంత్రం"
+ },
+ "deityIds": [
+  "shiva"
+ ],
+ "category": "mantram",
+ "parayanamDays": [
+  1
+ ],
+ "source": "Rig Veda 7.59.12 (public domain). Full mantra; pending pandit verification.",
+ "verifiedBy": null,
+ "complete": true,
+ "audio": {
+  "sung": "manifest://audio.free.maha_mrityunjaya",
+  "alternates": [],
+  "learn": "placeholder://audio/stotra/maha_mrityunjaya/learn"
+ },
+ "license": [
+  {
+   "holder": "Rameshvar",
+   "license": "Free Art License 1.3",
+   "source": "https://commons.wikimedia.org/wiki/File:Mrityunjaya.ogg",
+   "track": "audio.free.maha_mrityunjaya"
+  }
+ ],
+ "lines": [
+  {
+   "id": "l1",
+   "te": "ఓం త్ర్యంబకం యజామహే",
+   "translit": "Om tryambakam yajamahe",
+   "meaning": {
+    "en": "We worship the three-eyed Lord",
+    "te": "ముక్కంటి స్వామిని పూజిస్తున్నాము"
+   }
+  },
+  {
+   "id": "l2",
+   "te": "సుగంధిం పుష్టివర్ధనం",
+   "translit": "Sugandhim pushtivardhanam",
+   "meaning": {
+    "en": "Fragrant, who nourishes all",
+    "te": "సుగంధుడు, అందరినీ పోషించువాడు"
+   }
+  },
+  {
+   "id": "l3",
+   "te": "ఉర్వారుకమివ బంధనాత్",
+   "translit": "Urvarukamiva bandhanat",
+   "meaning": {
+    "en": "As the ripe cucumber is freed from its vine",
+    "te": "పండిన దోసపండు తీగ నుండి విడినట్లు"
+   }
+  },
+  {
+   "id": "l4",
+   "te": "మృత్యోర్ముక్షీయ మాఽమృతాత్",
+   "translit": "Mrityor mukshiya mamritat",
+   "meaning": {
+    "en": "Free us from death, not from immortality",
+    "te": "మృత్యువు నుండి విముక్తి, అమృతత్వం నుండి కాదు"
+   }
+  }
+ ]
+}

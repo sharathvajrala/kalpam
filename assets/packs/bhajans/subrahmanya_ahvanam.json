@@ -1,0 +1,26 @@
+{
+ "schema": "kalpam.bhajan/1",
+ "id": "subrahmanya_ahvanam",
+ "version": 1,
+ "title": {
+  "en": "Subrahmanya Ahvanam",
+  "te": "సుబ్రహ్మణ్య ఆవాహనం"
+ },
+ "deityIds": [
+  "subrahmanya"
+ ],
+ "language": "te",
+ "artist": "Wikimedia Commons contributor (see source page)",
+ "audio": "manifest://audio.free.subrahmanya_chant",
+ "license": {
+  "holder": "Wikimedia Commons contributor (see source page)",
+  "license": "CC-BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%B8%E0%A5%81%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A5%8D%E0%A4%AE%E0%A4%A3%E0%A5%8D%E0%A4%AF%E0%A4%BE_%E0%A4%86%E0%A4%B9%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%A8%E0%A4%AE%E0%A5%8D_Subrahmanya_chant.ogg",
+  "track": "audio.free.subrahmanya_chant"
+ },
+ "durationSec": 97,
+ "seasons": [],
+ "source": "Recording only: lyrics to follow after verification. See Audio credits for the recording's licence.",
+ "lyricsVerified": false,
+ "lyrics": []
+}

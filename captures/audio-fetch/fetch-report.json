@@ -1,0 +1,569 @@
+[
+ {
+  "id": "audio.free.gayatri_mantra",
+  "file": "assets/audio/gayatri-mantra.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/1/11/Gayatri_mantra.ogg",
+  "status": "have",
+  "sha": "0ae9a99a1de0439c",
+  "duration_sec": 21,
+  "kb": 327
+ },
+ {
+  "id": "audio.free.guru_stotram",
+  "file": "assets/audio/guru-stotram.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Sanskrit_Chanting_Guru_Stotram.ogg",
+  "status": "have",
+  "sha": "ee1b3b70ec440430",
+  "duration_sec": 295,
+  "kb": 4604
+ },
+ {
+  "id": "audio.free.lakshmi_aarti",
+  "file": "assets/audio/lakshmi-aarti.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Aarti_Puja%2C_Lakshmi_Laxmi.ogg",
+  "status": "have",
+  "sha": "89c864b82419a807",
+  "duration_sec": 301,
+  "kb": 4700
+ },
+ {
+  "id": "audio.free.aarti_sanskrit_female",
+  "file": "assets/audio/aarti-sanskrit-female-voice.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Sanskrit_chanting_for_Aarti_Puja_Prayer_-_Female_Voice.ogg",
+  "status": "have",
+  "sha": "3f3093c4a98d062b",
+  "duration_sec": 132,
+  "kb": 2057
+ },
+ {
+  "id": "audio.free.om_chanting",
+  "file": "assets/audio/om-chanting.mp3",
+  "source": "https://archive.org/download/OmMantraChantingSoothingVoice.mp3/OmMantraChantingSoothingVoice.mp3",
+  "status": "have",
+  "sha": "c6a8cc4d1c547cd2",
+  "duration_sec": 571,
+  "kb": 8926
+ },
+ {
+  "id": "audio.free.om_namah_shivaya",
+  "file": "assets/audio/om-namah-shivaya.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/1/11/Om_Namah_Shivaya_audio.wav",
+  "status": "have",
+  "sha": "1ae4b54e6bcfb1a7",
+  "duration_sec": 5,
+  "kb": 80
+ },
+ {
+  "id": "audio.free.subrahmanya_chant",
+  "file": "assets/audio/subrahmanya-chant.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/5/5b/%E0%A4%B8%E0%A5%81%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A5%8D%E0%A4%AE%E0%A4%A3%E0%A5%8D%E0%A4%AF%E0%A4%BE_%E0%A4%86%E0%A4%B9%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%A8%E0%A4%AE%E0%A5%8D_Subrahmanya_chant.ogg",
+  "status": "have",
+  "sha": "9edc67e77815b03e",
+  "duration_sec": 97,
+  "kb": 1518
+ },
+ {
+  "id": "audio.free.maha_mrityunjaya",
+  "file": "assets/audio/maha-mrityunjaya-mantra.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/4/45/Mrityunjaya.ogg",
+  "status": "have",
+  "sha": "cfba30e5cc57a79a",
+  "duration_sec": 18,
+  "kb": 281
+ },
+ {
+  "id": "audio.free.lingashtakam",
+  "file": "assets/audio/lingashtakam.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/c/c8/%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%B2%E0%A4%BF%E0%A4%99%E0%A5%8D%E0%A4%97%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A4%95%E0%A4%AE%E0%A5%8D.ogg",
+  "status": "have",
+  "sha": "35b1f2c4683e78fa",
+  "duration_sec": 199,
+  "kb": 3106
+ },
+ {
+  "id": "audio.free.shankh_conch",
+  "file": "assets/audio/shankh-conch.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/2/24/Conch_shell.ogg",
+  "status": "have",
+  "sha": "48fd2638bbafd939",
+  "duration_sec": 7,
+  "kb": 102
+ },
+ {
+  "id": "audio.free.om_single",
+  "file": "assets/audio/om-single.mp3",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/3/31/Om.ogg",
+  "status": "have",
+  "sha": "5de459b0bc973113",
+  "duration_sec": 1,
+  "kb": 20
+ },
+ {
+  "id": "audio.cc.hanuman_chalisa",
+  "file": "assets/audio/hanuman-chalisa.mp3",
+  "source": "https://www.youtube.com/watch?v=5W7WOMBWP0s",
+  "status": "have",
+  "sha": "62b28efe4b346d42",
+  "duration_sec": 377,
+  "kb": 5895
+ },
+ {
+  "id": "audio.cc.harivarasanam_sailaja",
+  "file": "assets/audio/harivarasanam.mp3",
+  "source": "https://www.youtube.com/watch?v=AbUKtKzCpk8",
+  "status": "have",
+  "sha": "7e5ee08a1a9d44df",
+  "duration_sec": 306,
+  "kb": 4780
+ },
+ {
+  "id": "audio.cc.harivarasanam_alt",
+  "file": "assets/audio/harivarasanam-alt.mp3",
+  "source": "https://www.youtube.com/watch?v=BWYvMr7OnZo",
+  "status": "have",
+  "sha": "64eea67f817befb3",
+  "duration_sec": 320,
+  "kb": 5000
+ },
+ {
+  "id": "audio.cc.vishnu_sahasranamam",
+  "file": "assets/audio/vishnu-sahasranamam.mp3",
+  "source": "https://www.youtube.com/watch?v=MC4cVGCizAk",
+  "status": "have",
+  "sha": "29d97633196de65b",
+  "duration_sec": 3376,
+  "kb": 26375
+ },
+ {
+  "id": "audio.cc.vishnu_sahasranamam_alt",
+  "file": "assets/audio/vishnu-sahasranamam-alt.mp3",
+  "source": "https://www.youtube.com/watch?v=vhm256mN1rU",
+  "status": "have",
+  "sha": "a220273949c52a3a",
+  "duration_sec": 1411,
+  "kb": 11024
+ },
+ {
+  "id": "audio.cc.lalitha_sahasranamam",
+  "file": "assets/audio/lalitha-sahasranamam.mp3",
+  "source": "https://www.youtube.com/watch?v=ZF-VZTR3Ds8",
+  "status": "have",
+  "sha": "79b53a41b150dd0e",
+  "duration_sec": 1953,
+  "kb": 15259
+ },
+ {
+  "id": "audio.cc.lalitha_sahasranamam_alt",
+  "file": "assets/audio/lalitha-sahasranamam-alt.mp3",
+  "source": "https://www.youtube.com/watch?v=bEnI2qJB3sA",
+  "status": "have",
+  "sha": "a32dbcfe12db1f32",
+  "duration_sec": 267,
+  "kb": 4178
+ },
+ {
+  "id": "audio.cc.lalitha_sahasranamam_peetika",
+  "file": "assets/audio/lalitha-sahasranamam-peetika.mp3",
+  "source": "https://www.youtube.com/watch?v=k_j2US37fdM",
+  "status": "have",
+  "sha": "ca1fcfb30bed9ad8",
+  "duration_sec": 4698,
+  "kb": 27526
+ },
+ {
+  "id": "audio.cc.sai_saranam",
+  "file": "assets/audio/sai-saranam.mp3",
+  "source": "https://www.youtube.com/watch?v=MfxsA460LiE",
+  "status": "have",
+  "sha": "62522ffdcee6f010",
+  "duration_sec": 281,
+  "kb": 4389
+ },
+ {
+  "id": "audio.cc.sai_baba_chalisa_telugu",
+  "file": "assets/audio/sai-baba-chalisa.mp3",
+  "source": "https://www.youtube.com/watch?v=uMMYWHcMalQ",
+  "status": "have",
+  "sha": "0ed70829b88ffca5",
+  "duration_sec": 835,
+  "kb": 6524
+ },
+ {
+  "id": "audio.cc.sai_telugu_songs",
+  "file": "assets/audio/sai-telugu-songs.mp3",
+  "source": "https://www.youtube.com/watch?v=ge3-d9DHfug",
+  "status": "have",
+  "sha": "f8da3cf1d2680fc6",
+  "duration_sec": 3840,
+  "kb": 30003
+ },
+ {
+  "id": "audio.gs.ayyappa.archana_108",
+  "file": "assets/audio/guruswamy/archana-108-names-guruswamy.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "fc9b250818355207",
+  "duration_sec": 207,
+  "kb": 1219
+ },
+ {
+  "id": "audio.gs.ayyappa.step_01",
+  "file": "assets/audio/guruswamy/step-01-prarthana.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "2a7b95ea3329376c",
+  "duration_sec": 17,
+  "kb": 105
+ },
+ {
+  "id": "audio.gs.ayyappa.step_02",
+  "file": "assets/audio/guruswamy/step-02-achamanam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "3e75d78a351cacc9",
+  "duration_sec": 74,
+  "kb": 441
+ },
+ {
+  "id": "audio.gs.ayyappa.step_03",
+  "file": "assets/audio/guruswamy/step-03-deeparadhana.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "837a0925df733cbf",
+  "duration_sec": 21,
+  "kb": 128
+ },
+ {
+  "id": "audio.gs.ayyappa.step_04",
+  "file": "assets/audio/guruswamy/step-04-pranayamam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "f07b89dfbc7c7902",
+  "duration_sec": 27,
+  "kb": 165
+ },
+ {
+  "id": "audio.gs.ayyappa.step_05",
+  "file": "assets/audio/guruswamy/step-05-sankalpam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "e4f4fde200fa2b47",
+  "duration_sec": 84,
+  "kb": 497
+ },
+ {
+  "id": "audio.gs.ayyappa.step_06",
+  "file": "assets/audio/guruswamy/step-06-ganapathi-dhyanam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "4de9b54211aad389",
+  "duration_sec": 18,
+  "kb": 112
+ },
+ {
+  "id": "audio.gs.ayyappa.step_07",
+  "file": "assets/audio/guruswamy/step-07-punah-sankalpam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "51c97efaf3daa6cd",
+  "duration_sec": 20,
+  "kb": 125
+ },
+ {
+  "id": "audio.gs.ayyappa.step_08",
+  "file": "assets/audio/guruswamy/step-08-dhyanam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "8bc08bab261d60b8",
+  "duration_sec": 25,
+  "kb": 154
+ },
+ {
+  "id": "audio.gs.ayyappa.step_09",
+  "file": "assets/audio/guruswamy/step-09-avahanam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "53b9c7b1c88e6d77",
+  "duration_sec": 7,
+  "kb": 47
+ },
+ {
+  "id": "audio.gs.ayyappa.step_10",
+  "file": "assets/audio/guruswamy/step-10-asanam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "f4cc71561173c1e7",
+  "duration_sec": 8,
+  "kb": 52
+ },
+ {
+  "id": "audio.gs.ayyappa.step_11",
+  "file": "assets/audio/guruswamy/step-11-padyam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "511c6e54366ec620",
+  "duration_sec": 9,
+  "kb": 58
+ },
+ {
+  "id": "audio.gs.ayyappa.step_12",
+  "file": "assets/audio/guruswamy/step-12-arghyam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "94c823b6cf0175d6",
+  "duration_sec": 9,
+  "kb": 57
+ },
+ {
+  "id": "audio.gs.ayyappa.step_13",
+  "file": "assets/audio/guruswamy/step-13-achamaniyam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "0c2c4d9282491460",
+  "duration_sec": 8,
+  "kb": 55
+ },
+ {
+  "id": "audio.gs.ayyappa.step_14",
+  "file": "assets/audio/guruswamy/step-14-madhuparkam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "5aaae70e0b2c72aa",
+  "duration_sec": 9,
+  "kb": 56
+ },
+ {
+  "id": "audio.gs.ayyappa.step_15",
+  "file": "assets/audio/guruswamy/step-15-panchamruta-snanam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "ff16cc664fb5815f",
+  "duration_sec": 75,
+  "kb": 443
+ },
+ {
+  "id": "audio.gs.ayyappa.step_16",
+  "file": "assets/audio/guruswamy/step-16-shuddhodaka-snanam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "a1560b802f4f690e",
+  "duration_sec": 10,
+  "kb": 65
+ },
+ {
+  "id": "audio.gs.ayyappa.step_17",
+  "file": "assets/audio/guruswamy/step-17-vastram.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "7a031b6c7bc33ae8",
+  "duration_sec": 8,
+  "kb": 53
+ },
+ {
+  "id": "audio.gs.ayyappa.step_18",
+  "file": "assets/audio/guruswamy/step-18-yajnopaveetam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "6731a50488f7d905",
+  "duration_sec": 9,
+  "kb": 58
+ },
+ {
+  "id": "audio.gs.ayyappa.step_19",
+  "file": "assets/audio/guruswamy/step-19-parimala-dravyani.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "d75860c306baf6b8",
+  "duration_sec": 63,
+  "kb": 375
+ },
+ {
+  "id": "audio.gs.ayyappa.step_20",
+  "file": "assets/audio/guruswamy/step-20-akshatalu.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "a07899fb087b4c44",
+  "duration_sec": 9,
+  "kb": 58
+ },
+ {
+  "id": "audio.gs.ayyappa.step_21",
+  "file": "assets/audio/guruswamy/step-21-anga-pooja.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "e2bff445050d97b1",
+  "duration_sec": 124,
+  "kb": 729
+ },
+ {
+  "id": "audio.gs.ayyappa.step_22",
+  "file": "assets/audio/guruswamy/step-22-moolamantram.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "a9f580b279e12853",
+  "duration_sec": 19,
+  "kb": 116
+ },
+ {
+  "id": "audio.gs.ayyappa.step_23",
+  "file": "assets/audio/guruswamy/step-23-namaskaram.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "b951ffe8665ea8e1",
+  "duration_sec": 21,
+  "kb": 126
+ },
+ {
+  "id": "audio.gs.ayyappa.step_24",
+  "file": "assets/audio/guruswamy/step-24-pushpam-archana.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "c57dcb014b80d5c9",
+  "duration_sec": 207,
+  "kb": 1219
+ },
+ {
+  "id": "audio.gs.ayyappa.step_25",
+  "file": "assets/audio/guruswamy/step-25-dhoopam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "4bf41d81825a586b",
+  "duration_sec": 14,
+  "kb": 88
+ },
+ {
+  "id": "audio.gs.ayyappa.step_26",
+  "file": "assets/audio/guruswamy/step-26-deepam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "7e352c7e2d59e8d6",
+  "duration_sec": 17,
+  "kb": 104
+ },
+ {
+  "id": "audio.gs.ayyappa.step_27",
+  "file": "assets/audio/guruswamy/step-27-naivedyam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "b7a4a4e0a2bce6e8",
+  "duration_sec": 45,
+  "kb": 271
+ },
+ {
+  "id": "audio.gs.ayyappa.step_28",
+  "file": "assets/audio/guruswamy/step-28-tambulam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "f6627d91fa1feca5",
+  "duration_sec": 13,
+  "kb": 82
+ },
+ {
+  "id": "audio.gs.ayyappa.step_29",
+  "file": "assets/audio/guruswamy/step-29-neerajanam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "c02602b3aac76bfa",
+  "duration_sec": 21,
+  "kb": 127
+ },
+ {
+  "id": "audio.gs.ayyappa.step_30",
+  "file": "assets/audio/guruswamy/step-30-pancharatna-namaskaram.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "5d7e37f6f6becd84",
+  "duration_sec": 102,
+  "kb": 605
+ },
+ {
+  "id": "audio.gs.ayyappa.step_31",
+  "file": "assets/audio/guruswamy/step-31-mantrapushpam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "51465d936db98731",
+  "duration_sec": 18,
+  "kb": 108
+ },
+ {
+  "id": "audio.gs.ayyappa.step_32",
+  "file": "assets/audio/guruswamy/step-32-pradakshina.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "9cfc4ea8bb3b3590",
+  "duration_sec": 30,
+  "kb": 180
+ },
+ {
+  "id": "audio.gs.ayyappa.step_33",
+  "file": "assets/audio/guruswamy/step-33-kshama-prarthana.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "66050a36fd51f1e2",
+  "duration_sec": 119,
+  "kb": 704
+ },
+ {
+  "id": "audio.gs.ayyappa.step_34",
+  "file": "assets/audio/guruswamy/step-34-sharanu-ghosha.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "bf3805971348994b",
+  "duration_sec": 76,
+  "kb": 448
+ },
+ {
+  "id": "audio.gs.ayyappa.step_35",
+  "file": "assets/audio/guruswamy/step-35-udvasanam.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "2cadb07ed3feed77",
+  "duration_sec": 20,
+  "kb": 125
+ },
+ {
+  "id": "audio.gs.ayyappa.step_36",
+  "file": "assets/audio/guruswamy/step-36-ending.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "d1095342f4f9753f",
+  "duration_sec": 8,
+  "kb": 55
+ },
+ {
+  "id": "audio.gs.ayyappa.step_05a",
+  "file": "assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "4bec6c149fe12937",
+  "duration_sec": 53,
+  "kb": 316
+ },
+ {
+  "id": "audio.gs.ayyappa.step_05b",
+  "file": "assets/audio/guruswamy/step-05b-sankalpam-after-name.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "5c1d22733175d678",
+  "duration_sec": 34,
+  "kb": 205
+ },
+ {
+  "id": "audio.gs.ayyappa.step_05_prompt",
+  "file": "assets/audio/guruswamy/step-05-prompt-guruswamy.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "85e0aac7066a3826",
+  "duration_sec": 4,
+  "kb": 32
+ },
+ {
+  "id": "audio.gs.ayyappa.archana_16",
+  "file": "assets/audio/guruswamy/archana-16-names-guruswamy.mp3",
+  "source": "",
+  "status": "have",
+  "sha": "a102ec677e27a1c5",
+  "duration_sec": 36,
+  "kb": 216
+ }
+]

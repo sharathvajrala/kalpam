@@ -1,0 +1,70 @@
+{
+ "schema": "kalpam.stotra/1",
+ "id": "gayatri_mantra",
+ "version": 1,
+ "title": {
+  "en": "Gayatri Mantram",
+  "te": "గాయత్రీ మంత్రం"
+ },
+ "deityIds": [
+  "surya"
+ ],
+ "category": "mantram",
+ "parayanamDays": [
+  7
+ ],
+ "source": "Rig Veda 3.62.10 (public domain). Full mantra; pending pandit verification.",
+ "verifiedBy": null,
+ "complete": true,
+ "audio": {
+  "sung": "manifest://audio.free.gayatri_mantra",
+  "alternates": [],
+  "learn": "placeholder://audio/stotra/gayatri_mantra/learn"
+ },
+ "license": [
+  {
+   "holder": "Wilfredor (Wikimedia Commons)",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gayatri_mantra.ogg",
+   "track": "audio.free.gayatri_mantra"
+  }
+ ],
+ "lines": [
+  {
+   "id": "l1",
+   "te": "ఓం భూర్భువస్సువః",
+   "translit": "Om bhur bhuvas suvah",
+   "meaning": {
+    "en": "Om. Earth, sky and heaven",
+    "te": "ఓం. భూమి, అంతరిక్షం, స్వర్గం"
+   }
+  },
+  {
+   "id": "l2",
+   "te": "తత్సవితుర్వరేణ్యం",
+   "translit": "Tat savitur varenyam",
+   "meaning": {
+    "en": "That most excellent light of the Sun",
+    "te": "ఆ శ్రేష్ఠమైన సవితృ తేజస్సును"
+   }
+  },
+  {
+   "id": "l3",
+   "te": "భర్గో దేవస్య ధీమహి",
+   "translit": "Bhargo devasya dhimahi",
+   "meaning": {
+    "en": "We meditate on the radiance of the divine",
+    "te": "ఆ దేవుని ప్రకాశాన్ని ధ్యానిస్తున్నాము"
+   }
+  },
+  {
+   "id": "l4",
+   "te": "ధియో యో నః ప్రచోదయాత్",
+   "translit": "Dhiyo yo nah prachodayat",
+   "meaning": {
+    "en": "May it inspire our minds",
+    "te": "అది మా బుద్ధులను ప్రేరేపించుగాక"
+   }
+  }
+ ]
+}

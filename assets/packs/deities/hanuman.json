@@ -1009,7 +1009,10 @@
   "suprabhatam": null,
   "archana": "hanuman_ashtottaram",
   "shortCount": 16,
-  "eveningChant": "hanuman_chalisa"
+  "eveningChant": "hanuman_chalisa",
+  "afterArchana": [
+   "hanuman_chalisa"
+  ]
  },
  "status": "phase_a_minimum"
 }

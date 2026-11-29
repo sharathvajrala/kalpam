@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/app_scope.dart';
 import '../../app/theme.dart';
 import '../../core/content/models.dart';
+import '../../core/voice/recitation.dart';
 import 'bhajan_player_screen.dart';
 
 /// Bhajans tab: the flagship season playlist on top (it becomes the home
@@ -16,9 +17,10 @@ class BhajansScreen extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final repo = app.repo;
     final season = app.hero?.season;
-    final seasonIds = (season?.bhajanSet ?? const <String>[]).where(repo.bhajans.containsKey).toList();
+    bool ok(String id) => repo.bhajans.containsKey(id) && Recitation.playable(repo.bhajans[id]!);
+    final seasonIds = (season?.bhajanSet ?? const <String>[]).where(ok).toList();
 
-    List<String> idsFor(DeityPack d) => d.bhajans.where(repo.bhajans.containsKey).toList();
+    List<String> idsFor(DeityPack d) => d.bhajans.where(ok).toList();
     final gods = [app.deity, ...repo.deities.values.where((d) => d.id != app.deity.id)].where((d) => idsFor(d).isNotEmpty);
 
     Widget section(Widget title, List<String> ids, {Key? key, bool playAll = false}) => Padding(

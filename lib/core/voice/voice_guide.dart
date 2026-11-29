@@ -29,6 +29,16 @@ class VoiceGuide {
   Future<FlutterTts?>? _init;
   final ValueNotifier<bool> speaking = ValueNotifier(false);
   bool enabled = true;
+
+  /// Device TTS is OFF: every male voice in Kalpam is a pre-rendered
+  /// Guruswamy recording (founder decision, 28 Nov 2026). Lines without a
+  /// recording are shown, not spoken. [spokenLog] still records the request
+  /// in tests so the missing recordings can be listed.
+  static bool deviceTts = false;
+
+  /// Test hook: how many times the TTS engine was asked to speak.
+  @visibleForTesting
+  static int debugEngineCalls = 0;
   Completer<void>? _utterance;
   List<Map<String, String>> _voices = const [];
   final Map<String, VoiceChoice> _choice = {};
@@ -130,18 +140,56 @@ class VoiceGuide {
       spokenLog!.add(text);
       return;
     }
+    if (!deviceTts) return;
     try {
+      debugEngineCalls++;
       final t = await _engine();
       if (t == null) return;
       await stop();
       await _use(t, lang);
-      final c = _utterance = Completer<void>();
-      speaking.value = true;
-      await t.speak(text);
-      // Completion arrives through the handlers; a generous timeout keeps a
-      // lost callback from stalling a chant.
-      final words = text.split(RegExp(r'\s+')).length;
-      await c.future.timeout(Duration(seconds: 6 + words * 2), onTimeout: _done);
+      await _say(t, text);
+    } catch (_) {
+      _done();
+    }
+  }
+
+  Future<void> _say(FlutterTts t, String text) async {
+    final c = _utterance = Completer<void>();
+    speaking.value = true;
+    await t.speak(text);
+    // Completion arrives through the handlers; a generous timeout keeps a
+    // lost callback from stalling a chant.
+    final words = text.split(RegExp(r'\s+')).length;
+    await c.future.timeout(Duration(seconds: 6 + words * 2), onTimeout: _done);
+  }
+
+  /// The ONE device-voice line allowed while [deviceTts] is off (founder
+  /// decision, 28 Nov 2026): the devotee's filled gotram-and-name phrase in
+  /// the Sankalpam pause, in a MALE TELUGU device voice on Android
+  /// ([selectMaleTeluguVoice]). Never spoken on iOS (no male Telugu voice;
+  /// the founder ruled out an English voice reading it): the screen shows it
+  /// and the devotee says it. Never imitates Guruswamy.
+  Future<void> speakSankalpamName(String te) async {
+    if (!enabled || te.trim().isEmpty) return;
+    if (spokenLog != null) {
+      spokenLog!.add(te);
+      return;
+    }
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+    try {
+      debugEngineCalls++;
+      final t = await _engine();
+      if (t == null) return;
+      final c = selectMaleTeluguVoice(_voices);
+      debugPrint('KALPAM_VOICE sankalpam name line: ${c ?? 'no male te-IN voice: shown, not spoken'}');
+      if (c == null) return;
+      await stop();
+      await t.setLanguage(c.locale);
+      if (c.voice != null) await t.setVoice(c.voice!);
+      await t.setSpeechRate(Delivery.rate);
+      await t.setPitch(Delivery.pitch);
+      _activeLang = null;
+      await _say(t, te);
     } catch (_) {
       _done();
     }

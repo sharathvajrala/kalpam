@@ -81,7 +81,7 @@ void main() {
     final sankalpam = VoiceGuide.spokenLog!.join(' ');
     expect(sankalpam, contains('to please Lord Shiva'));
     expect(sankalpam, contains('I, your devotee,'));
-    expect(find.text('Placeholder voice (device TTS). Licensed recording coming.'), findsWidgets);
+    expect(find.text("Guruswamy's voice for this is coming. Follow the text on screen."), findsWidgets);
 
     for (var guard = 0; guard < 10 && find.byKey(const Key('recite-archana')).evaluate().isEmpty; guard++) {
       final next = find.byKey(const Key('ritual-next'));

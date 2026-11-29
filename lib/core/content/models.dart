@@ -64,6 +64,9 @@ class PoojaStep {
     required this.autoDurationSec,
     this.options = const [],
     this.names = const [],
+    this.voiceBeforeName = MediaRef.none,
+    this.voiceAfterName = MediaRef.none,
+    this.voiceNamePrompt = MediaRef.none,
   });
   final String upachara;
   final LocalizedText title, instruction, mantra;
@@ -80,6 +83,16 @@ class PoojaStep {
   /// Archana: one name per flower (Ashtottaram 108 / Shodasha 16).
   final List<TextLine> names;
 
+  /// Sankalpam split around the devotee's gotram and name (founder decision,
+  /// 28 Nov 2026): [voiceBeforeName], a pause where the devotee says (or the
+  /// app speaks) the gotram and name, then [voiceAfterName]. When either
+  /// part is not bundled the whole-step [voice] plays instead.
+  final MediaRef voiceBeforeName, voiceAfterName;
+
+  /// Guruswamy asking the devotee to say their gotram and name, played
+  /// between [voiceBeforeName] and the pause.
+  final MediaRef voiceNamePrompt;
+
   factory PoojaStep.fromJson(Json j) => PoojaStep(
         upachara: j['upachara'] as String,
         title: LocalizedText.fromJson(j['title']),
@@ -91,6 +104,9 @@ class PoojaStep {
         autoDurationSec: (j['autoDurationSec'] as num?)?.toInt() ?? 8,
         options: _strings(j['options']),
         names: _list(j['names'], TextLine.fromJson),
+        voiceBeforeName: _media((j['voiceSplit'] as Map?)?['beforeName']),
+        voiceAfterName: _media((j['voiceSplit'] as Map?)?['afterName']),
+        voiceNamePrompt: _media((j['voiceSplit'] as Map?)?['prompt']),
       );
 
   /// Builds an archana step from a list of names (target = names.length).
@@ -258,11 +274,16 @@ class DeityRituals {
     this.archana,
     this.shortCount = 16,
     this.eveningChant,
+    this.afterArchana = const [],
   });
 
   /// Spoken in the Sankalpam ("...for the grace of ...").
   final LocalizedText? purpose;
   final String? suprabhatam, morningChant, morningOffering, archana, eveningChant;
+
+  /// The day's song after the morning Archana: stotra or bhajan ids whose
+  /// recordings play in order (e.g. Thursday: Guru Stotram, Sai Saranam).
+  final List<String> afterArchana;
 
   /// Names in the short (Shodasha) archana; the full form uses every name.
   final int shortCount;
@@ -275,6 +296,7 @@ class DeityRituals {
         archana: j['archana'] as String?,
         shortCount: (j['shortCount'] as num?)?.toInt() ?? 16,
         eveningChant: j['eveningChant'] as String?,
+        afterArchana: _strings(j['afterArchana']),
       );
 }
 
@@ -450,6 +472,8 @@ class StotraItem {
     required this.learn,
     required this.lines,
     required this.complete,
+    this.alternates = const [],
+    this.shortSung = MediaRef.none,
   });
   final String id;
   final int version;
@@ -459,6 +483,13 @@ class StotraItem {
   final List<int> parayanamDays;
   final String source;
   final MediaRef sung, learn;
+
+  /// Other recorded renditions (e.g. a second Vishnu Sahasranamam); the
+  /// player offers them when bundled. [sung] is the primary.
+  final List<MediaRef> alternates;
+
+  /// The short-form archana recording (the ritual's Short 16), if any.
+  final MediaRef shortSung;
   final List<TextLine> lines;
 
   /// false while only a verified sample is bundled (ASSETS_TODO.md).
@@ -477,6 +508,8 @@ class StotraItem {
       source: j['source'] as String? ?? '',
       sung: _media(audio['sung']),
       learn: _media(audio['learn']),
+      alternates: [for (final a in (audio['alternates'] as List? ?? const [])) MediaRef(a.toString())],
+      shortSung: _media(audio['short']),
       lines: _list(j['lines'], TextLine.fromJson),
       complete: j['complete'] as bool? ?? false,
     );

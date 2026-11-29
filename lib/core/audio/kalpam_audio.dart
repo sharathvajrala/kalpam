@@ -278,6 +278,9 @@ class JustAudioBedPlayer implements BedPlayer {
   Future<void> dispose() => _p.dispose();
 }
 
-/// Recording players for programs (null on web previews / tests).
-TrackPlayer Function()? get recordingPlayer => kIsWeb ? null : JustAudioTrack.new;
+/// Test seam: replaces the recording player (widget / integration tests).
+TrackPlayer Function()? debugRecordingPlayer;
+
+/// Recording players for programs (null on web previews).
+TrackPlayer Function()? get recordingPlayer => debugRecordingPlayer ?? (kIsWeb ? null : JustAudioTrack.new);
 

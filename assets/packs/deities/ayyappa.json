@@ -62,7 +62,7 @@
   ],
   "closing": {
    "type": "curtains",
-   "audio": "placeholder://audio/ayyappa/harivarasanam",
+   "audio": "manifest://audio.cc.harivarasanam_sailaja",
    "name": {
     "en": "Harivarasanam — Nada closes",
     "te": "హరివరాసనం — నడ మూసివేత"
@@ -109,10 +109,15 @@
       "en": "",
       "te": ""
      },
-     "voice": "placeholder://audio/voiceguide/sankalpam",
+     "voice": "manifest://audio.gs.ayyappa.step_05",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 25
+     "autoDurationSec": 25,
+     "voiceSplit": {
+      "beforeName": "manifest://audio.gs.ayyappa.step_05a",
+      "afterName": "manifest://audio.gs.ayyappa.step_05b",
+      "prompt": "manifest://audio.gs.ayyappa.step_05_prompt"
+     }
     },
     {
      "upachara": "bell",
@@ -147,7 +152,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — deepam darshayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః దీపం దర్శయామి"
      },
-     "voice": "placeholder://audio/voiceguide/deepam",
+     "voice": "manifest://audio.gs.ayyappa.step_03",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 8
@@ -166,7 +171,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — pushpaih pujayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః పుష్పైః పూజయామి"
      },
-     "voice": "placeholder://audio/voiceguide/pushpam",
+     "voice": "manifest://audio.gs.ayyappa.step_24",
      "action": "shower",
      "target": 3,
      "autoDurationSec": 12
@@ -185,7 +190,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — naivedyam samarpayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః నైవేద్యం సమర్పయామి"
      },
-     "voice": "placeholder://audio/voiceguide/naivedyam",
+     "voice": "manifest://audio.gs.ayyappa.step_27",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 10
@@ -204,7 +209,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — nirajanam samarpayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః నీరాజనం సమర్పయామి"
      },
-     "voice": "placeholder://audio/voiceguide/aarti",
+     "voice": "manifest://audio.gs.ayyappa.step_29",
      "action": "drag_circle",
      "target": 3,
      "autoDurationSec": 20
@@ -223,7 +228,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — namaskaromi",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః నమస్కరోమి"
      },
-     "voice": "placeholder://audio/voiceguide/namaskaram",
+     "voice": "manifest://audio.gs.ayyappa.step_23",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 10
@@ -242,7 +247,7 @@
       "en": "",
       "te": ""
      },
-     "voice": "placeholder://audio/voiceguide/closing",
+     "voice": "manifest://audio.gs.ayyappa.step_36",
      "action": "none",
      "target": 1,
      "autoDurationSec": 30
@@ -271,10 +276,15 @@
       "en": "",
       "te": ""
      },
-     "voice": "placeholder://audio/voiceguide/sankalpam",
+     "voice": "manifest://audio.gs.ayyappa.step_05",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 25
+     "autoDurationSec": 25,
+     "voiceSplit": {
+      "beforeName": "manifest://audio.gs.ayyappa.step_05a",
+      "afterName": "manifest://audio.gs.ayyappa.step_05b",
+      "prompt": "manifest://audio.gs.ayyappa.step_05_prompt"
+     }
     },
     {
      "upachara": "dhyanam",
@@ -290,7 +300,7 @@
       "en": "Bhutanatha sadananda sarvabhuta dayapara, raksha raksha mahabaho shastre tubhyam namo namah",
       "te": "భూతనాథ సదానంద సర్వభూత దయాపర । రక్ష రక్ష మహాబాహో శాస్త్రే తుభ్యం నమో నమః ॥"
      },
-     "voice": "placeholder://audio/voiceguide/dhyanam",
+     "voice": "manifest://audio.gs.ayyappa.step_08",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 15
@@ -328,7 +338,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — snapayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః స్నపయామి"
      },
-     "voice": "placeholder://audio/voiceguide/abhishekam",
+     "voice": "manifest://audio.gs.ayyappa.step_15",
      "action": "pour",
      "target": 1,
      "autoDurationSec": 20,
@@ -353,7 +363,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — gandham samarpayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః గంధం సమర్పయామి"
      },
-     "voice": "placeholder://audio/voiceguide/gandham",
+     "voice": "manifest://audio.gs.ayyappa.step_19",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 6
@@ -372,7 +382,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — pushpaih pujayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః పుష్పైః పూజయామి"
      },
-     "voice": "placeholder://audio/voiceguide/pushpam",
+     "voice": "manifest://audio.gs.ayyappa.step_24",
      "action": "shower",
      "target": 3,
      "autoDurationSec": 12
@@ -391,7 +401,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — dhoopam aaghrapayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః ధూపం ఆఘ్రాపయామి"
      },
-     "voice": "placeholder://audio/voiceguide/dhoopam",
+     "voice": "manifest://audio.gs.ayyappa.step_25",
      "action": "drag_circle",
      "target": 3,
      "autoDurationSec": 10
@@ -410,7 +420,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — deepam darshayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః దీపం దర్శయామి"
      },
-     "voice": "placeholder://audio/voiceguide/deepam",
+     "voice": "manifest://audio.gs.ayyappa.step_03",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 8
@@ -429,7 +439,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — naivedyam samarpayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః నైవేద్యం సమర్పయామి"
      },
-     "voice": "placeholder://audio/voiceguide/naivedyam",
+     "voice": "manifest://audio.gs.ayyappa.step_27",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 10
@@ -467,7 +477,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — nirajanam samarpayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః నీరాజనం సమర్పయామి"
      },
-     "voice": "placeholder://audio/voiceguide/aarti",
+     "voice": "manifest://audio.gs.ayyappa.step_29",
      "action": "drag_circle",
      "target": 3,
      "autoDurationSec": 20
@@ -505,7 +515,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — pradakshina namaskaran samarpayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః ప్రదక్షిణ నమస్కారాన్ సమర్పయామి"
      },
-     "voice": "placeholder://audio/voiceguide/pradakshina",
+     "voice": "manifest://audio.gs.ayyappa.step_32",
      "action": "walk_around",
      "target": 3,
      "autoDurationSec": 15
@@ -524,7 +534,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — namaskaromi",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః నమస్కరోమి"
      },
-     "voice": "placeholder://audio/voiceguide/namaskaram",
+     "voice": "manifest://audio.gs.ayyappa.step_23",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 10
@@ -543,7 +553,7 @@
       "en": "",
       "te": ""
      },
-     "voice": "placeholder://audio/voiceguide/closing",
+     "voice": "manifest://audio.gs.ayyappa.step_36",
      "action": "none",
      "target": 1,
      "autoDurationSec": 30
@@ -572,10 +582,15 @@
       "en": "",
       "te": ""
      },
-     "voice": "placeholder://audio/voiceguide/sankalpam",
+     "voice": "manifest://audio.gs.ayyappa.step_05",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 25
+     "autoDurationSec": 25,
+     "voiceSplit": {
+      "beforeName": "manifest://audio.gs.ayyappa.step_05a",
+      "afterName": "manifest://audio.gs.ayyappa.step_05b",
+      "prompt": "manifest://audio.gs.ayyappa.step_05_prompt"
+     }
     },
     {
      "upachara": "dhyanam",
@@ -591,7 +606,7 @@
       "en": "Bhutanatha sadananda sarvabhuta dayapara, raksha raksha mahabaho shastre tubhyam namo namah",
       "te": "భూతనాథ సదానంద సర్వభూత దయాపర । రక్ష రక్ష మహాబాహో శాస్త్రే తుభ్యం నమో నమః ॥"
      },
-     "voice": "placeholder://audio/voiceguide/dhyanam",
+     "voice": "manifest://audio.gs.ayyappa.step_08",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 15
@@ -629,7 +644,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — avahayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః ఆవాహయామి"
      },
-     "voice": "placeholder://audio/voiceguide/avahanam",
+     "voice": "manifest://audio.gs.ayyappa.step_09",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 8
@@ -648,7 +663,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — asanam samarpayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః ఆసనం సమర్పయామి"
      },
-     "voice": "placeholder://audio/voiceguide/asanam",
+     "voice": "manifest://audio.gs.ayyappa.step_10",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 6
@@ -667,7 +682,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — padyam samarpayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః పాద్యం సమర్పయామి"
      },
-     "voice": "placeholder://audio/voiceguide/padyam",
+     "voice": "manifest://audio.gs.ayyappa.step_11",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 6
@@ -686,7 +701,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — arghyam samarpayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః అర్ఘ్యం సమర్పయామి"
      },
-     "voice": "placeholder://audio/voiceguide/arghyam",
+     "voice": "manifest://audio.gs.ayyappa.step_12",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 6
@@ -705,7 +720,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — achamaniyam samarpayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః ఆచమనీయం సమర్పయామి"
      },
-     "voice": "placeholder://audio/voiceguide/achamaniyam",
+     "voice": "manifest://audio.gs.ayyappa.step_13",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 6
@@ -724,7 +739,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — snapayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః స్నపయామి"
      },
-     "voice": "placeholder://audio/voiceguide/abhishekam",
+     "voice": "manifest://audio.gs.ayyappa.step_15",
      "action": "pour",
      "target": 1,
      "autoDurationSec": 20,
@@ -749,7 +764,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — vastram samarpayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః వస్త్రం సమర్పయామి"
      },
-     "voice": "placeholder://audio/voiceguide/vastram",
+     "voice": "manifest://audio.gs.ayyappa.step_17",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 6
@@ -768,7 +783,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — yagnopavitam samarpayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః యజ్ఞోపవీతం సమర్పయామి"
      },
-     "voice": "placeholder://audio/voiceguide/yagnopavitam",
+     "voice": "manifest://audio.gs.ayyappa.step_18",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 6
@@ -787,7 +802,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — gandham samarpayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః గంధం సమర్పయామి"
      },
-     "voice": "placeholder://audio/voiceguide/gandham",
+     "voice": "manifest://audio.gs.ayyappa.step_19",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 6
@@ -806,7 +821,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — pushpaih pujayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః పుష్పైః పూజయామి"
      },
-     "voice": "placeholder://audio/voiceguide/pushpam",
+     "voice": "manifest://audio.gs.ayyappa.step_24",
      "action": "shower",
      "target": 3,
      "autoDurationSec": 12
@@ -825,7 +840,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — dhoopam aaghrapayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః ధూపం ఆఘ్రాపయామి"
      },
-     "voice": "placeholder://audio/voiceguide/dhoopam",
+     "voice": "manifest://audio.gs.ayyappa.step_25",
      "action": "drag_circle",
      "target": 3,
      "autoDurationSec": 10
@@ -844,7 +859,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — deepam darshayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః దీపం దర్శయామి"
      },
-     "voice": "placeholder://audio/voiceguide/deepam",
+     "voice": "manifest://audio.gs.ayyappa.step_03",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 8
@@ -863,7 +878,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — naivedyam samarpayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః నైవేద్యం సమర్పయామి"
      },
-     "voice": "placeholder://audio/voiceguide/naivedyam",
+     "voice": "manifest://audio.gs.ayyappa.step_27",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 10
@@ -882,7 +897,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — tambulam samarpayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః తాంబూలం సమర్పయామి"
      },
-     "voice": "placeholder://audio/voiceguide/tambulam",
+     "voice": "manifest://audio.gs.ayyappa.step_28",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 6
@@ -920,7 +935,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — nirajanam samarpayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః నీరాజనం సమర్పయామి"
      },
-     "voice": "placeholder://audio/voiceguide/aarti",
+     "voice": "manifest://audio.gs.ayyappa.step_29",
      "action": "drag_circle",
      "target": 3,
      "autoDurationSec": 20
@@ -958,7 +973,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — mantrapushpam samarpayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః మంత్రపుష్పం సమర్పయామి"
      },
-     "voice": "placeholder://audio/voiceguide/mantrapushpam",
+     "voice": "manifest://audio.gs.ayyappa.step_31",
      "action": "shower",
      "target": 1,
      "autoDurationSec": 15
@@ -977,7 +992,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — pradakshina namaskaran samarpayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః ప్రదక్షిణ నమస్కారాన్ సమర్పయామి"
      },
-     "voice": "placeholder://audio/voiceguide/pradakshina",
+     "voice": "manifest://audio.gs.ayyappa.step_32",
      "action": "walk_around",
      "target": 3,
      "autoDurationSec": 15
@@ -996,7 +1011,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — namaskaromi",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః నమస్కరోమి"
      },
-     "voice": "placeholder://audio/voiceguide/namaskaram",
+     "voice": "manifest://audio.gs.ayyappa.step_23",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 10
@@ -1015,10 +1030,715 @@
       "en": "",
       "te": ""
      },
-     "voice": "placeholder://audio/voiceguide/closing",
+     "voice": "manifest://audio.gs.ayyappa.step_36",
      "action": "none",
      "target": 1,
      "autoDurationSec": 30
+    }
+   ]
+  },
+  {
+   "id": "guruswamy_nitya",
+   "name": {
+    "en": "Nitya Pooja with Guruswamy (23 min)",
+    "te": "గురుస్వామితో నిత్య పూజ (23 నిమిషాలు)"
+   },
+   "lengthMin": 23,
+   "steps": [
+    {
+     "upachara": "prarthana",
+     "title": {
+      "en": "Prarthana",
+      "te": "ప్రార్థన"
+     },
+     "instruction": {
+      "en": "Listen to Guruswamy and follow along.",
+      "te": "గురుస్వామి చెప్పినట్లు అనుసరించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_01",
+     "action": "none",
+     "target": 1,
+     "autoDurationSec": 17
+    },
+    {
+     "upachara": "achamanam",
+     "title": {
+      "en": "Achamanam",
+      "te": "ఆచమనం"
+     },
+     "instruction": {
+      "en": "Listen to Guruswamy and follow along.",
+      "te": "గురుస్వామి చెప్పినట్లు అనుసరించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_02",
+     "action": "none",
+     "target": 1,
+     "autoDurationSec": 74
+    },
+    {
+     "upachara": "deepam",
+     "title": {
+      "en": "Deeparadhana",
+      "te": "దీపారాధన"
+     },
+     "instruction": {
+      "en": "Light the deepam. Tap the wick.",
+      "te": "దీపం వెలిగించండి. వత్తిని తాకండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_03",
+     "action": "tap",
+     "target": 1,
+     "autoDurationSec": 21
+    },
+    {
+     "upachara": "pranayamam",
+     "title": {
+      "en": "Pranayamam",
+      "te": "ప్రాణాయామం"
+     },
+     "instruction": {
+      "en": "Listen to Guruswamy and follow along.",
+      "te": "గురుస్వామి చెప్పినట్లు అనుసరించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_04",
+     "action": "none",
+     "target": 1,
+     "autoDurationSec": 27
+    },
+    {
+     "upachara": "sankalpam",
+     "title": {
+      "en": "Sankalpam",
+      "te": "సంకల్పం"
+     },
+     "instruction": {
+      "en": "Hold akshatas in your right palm and listen to your Sankalpam.",
+      "te": "కుడి అరచేతిలో అక్షతలు పట్టుకుని మీ సంకల్పం వినండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_05",
+     "action": "tap",
+     "target": 1,
+     "autoDurationSec": 84,
+     "voiceSplit": {
+      "beforeName": "manifest://audio.gs.ayyappa.step_05a",
+      "afterName": "manifest://audio.gs.ayyappa.step_05b",
+      "prompt": "manifest://audio.gs.ayyappa.step_05_prompt"
+     }
+    },
+    {
+     "upachara": "ganapathi_dhyanam",
+     "title": {
+      "en": "Ganapathi Dhyanam",
+      "te": "గణపతి ధ్యానం"
+     },
+     "instruction": {
+      "en": "Listen to Guruswamy and follow along.",
+      "te": "గురుస్వామి చెప్పినట్లు అనుసరించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_06",
+     "action": "none",
+     "target": 1,
+     "autoDurationSec": 18
+    },
+    {
+     "upachara": "punah_sankalpam",
+     "title": {
+      "en": "Punah Sankalpam",
+      "te": "పునః సంకల్పం"
+     },
+     "instruction": {
+      "en": "Listen to Guruswamy and follow along.",
+      "te": "గురుస్వామి చెప్పినట్లు అనుసరించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_07",
+     "action": "none",
+     "target": 1,
+     "autoDurationSec": 20
+    },
+    {
+     "upachara": "dhyanam",
+     "title": {
+      "en": "Dhyanam",
+      "te": "ధ్యానం"
+     },
+     "instruction": {
+      "en": "Fold your hands and meditate on the form of the Lord.",
+      "te": "చేతులు జోడించి స్వామి రూపాన్ని ధ్యానించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_08",
+     "action": "tap",
+     "target": 1,
+     "autoDurationSec": 25
+    },
+    {
+     "upachara": "avahanam",
+     "title": {
+      "en": "Avahanam",
+      "te": "ఆవాహనం"
+     },
+     "instruction": {
+      "en": "Invite the Lord into the sanctum. Tap the idol.",
+      "te": "స్వామిని ఆహ్వానించండి. విగ్రహాన్ని తాకండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_09",
+     "action": "tap",
+     "target": 1,
+     "autoDurationSec": 7
+    },
+    {
+     "upachara": "asanam",
+     "title": {
+      "en": "Asanam",
+      "te": "ఆసనం"
+     },
+     "instruction": {
+      "en": "Offer a seat. Tap the peetham.",
+      "te": "ఆసనం సమర్పించండి. పీఠాన్ని తాకండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_10",
+     "action": "tap",
+     "target": 1,
+     "autoDurationSec": 8
+    },
+    {
+     "upachara": "padyam",
+     "title": {
+      "en": "Padyam",
+      "te": "పాద్యం"
+     },
+     "instruction": {
+      "en": "Offer water to wash the Lord's feet.",
+      "te": "పాదాలకు జలం సమర్పించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_11",
+     "action": "tap",
+     "target": 1,
+     "autoDurationSec": 9
+    },
+    {
+     "upachara": "arghyam",
+     "title": {
+      "en": "Arghyam",
+      "te": "అర్ఘ్యం"
+     },
+     "instruction": {
+      "en": "Offer water to the hands.",
+      "te": "హస్తాలకు జలం సమర్పించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_12",
+     "action": "tap",
+     "target": 1,
+     "autoDurationSec": 9
+    },
+    {
+     "upachara": "achamaniyam",
+     "title": {
+      "en": "Achamaniyam",
+      "te": "ఆచమనీయం"
+     },
+     "instruction": {
+      "en": "Offer water for achamanam.",
+      "te": "ఆచమనానికి జలం సమర్పించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_13",
+     "action": "tap",
+     "target": 1,
+     "autoDurationSec": 8
+    },
+    {
+     "upachara": "madhuparkam",
+     "title": {
+      "en": "Madhuparkam",
+      "te": "మధుపర్కం"
+     },
+     "instruction": {
+      "en": "Listen to Guruswamy and follow along.",
+      "te": "గురుస్వామి చెప్పినట్లు అనుసరించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_14",
+     "action": "none",
+     "target": 1,
+     "autoDurationSec": 9
+    },
+    {
+     "upachara": "abhishekam",
+     "title": {
+      "en": "Panchamruta Snanam",
+      "te": "పంచామృత స్నానం"
+     },
+     "instruction": {
+      "en": "Choose the offering and tilt the vessel to pour it over the Lord.",
+      "te": "ద్రవ్యాన్ని ఎంచుకుని పాత్రను వంచి అభిషేకం చేయండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_15",
+     "action": "pour",
+     "target": 1,
+     "autoDurationSec": 75,
+     "options": [
+      "water",
+      "milk",
+      "panchamrutam",
+      "ghee"
+     ]
+    },
+    {
+     "upachara": "shuddhodaka_snanam",
+     "title": {
+      "en": "Shuddhodaka Snanam",
+      "te": "శుద్ధోదక స్నానం"
+     },
+     "instruction": {
+      "en": "Listen to Guruswamy and follow along.",
+      "te": "గురుస్వామి చెప్పినట్లు అనుసరించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_16",
+     "action": "none",
+     "target": 1,
+     "autoDurationSec": 10
+    },
+    {
+     "upachara": "vastram",
+     "title": {
+      "en": "Vastram",
+      "te": "వస్త్రం"
+     },
+     "instruction": {
+      "en": "Offer the new cloth. Tap to drape it.",
+      "te": "నూతన వస్త్రం సమర్పించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_17",
+     "action": "tap",
+     "target": 1,
+     "autoDurationSec": 8
+    },
+    {
+     "upachara": "yagnopavitam",
+     "title": {
+      "en": "Yajnopaveetam",
+      "te": "యజ్ఞోపవీతం"
+     },
+     "instruction": {
+      "en": "Offer the sacred thread.",
+      "te": "యజ్ఞోపవీతం సమర్పించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_18",
+     "action": "tap",
+     "target": 1,
+     "autoDurationSec": 9
+    },
+    {
+     "upachara": "gandham",
+     "title": {
+      "en": "Parimala Dravyani",
+      "te": "పరిమళ ద్రవ్యాణి"
+     },
+     "instruction": {
+      "en": "Apply sandal paste and kumkum. Tap the forehead of the idol.",
+      "te": "గంధం, కుంకుమ అలంకరించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_19",
+     "action": "tap",
+     "target": 1,
+     "autoDurationSec": 63
+    },
+    {
+     "upachara": "akshatalu",
+     "title": {
+      "en": "Akshatalu",
+      "te": "అక్షతలు"
+     },
+     "instruction": {
+      "en": "Listen to Guruswamy and follow along.",
+      "te": "గురుస్వామి చెప్పినట్లు అనుసరించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_20",
+     "action": "none",
+     "target": 1,
+     "autoDurationSec": 9
+    },
+    {
+     "upachara": "anga_pooja",
+     "title": {
+      "en": "Anga Pooja",
+      "te": "అంగ పూజ"
+     },
+     "instruction": {
+      "en": "Listen to Guruswamy and follow along.",
+      "te": "గురుస్వామి చెప్పినట్లు అనుసరించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_21",
+     "action": "none",
+     "target": 1,
+     "autoDurationSec": 124
+    },
+    {
+     "upachara": "moolamantram",
+     "title": {
+      "en": "Moola Mantram",
+      "te": "మూల మంత్రం"
+     },
+     "instruction": {
+      "en": "Listen to Guruswamy and follow along.",
+      "te": "గురుస్వామి చెప్పినట్లు అనుసరించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_22",
+     "action": "none",
+     "target": 1,
+     "autoDurationSec": 19
+    },
+    {
+     "upachara": "namaskaram",
+     "title": {
+      "en": "Namaskaram",
+      "te": "నమస్కారం"
+     },
+     "instruction": {
+      "en": "Bow down and offer your prayer.",
+      "te": "సాష్టాంగ నమస్కారం చేసి ప్రార్థించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_23",
+     "action": "tap",
+     "target": 1,
+     "autoDurationSec": 21
+    },
+    {
+     "upachara": "pushpam",
+     "title": {
+      "en": "Pushpam, Archana",
+      "te": "పుష్పం, అర్చన"
+     },
+     "instruction": {
+      "en": "Shower flowers: swipe up three times.",
+      "te": "పుష్పాలు సమర్పించండి: మూడుసార్లు పైకి స్వైప్ చేయండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_24",
+     "action": "shower",
+     "target": 3,
+     "autoDurationSec": 207
+    },
+    {
+     "upachara": "dhoopam",
+     "title": {
+      "en": "Dhoopam",
+      "te": "ధూపం"
+     },
+     "instruction": {
+      "en": "Wave the incense: draw three circles.",
+      "te": "ధూపం: మూడు వలయాలు గీయండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_25",
+     "action": "drag_circle",
+     "target": 3,
+     "autoDurationSec": 14
+    },
+    {
+     "upachara": "deepam",
+     "title": {
+      "en": "Deepam",
+      "te": "దీపం"
+     },
+     "instruction": {
+      "en": "Listen to Guruswamy and follow along.",
+      "te": "గురుస్వామి చెప్పినట్లు అనుసరించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_26",
+     "action": "none",
+     "target": 1,
+     "autoDurationSec": 17
+    },
+    {
+     "upachara": "naivedyam",
+     "title": {
+      "en": "Naivedyam",
+      "te": "నైవేద్యం"
+     },
+     "instruction": {
+      "en": "Place the naivedyam before the Lord.",
+      "te": "నైవేద్యం సమర్పించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_27",
+     "action": "tap",
+     "target": 1,
+     "autoDurationSec": 45
+    },
+    {
+     "upachara": "tambulam",
+     "title": {
+      "en": "Tambulam",
+      "te": "తాంబూలం"
+     },
+     "instruction": {
+      "en": "Offer betel leaves and nuts.",
+      "te": "తాంబూలం సమర్పించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_28",
+     "action": "tap",
+     "target": 1,
+     "autoDurationSec": 13
+    },
+    {
+     "upachara": "aarti",
+     "title": {
+      "en": "Neerajanam",
+      "te": "నీరాజనం"
+     },
+     "instruction": {
+      "en": "Wave the aarti plate in three clockwise circles.",
+      "te": "హారతి పళ్ళెంతో మూడు సవ్య వలయాలు తిప్పండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_29",
+     "action": "drag_circle",
+     "target": 3,
+     "autoDurationSec": 21
+    },
+    {
+     "upachara": "pancharatna_namaskaram",
+     "title": {
+      "en": "Pancharatna Namaskaram",
+      "te": "పంచరత్న నమస్కారం"
+     },
+     "instruction": {
+      "en": "Listen to Guruswamy and follow along.",
+      "te": "గురుస్వామి చెప్పినట్లు అనుసరించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_30",
+     "action": "none",
+     "target": 1,
+     "autoDurationSec": 102
+    },
+    {
+     "upachara": "mantrapushpam",
+     "title": {
+      "en": "Mantrapushpam",
+      "te": "మంత్రపుష్పం"
+     },
+     "instruction": {
+      "en": "Offer flowers with folded hands.",
+      "te": "చేతులు జోడించి మంత్రపుష్పం సమర్పించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_31",
+     "action": "shower",
+     "target": 1,
+     "autoDurationSec": 18
+    },
+    {
+     "upachara": "pradakshina",
+     "title": {
+      "en": "Pradakshina",
+      "te": "ప్రదక్షిణ"
+     },
+     "instruction": {
+      "en": "Walk around the Lord three times: swipe around the sanctum.",
+      "te": "మూడు ప్రదక్షిణలు: గర్భగుడి చుట్టూ స్వైప్ చేయండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_32",
+     "action": "walk_around",
+     "target": 3,
+     "autoDurationSec": 30
+    },
+    {
+     "upachara": "kshama_prarthana",
+     "title": {
+      "en": "Kshama Prarthana",
+      "te": "క్షమా ప్రార్థన"
+     },
+     "instruction": {
+      "en": "Listen to Guruswamy and follow along.",
+      "te": "గురుస్వామి చెప్పినట్లు అనుసరించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_33",
+     "action": "none",
+     "target": 1,
+     "autoDurationSec": 119
+    },
+    {
+     "upachara": "sharanu_ghosha",
+     "title": {
+      "en": "Sharanu Ghosha",
+      "te": "శరణు ఘోష"
+     },
+     "instruction": {
+      "en": "Listen to Guruswamy and follow along.",
+      "te": "గురుస్వామి చెప్పినట్లు అనుసరించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_34",
+     "action": "none",
+     "target": 1,
+     "autoDurationSec": 76
+    },
+    {
+     "upachara": "udvasanam",
+     "title": {
+      "en": "Udvasanam",
+      "te": "ఉద్వాసనం"
+     },
+     "instruction": {
+      "en": "Listen to Guruswamy and follow along.",
+      "te": "గురుస్వామి చెప్పినట్లు అనుసరించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_35",
+     "action": "none",
+     "target": 1,
+     "autoDurationSec": 20
+    },
+    {
+     "upachara": "closing",
+     "title": {
+      "en": "Closing",
+      "te": "ముగింపు"
+     },
+     "instruction": {
+      "en": "Receive the Lord's blessings.",
+      "te": "స్వామి ఆశీస్సులు స్వీకరించండి."
+     },
+     "mantra": {
+      "en": "",
+      "te": ""
+     },
+     "voice": "manifest://audio.gs.ayyappa.step_36",
+     "action": "none",
+     "target": 1,
+     "autoDurationSec": 9
     }
    ]
   }
@@ -1045,7 +1765,10 @@
   "suprabhatam": null,
   "archana": "ayyappa_saranam_108",
   "shortCount": 16,
-  "eveningChant": "harivarasanam"
+  "eveningChant": "harivarasanam",
+  "afterArchana": [
+   "harivarasanam"
+  ]
  },
  "status": "complete"
 }

@@ -51,13 +51,35 @@ void main() {
   test('morning and evening plans, Sunday Surya arghyam', () {
     final planner = DailyRitualPlanner(repo);
     final m = planner.plan(repo.deities['venkateswara']!, RitualSlot.morning);
-    expect(m.steps.map((s) => s.kind), [RitualStepKind.sankalpam, RitualStepKind.suprabhatam, RitualStepKind.deepam, RitualStepKind.archana, RitualStepKind.aarti]);
+    expect(m.steps.map((s) => s.kind), [RitualStepKind.sankalpam, RitualStepKind.suprabhatam, RitualStepKind.deepam, RitualStepKind.archana, RitualStepKind.song, RitualStepKind.aarti]);
     final sun = planner.plan(repo.deities['surya']!, RitualSlot.morning);
     expect(sun.steps.any((s) => s.kind == RitualStepKind.chant && s.stotra!.id == 'aditya_hridayam'), isTrue);
     expect(sun.steps.any((s) => s.kind == RitualStepKind.offering && s.offering == 'arghyam'), isTrue);
     final e = planner.plan(repo.deities['shiva']!, RitualSlot.evening);
     expect(e.steps.map((s) => s.kind), [RitualStepKind.deepam, RitualStepKind.aarti, RitualStepKind.chant, RitualStepKind.closing]);
     expect(e.steps[2].stotra!.id, 'lingashtakam');
+  });
+
+  test('after the Archana: the day song for every Day God (Sun stays chant-along)', () {
+    final planner = DailyRitualPlanner(repo);
+    // Day God weekday map: Mon Shiva … Sun Surya.
+    const want = {
+      'shiva': ['manifest://audio.free.lingashtakam'],
+      'hanuman': ['manifest://audio.cc.hanuman_chalisa'],
+      'ayyappa': ['manifest://audio.cc.harivarasanam_sailaja'],
+      'sai_baba': ['manifest://audio.free.guru_stotram', 'manifest://audio.cc.sai_saranam'],
+      'lakshmi': ['manifest://audio.free.lakshmi_aarti', 'manifest://audio.cc.lalitha_sahasranamam'],
+      'durga': ['manifest://audio.free.lakshmi_aarti', 'manifest://audio.cc.lalitha_sahasranamam'],
+      'venkateswara': ['manifest://audio.cc.vishnu_sahasranamam'],
+      'surya': <String>[],
+    };
+    for (final e in want.entries) {
+      final plan = planner.plan(repo.deities[e.key]!, RitualSlot.morning);
+      final kinds = plan.steps.map((s) => s.kind).toList();
+      final songs = plan.steps.where((s) => s.kind == RitualStepKind.song).expand((s) => s.songs).map((x) => x.audio.uri).toList();
+      expect(songs, e.value, reason: e.key);
+      if (songs.isNotEmpty) expect(kinds.indexOf(RitualStepKind.song), kinds.indexOf(RitualStepKind.archana) + 1, reason: e.key);
+    }
   });
 
   test('Ayyappa ritual as a sanctum pooja: archana, and Harivarasanam only once at the closing', () {

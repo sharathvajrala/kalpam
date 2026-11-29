@@ -25,7 +25,7 @@ void main() {
       final bridge = SanctumBridge();
       final s = PoojaSession(
         deity: d, vidhanam: d.pooja('nitya5')!.withArchana(archana(n)), mode: PoojaMode.watch,
-        bridge: bridge, lang: 'te', devoteeName: 'Ravi', gotram: 'Bharadwaja', timeScale: 0.001,
+        bridge: bridge, lang: 'te', devoteeName: 'Ravi', gotra: 'Bharadwaja', timeScale: 0.001,
       );
       await s.start();
       final load = jsonDecode(bridge.sentLog.first) as Map<String, dynamic>;

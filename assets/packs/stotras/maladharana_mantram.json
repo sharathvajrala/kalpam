@@ -16,6 +16,7 @@
  "complete": false,
  "audio": {
   "sung": "placeholder://audio/stotra/maladharana_mantram/sung",
+  "alternates": [],
   "learn": "placeholder://audio/stotra/maladharana_mantram/learn"
  },
  "lines": [
