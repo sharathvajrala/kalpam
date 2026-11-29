@@ -119,6 +119,40 @@
    }
   }
  },
+ "choosePooja": "Choose your pooja",
+ "ayyappaPooja": "Ayyappa Pooja",
+ "iconDeepam": "Deepam",
+ "iconPushpam": "Pushpam",
+ "iconAbhishekam": "Abhishekam",
+ "iconDhoopam": "Dhoopam",
+ "iconAarathi": "Aarathi",
+ "iconBell": "Bell",
+ "iconShankham": "Shankham",
+ "iconCoconut": "Coconut",
+ "iconNaivedyam": "Naivedyam",
+ "iconOffer": "Offer",
+ "hintTapIcon": "Tap the glowing icon",
+ "actionStop": "Stop",
+ "actionRunning": "{name}: offering now",
+ "@actionRunning": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "tapWait": "Please wait, or tap Stop",
+ "hintNamePause": "Say your gotram and name now",
+ "seekBack10": "Back 10 seconds",
+ "seekForward10": "Forward 10 seconds",
+ "stopPooja": "Stop pooja",
+ "preparingSanctum": "Preparing your Sannidhanam…",
+ "poojaStopped": "Stopped. Press play to continue from this step.",
+ "playRitual": "Play the morning ritual",
+ "sankalpamCompleted": "Sankalpam completed",
+ "archanaCompletedClosing": "Sarve Jana Sukhino Bhavantu — Archana completed",
+ "archanaCompleted": "Archana completed",
+ "hintAartiArmed": "Move the aarti plate in circles around Swamy",
  "beginPooja": "Begin Pooja",
  "stepOf": "Step {n} of {total}",
  "@stepOf": {
@@ -148,6 +182,7 @@
  "listen": "Listen",
  "stop": "Stop",
  "placeholderSanctum": "Preview sanctum — 3D idol coming soon",
+ "placeholderIdol3d": "3D sanctum — idol art is a placeholder",
  "recordingSoon": "Recording coming soon",
  "parayanamToday": "Parayanam today",
  "allStotras": "All stotras",
@@ -409,15 +444,9 @@
    }
   }
  },
- "bgMusic": "Background music during chanting",
- "bgMusicDesc": "A soft tanpura drone under the voice. Keeps playing when the phone is locked.",
- "bgVolume": "Music volume",
- "bedDrone": "Tanpura drone",
- "bedOm": "Om chanting",
  "chantingVoice": "Chanting voice",
  "chantingVoiceDesc": "Used only until each recording arrives.",
  "audioCredits": "Audio credits",
- "droneCredit": "Tanpura drone: synthesised for Kalpam (original, no samples)",
  "placeholderVoice": "Guruswamy's voice for this is coming. Follow the text on screen.",
  "guruswamyFinishing": "Guruswamy is finishing this step…",
  "morningIncludes": "Sankalpam for {god} · Archana {n} names",

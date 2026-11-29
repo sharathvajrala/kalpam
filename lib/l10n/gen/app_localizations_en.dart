@@ -219,6 +219,90 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get choosePooja => 'Choose your pooja';
+
+  @override
+  String get ayyappaPooja => 'Ayyappa Pooja';
+
+  @override
+  String get iconDeepam => 'Deepam';
+
+  @override
+  String get iconPushpam => 'Pushpam';
+
+  @override
+  String get iconAbhishekam => 'Abhishekam';
+
+  @override
+  String get iconDhoopam => 'Dhoopam';
+
+  @override
+  String get iconAarathi => 'Aarathi';
+
+  @override
+  String get iconBell => 'Bell';
+
+  @override
+  String get iconShankham => 'Shankham';
+
+  @override
+  String get iconCoconut => 'Coconut';
+
+  @override
+  String get iconNaivedyam => 'Naivedyam';
+
+  @override
+  String get iconOffer => 'Offer';
+
+  @override
+  String get hintTapIcon => 'Tap the glowing icon';
+
+  @override
+  String get actionStop => 'Stop';
+
+  @override
+  String actionRunning(String name) {
+    return '$name: offering now';
+  }
+
+  @override
+  String get tapWait => 'Please wait, or tap Stop';
+
+  @override
+  String get hintNamePause => 'Say your gotram and name now';
+
+  @override
+  String get seekBack10 => 'Back 10 seconds';
+
+  @override
+  String get seekForward10 => 'Forward 10 seconds';
+
+  @override
+  String get stopPooja => 'Stop pooja';
+
+  @override
+  String get preparingSanctum => 'Preparing your Sannidhanam…';
+
+  @override
+  String get poojaStopped => 'Stopped. Press play to continue from this step.';
+
+  @override
+  String get playRitual => 'Play the morning ritual';
+
+  @override
+  String get sankalpamCompleted => 'Sankalpam completed';
+
+  @override
+  String get archanaCompletedClosing =>
+      'Sarve Jana Sukhino Bhavantu — Archana completed';
+
+  @override
+  String get archanaCompleted => 'Archana completed';
+
+  @override
+  String get hintAartiArmed => 'Move the aarti plate in circles around Swamy';
+
+  @override
   String get beginPooja => 'Begin Pooja';
 
   @override
@@ -257,6 +341,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placeholderSanctum => 'Preview sanctum — 3D idol coming soon';
+
+  @override
+  String get placeholderIdol3d => '3D sanctum — idol art is a placeholder';
 
   @override
   String get recordingSoon => 'Recording coming soon';
@@ -669,22 +756,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bgMusic => 'Background music during chanting';
-
-  @override
-  String get bgMusicDesc =>
-      'A soft tanpura drone under the voice. Keeps playing when the phone is locked.';
-
-  @override
-  String get bgVolume => 'Music volume';
-
-  @override
-  String get bedDrone => 'Tanpura drone';
-
-  @override
-  String get bedOm => 'Om chanting';
-
-  @override
   String get chantingVoice => 'Chanting voice';
 
   @override
@@ -692,10 +763,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get audioCredits => 'Audio credits';
-
-  @override
-  String get droneCredit =>
-      'Tanpura drone: synthesised for Kalpam (original, no samples)';
 
   @override
   String get placeholderVoice =>

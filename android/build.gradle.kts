@@ -2,6 +2,12 @@ allprojects {
     repositories {
         google()
         mavenCentral()
+        // AARs shipped inside the Unity export (Unity sanctum builds only).
+        if (rootProject.file("unityLibrary/libs").exists()) {
+            flatDir {
+                dirs(rootProject.file("unityLibrary/libs"))
+            }
+        }
     }
 }
 

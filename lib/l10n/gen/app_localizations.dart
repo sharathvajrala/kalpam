@@ -482,6 +482,168 @@ abstract class AppLocalizations {
   /// **'{n} min'**
   String minutes(int n);
 
+  /// No description provided for @choosePooja.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your pooja'**
+  String get choosePooja;
+
+  /// No description provided for @ayyappaPooja.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayyappa Pooja'**
+  String get ayyappaPooja;
+
+  /// No description provided for @iconDeepam.
+  ///
+  /// In en, this message translates to:
+  /// **'Deepam'**
+  String get iconDeepam;
+
+  /// No description provided for @iconPushpam.
+  ///
+  /// In en, this message translates to:
+  /// **'Pushpam'**
+  String get iconPushpam;
+
+  /// No description provided for @iconAbhishekam.
+  ///
+  /// In en, this message translates to:
+  /// **'Abhishekam'**
+  String get iconAbhishekam;
+
+  /// No description provided for @iconDhoopam.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhoopam'**
+  String get iconDhoopam;
+
+  /// No description provided for @iconAarathi.
+  ///
+  /// In en, this message translates to:
+  /// **'Aarathi'**
+  String get iconAarathi;
+
+  /// No description provided for @iconBell.
+  ///
+  /// In en, this message translates to:
+  /// **'Bell'**
+  String get iconBell;
+
+  /// No description provided for @iconShankham.
+  ///
+  /// In en, this message translates to:
+  /// **'Shankham'**
+  String get iconShankham;
+
+  /// No description provided for @iconCoconut.
+  ///
+  /// In en, this message translates to:
+  /// **'Coconut'**
+  String get iconCoconut;
+
+  /// No description provided for @iconNaivedyam.
+  ///
+  /// In en, this message translates to:
+  /// **'Naivedyam'**
+  String get iconNaivedyam;
+
+  /// No description provided for @iconOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer'**
+  String get iconOffer;
+
+  /// No description provided for @hintTapIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the glowing icon'**
+  String get hintTapIcon;
+
+  /// No description provided for @actionStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get actionStop;
+
+  /// No description provided for @actionRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: offering now'**
+  String actionRunning(String name);
+
+  /// No description provided for @tapWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait, or tap Stop'**
+  String get tapWait;
+
+  /// No description provided for @hintNamePause.
+  ///
+  /// In en, this message translates to:
+  /// **'Say your gotram and name now'**
+  String get hintNamePause;
+
+  /// No description provided for @seekBack10.
+  ///
+  /// In en, this message translates to:
+  /// **'Back 10 seconds'**
+  String get seekBack10;
+
+  /// No description provided for @seekForward10.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward 10 seconds'**
+  String get seekForward10;
+
+  /// No description provided for @stopPooja.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop pooja'**
+  String get stopPooja;
+
+  /// No description provided for @preparingSanctum.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your Sannidhanam…'**
+  String get preparingSanctum;
+
+  /// No description provided for @poojaStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. Press play to continue from this step.'**
+  String get poojaStopped;
+
+  /// No description provided for @playRitual.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the morning ritual'**
+  String get playRitual;
+
+  /// No description provided for @sankalpamCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankalpam completed'**
+  String get sankalpamCompleted;
+
+  /// No description provided for @archanaCompletedClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sarve Jana Sukhino Bhavantu — Archana completed'**
+  String get archanaCompletedClosing;
+
+  /// No description provided for @archanaCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Archana completed'**
+  String get archanaCompleted;
+
+  /// No description provided for @hintAartiArmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the aarti plate in circles around Swamy'**
+  String get hintAartiArmed;
+
   /// No description provided for @beginPooja.
   ///
   /// In en, this message translates to:
@@ -553,6 +715,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Preview sanctum — 3D idol coming soon'**
   String get placeholderSanctum;
+
+  /// No description provided for @placeholderIdol3d.
+  ///
+  /// In en, this message translates to:
+  /// **'3D sanctum — idol art is a placeholder'**
+  String get placeholderIdol3d;
 
   /// No description provided for @recordingSoon.
   ///
@@ -1274,36 +1442,6 @@ abstract class AppLocalizations {
   /// **'Read all {n} names aloud'**
   String reciteArchana(int n);
 
-  /// No description provided for @bgMusic.
-  ///
-  /// In en, this message translates to:
-  /// **'Background music during chanting'**
-  String get bgMusic;
-
-  /// No description provided for @bgMusicDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'A soft tanpura drone under the voice. Keeps playing when the phone is locked.'**
-  String get bgMusicDesc;
-
-  /// No description provided for @bgVolume.
-  ///
-  /// In en, this message translates to:
-  /// **'Music volume'**
-  String get bgVolume;
-
-  /// No description provided for @bedDrone.
-  ///
-  /// In en, this message translates to:
-  /// **'Tanpura drone'**
-  String get bedDrone;
-
-  /// No description provided for @bedOm.
-  ///
-  /// In en, this message translates to:
-  /// **'Om chanting'**
-  String get bedOm;
-
   /// No description provided for @chantingVoice.
   ///
   /// In en, this message translates to:
@@ -1321,12 +1459,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Audio credits'**
   String get audioCredits;
-
-  /// No description provided for @droneCredit.
-  ///
-  /// In en, this message translates to:
-  /// **'Tanpura drone: synthesised for Kalpam (original, no samples)'**
-  String get droneCredit;
 
   /// No description provided for @placeholderVoice.
   ///

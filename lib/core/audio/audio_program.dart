@@ -24,6 +24,43 @@ import 'voice_select.dart';
 
 enum Repeat { none, one, all }
 
+/// The founder's repetition guard (29 Nov 2026), enforced in code: an audio
+/// file enters a session's queue AT MOST ONCE. Every refused attempt is
+/// logged (`KALPAM_REPEAT_BLOCKED`), so a repeat shows up in the playback
+/// proof before a build ships.
+class QueueGuard {
+  QueueGuard(this.session);
+  final String session;
+  final Map<String, Object?> _seen = {};
+
+  /// Every refusal in this app run (playback proof).
+  static final List<String> log = [];
+
+  /// True the first time [file] is queued in this session. [slot] lets the
+  /// same queue entry restart (a resumed or re-entered step) without
+  /// counting as a second entry; any other second attempt is refused.
+  bool admit(String file, {Object? slot}) {
+    if (!_seen.containsKey(file)) {
+      _seen[file] = slot;
+      return true;
+    }
+    if (slot != null && _seen[file] == slot) return true;
+    final s = 'KALPAM_REPEAT_BLOCKED $session $file (already queued${_seen[file] == null ? '' : ' at ${_seen[file]}'})';
+    log.add(s);
+    debugPrint(s);
+    return false;
+  }
+
+  /// [items] with every later duplicate (same [fileOf]) dropped and logged.
+  static List<T> once<T>(String session, List<T> items, String Function(T) fileOf) {
+    final g = QueueGuard(session);
+    return [
+      for (final x in items)
+        if (g.admit(fileOf(x))) x,
+    ];
+  }
+}
+
 /// Spoken placeholder voice (VoiceGuide in the app, a fake in tests).
 abstract class Speaker {
   Future<void> line(TextLine line, {required String lang});
@@ -44,7 +81,13 @@ abstract class TrackPlayer {
   Future<void> play();
   Future<void> pause();
   Future<void> seek(Duration d);
+
+  /// 1.0 normal; a notification ping dips it for a moment.
+  Future<void> setVolume(double v);
   Duration get position;
+
+  /// The recording's length once loaded (null before or when unknown).
+  Duration? get duration;
   bool get completed;
   Future<void> dispose();
 }
@@ -66,12 +109,11 @@ abstract class AudioProgram extends ChangeNotifier {
   Duration get position;
   Duration get duration;
 
-  /// True for spoken chanting and guided steps: the music bed plays under
-  /// it. Real sung recordings carry their own accompaniment.
-  bool get wantsBed;
-
   Repeat get repeat;
   set repeat(Repeat r);
+
+  /// A notification ping dips the volume (never pauses): 1.0 is normal.
+  Future<void> setVolume(double v) async {}
 
   /// Called once when the program ends (not on loop).
   VoidCallback? onFinished;
@@ -101,12 +143,15 @@ class ChantProgram extends AudioProgram {
     Speaker? speaker,
     TrackPlayer Function()? player,
     this.tick = const Duration(milliseconds: 60),
-  })  : speaker = speaker ?? const GuideSpeaker(),
-        _playerFactory = player {
+  }) : speaker = speaker ?? const GuideSpeaker(),
+       _playerFactory = player {
     engine.voiceDriven = recordingAsset == null;
     engine.onLineStart = recordingAsset == null ? (l, i) => _speak(l) : null;
     engine.addListener(_onEngine);
   }
+
+  @override
+  Future<void> setVolume(double v) async => _player?.setVolume(v);
 
   @override
   final String id;
@@ -145,8 +190,6 @@ class ChantProgram extends AudioProgram {
   bool get playing => engine.playing;
   @override
   bool get finished => engine.finished;
-  @override
-  bool get wantsBed => !usesRecording;
 
   @override
   Repeat get repeat => _repeat;
@@ -395,22 +438,23 @@ ChantProgram recordingProgram({
   required String asset,
   List<TextLine> lines = const [],
   TrackPlayer Function()? player,
-}) =>
-    ChantProgram(
-      id: id,
-      engine: ChantEngine(lines: lines.isNotEmpty ? lines : [TextLine(id: 'rec', script: title, translit: '', meaning: const LocalizedText({}))]),
-      title: title,
-      artist: artist,
-      lang: lang,
-      recordingAsset: asset,
-      player: player,
-    );
+}) => ChantProgram(
+  id: id,
+  engine: ChantEngine(
+    lines: lines.isNotEmpty ? lines : [TextLine(id: 'rec', script: title, translit: '', meaning: const LocalizedText({}))],
+  ),
+  title: title,
+  artist: artist,
+  lang: lang,
+  recordingAsset: asset,
+  player: player,
+);
 
 /// A queue of chants (bhajan playlist) with auto-advance, loop (all) and
 /// repeat-one, all running in the background.
 class PlaylistProgram extends AudioProgram {
   PlaylistProgram({required this.id, required this.titles, required this.artists, required this.build, int start = 0})
-      : _index = start.clamp(0, titles.length - 1) {
+    : _index = start.clamp(0, titles.length - 1) {
     _load(_index);
   }
 
@@ -477,8 +521,6 @@ class PlaylistProgram extends AudioProgram {
   Duration get position => current.position;
   @override
   Duration get duration => current.duration;
-  @override
-  bool get wantsBed => current.wantsBed;
 
   @override
   Repeat get repeat => _repeat;
@@ -496,6 +538,8 @@ class PlaylistProgram extends AudioProgram {
 
   @override
   Future<void> pause() => current.pause();
+  @override
+  Future<void> setVolume(double v) => current.setVolume(v);
   @override
   Future<void> next() => _goTo((_index + 1) % titles.length, autoplay: current.playing);
   @override

@@ -62,7 +62,12 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> {
     // voice reads each line (flagged on screen).
     _program = _make()..addListener(_onEngine);
     _engine.japa.addListener(_saveJapa);
-    KalpamAudio.instance.attach(_program);
+    // One tap: opening a recorded chant starts it (founder decision, 29 Nov
+    // 2026). Without a recording the text is shown and nothing is read.
+    final p = _program;
+    KalpamAudio.instance.attach(p).then((_) {
+      if (mounted && identical(_program, p) && _recordings.isNotEmpty) KalpamAudio.instance.play();
+    });
   }
 
   ChantProgram _make() => ChantProgram(

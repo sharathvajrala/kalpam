@@ -19,7 +19,7 @@
  "verifiedBy": null,
  "complete": false,
  "audio": {
-  "sung": "manifest://audio.gs.ayyappa.archana_108",
+  "sung": "placeholder://audio/stotra/ayyappa_saranam_108/sung",
   "short": "manifest://audio.gs.ayyappa.archana_16",
   "alternates": [],
   "learn": "placeholder://audio/stotra/ayyappa_saranam_108/learn"
@@ -29,7 +29,7 @@
    "holder": "Guruswamy (Kalpam voice)",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "source": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
-   "track": "audio.gs.ayyappa.archana_108"
+   "track": "audio.gs.ayyappa.archana_16"
   }
  ],
  "lines": [

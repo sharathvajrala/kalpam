@@ -37,6 +37,8 @@ class TodayScreen extends StatelessWidget {
           const _GreetingHeader(),
           const SizedBox(height: 14),
           if (app.elderMode) ...[const ElderTodayCard(), const SizedBox(height: 14)],
+          const AyyappaPoojaTile(),
+          const SizedBox(height: 14),
           if (hero != null) FlagshipHero(state: hero),
           const SizedBox(height: 14),
           const MyGodCard(),
@@ -591,4 +593,41 @@ void openDailyPooja(BuildContext context, DeityPack d) {
   }
   KalpamShell.go(1);
   Navigator.of(context).push(MaterialPageRoute(builder: (_) => PoojaSetupScreen(deityId: d.id)));
+}
+
+/// "Ayyappa Pooja" on the first tab (founder decision, 29 Nov 2026): one tap
+/// opens the Sannidhanam with Ayyappa's sanctum.
+class AyyappaPoojaTile extends StatelessWidget {
+  const AyyappaPoojaTile({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+    final d = context.app.repo.deities['ayyappa'];
+    if (d == null) return const SizedBox.shrink();
+    const face = 'assets/plates/ayyappa_face.jpg';
+    return GoldCard(
+      key: const ValueKey('today-ayyappa-pooja'),
+      onTap: () {
+        KalpamShell.go(1);
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PoojaSetupScreen(deityId: 'ayyappa')));
+      },
+      child: Row(children: [
+        Container(
+          width: 64,
+          height: 64,
+          decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: K.gold, width: 2)),
+          clipBehavior: Clip.antiAlias,
+          // Swamy's face, cut from the sanctum plate.
+          child: Image.asset(face, fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => const Icon(Icons.temple_hindu, color: K.maroon, size: 34)),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Bi((l) => l.ayyappaPooja, style: tt.titleLarge?.copyWith(color: K.maroon)),
+        ),
+        const Icon(Icons.chevron_right, color: K.maroon, size: 30),
+      ]),
+    );
+  }
 }

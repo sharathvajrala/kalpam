@@ -4,10 +4,13 @@ import '../../app/app_scope.dart';
 import '../../app/theme.dart';
 import '../../core/content/models.dart';
 import '../../core/voice/recitation.dart';
+import '../grantham/chant_player_screen.dart';
 import 'bhajan_player_screen.dart';
 
-/// Bhajans tab: the flagship season playlist on top (it becomes the home
-/// playlist in its season), then your god's bhajans, then every other god.
+/// Bhajans tab: only real recordings (bhajans reset, founder decision of
+/// 29 Nov 2026: the recordings delivered with the audio work, nothing read
+/// by a device voice, no placeholder tracks). The season playlist on top,
+/// then your god's recordings, then every other god's. One tap plays.
 class BhajansScreen extends StatelessWidget {
   const BhajansScreen({super.key});
 
@@ -17,13 +20,21 @@ class BhajansScreen extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final repo = app.repo;
     final season = app.hero?.season;
-    bool ok(String id) => repo.bhajans.containsKey(id) && Recitation.playable(repo.bhajans[id]!);
+    bool ok(String id) => repo.bhajans.containsKey(id) && Recitation.recordingFor(repo.bhajans[id]!.audio) != null;
     final seasonIds = (season?.bhajanSet ?? const <String>[]).where(ok).toList();
 
     List<String> idsFor(DeityPack d) => d.bhajans.where(ok).toList();
-    final gods = [app.deity, ...repo.deities.values.where((d) => d.id != app.deity.id)].where((d) => idsFor(d).isNotEmpty);
+    // Recorded songs and stotras of the god (Guruswamy's pooja recordings
+    // stay in the pooja and the Archana).
+    List<StotraItem> songsFor(DeityPack d) => [
+          for (final id in {...d.stotras, ...d.chantings})
+            if (repo.stotras[id] case final st?)
+              if (!st.sung.uri.startsWith('manifest://audio.gs.') && Recitation.recordingFor(st.sung) != null) st,
+        ];
+    final gods = [app.deity, ...repo.deities.values.where((d) => d.id != app.deity.id)]
+        .where((d) => idsFor(d).isNotEmpty || songsFor(d).isNotEmpty);
 
-    Widget section(Widget title, List<String> ids, {Key? key, bool playAll = false}) => Padding(
+    Widget section(Widget title, List<String> ids, {Key? key, bool playAll = false, List<StotraItem> songs = const []}) => Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: GoldCard(
             key: key,
@@ -50,6 +61,10 @@ class BhajansScreen extends StatelessWidget {
                 if (i > 0) const Divider(height: 1),
                 _BhajanTile(bhajan: repo.bhajans[id]!, queue: ids),
               ],
+              for (final (i, st) in songs.indexed) ...[
+                if (i > 0 || ids.isNotEmpty) const Divider(height: 1),
+                _SongTile(stotra: st),
+              ],
             ]),
           ),
         );
@@ -72,7 +87,8 @@ class BhajansScreen extends StatelessWidget {
               key: const ValueKey('season-playlist'),
               playAll: true,
             ),
-          for (final d in gods) section(BiL(d.name, style: tt.titleMedium?.copyWith(color: K.maroon)), idsFor(d)),
+          for (final d in gods)
+            section(BiL(d.name, style: tt.titleMedium?.copyWith(color: K.maroon)), idsFor(d), songs: songsFor(d), key: ValueKey('bhajans-${d.id}')),
         ],
       ),
     );
@@ -101,13 +117,29 @@ class _BhajanTile extends StatelessWidget {
               Text(context.l.aboutMin((bhajan.durationSec / 60).round()), style: tt.bodySmall?.copyWith(color: K.inkSoft)),
             ]),
           ),
-          if (!bhajan.lyricsVerified)
-            Container(
-              margin: const EdgeInsets.only(right: 8),
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-              decoration: BoxDecoration(border: Border.all(color: K.saffron), borderRadius: BorderRadius.circular(10)),
-              child: Text(context.l.sampleShort, style: tt.labelSmall?.copyWith(color: K.saffron)),
-            ),
+          const Icon(Icons.play_circle_outline, color: K.maroon),
+        ]),
+      ),
+    );
+  }
+}
+
+/// A recorded song or stotra: one tap opens the chant player, already playing.
+class _SongTile extends StatelessWidget {
+  const _SongTile({required this.stotra});
+  final StotraItem stotra;
+  @override
+  Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+    return InkWell(
+      key: ValueKey('song-${stotra.id}'),
+      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ChantPlayerScreen(stotraId: stotra.id))),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Row(children: [
+          const Icon(Icons.music_note_outlined, color: K.gold),
+          const SizedBox(width: 12),
+          Expanded(child: BiL(stotra.title, style: tt.titleSmall)),
           const Icon(Icons.play_circle_outline, color: K.maroon),
         ]),
       ),

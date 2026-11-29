@@ -1,0 +1,18 @@
+<linker>
+  <!-- QualityTier sets URP asset properties by reflection. -->
+  <assembly fullname="Unity.RenderPipelines.Universal.Runtime">
+    <type fullname="UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset" preserve="all"/>
+    <type fullname="UnityEngine.Rendering.Universal.UniversalAdditionalCameraData" preserve="all"/>
+    <type fullname="UnityEngine.Rendering.Universal.Bloom" preserve="all"/>
+    <type fullname="UnityEngine.Rendering.Universal.Vignette" preserve="all"/>
+  </assembly>
+  <!-- PostFx.cs adds the bloom Volume by reflection. -->
+  <assembly fullname="Unity.RenderPipelines.Core.Runtime">
+    <type fullname="UnityEngine.Rendering.Volume" preserve="all"/>
+    <type fullname="UnityEngine.Rendering.VolumeProfile" preserve="all"/>
+  </assembly>
+  <assembly fullname="Kalpam.Sanctum" preserve="all"/>
+  <!-- Flutter calls into Unity by message name (UnitySendMessage). -->
+  <assembly fullname="FlutterEmbed.Runtime" preserve="all"/>
+  <assembly fullname="FlutterEmbed.SendToFlutter" preserve="all"/>
+</linker>

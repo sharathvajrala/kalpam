@@ -29,7 +29,7 @@ def duration(p: pathlib.Path) -> int:
 
 def to_mp3(src: pathlib.Path, dest: pathlib.Path):
     dest.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-vn", "-ac", "2", "-ar", "44100", "-b:a", "128k", str(dest)], check=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-vn", "-ac", "1", "-ar", "44100", "-b:a", "64k", str(dest)], check=True)
 
 
 def plain(t, d: pathlib.Path) -> pathlib.Path:
@@ -85,7 +85,16 @@ def youtube(t, d: pathlib.Path) -> pathlib.Path:
 for t in manifest["tracks"]:
     dest = root / t["file"]
     row = {"id": t["id"], "file": t["file"], "source": t["source_url"]}
-    if dest.exists() and dest.stat().st_size > 1000:
+    if t.get("bundle") is False:
+        # Alternate rendition: listed, never shipped in the app (size fix).
+        row["status"] = "not bundled"
+        print(f"skip  {t['id']}: alternate, not bundled")
+    elif t.get("pending") or not t["source_url"] and not dest.exists():
+        # A slot waiting for its file (e.g. Guruswamy's Archana closing):
+        # nothing to download; the app shows its text until it lands.
+        row["status"] = "pending"
+        print(f"pending {t['id']}: {dest.name}")
+    elif dest.exists() and dest.stat().st_size > 1000:
         row["status"] = "have"
         print(f"have  {t['id']}: {dest.name}")
     else:

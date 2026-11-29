@@ -1,0 +1,190 @@
+name: Sequence proof captures
+
+# Founder's playback sequence contract (29 Nov 2026): one full morning
+# ritual and one full Guruswamy Nitya Pooja on the iOS Simulator and an
+# Android emulator, with a timestamped playback log (queue, every segment
+# start, the 5.0 s pause, every join, zero input after Play).
+# integration_test/sequence_proof_test.dart; results go to the `captures`
+# branch under captures/sequence-run-N/.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/sequence-run.txt
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Download and convert the free-licensed recordings
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 tool/fetch_audio.py
+          ls -la assets/audio
+      - name: Commit the recordings to the branch
+        run: |
+          git config user.name "kalpam-audio"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/audio/*.mp3
+          if git diff --cached --quiet; then echo "recordings already in the branch"; else
+            git commit -qm "Bundle the free-licensed recordings from assets/audio/manifest.json (fetched by CI)"
+            git push -q origin HEAD:${GITHUB_REF_NAME}
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-mp3
+          path: assets/audio/*.mp3
+
+  ios:
+    needs: fetch
+    runs-on: macos-26
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: audio-mp3
+          path: assets/audio
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - name: Packages and content packs
+        run: |
+          flutter pub get
+          ./tool/unity/stub_ios.sh
+          python3 tool/build_packs.py
+          python3 tool/build_arb.py
+          flutter gen-l10n
+      - name: Virtual audio device (to record what the Simulator plays)
+        run: |
+          brew install --quiet blackhole-2ch switchaudio-osx ffmpeg || true
+          # Microphone (to record BlackHole) and Accessibility (Cmd+L = lock)
+          # for the tools this job runs. Runner images allow TCC.db edits.
+          python3 tool/ci_grant_tcc.py || true
+          sudo launchctl kickstart -kp system/com.apple.audio.coreaudiod || sudo killall coreaudiod || true
+          sleep 5
+          SwitchAudioSource -a -t output || true
+          SwitchAudioSource -t output -s "BlackHole 2ch" || true
+          SwitchAudioSource -c -t output || true
+          ffmpeg -hide_banner -f avfoundation -list_devices true -i "" 2>&1 | tail -12 || true
+      - name: Boot an iPhone simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone') and 'Pro' in x['name'] and 'Max' not in x['name']]
+          c=c or [x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]
+          print(c[-1]['udid'])")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "6:35" --batteryState charged --batteryLevel 100 --cellularBars 4 || true
+          open -a Simulator --args -CurrentDeviceUDID "$UDID" || true
+          sleep 8
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+      - name: Run the archana, lock mid-way, record screen + sound
+        env:
+          KALPAM_TARGET: integration_test/sequence_proof_test.dart
+          KALPAM_WATCH_SECONDS: "5400"
+        run: ./tool/ci_audio_capture_ios.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seq-ios-${{ github.run_number }}
+          path: captures/ios
+          if-no-files-found: ignore
+
+  android:
+    needs: fetch
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: audio-mp3
+          path: assets/audio
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: PulseAudio null sink (to record what the emulator plays)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq pulseaudio pulseaudio-utils ffmpeg >/dev/null
+          pulseaudio -D --exit-idle-time=-1 || true
+          sleep 2
+          pactl load-module module-native-protocol-unix socket=/tmp/kalpam-pulse.sock auth-anonymous=1
+          pactl load-module module-null-sink sink_name=cap sink_properties=device.description=cap
+          pactl set-default-sink cap
+          pactl info | grep -i "default sink"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - name: Packages and content packs
+        run: |
+          flutter pub get
+          python3 tool/build_packs.py
+          python3 tool/build_arb.py
+          flutter gen-l10n
+      - name: Run the archana on an emulator, lock mid-way, record screen + sound
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          KALPAM_TARGET: integration_test/sequence_proof_test.dart
+          QEMU_AUDIO_DRV: pa
+          PULSE_SINK: cap
+          PULSE_SERVER: unix:/tmp/kalpam-pulse.sock
+        with:
+          api-level: 34
+          target: google_apis_playstore
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -no-boot-anim -audio pa -allow-host-audio
+          script: ./tool/ci_audio_capture.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seq-android-${{ github.run_number }}
+          path: captures/android
+          if-no-files-found: ignore
+
+  publish:
+    needs: [ios, android]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+          pattern: seq-*-${{ github.run_number }}
+      - name: Commit captures to the captures branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          ls -R dl | head -100
+          git config --global user.name "kalpam-captures"
+          git config --global user.email "actions@users.noreply.github.com"
+          git clone --depth 1 --branch captures "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" out
+          DEST="out/captures/sequence-run-${{ github.run_number }}-${GITHUB_SHA::7}"
+          mkdir -p "$DEST"
+          [ -d dl/seq-ios-${{ github.run_number }} ] && cp -r dl/seq-ios-${{ github.run_number }} "$DEST/ios"
+          [ -d dl/seq-android-${{ github.run_number }} ] && cp -r dl/seq-android-${{ github.run_number }} "$DEST/android"
+          # Keep the branch light: raw segments / audio stay in the run artifact only.
+          find "$DEST" \( -name 'audio-[0-9].mp4' -o -name 'audio.wav' -o -name 'run.mp4' -o -name 'ui-*.xml' \) -delete || true
+          cd out
+          git add -A
+          git commit -qm "Sequence proof captures, run ${{ github.run_number }} (${GITHUB_SHA::7})" || echo "nothing to commit"
+          git push -q origin captures

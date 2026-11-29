@@ -94,12 +94,11 @@ void main() {
     expect(evening.steps.map((s) => s.upachara), containsAllInOrder(['deepam', 'aarti', 'namaskaram', 'closing']));
   });
 
-  test('full or short is chosen per day and remembered', () async {
+  test('the Archana is one form every day (16 names), no Short/Full choice', () async {
     final s = await state('2026-11-27T07:00:00+05:30');
-    expect(s.archanaFormFor(s.today), ArchanaForm.full);
-    await s.setArchanaForm(ArchanaForm.short);
+    expect(s.archanaFormFor(s.today), ArchanaForm.short);
     expect(s.ritualPlan(RitualSlot.morning).form, ArchanaForm.short);
-    expect(s.archanaFormFor(s.today.add(const Duration(days: 1))), ArchanaForm.short, reason: 'next day defaults to the last choice');
+    expect(s.archanaFormFor(s.today.add(const Duration(days: 1))), ArchanaForm.short);
   });
 
   test('done-state and streak', () async {

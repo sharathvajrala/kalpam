@@ -1,0 +1,93 @@
+name: Sanctum captures republish
+
+# Publishes the capture artifacts of finished "Sanctum captures" runs to the
+# `captures` branch (captures/sanctum-<run>-<sha>-unity/) when their own
+# publish job failed, without re-running the 40-minute pooja. List the run
+# ids as a JSON array in .github/republish-runs.txt, e.g. [123, 456].
+on:
+  push:
+    paths:
+      - .github/republish-runs.txt
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  runs:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.read.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: .github
+      - id: read
+        run: echo "ids=$(tr -d '\n ' < .github/republish-runs.txt)" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: runs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        run_id: ${{ fromJSON(needs.runs.outputs.ids) }}
+    steps:
+      - id: meta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/runs/${{ matrix.run_id }}" \
+            -q '"num=\(.run_number)\nsha=\(.head_sha[0:7])"' >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sanctum-*-${{ steps.meta.outputs.num }}
+          path: dl
+          run-id: ${{ matrix.run_id }}
+          github-token: ${{ github.token }}
+      - name: Commit captures to the captures branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ steps.meta.outputs.num }}
+          SHA7: ${{ steps.meta.outputs.sha }}
+        run: |
+          set -e
+          ls -R dl | head -100
+          sudo apt-get update -qq > /dev/null || true
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null || true
+          if ! command -v ffmpeg > /dev/null; then
+            echo "::warning::ffmpeg unavailable: recordings over 90 MB are left out."
+            find dl -name '*.mp4' -size +90M -print -delete
+          fi
+          find dl -name '*.mp4' -size +90M | while read -r v; do
+            d=$(dirname "$v"); b=$(basename "$v" .mp4)
+            if [ ! -d "$d/frames" ]; then
+              mkdir -p "$d/frames"
+              ffmpeg -nostdin -loglevel error -i "$v" -vf "fps=1/20,scale=540:-2" "$d/frames/${b}-%03d.png" || true
+            fi
+            ffmpeg -nostdin -loglevel error -y -i "$v" -vf "scale=540:-2,fps=15" -c:v libx264 -crf 32 -preset veryfast -an "$d/${b}-small.mp4"
+            rm -f "$v"
+            if [ $(stat -c %s "$d/${b}-small.mp4") -gt 94000000 ]; then
+              ffmpeg -nostdin -loglevel error -i "$d/${b}-small.mp4" -c copy -f segment -segment_time 240 -reset_timestamps 1 "$d/${b}-part%02d.mp4"
+              rm -f "$d/${b}-small.mp4"
+            fi
+          done
+          git config --global user.name "kalpam-captures"
+          git config --global user.email "actions@users.noreply.github.com"
+          DEST_NAME="sanctum-${NUM}-${SHA7}-unity"
+          for attempt in 1 2 3 4; do
+            rm -rf out
+            git clone --depth 1 --branch captures "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" out
+            DEST="out/captures/$DEST_NAME"
+            mkdir -p "$DEST"
+            [ -d "dl/sanctum-ios-${NUM}" ] && cp -r "dl/sanctum-ios-${NUM}" "$DEST/ios"
+            [ -d "dl/sanctum-android-${NUM}" ] && cp -r "dl/sanctum-android-${NUM}" "$DEST/android"
+            cd out
+            git add -A
+            git commit -qm "Sanctum captures for run ${NUM} (${SHA7}), republished" || { echo "nothing to commit"; exit 0; }
+            if git push -q origin captures; then exit 0; fi
+            cd ..
+            sleep $((attempt * 5))
+          done
+          exit 1

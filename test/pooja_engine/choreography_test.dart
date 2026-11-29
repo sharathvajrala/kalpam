@@ -3,7 +3,7 @@ import 'package:kalpam/core/content/localized.dart';
 import 'package:kalpam/core/content/models.dart';
 import 'package:kalpam/pooja_engine/choreography.dart';
 
-PoojaStep _step(String u, {int target = 1, int dur = 10}) => PoojaStep(
+PoojaStep _step(String u, {int target = 1, int dur = 10, List<String> options = const []}) => PoojaStep(
       upachara: u,
       title: const LocalizedText({'en': 'x'}),
       instruction: const LocalizedText({'en': 'x'}),
@@ -11,7 +11,8 @@ PoojaStep _step(String u, {int target = 1, int dur = 10}) => PoojaStep(
       voice: MediaRef.none,
       action: PoojaAction.tap,
       target: target,
-      autoDurationSec: dur,
+      autoDurationSec: dur.toDouble(),
+      options: options,
     );
 
 void main() {
@@ -41,7 +42,12 @@ void main() {
 
   test('abhishekam pours the chosen liquid', () {
     final tl = c.forStep(_step('abhishekam'), closingType: 'aarti', option: 'milk');
-    expect(tl.cues.singleWhere((q) => q.type == CueType.pour).arg, 'milk');
+    expect(tl.cues.where((q) => q.type == CueType.pour).first.arg, 'milk');
+  });
+
+  test('Watch Mode abhishekam pours every offering, chosen one first', () {
+    final tl = c.forStep(_step('abhishekam', options: const ['water', 'milk', 'panchamrutam', 'ghee']), closingType: 'aarti', option: 'milk');
+    expect([for (final q in tl.cues) if (q.type == CueType.pour) q.arg], ['milk', 'water', 'panchamrutam', 'ghee']);
   });
 
   test('Ayyappa closing: Harivarasanam plays, then the curtains close', () {

@@ -217,6 +217,92 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
+  String get choosePooja => 'మీ పూజను ఎంచుకోండి';
+
+  @override
+  String get ayyappaPooja => 'అయ్యప్ప పూజ';
+
+  @override
+  String get iconDeepam => 'దీపం';
+
+  @override
+  String get iconPushpam => 'పుష్పం';
+
+  @override
+  String get iconAbhishekam => 'అభిషేకం';
+
+  @override
+  String get iconDhoopam => 'ధూపం';
+
+  @override
+  String get iconAarathi => 'హారతి';
+
+  @override
+  String get iconBell => 'గంట';
+
+  @override
+  String get iconShankham => 'శంఖం';
+
+  @override
+  String get iconCoconut => 'కొబ్బరి';
+
+  @override
+  String get iconNaivedyam => 'నైవేద్యం';
+
+  @override
+  String get iconOffer => 'సమర్పణ';
+
+  @override
+  String get hintTapIcon => 'వెలుగుతున్న చిహ్నాన్ని తాకండి';
+
+  @override
+  String get actionStop => 'ఆపండి';
+
+  @override
+  String actionRunning(String name) {
+    return '$name సమర్పిస్తున్నాం';
+  }
+
+  @override
+  String get tapWait => 'దయచేసి ఆగండి, లేదా ఆపండి నొక్కండి';
+
+  @override
+  String get hintNamePause => 'ఇప్పుడు మీ గోత్రం, పేరు చెప్పండి';
+
+  @override
+  String get seekBack10 => '10 సెకన్లు వెనక్కి';
+
+  @override
+  String get seekForward10 => '10 సెకన్లు ముందుకు';
+
+  @override
+  String get stopPooja => 'పూజ ఆపండి';
+
+  @override
+  String get preparingSanctum => 'మీ సన్నిధానం సిద్ధమవుతోంది…';
+
+  @override
+  String get poojaStopped =>
+      'ఆపబడింది. ఈ ఉపచారం నుండి కొనసాగించడానికి ప్లే నొక్కండి.';
+
+  @override
+  String get playRitual => 'ఉదయ పూజ వినిపించు';
+
+  @override
+  String get sankalpamCompleted => 'సంకల్పం పూర్తయింది';
+
+  @override
+  String get archanaCompletedClosing =>
+      'సర్వే జనాః సుఖినో భవంతు — అర్చన పూర్తయింది';
+
+  @override
+  String get archanaCompleted => 'అర్చన పూర్తయింది';
+
+  @override
+  String get hintAartiArmed =>
+      'హారతి పళ్ళెం స్వామి చుట్టూ వృత్తాకారంలో తిప్పండి';
+
+  @override
   String get beginPooja => 'పూజ ప్రారంభించండి';
 
   @override
@@ -255,6 +341,9 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get placeholderSanctum => 'నమూనా సన్నిధానం — 3D విగ్రహం త్వరలో';
+
+  @override
+  String get placeholderIdol3d => '3D సన్నిధానం — విగ్రహ రూపం తాత్కాలికం';
 
   @override
   String get recordingSoon => 'రికార్డింగ్ త్వరలో';
@@ -666,22 +755,6 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get bgMusic => 'జపం సమయంలో నేపథ్య సంగీతం';
-
-  @override
-  String get bgMusicDesc =>
-      'స్వరం కింద మృదువైన తంబూరా నాదం. ఫోన్ లాక్ చేసినా ఆగదు.';
-
-  @override
-  String get bgVolume => 'సంగీతం శబ్దం';
-
-  @override
-  String get bedDrone => 'తంబూరా నాదం';
-
-  @override
-  String get bedOm => 'ఓంకార జపం';
-
-  @override
   String get chantingVoice => 'జప స్వరం';
 
   @override
@@ -689,9 +762,6 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get audioCredits => 'ఆడియో క్రెడిట్స్';
-
-  @override
-  String get droneCredit => 'తంబూరా నాదం: కల్పం కోసం రూపొందించినది';
 
   @override
   String get placeholderVoice =>

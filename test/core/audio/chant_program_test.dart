@@ -26,7 +26,6 @@ void main() {
     expect(sp.spoken, ['a', 'b', 'c']);
     expect(done, 1);
     expect(p.playing, isFalse);
-    expect(p.wantsBed, isTrue);
   });
 
   test('a long utterance is never cut off by the line estimate', () async {
@@ -123,7 +122,6 @@ void main() {
     p.onFinished = () => done++;
     await p.play();
     expect(p.usesRecording, isTrue);
-    expect(p.wantsBed, isFalse);
     expect(p.duration, const Duration(seconds: 8));
     track.skipAhead(const Duration(milliseconds: 4100)); // locked for 4 s
     await until(() => p.queueIndex == 2);

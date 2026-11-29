@@ -119,10 +119,9 @@ void main() {
     await t.tap(find.byKey(const ValueKey('elder-begin-pooja')));
     await frames(t);
     expect(find.byType(RitualScreen), findsOneWidget);
-    expect(VoiceGuide.spokenLog, isNotEmpty, reason: 'the first step (Sankalpam) is read aloud');
-    // The Sankalpam is read phrase by phrase, a breath between phrases.
+    // The Sankalpam plays only on a tap (and Shiva has no recording yet).
     await t.pump(const Duration(seconds: 10));
-    expect(VoiceGuide.spokenLog!.join(' '), contains('Lakshmi'));
+    expect(VoiceGuide.spokenLog, isEmpty);
     final before = VoiceGuide.spokenLog!.length;
     await t.scrollUntilVisible(find.byKey(const Key('ritual-next')), 200, scrollable: find.descendant(of: find.byType(RitualScreen), matching: find.byType(Scrollable)).first);
     await t.drag(find.descendant(of: find.byType(RitualScreen), matching: find.byType(Scrollable)).first, const Offset(0, -150));

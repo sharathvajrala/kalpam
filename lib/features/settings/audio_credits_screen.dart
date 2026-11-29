@@ -29,8 +29,6 @@ class AudioCreditsScreen extends StatelessWidget {
             key: const ValueKey('audio-credits-list'),
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
             children: [
-              Text(context.l.droneCredit, style: tt.bodyMedium),
-              const SizedBox(height: 12),
               ..._render(context, snap.data!),
             ],
           );

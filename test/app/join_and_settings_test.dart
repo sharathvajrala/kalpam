@@ -31,7 +31,8 @@ void main() {
     final state = await boot(t);
     await t.pumpWidget(KalpamApp(state: state));
     await t.pumpAndSettle();
-    await t.ensureVisible(find.byKey(const ValueKey('hero-join')));
+    await t.drag(find.byType(Scrollable).first, const Offset(0, -150));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('hero-join')));
     await t.pumpAndSettle();
 

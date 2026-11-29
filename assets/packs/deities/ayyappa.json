@@ -112,7 +112,7 @@
      "voice": "manifest://audio.gs.ayyappa.step_05",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 25,
+     "autoDurationSec": 96.46,
      "voiceSplit": {
       "beforeName": "manifest://audio.gs.ayyappa.step_05a",
       "afterName": "manifest://audio.gs.ayyappa.step_05b",
@@ -171,10 +171,10 @@
       "en": "Om Sri Dharma Sasthre Namaha — pushpaih pujayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః పుష్పైః పూజయామి"
      },
-     "voice": "manifest://audio.gs.ayyappa.step_24",
+     "voice": "manifest://audio.gs.ayyappa.step_31",
      "action": "shower",
      "target": 3,
-     "autoDurationSec": 12
+     "autoDurationSec": 17.59
     },
     {
      "upachara": "naivedyam",
@@ -382,7 +382,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — pushpaih pujayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః పుష్పైః పూజయామి"
      },
-     "voice": "manifest://audio.gs.ayyappa.step_24",
+     "voice": "placeholder://audio/voiceguide/pushpam",
      "action": "shower",
      "target": 3,
      "autoDurationSec": 12
@@ -821,7 +821,7 @@
       "en": "Om Sri Dharma Sasthre Namaha — pushpaih pujayami",
       "te": "ఓం శ్రీ ధర్మశాస్త్రే నమః పుష్పైః పూజయామి"
      },
-     "voice": "manifest://audio.gs.ayyappa.step_24",
+     "voice": "placeholder://audio/voiceguide/pushpam",
      "action": "shower",
      "target": 3,
      "autoDurationSec": 12
@@ -1752,11 +1752,7 @@
   "harivarasanam",
   "maladharana_mantram"
  ],
- "bhajans": [
-  "ayyappa_saranaghosham",
-  "ayyappa_padi_ghosham",
-  "ayyappa_swamy_namavali"
- ],
+ "bhajans": [],
  "rituals": {
   "purpose": {
    "en": "for the strength to keep my vows and the well-being of my family",

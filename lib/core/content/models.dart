@@ -75,7 +75,8 @@ class PoojaStep {
 
   /// Repetitions needed to complete (3 aarti circles, 3 pradakshinas…).
   final int target;
-  final int autoDurationSec;
+  /// Seconds (fractional: the Sankalpam is 96.46 s of recordings + pause).
+  final double autoDurationSec;
 
   /// e.g. abhishekam liquids
   final List<String> options;
@@ -101,12 +102,19 @@ class PoojaStep {
         voice: _media(j['voice']),
         action: _action(j['action'] as String?),
         target: (j['target'] as num?)?.toInt() ?? 1,
-        autoDurationSec: (j['autoDurationSec'] as num?)?.toInt() ?? 8,
+        autoDurationSec: (j['autoDurationSec'] as num?)?.toDouble() ?? 8,
         options: _strings(j['options']),
         names: _list(j['names'], TextLine.fromJson),
         voiceBeforeName: _media((j['voiceSplit'] as Map?)?['beforeName']),
         voiceAfterName: _media((j['voiceSplit'] as Map?)?['afterName']),
         voiceNamePrompt: _media((j['voiceSplit'] as Map?)?['prompt']),
+      );
+
+  /// This step voiced by [ref] (e.g. an archana with its recording).
+  PoojaStep withVoice(MediaRef ref) => PoojaStep(
+        upachara: upachara, title: title, instruction: instruction, mantra: mantra, voice: ref, action: action,
+        target: target, autoDurationSec: autoDurationSec, options: options, names: names,
+        voiceBeforeName: voiceBeforeName, voiceAfterName: voiceAfterName, voiceNamePrompt: voiceNamePrompt,
       );
 
   /// Builds an archana step from a list of names (target = names.length).
@@ -119,7 +127,7 @@ class PoojaStep {
         voice: MediaRef.none,
         action: PoojaAction.archana,
         target: names.length,
-        autoDurationSec: (names.length * 2.5).round(),
+        autoDurationSec: names.length * 2.5,
         names: names,
       );
 }

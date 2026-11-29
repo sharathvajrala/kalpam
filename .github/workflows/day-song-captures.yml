@@ -29,6 +29,7 @@ jobs:
       - name: Packages and content packs
         run: |
           flutter pub get
+          ./tool/unity/stub_ios.sh
           python3 tool/build_packs.py
           python3 tool/build_arb.py
           flutter gen-l10n

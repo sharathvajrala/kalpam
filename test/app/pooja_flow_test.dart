@@ -31,9 +31,16 @@ void main() {
     await t.tap(find.byKey(const Key('mode-watch')));
     await t.pump();
     final list = find.descendant(of: find.byType(PoojaSetupBody), matching: find.byType(Scrollable)).first;
-    await t.scrollUntilVisible(find.byKey(const Key('archana-short')), 200, scrollable: list);
-    await t.tap(find.byKey(const Key('archana-short')));
-    await t.pump();
+    expect(find.byKey(const Key('deity-plate-ayyappa')), findsOneWidget, reason: 'the plate image on the Sannidhanam home');
+    // Exactly two poojas, and no Short/Full archana choice.
+    await t.scrollUntilVisible(find.byKey(const Key('pooja-choice-guruswamy_nitya')), 200, scrollable: list);
+    expect(find.byKey(const Key('pooja-choice-archana5')), findsOneWidget);
+    expect(find.byKey(const Key('pooja-choice-guruswamy_nitya')), findsOneWidget);
+    expect(find.text('5-minute Archana'), findsOneWidget);
+    expect(find.text('Guruswamy Nitya Pooja'), findsOneWidget);
+    expect(find.byKey(const Key('archana-short')), findsNothing);
+    expect(find.byKey(const Key('length-nitya15')), findsNothing);
+    await t.scrollUntilVisible(find.byKey(const Key('begin-pooja')), 200, scrollable: list);
     expect(find.textContaining('Sharath'), findsWidgets, reason: 'Sankalpam preview names the devotee');
     await t.scrollUntilVisible(find.byKey(const Key('begin-pooja')), 200, scrollable: list);
     await t.drag(list, const Offset(0, -300));
@@ -47,5 +54,25 @@ void main() {
     await t.tap(find.byKey(const Key('pooja-done')));
     await t.pump(const Duration(milliseconds: 500));
     expect(find.byKey(const Key('begin-pooja')), findsOneWidget);
+  });
+
+  testWidgets('Today: the Ayyappa Pooja tile opens the Sannidhanam with Ayyappa', (t) async {
+    t.view.physicalSize = const Size(1170, 2532);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    SharedPreferences.setMockInitialValues({'onboarded': true, 'lang': 'en', 'city': 'hyderabad'});
+    final repo = await t.runAsync(() => PackRepository.load((p) => File(p).readAsString()));
+    final fixed = DateTime.parse('2026-11-29T07:30:00+05:30'); // Sunday: Surya is the day god
+    final state = AppState(repo: repo!, prefs: await SharedPreferences.getInstance(), clock: () => fixed);
+    KalpamShell.tabIndex.value = 0;
+    await t.pumpWidget(KalpamApp(state: state));
+    await t.pump(const Duration(milliseconds: 200));
+    expect(find.byKey(const ValueKey('today-ayyappa-pooja')), findsOneWidget);
+    expect(find.text('Ayyappa Pooja'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('today-ayyappa-pooja')));
+    await t.pumpAndSettle();
+    final setup = t.widget<PoojaSetupScreen>(find.byType(PoojaSetupScreen));
+    expect(setup.deityId, 'ayyappa');
+    expect(find.byKey(const Key('deity-plate-ayyappa')), findsWidgets);
   });
 }

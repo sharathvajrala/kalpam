@@ -14,15 +14,28 @@ on:
       - '**.md'
   workflow_dispatch:
 
+# The Unity export job publishes its demo recording (contents: write).
+permissions:
+  contents: write
+
 # A newer push to main replaces an older build that is still running.
 concurrency:
   group: android-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  # Founder rule (28 Nov 2026): every build carries both the audio and the
+  # Unity sanctum, never one without the other.
+  unity:
+    uses: ./.github/workflows/unity-export.yml
+    with:
+      targets: '["android"]'
+    secrets: inherit
+
   build:
+    needs: unity
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
 
@@ -43,6 +56,15 @@ jobs:
           python3 tool/build_packs.py
           python3 tool/build_arb.py
           flutter gen-l10n
+
+      - name: Unity export (arm64 + armv7)
+        uses: actions/download-artifact@v4
+        with:
+          name: unity-android
+          path: unity-export
+
+      - name: Link the Unity sanctum
+        run: ./tool/unity/link_android.sh unity-export/android
 
       - name: Analyze and test
         run: |
@@ -71,8 +93,8 @@ jobs:
 
       - name: Build AAB and APK
         run: |
-          flutter build appbundle --release --build-number=${{ github.run_number }}
-          flutter build apk --release --build-number=${{ github.run_number }}
+          flutter build appbundle --release --build-number=${{ github.run_number }} --dart-define=KALPAM_UNITY=true
+          flutter build apk --release --split-per-abi --build-number=${{ github.run_number }} --dart-define=KALPAM_UNITY=true
 
       - name: Play download size (Google Play caps the base download at 200 MB)
         continue-on-error: true
@@ -83,6 +105,9 @@ jobs:
           echo "AAB file: $(du -h build/app/outputs/bundle/release/app-release.aab | cut -f1)"
           echo "Download size per device config, bytes (MIN,MAX):"
           java -jar "$RUNNER_TEMP/bundletool.jar" get-size total --apks="$RUNNER_TEMP/app.apks"
+          echo "Download size per ABI, bytes (MIN,MAX):"
+          java -jar "$RUNNER_TEMP/bundletool.jar" get-size total --apks="$RUNNER_TEMP/app.apks" --dimensions=ABI
+          echo "KALPAM_SIZE android arm64 download: $(java -jar "$RUNNER_TEMP/bundletool.jar" get-size total --apks="$RUNNER_TEMP/app.apks" --dimensions=ABI | awk -F, '/arm64/ {printf "%.1f MB", $3/1e6}')"
           echo "Largest assets in the bundle:"
           unzip -l build/app/outputs/bundle/release/app-release.aab | sort -k1 -n -r | head -12
 
@@ -91,7 +116,7 @@ jobs:
           name: kalpam-android-${{ github.run_number }}
           path: |
             build/app/outputs/bundle/release/app-release.aab
-            build/app/outputs/flutter-apk/app-release.apk
+            build/app/outputs/flutter-apk/app-*-release.apk
           retention-days: 30
 
       - name: Remove the key from the runner

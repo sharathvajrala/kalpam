@@ -8,21 +8,20 @@ void main() {
   late PackRepository repo;
   setUpAll(() async => repo = await PackRepository.load((p) => File(p).readAsString()));
 
-  test('every god with a full pack has bhajans; unverified lyrics are marked', () {
-    for (final id in ['ayyappa', 'venkateswara', 'shiva', 'hanuman', 'ganapathy', 'subrahmanya', 'sai_baba']) {
+  test('bhajans reset: every shipped bhajan is a licensed recording', () {
+    expect(repo.bhajans, isNotEmpty);
+    for (final id in ['shiva', 'sai_baba', 'subrahmanya']) {
       expect(repo.deities[id]!.bhajans.where(repo.bhajans.containsKey), isNotEmpty, reason: id);
     }
-    expect(repo.bhajans['govinda_namalu']!.lyricsVerified, isFalse);
-    // Real audio only from the licensed manifest, always with its licence.
-    for (final b in repo.bhajans.values.where((b) => !b.audio.isPlaceholder)) {
+    for (final b in repo.bhajans.values) {
+      expect(b.audio.isPlaceholder, isFalse, reason: '${b.id} has a recording');
       expect(b.audio.uri, startsWith('manifest://'), reason: b.id);
       expect(b.licenseHolder, isNotNull, reason: '${b.id} has a licence block');
     }
   });
 
-  test('playlist auto-advances through the season set and stops at the end', () {
-    final season = repo.seasons.firstWhere((s) => s.id == 'ayyappa_mandala_2026');
-    final items = season.bhajanSet.map((id) => repo.bhajans[id]!).toList();
+  test('playlist auto-advances through the set and stops at the end', () {
+    final items = ['shiva_panchakshari', 'shiva_panchakshari'].map((id) => repo.bhajans[id]!).toList();
     final p = BhajanPlaylist(items);
     p.play();
     var guard = 0;
@@ -37,7 +36,7 @@ void main() {
   });
 
   test('loop returns to the first bhajan; next and previous wrap', () {
-    final items = ['govinda_namalu', 'hare_rama_maha_mantra'].map((id) => repo.bhajans[id]!).toList();
+    final items = ['shiva_panchakshari', 'shiva_panchakshari'].map((id) => repo.bhajans[id]!).toList();
     final p = BhajanPlaylist(items, loop: true)..play();
     var guard = 0;
     while (p.index == 0 && guard++ < 10000) {

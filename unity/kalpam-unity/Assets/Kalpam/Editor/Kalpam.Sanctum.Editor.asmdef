@@ -1,0 +1,14 @@
+{
+    "name": "Kalpam.Sanctum.Editor",
+    "rootNamespace": "Kalpam.Sanctum.EditorTools",
+    "references": ["Kalpam.Sanctum", "FlutterEmbed.Editor"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
