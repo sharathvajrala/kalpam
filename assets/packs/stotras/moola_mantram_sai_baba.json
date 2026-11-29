@@ -1,0 +1,33 @@
+{
+ "schema": "kalpam.stotra/1",
+ "id": "moola_mantram_sai_baba",
+ "version": 1,
+ "title": {
+  "en": "Moola mantram: Om Sai Ram",
+  "te": "మూల మంత్రం: ఓం సాయి రామ్"
+ },
+ "deityIds": [
+  "sai_baba"
+ ],
+ "category": "moolamantram",
+ "parayanamDays": [],
+ "source": "Founder-specified opening mantram for the daily Archana (29 Nov 2026). Telugu script pending verification.",
+ "verifiedBy": null,
+ "complete": true,
+ "audio": {
+  "sung": "placeholder://audio/stotra/moola_mantram_sai_baba/sung",
+  "alternates": [],
+  "learn": "placeholder://audio/stotra/moola_mantram_sai_baba/learn"
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "te": "ఓం సాయి రామ్",
+   "translit": "Om Sai Ram",
+   "meaning": {
+    "en": "Om, Sai Ram",
+    "te": "ఓం సాయి రామ్"
+   }
+  }
+ ]
+}

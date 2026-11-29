@@ -1,0 +1,33 @@
+{
+ "schema": "kalpam.stotra/1",
+ "id": "moola_mantram_ayyappa",
+ "version": 1,
+ "title": {
+  "en": "Moola mantram: Swamiye Saranam Ayyappa",
+  "te": "మూల మంత్రం: స్వామియే శరణం అయ్యప్ప"
+ },
+ "deityIds": [
+  "ayyappa"
+ ],
+ "category": "moolamantram",
+ "parayanamDays": [],
+ "source": "Founder-specified opening mantram for the daily Archana (29 Nov 2026). Telugu script pending verification.",
+ "verifiedBy": null,
+ "complete": true,
+ "audio": {
+  "sung": "placeholder://audio/stotra/moola_mantram_ayyappa/sung",
+  "alternates": [],
+  "learn": "placeholder://audio/stotra/moola_mantram_ayyappa/learn"
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "te": "స్వామియే శరణం అయ్యప్ప",
+   "translit": "Swamiye Saranam Ayyappa",
+   "meaning": {
+    "en": "Swamy, you are my refuge, Ayyappa",
+    "te": "స్వామీ, నీవే శరణం, అయ్యప్పా"
+   }
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "kalpam.stotra/1",
+ "id": "moola_mantram_ganapathy",
+ "version": 1,
+ "title": {
+  "en": "Moola mantram: Om Gam Ganapataye Namah",
+  "te": "మూల మంత్రం: ఓం గం గణపతయే నమః"
+ },
+ "deityIds": [
+  "ganapathy"
+ ],
+ "category": "moolamantram",
+ "parayanamDays": [],
+ "source": "Founder-specified opening mantram for the daily Archana (29 Nov 2026). Telugu script pending verification.",
+ "verifiedBy": null,
+ "complete": true,
+ "audio": {
+  "sung": "placeholder://audio/stotra/moola_mantram_ganapathy/sung",
+  "alternates": [],
+  "learn": "placeholder://audio/stotra/moola_mantram_ganapathy/learn"
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "te": "ఓం గం గణపతయే నమః",
+   "translit": "Om Gam Ganapataye Namah",
+   "meaning": {
+    "en": "Salutations to Ganapathy",
+    "te": "గణపతికి నమస్కారం"
+   }
+  }
+ ]
+}

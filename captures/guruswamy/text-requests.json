@@ -2178,6 +2178,87 @@
   "en": ""
  },
  {
+  "id": "audio.gs.stotra.moola_mantram_ayyappa.001",
+  "file": "assets/audio/guruswamy/stotra-moola_mantram_ayyappa-001.mp3",
+  "section": "Moola mantram (opens every everyday Archana)",
+  "where": "Moola mantram: Swamiye Saranam Ayyappa · line 1 of 1",
+  "te": "స్వామియే శరణం అయ్యప్ప",
+  "translit": "Swamiye Saranam Ayyappa",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.moola_mantram_durga.001",
+  "file": "assets/audio/guruswamy/stotra-moola_mantram_durga-001.mp3",
+  "section": "Moola mantram (opens every everyday Archana)",
+  "where": "Moola mantram: Om Dum Durgayai Namah · line 1 of 1",
+  "te": "ఓం దుం దుర్గాయై నమః",
+  "translit": "Om Dum Durgayai Namah",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.moola_mantram_ganapathy.001",
+  "file": "assets/audio/guruswamy/stotra-moola_mantram_ganapathy-001.mp3",
+  "section": "Moola mantram (opens every everyday Archana)",
+  "where": "Moola mantram: Om Gam Ganapataye Namah · line 1 of 1",
+  "te": "ఓం గం గణపతయే నమః",
+  "translit": "Om Gam Ganapataye Namah",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.moola_mantram_hanuman.001",
+  "file": "assets/audio/guruswamy/stotra-moola_mantram_hanuman-001.mp3",
+  "section": "Moola mantram (opens every everyday Archana)",
+  "where": "Moola mantram: Om Hanumate Namah · line 1 of 1",
+  "te": "ఓం హనుమతే నమః",
+  "translit": "Om Hanumate Namah",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.moola_mantram_lakshmi.001",
+  "file": "assets/audio/guruswamy/stotra-moola_mantram_lakshmi-001.mp3",
+  "section": "Moola mantram (opens every everyday Archana)",
+  "where": "Moola mantram: Om Shreem Mahalakshmyai Namah · line 1 of 1",
+  "te": "ఓం శ్రీం మహాలక్ష్మ్యై నమః",
+  "translit": "Om Shreem Mahalakshmyai Namah",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.moola_mantram_sai_baba.001",
+  "file": "assets/audio/guruswamy/stotra-moola_mantram_sai_baba-001.mp3",
+  "section": "Moola mantram (opens every everyday Archana)",
+  "where": "Moola mantram: Om Sai Ram · line 1 of 1",
+  "te": "ఓం సాయి రామ్",
+  "translit": "Om Sai Ram",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.moola_mantram_subrahmanya.001",
+  "file": "assets/audio/guruswamy/stotra-moola_mantram_subrahmanya-001.mp3",
+  "section": "Moola mantram (opens every everyday Archana)",
+  "where": "Moola mantram: Om Saravanabhavaya Namah · line 1 of 1",
+  "te": "ఓం శరవణభవాయ నమః",
+  "translit": "Om Saravanabhavaya Namah",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.moola_mantram_surya.001",
+  "file": "assets/audio/guruswamy/stotra-moola_mantram_surya-001.mp3",
+  "section": "Moola mantram (opens every everyday Archana)",
+  "where": "Moola mantram: Om Suryaya Namah · line 1 of 1",
+  "te": "ఓం సూర్యాయ నమః",
+  "translit": "Om Suryaya Namah",
+  "en": ""
+ },
+ {
+  "id": "audio.gs.stotra.moola_mantram_venkateswara.001",
+  "file": "assets/audio/guruswamy/stotra-moola_mantram_venkateswara-001.mp3",
+  "section": "Moola mantram (opens every everyday Archana)",
+  "where": "Moola mantram: Om Namo Venkatesaya · line 1 of 1",
+  "te": "ఓం నమో వేంకటేశాయ",
+  "translit": "Om Namo Venkatesaya",
+  "en": ""
+ },
+ {
   "id": "audio.gs.stotra.sai_baba_ashtottaram.001",
   "file": "assets/audio/guruswamy/stotra-sai_baba_ashtottaram-001.mp3",
   "section": "Archana names (ashtottaram / namavali)",

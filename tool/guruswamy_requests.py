@@ -54,7 +54,8 @@ for (k, i), s in sorted(by_id.items()):
     if k != "stotra" or recorded(s.get("audio", {}).get("sung")):
         continue
     lines = s.get("lines", [])
-    sec = "Archana names (ashtottaram / namavali)" if re.search("ashtottaram|saranam_108|namajapam", i) else "Chant-along stotras"
+    sec = ("Moola mantram (opens every everyday Archana)" if i.startswith("moola_mantram_")
+           else "Archana names (ashtottaram / namavali)" if re.search("ashtottaram|saranam_108|namajapam", i) else "Chant-along stotras")
     for n, l in enumerate(lines, 1):
         add(f"stotra.{i}.{n:03d}", sec, f"{s['title']['en']} · line {n} of {len(lines)}", l.get("te", ""), l.get("translit", ""))
 

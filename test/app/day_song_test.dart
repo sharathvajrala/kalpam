@@ -190,7 +190,7 @@ void main() {
     expect(find.byKey(const Key('ritual-sankalpam-name-line')), findsNothing);
     await play(const Duration(seconds: 3)); // 05b
     expect(p.segment.id, 'archana-16');
-    expect(find.text('Sankalpam completed'), findsOneWidget);
+    expect(find.text('Sankalpam completed', skipOffstage: false), findsOneWidget);
     await play(const Duration(seconds: 3)); // the Archana
     expect(p.segment.id, 'song:harivarasanam');
     expect(

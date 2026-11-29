@@ -1010,7 +1010,8 @@
   "eveningChant": "hanuman_chalisa",
   "afterArchana": [
    "hanuman_chalisa"
-  ]
+  ],
+  "moolaMantram": "moola_mantram_hanuman"
  },
  "status": "phase_a_minimum"
 }

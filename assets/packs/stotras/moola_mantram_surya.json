@@ -1,0 +1,33 @@
+{
+ "schema": "kalpam.stotra/1",
+ "id": "moola_mantram_surya",
+ "version": 1,
+ "title": {
+  "en": "Moola mantram: Om Suryaya Namah",
+  "te": "మూల మంత్రం: ఓం సూర్యాయ నమః"
+ },
+ "deityIds": [
+  "surya"
+ ],
+ "category": "moolamantram",
+ "parayanamDays": [],
+ "source": "Founder-specified opening mantram for the daily Archana (29 Nov 2026). Telugu script pending verification.",
+ "verifiedBy": null,
+ "complete": true,
+ "audio": {
+  "sung": "placeholder://audio/stotra/moola_mantram_surya/sung",
+  "alternates": [],
+  "learn": "placeholder://audio/stotra/moola_mantram_surya/learn"
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "te": "ఓం సూర్యాయ నమః",
+   "translit": "Om Suryaya Namah",
+   "meaning": {
+    "en": "Salutations to Surya",
+    "te": "సూర్యునికి నమస్కారం"
+   }
+  }
+ ]
+}

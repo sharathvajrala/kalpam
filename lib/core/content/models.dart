@@ -146,12 +146,14 @@ class PoojaVidhanam {
       );
 
   /// Copy with an archana inserted before the aarti (or before the closing).
-  PoojaVidhanam withArchana(PoojaStep archana) {
+  /// This pooja with [archana] before the aarti; [opening] (the god's moola
+  /// mantram) goes straight before the Archana.
+  PoojaVidhanam withArchana(PoojaStep archana, {PoojaStep? opening}) {
     var at = steps.indexWhere((s) => s.upachara == 'aarti');
     if (at < 0) at = steps.indexWhere((s) => s.upachara == 'closing');
     if (at < 0) at = steps.length;
     return PoojaVidhanam(id: '$id+archana', name: name, lengthMin: lengthMin + (archana.autoDurationSec / 60).ceil(),
-        steps: [...steps.take(at), archana, ...steps.skip(at)]);
+        steps: [...steps.take(at), ?opening, archana, ...steps.skip(at)]);
   }
 }
 
@@ -283,6 +285,7 @@ class DeityRituals {
     this.shortCount = 16,
     this.eveningChant,
     this.afterArchana = const [],
+    this.moolaMantram,
   });
 
   /// Spoken in the Sankalpam ("...for the grace of ...").
@@ -296,6 +299,10 @@ class DeityRituals {
   /// Names in the short (Shodasha) archana; the full form uses every name.
   final int shortCount;
 
+  /// The god's moola mantram (a one-line stotra id), chanted at the opening
+  /// of every everyday Archana (founder, 29 Nov 2026).
+  final String? moolaMantram;
+
   factory DeityRituals.fromJson(Json j) => DeityRituals(
         purpose: j['purpose'] == null ? null : LocalizedText.fromJson(j['purpose']),
         suprabhatam: j['suprabhatam'] as String?,
@@ -305,6 +312,7 @@ class DeityRituals {
         shortCount: (j['shortCount'] as num?)?.toInt() ?? 16,
         eveningChant: j['eveningChant'] as String?,
         afterArchana: _strings(j['afterArchana']),
+        moolaMantram: j['moolaMantram'] as String?,
       );
 }
 

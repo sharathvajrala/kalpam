@@ -991,7 +991,7 @@
   }
  ],
  "chantings": [
-  "vishnu_sahasranamam"
+  "ganapathy_ashtottaram"
  ],
  "stotras": [
   "ganapathy_ashtottaram"
@@ -1005,10 +1005,11 @@
   "suprabhatam": null,
   "archana": "ganapathy_ashtottaram",
   "shortCount": 16,
-  "eveningChant": null,
+  "eveningChant": "ganapathy_ashtottaram",
   "afterArchana": [
    "om_gam_ganapataye"
-  ]
+  ],
+  "moolaMantram": "moola_mantram_ganapathy"
  },
  "status": "phase_a_minimum"
 }

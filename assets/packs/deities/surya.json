@@ -222,7 +222,8 @@
   "morningOffering": "arghyam",
   "archana": "surya_dwadasa_namavali",
   "shortCount": 12,
-  "eveningChant": "surya_dwadasa_namavali"
+  "eveningChant": "surya_dwadasa_namavali",
+  "moolaMantram": "moola_mantram_surya"
  },
  "status": "light"
 }

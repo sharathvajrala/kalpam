@@ -190,6 +190,66 @@
    "schema": "kalpam.stotra/1"
   },
   {
+   "path": "stotras/moola_mantram_ayyappa.json",
+   "id": "moola_mantram_ayyappa",
+   "version": 1,
+   "schema": "kalpam.stotra/1"
+  },
+  {
+   "path": "stotras/moola_mantram_durga.json",
+   "id": "moola_mantram_durga",
+   "version": 1,
+   "schema": "kalpam.stotra/1"
+  },
+  {
+   "path": "stotras/moola_mantram_ganapathy.json",
+   "id": "moola_mantram_ganapathy",
+   "version": 1,
+   "schema": "kalpam.stotra/1"
+  },
+  {
+   "path": "stotras/moola_mantram_hanuman.json",
+   "id": "moola_mantram_hanuman",
+   "version": 1,
+   "schema": "kalpam.stotra/1"
+  },
+  {
+   "path": "stotras/moola_mantram_lakshmi.json",
+   "id": "moola_mantram_lakshmi",
+   "version": 1,
+   "schema": "kalpam.stotra/1"
+  },
+  {
+   "path": "stotras/moola_mantram_sai_baba.json",
+   "id": "moola_mantram_sai_baba",
+   "version": 1,
+   "schema": "kalpam.stotra/1"
+  },
+  {
+   "path": "stotras/moola_mantram_shiva.json",
+   "id": "moola_mantram_shiva",
+   "version": 1,
+   "schema": "kalpam.stotra/1"
+  },
+  {
+   "path": "stotras/moola_mantram_subrahmanya.json",
+   "id": "moola_mantram_subrahmanya",
+   "version": 1,
+   "schema": "kalpam.stotra/1"
+  },
+  {
+   "path": "stotras/moola_mantram_surya.json",
+   "id": "moola_mantram_surya",
+   "version": 1,
+   "schema": "kalpam.stotra/1"
+  },
+  {
+   "path": "stotras/moola_mantram_venkateswara.json",
+   "id": "moola_mantram_venkateswara",
+   "version": 1,
+   "schema": "kalpam.stotra/1"
+  },
+  {
    "path": "stotras/sai_baba_ashtottaram.json",
    "id": "sai_baba_ashtottaram",
    "version": 1,

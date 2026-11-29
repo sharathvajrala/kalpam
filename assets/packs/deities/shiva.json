@@ -994,6 +994,7 @@
   }
  ],
  "chantings": [
+  "lingashtakam",
   "maha_mrityunjaya"
  ],
  "stotras": [
@@ -1015,7 +1016,8 @@
   "eveningChant": "lingashtakam",
   "afterArchana": [
    "lingashtakam"
-  ]
+  ],
+  "moolaMantram": "moola_mantram_shiva"
  },
  "status": "phase_a_minimum"
 }

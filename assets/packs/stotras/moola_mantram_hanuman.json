@@ -1,0 +1,33 @@
+{
+ "schema": "kalpam.stotra/1",
+ "id": "moola_mantram_hanuman",
+ "version": 1,
+ "title": {
+  "en": "Moola mantram: Om Hanumate Namah",
+  "te": "మూల మంత్రం: ఓం హనుమతే నమః"
+ },
+ "deityIds": [
+  "hanuman"
+ ],
+ "category": "moolamantram",
+ "parayanamDays": [],
+ "source": "Founder-specified opening mantram for the daily Archana (29 Nov 2026). Telugu script pending verification.",
+ "verifiedBy": null,
+ "complete": true,
+ "audio": {
+  "sung": "placeholder://audio/stotra/moola_mantram_hanuman/sung",
+  "alternates": [],
+  "learn": "placeholder://audio/stotra/moola_mantram_hanuman/learn"
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "te": "ఓం హనుమతే నమః",
+   "translit": "Om Hanumate Namah",
+   "meaning": {
+    "en": "Salutations to Hanuman",
+    "te": "హనుమంతునికి నమస్కారం"
+   }
+  }
+ ]
+}

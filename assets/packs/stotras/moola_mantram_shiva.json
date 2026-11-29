@@ -1,0 +1,41 @@
+{
+ "schema": "kalpam.stotra/1",
+ "id": "moola_mantram_shiva",
+ "version": 1,
+ "title": {
+  "en": "Moola mantram: Om Namah Shivaya",
+  "te": "మూల మంత్రం: ఓం నమః శివాయ"
+ },
+ "deityIds": [
+  "shiva"
+ ],
+ "category": "moolamantram",
+ "parayanamDays": [],
+ "source": "Founder-specified opening mantram for the daily Archana (29 Nov 2026). Telugu script pending verification.",
+ "verifiedBy": null,
+ "complete": true,
+ "audio": {
+  "sung": "manifest://audio.free.om_namah_shivaya",
+  "alternates": [],
+  "learn": "placeholder://audio/stotra/moola_mantram_shiva/learn"
+ },
+ "license": [
+  {
+   "holder": "Wikimedia Commons contributor (see source page)",
+   "license": "CC-BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Om_Namah_Shivaya_audio.wav",
+   "track": "audio.free.om_namah_shivaya"
+  }
+ ],
+ "lines": [
+  {
+   "id": "l1",
+   "te": "ఓం నమః శివాయ",
+   "translit": "Om Namah Shivaya",
+   "meaning": {
+    "en": "Salutations to Shiva",
+    "te": "శివునికి నమస్కారం"
+   }
+  }
+ ]
+}
