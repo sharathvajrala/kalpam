@@ -15,10 +15,18 @@
  "verifiedBy": null,
  "complete": true,
  "audio": {
-  "sung": "placeholder://audio/stotra/moola_mantram_hanuman/sung",
+  "sung": "manifest://audio.gs.hanuman.moola_mantram",
   "alternates": [],
   "learn": "placeholder://audio/stotra/moola_mantram_hanuman/learn"
  },
+ "license": [
+  {
+   "holder": "Guruswamy (Kalpam voice)",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "source": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "track": "audio.gs.hanuman.moola_mantram"
+  }
+ ],
  "lines": [
   {
    "id": "l1",

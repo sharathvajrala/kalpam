@@ -102,9 +102,10 @@
      "voice": "placeholder://audio/voiceguide/sankalpam",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 63.0,
+     "autoDurationSec": 104.91,
      "voiceSplit": {
       "beforeName": "manifest://audio.gs.venkateswara.step_05a",
+      "afterName": "manifest://audio.gs.venkateswara.step_05b",
       "prompt": "manifest://audio.gs.venkateswara.step_05_prompt"
      }
     },
@@ -268,9 +269,10 @@
      "voice": "placeholder://audio/voiceguide/sankalpam",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 63.0,
+     "autoDurationSec": 104.91,
      "voiceSplit": {
       "beforeName": "manifest://audio.gs.venkateswara.step_05a",
+      "afterName": "manifest://audio.gs.venkateswara.step_05b",
       "prompt": "manifest://audio.gs.venkateswara.step_05_prompt"
      }
     },
@@ -572,9 +574,10 @@
      "voice": "placeholder://audio/voiceguide/sankalpam",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 63.0,
+     "autoDurationSec": 104.91,
      "voiceSplit": {
       "beforeName": "manifest://audio.gs.venkateswara.step_05a",
+      "afterName": "manifest://audio.gs.venkateswara.step_05b",
       "prompt": "manifest://audio.gs.venkateswara.step_05_prompt"
      }
     },

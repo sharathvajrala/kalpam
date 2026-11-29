@@ -118,9 +118,12 @@ void main() {
     final q = RitualScreen.morningQueue(state.ritualPlan(RitualSlot.morning), lookupAppLocalizations(const Locale('en')))!;
     expect(
       [for (final s in q) s.id],
-      ['sankalpam-05a', 'sankalpam-prompt', 'name-pause', 'sankalpam-05b', 'archana-16', 'archana-closing', 'song:harivarasanam'],
+      // Saranam x3 opens the Sankalpam and the Archana (founder, 29 Nov 2026).
+      ['opening', 'sankalpam-05a', 'sankalpam-prompt', 'name-pause', 'sankalpam-05b', 'mantram', 'archana-16', 'archana-closing', 'song:harivarasanam'],
     );
-    expect(q[5].asset, 'assets/audio/guruswamy/archana-closing-guruswamy.mp3');
+    expect(q[0].asset, 'assets/audio/guruswamy/ayyappa-saranam-x3-guruswamy.mp3');
+    expect(q[5].asset, q[0].asset, reason: 'one file, two openings (founder repeat)');
+    expect(q[7].asset, 'assets/audio/guruswamy/archana-closing-guruswamy.mp3');
     expect(RitualScreen.morningQueue(state.ritualPlan(RitualSlot.evening), lookupAppLocalizations(const Locale('en'))), isNull);
   });
 
@@ -166,16 +169,21 @@ void main() {
     // Exactly the contract's queue, each segment once, nothing else.
     expect(
       [for (final s in p.segments) s.id],
-      ['sankalpam-05a', 'sankalpam-prompt', 'name-pause', 'sankalpam-05b', 'archana-16', 'song:harivarasanam'],
+      ['opening', 'sankalpam-05a', 'sankalpam-prompt', 'name-pause', 'sankalpam-05b', 'mantram', 'archana-16', 'song:harivarasanam'],
     );
-    expect(seqs.single.assets[1], contains('step-05-prompt-guruswamy'));
-    expect(seqs.single.assets[2], pauseAsset);
-    expect(seqs.single.assets[4], contains('archana-16-names'));
+    expect(seqs.single.assets[0], contains('ayyappa-saranam-x3'));
+    expect(seqs.single.assets[2], contains('step-05-prompt-guruswamy'));
+    expect(seqs.single.assets[3], pauseAsset);
+    expect(seqs.single.assets[5], contains('ayyappa-saranam-x3'), reason: 'the Archana opening');
+    expect(seqs.single.assets[6], contains('archana-16-names'));
     expect(seqs.single.assets.where((a) => a.contains('archana-108')), isEmpty);
     expect(p.repeat, Repeat.none);
     p.repeat = Repeat.all;
     expect(p.repeat, Repeat.none, reason: 'repeat cannot be turned on');
     expect(p.playing, isTrue);
+    expect(p.segment.id, 'opening');
+    await play(const Duration(seconds: 3)); // saranam x3
+    expect(p.segment.id, 'sankalpam-05a');
     await play(const Duration(seconds: 3)); // 05a
     expect(p.segment.id, 'sankalpam-prompt');
     await play(const Duration(seconds: 3)); // prompt
@@ -189,6 +197,8 @@ void main() {
     expect(p.segment.id, 'sankalpam-05b');
     expect(find.byKey(const Key('ritual-sankalpam-name-line')), findsNothing);
     await play(const Duration(seconds: 3)); // 05b
+    expect(p.segment.id, 'mantram');
+    await play(const Duration(seconds: 3)); // saranam x3, the Archana opening
     expect(p.segment.id, 'archana-16');
     expect(find.text('Sankalpam completed', skipOffstage: false), findsOneWidget);
     await play(const Duration(seconds: 3)); // the Archana
@@ -202,7 +212,7 @@ void main() {
     expect(p.finished, isTrue);
     expect(find.byKey(const Key('ritual-complete')), findsOneWidget);
     expect(seqs.single.loads, 1, reason: 'one queue, loaded once, all joins preloaded');
-    expect(p.log.where((l) => l.contains(' start #')).length, 6, reason: 'each segment exactly once');
+    expect(p.log.where((l) => l.contains(' start #')).length, 8, reason: 'each segment exactly once');
     await t.tap(find.byType(BackButton));
     await t.pumpAndSettle();
     VoiceGuide.spokenLog = null;

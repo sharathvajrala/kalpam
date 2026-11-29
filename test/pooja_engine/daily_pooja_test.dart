@@ -47,12 +47,13 @@ void main() {
     await s.start();
     final q = fake.assets;
     expect(q.toSet().length, q.length, reason: 'no file twice');
-    expect(q.take(6).map((a) => a.split('.').last).toList(), ['step_01', 'step_02', 'step_03', 'step_04', 'step_05a', 'step_05_prompt']);
-    expect(q[6], pauseAsset);
-    expect(q[7], endsWith('.step_05b'));
+    // Saranam x3 opens the Sankalpam (founder, 29 Nov 2026).
+    expect(q.take(7).map((a) => a.split('.').last).toList(), ['step_01', 'step_02', 'step_03', 'step_04', 'opening', 'step_05a', 'step_05_prompt']);
+    expect(q[7], pauseAsset);
+    expect(q[8], endsWith('.step_05b'));
     expect(q.where((a) => a.endsWith('.archana_16')).length, 1);
     expect(q.where((a) => a.endsWith('.step_24')), isEmpty);
-    expect(q.length, 39, reason: '35 steps + 05a, prompt, pause, 05b');
+    expect(q.length, 40, reason: '35 steps + opening, 05a, prompt, pause, 05b');
     final seen = <int>[s.stepIndex];
     var paused = false;
     s.addListener(() {

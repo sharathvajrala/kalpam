@@ -90,7 +90,12 @@ void main() {
       timeScale: 0.001,
     );
     await s.start();
-    expect(voice.played, ['manifest://audio.gs.ayyappa.step_05'], reason: 'split halves not bundled: the whole step plays');
+    // The saranam x3 opening plays first (founder, 29 Nov 2026), then, with
+    // the split halves not bundled, the whole step.
+    expect(voice.played, ['manifest://audio.gs.ayyappa.opening'], reason: 'the opening comes first');
+    voice.finish();
+    await Future<void>.delayed(Duration.zero);
+    expect(voice.played.last, 'manifest://audio.gs.ayyappa.step_05', reason: 'split halves not bundled: the whole step plays');
     expect(voice.spoken, isEmpty, reason: 'the recording replaces the spoken text');
     s.recognizer.tap(const Vec(0.5, 0.5));
     expect(s.step.upachara, 'sankalpam', reason: 'still speaking');
@@ -120,6 +125,9 @@ void main() {
     );
     await s.start();
     expect(s.step.upachara, 'sankalpam');
+    expect(voice.played.last, 'manifest://audio.gs.ayyappa.opening', reason: 'saranam x3 opens the Sankalpam');
+    voice.finish();
+    await Future<void>.delayed(Duration.zero);
     expect(voice.played.last, 'manifest://audio.gs.ayyappa.step_05a');
     voice.finish();
     await Future<void>.delayed(Duration.zero);
@@ -252,16 +260,23 @@ void main() {
       expect(t['id'] as String, startsWith('audio.gs.'));
       expect(File(t['file'] as String).existsSync(), isFalse, reason: '${t['id']}: file present, clear pending');
     }
-    expect(pending.where((t) => (t['id'] as String).startsWith('audio.gs.ayyappa.')).map((t) => t['id']).toSet(),
-        {'audio.gs.ayyappa.archana_closing', 'audio.gs.ayyappa.moola_mantram'});
+    // Puppy's package (29 Nov 2026): Ayyappa's closing and saranam x3 landed.
+    expect(pending.where((t) => (t['id'] as String).startsWith('audio.gs.ayyappa.')), isEmpty);
     final onDisk = Directory('assets/audio/guruswamy').listSync().whereType<File>().map((f) => f.path).toSet();
     expect(onDisk, {for (final t in gs) t['file'] as String});
-    // Other gods' live slots are the god-neutral ones, sharing Ayyappa's file.
+    // Other gods' live slots: the god-neutral ones share Ayyappa's file;
+    // their own 05b and moola mantram are their own renders.
     for (final t in gs.where((t) => !(t['id'] as String).startsWith('audio.gs.ayyappa.'))) {
-      expect(t['id'] as String, anyOf(endsWith('.step_05a'), endsWith('.step_05_prompt'), endsWith('.step_03')), reason: 'only god-neutral files are shared');
-      expect(t['file'], startsWith('assets/audio/guruswamy/step-0'));
+      final id = t['id'] as String, g = id.split('.')[2];
+      if (id.endsWith('.step_05b') || id.endsWith('.moola_mantram')) {
+        expect(t['file'], startsWith('assets/audio/guruswamy/$g-'), reason: id);
+        continue;
+      }
+      expect(id, anyOf(endsWith('.step_05a'), endsWith('.step_05_prompt'), endsWith('.step_03'), endsWith('.archana_closing')),
+          reason: 'only god-neutral files are shared');
+      expect(t['file'], anyOf(startsWith('assets/audio/guruswamy/step-0'), 'assets/audio/guruswamy/archana-closing-guruswamy.mp3'));
     }
-    expect(gs.where((t) => (t['id'] as String).startsWith('audio.gs.ayyappa.')).length, 40,
+    expect(gs.where((t) => (t['id'] as String).startsWith('audio.gs.ayyappa.')).length, 43,
         reason: 'archana_108 removed: it was step 24 under a second name');
     expect(gs.any((t) => t['id'] == 'audio.gs.ayyappa.archana_108'), isFalse);
     for (final t in gs) {

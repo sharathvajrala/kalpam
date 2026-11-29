@@ -68,7 +68,10 @@ class RitualScreen extends StatefulWidget {
     // screen, one flower each): the queue then covers the Sankalpam and the
     // mantram, and the ritual goes on step by step from the Archana.
     final upToArchana = archana != null && archanaRec == null;
+    // Ayyappa only: his saranam x3 opens the Sankalpam (founder, 29 Nov 2026).
+    final opening = Recitation.recordingFor(st.voiceOpening);
     return [
+      if (opening != null) Segment(id: 'opening', title: l.sankalpam, asset: opening),
       Segment(id: 'sankalpam-05a', title: l.sankalpam, asset: a),
       if (prompt != null) Segment(id: 'sankalpam-prompt', title: l.sankalpam, asset: prompt),
       Segment(id: 'name-pause', title: l.sankalpam, asset: pauseAsset),
@@ -467,6 +470,12 @@ class _RitualScreenState extends State<RitualScreen> {
       debugPrint('KALPAM_SANKALPAM whole step 05');
       await _playPart('sankalpam:${plan.deity.id}', l.sankalpam, god, Recitation.recordingFor(st.voice)!);
     } else {
+      final opening = Recitation.recordingFor(st.voiceOpening);
+      if (opening != null) {
+        debugPrint('KALPAM_SANKALPAM opening start');
+        await _playPart('sankalpam:${plan.deity.id}:opening', l.sankalpam, god, opening);
+        if (stale()) return;
+      }
       debugPrint('KALPAM_SANKALPAM 05a start');
       await _playPart('sankalpam:${plan.deity.id}:a', l.sankalpam, god, a);
       if (stale()) return;

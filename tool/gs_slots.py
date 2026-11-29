@@ -11,7 +11,9 @@ CI builds run build_packs.py. Idempotent; run after editing SLOTS.
 
 Usage: python3 tool/gs_slots.py
 """
+import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,8 +37,23 @@ SLOTS = {
 }
 
 # Recordings whose words name no god (checked against the CI transcripts,
-# captures/transcripts-*): every god plays Ayyappa's file for these.
-SHARED = {"step_05a", "step_05_prompt", "step_03"}
+# captures/transcripts-*, and Puppy's package of 29 Nov 2026: the Archana
+# closing is "Sarve Jana Sukhino Bhavantu, Archana sampoornam"): every god
+# plays Ayyappa's file for these.
+SHARED = {"step_05a", "step_05_prompt", "step_03", "archana_closing"}
+
+# Ayyappa's own files that differ from the template name. Founder, 29 Nov
+# 2026 (16:01 MST): Ayyappa's saranam x3 opens his Sankalpam AND his
+# Archana, and is his moola mantram render (one file, two openings).
+AYYAPPA_FILES = {"moola_mantram": "ayyappa-saranam-x3-guruswamy.mp3", "opening": "ayyappa-saranam-x3-guruswamy.mp3"}
+AYYAPPA_ONLY = {"opening": "Opening: Swamiye Saranam Ayyappa x3, before the Sankalpam"}
+
+
+def probe(path):
+    """(duration in seconds, sha256 prefix) of a bundled MP3."""
+    d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                             capture_output=True, text=True, check=True).stdout.strip())
+    return round(d, 2), hashlib.sha256(path.read_bytes()).hexdigest()[:16]
 
 
 def main():
@@ -46,31 +63,34 @@ def main():
     template = by_id["audio.gs.ayyappa.step_05a"]
     for g in GODS:
         name = json.loads((ROOT / f"assets/packs/deities/{g}.json").read_text(encoding="utf-8"))["name"]["en"]
-        for slot, (fname, what) in SLOTS.items():
+        slots = {**SLOTS, **({k: (AYYAPPA_FILES[k], v) for k, v in AYYAPPA_ONLY.items()} if g == "ayyappa" else {})}
+        for slot, (fname, what) in slots.items():
             tid = f"audio.gs.{g}.{slot}"
             ay = by_id.get(f"audio.gs.ayyappa.{slot}")
             if g == "ayyappa":
-                if ay is not None:
+                if ay is not None and not ay.get("pending"):
                     continue  # Ayyappa's own recordings stay exactly as they are.
-                file = f"assets/audio/guruswamy/{fname}"
+                file = f"assets/audio/guruswamy/{AYYAPPA_FILES.get(slot, fname)}"
             elif slot in SHARED and ay is not None:
                 file = ay["file"]
             else:
                 file = f"assets/audio/guruswamy/{g}-{fname}"
             have = (ROOT / file).exists()
+            dur, sha = probe(ROOT / file) if have else (0, "")
             entry = {
                 "id": tid,
                 **({} if have else {"pending": True}),
                 "title": f"{name}: {what} (Guruswamy)",
                 "file": file,
-                "duration_sec": (ay or {}).get("duration_sec", 0) if have and slot in SHARED else by_id.get(tid, {}).get("duration_sec", 0),
+                "duration_sec": dur,
                 "usage": f"{what}, {name}'s everyday flow (Ayyappa template, founder 29 Nov 2026)."
-                + (" God-neutral: the same recording as Ayyappa's." if slot in SHARED else " Guruswamy render on the request list until it lands."),
+                + (" God-neutral: the same recording as Ayyappa's." if slot in SHARED else
+                   " Guruswamy render (Puppy, 29 Nov 2026)." if have else " Guruswamy render on the request list until it lands."),
                 "source_url": "",
                 "source_page": template["source_page"],
                 "license": template["license"],
                 "artist": template["artist"],
-                "sha256_mp3_prefix": by_id.get(tid, {}).get("sha256_mp3_prefix", ""),
+                "sha256_mp3_prefix": sha,
                 "encoding": template["encoding"],
             }
             if tid in by_id:

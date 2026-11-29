@@ -112,6 +112,7 @@
      "target": 1,
      "autoDurationSec": 96.46,
      "voiceSplit": {
+      "opening": "manifest://audio.gs.ayyappa.opening",
       "beforeName": "manifest://audio.gs.ayyappa.step_05a",
       "afterName": "manifest://audio.gs.ayyappa.step_05b",
       "prompt": "manifest://audio.gs.ayyappa.step_05_prompt"
@@ -279,6 +280,7 @@
      "target": 1,
      "autoDurationSec": 25,
      "voiceSplit": {
+      "opening": "manifest://audio.gs.ayyappa.opening",
       "beforeName": "manifest://audio.gs.ayyappa.step_05a",
       "afterName": "manifest://audio.gs.ayyappa.step_05b",
       "prompt": "manifest://audio.gs.ayyappa.step_05_prompt"
@@ -585,6 +587,7 @@
      "target": 1,
      "autoDurationSec": 25,
      "voiceSplit": {
+      "opening": "manifest://audio.gs.ayyappa.opening",
       "beforeName": "manifest://audio.gs.ayyappa.step_05a",
       "afterName": "manifest://audio.gs.ayyappa.step_05b",
       "prompt": "manifest://audio.gs.ayyappa.step_05_prompt"
@@ -1138,6 +1141,7 @@
      "target": 1,
      "autoDurationSec": 84,
      "voiceSplit": {
+      "opening": "manifest://audio.gs.ayyappa.opening",
       "beforeName": "manifest://audio.gs.ayyappa.step_05a",
       "afterName": "manifest://audio.gs.ayyappa.step_05b",
       "prompt": "manifest://audio.gs.ayyappa.step_05_prompt"

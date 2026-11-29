@@ -67,6 +67,7 @@ class PoojaStep {
     this.voiceBeforeName = MediaRef.none,
     this.voiceAfterName = MediaRef.none,
     this.voiceNamePrompt = MediaRef.none,
+    this.voiceOpening = MediaRef.none,
   });
   final String upachara;
   final LocalizedText title, instruction, mantra;
@@ -94,6 +95,10 @@ class PoojaStep {
   /// between [voiceBeforeName] and the pause.
   final MediaRef voiceNamePrompt;
 
+  /// Ayyappa only (founder, 29 Nov 2026): Swamiye Saranam Ayyappa x3, played
+  /// right before [voiceBeforeName]. An opening, never inside a step.
+  final MediaRef voiceOpening;
+
   factory PoojaStep.fromJson(Json j) => PoojaStep(
         upachara: j['upachara'] as String,
         title: LocalizedText.fromJson(j['title']),
@@ -108,13 +113,14 @@ class PoojaStep {
         voiceBeforeName: _media((j['voiceSplit'] as Map?)?['beforeName']),
         voiceAfterName: _media((j['voiceSplit'] as Map?)?['afterName']),
         voiceNamePrompt: _media((j['voiceSplit'] as Map?)?['prompt']),
+        voiceOpening: _media((j['voiceSplit'] as Map?)?['opening']),
       );
 
   /// This step voiced by [ref] (e.g. an archana with its recording).
   PoojaStep withVoice(MediaRef ref) => PoojaStep(
         upachara: upachara, title: title, instruction: instruction, mantra: mantra, voice: ref, action: action,
         target: target, autoDurationSec: autoDurationSec, options: options, names: names,
-        voiceBeforeName: voiceBeforeName, voiceAfterName: voiceAfterName, voiceNamePrompt: voiceNamePrompt,
+        voiceBeforeName: voiceBeforeName, voiceAfterName: voiceAfterName, voiceNamePrompt: voiceNamePrompt, voiceOpening: voiceOpening,
       );
 
   /// Builds an archana step from a list of names (target = names.length).

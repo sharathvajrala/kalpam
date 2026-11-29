@@ -186,7 +186,12 @@ class PoojaSession extends ChangeNotifier {
       return const [];
     }
     if (st.upachara == 'sankalpam' && !st.voiceBeforeName.isPlaceholder) {
-      return [st.voiceBeforeName.uri, if (!st.voiceNamePrompt.isPlaceholder) st.voiceNamePrompt.uri, if (!st.voiceAfterName.isPlaceholder) st.voiceAfterName.uri];
+      return [
+        if (!st.voiceOpening.isPlaceholder) st.voiceOpening.uri,
+        st.voiceBeforeName.uri,
+        if (!st.voiceNamePrompt.isPlaceholder) st.voiceNamePrompt.uri,
+        if (!st.voiceAfterName.isPlaceholder) st.voiceAfterName.uri,
+      ];
     }
     return st.voice.isPlaceholder ? const [] : [st.voice.uri];
   }
@@ -298,6 +303,7 @@ class PoojaSession extends ChangeNotifier {
       // 05b is the god's own half: until its render lands the queue goes
       // on from the pause (its text stays on screen).
       if (st.upachara == 'sankalpam' && a5 != null) {
+        add(i, 'opening', t, a(st.voiceOpening));
         add(i, 'sankalpam-05a', t, a5);
         add(i, 'sankalpam-prompt', t, a(st.voiceNamePrompt));
         add(i, 'name-pause', t, pauseAsset);
@@ -443,11 +449,29 @@ class PoojaSession extends ChangeNotifier {
   Future<void>? _splitSankalpam() {
     final s = step;
     if (s.voiceBeforeName.isPlaceholder) return null;
+    // Ayyappa's saranam x3 opens his Sankalpam (founder, 29 Nov 2026).
+    final open = s.voiceOpening.isPlaceholder ? null : _play(s.voiceOpening);
+    final at = stepIndex;
+    bool stale() => at != stepIndex || !isActive;
+    if (open != null) {
+      final pv0 = voice;
+      if (pv0 is PreloadingVoice) (pv0 as PreloadingVoice).preload(s.voiceBeforeName);
+      return () async {
+        await open;
+        if (stale()) return;
+        // 05a not bundled: the whole-step recording, as without the opening.
+        final rest = _splitAfterOpening(s, at) ?? (s.voice.isPlaceholder ? null : _play(s.voice));
+        if (rest != null) await rest;
+      }();
+    }
+    return _splitAfterOpening(s, at);
+  }
+
+  Future<void>? _splitAfterOpening(PoojaStep s, int at) {
     final a = _play(s.voiceBeforeName);
     if (a == null) return null;
     final pv = voice;
     if (pv is PreloadingVoice) (pv as PreloadingVoice).preload(s.voiceNamePrompt);
-    final at = stepIndex;
     bool stale() => at != stepIndex || !isActive;
     return () async {
       await a;
