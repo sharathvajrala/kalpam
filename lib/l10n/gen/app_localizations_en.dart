@@ -225,6 +225,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ayyappaPooja => 'Ayyappa Pooja';
 
   @override
+  String get iconDeepam => 'Deepam';
+
+  @override
+  String get iconPushpam => 'Pushpam';
+
+  @override
+  String get iconAbhishekam => 'Abhishekam';
+
+  @override
+  String get iconDhoopam => 'Dhoopam';
+
+  @override
+  String get iconAarathi => 'Aarathi';
+
+  @override
+  String get iconBell => 'Bell';
+
+  @override
+  String get iconShankham => 'Shankham';
+
+  @override
+  String get iconCoconut => 'Coconut';
+
+  @override
+  String get iconNaivedyam => 'Naivedyam';
+
+  @override
+  String get iconOffer => 'Offer';
+
+  @override
+  String get hintTapIcon => 'Tap the glowing icon';
+
+  @override
+  String get hintAartiArmed => 'Move the aarti plate in circles around Swamy';
+
+  @override
   String get beginPooja => 'Begin Pooja';
 
   @override

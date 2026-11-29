@@ -223,6 +223,43 @@ class AppLocalizationsTe extends AppLocalizations {
   String get ayyappaPooja => 'అయ్యప్ప పూజ';
 
   @override
+  String get iconDeepam => 'దీపం';
+
+  @override
+  String get iconPushpam => 'పుష్పం';
+
+  @override
+  String get iconAbhishekam => 'అభిషేకం';
+
+  @override
+  String get iconDhoopam => 'ధూపం';
+
+  @override
+  String get iconAarathi => 'హారతి';
+
+  @override
+  String get iconBell => 'గంట';
+
+  @override
+  String get iconShankham => 'శంఖం';
+
+  @override
+  String get iconCoconut => 'కొబ్బరి';
+
+  @override
+  String get iconNaivedyam => 'నైవేద్యం';
+
+  @override
+  String get iconOffer => 'సమర్పణ';
+
+  @override
+  String get hintTapIcon => 'వెలుగుతున్న చిహ్నాన్ని తాకండి';
+
+  @override
+  String get hintAartiArmed =>
+      'హారతి పళ్ళెం స్వామి చుట్టూ వృత్తాకారంలో తిప్పండి';
+
+  @override
   String get beginPooja => 'పూజ ప్రారంభించండి';
 
   @override

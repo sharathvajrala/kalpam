@@ -494,6 +494,78 @@ abstract class AppLocalizations {
   /// **'Ayyappa Pooja'**
   String get ayyappaPooja;
 
+  /// No description provided for @iconDeepam.
+  ///
+  /// In en, this message translates to:
+  /// **'Deepam'**
+  String get iconDeepam;
+
+  /// No description provided for @iconPushpam.
+  ///
+  /// In en, this message translates to:
+  /// **'Pushpam'**
+  String get iconPushpam;
+
+  /// No description provided for @iconAbhishekam.
+  ///
+  /// In en, this message translates to:
+  /// **'Abhishekam'**
+  String get iconAbhishekam;
+
+  /// No description provided for @iconDhoopam.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhoopam'**
+  String get iconDhoopam;
+
+  /// No description provided for @iconAarathi.
+  ///
+  /// In en, this message translates to:
+  /// **'Aarathi'**
+  String get iconAarathi;
+
+  /// No description provided for @iconBell.
+  ///
+  /// In en, this message translates to:
+  /// **'Bell'**
+  String get iconBell;
+
+  /// No description provided for @iconShankham.
+  ///
+  /// In en, this message translates to:
+  /// **'Shankham'**
+  String get iconShankham;
+
+  /// No description provided for @iconCoconut.
+  ///
+  /// In en, this message translates to:
+  /// **'Coconut'**
+  String get iconCoconut;
+
+  /// No description provided for @iconNaivedyam.
+  ///
+  /// In en, this message translates to:
+  /// **'Naivedyam'**
+  String get iconNaivedyam;
+
+  /// No description provided for @iconOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer'**
+  String get iconOffer;
+
+  /// No description provided for @hintTapIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the glowing icon'**
+  String get hintTapIcon;
+
+  /// No description provided for @hintAartiArmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the aarti plate in circles around Swamy'**
+  String get hintAartiArmed;
+
   /// No description provided for @beginPooja.
   ///
   /// In en, this message translates to:

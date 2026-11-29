@@ -197,7 +197,9 @@ class _SanctumInputLayerState extends State<SanctumInputLayer> {
   }
 
   void _hold(bool on) {
-    if (_upachara == 'shankh' && !_auto) {
+    // The shankh blows from its icon only; a long press on the scene does
+    // nothing unless the scene is live (the armed aarti).
+    if (_upachara == 'shankh' && !_auto && _rec != null) {
       widget.bridge.send(SanctumCommand('effect', {'upachara': _upachara, 'effect': on ? 'hold:1' : 'hold:0'}));
     }
   }

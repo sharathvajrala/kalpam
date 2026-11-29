@@ -190,6 +190,7 @@ class PoojaSession extends ChangeNotifier {
 
   void _enterStep() {
     _cancelTimers();
+    aartiArmed = false;
     actionsDone = 0;
     stepProgress = 0;
     chosenOption = step.options.isNotEmpty ? step.options.first : null;
@@ -246,11 +247,18 @@ class PoojaSession extends ChangeNotifier {
     }();
   }
 
+  /// Hands-on: an action step is silent (founder decision, 29 Nov 2026):
+  /// only the action's own sound, the step text stays on screen. The
+  /// Sankalpam and the recited steps (no action) keep Guruswamy's voice;
+  /// Watch Mode keeps its guided voice throughout.
+  bool get silentStep => mode == PoojaMode.handsOn && step.action != PoojaAction.none && step.upachara != 'sankalpam';
+
   void _startVoice() {
     _pendingComplete = false;
     _voiceDone = null;
     namePause = false;
     voice.stop();
+    if (silentStep) return;
     final f = (step.upachara == 'sankalpam' ? _splitSankalpam() : null) ?? voice.play(step.voice);
     if (f == null) {
       voice.speak(_spokenFor(step));
@@ -292,7 +300,10 @@ class PoojaSession extends ChangeNotifier {
         }
       });
     }
-    _after(tl.duration, _completeWhenHeard);
+    _after(tl.duration, () {
+      _iconBusy = false;
+      _completeWhenHeard();
+    });
   }
 
   void chooseOption(String option) {
@@ -313,14 +324,123 @@ class PoojaSession extends ChangeNotifier {
     if (effect != null) {
       bridge.send(SanctumCommand('cue', {'upachara': step.upachara, 'cue': effect.name, 'arg': null}));
     }
-    if (step.action == PoojaAction.archana && actionsDone < step.target && _voiceDone == null) {
-      voice.speak(step.names[nameIndex].script);
-    }
     if (actionsDone >= step.target) {
       _completeWhenHeard();
     } else {
       notifyListeners();
     }
+  }
+
+  // ------------------------------------------------ upachara icon bar
+
+  /// The icon bar of Hands-on (founder decision, 29 Nov 2026): actions fire
+  /// only from these icons; touching the scene does nothing (a drag moves
+  /// the view). [offerIcon] is the "offer" button for steps with no icon
+  /// of their own (dhyanam, avahanam, vastram ...).
+  static const icons = ['deepam', 'pushpam', 'abhishekam', 'dhoopam', 'aarti', 'bell', 'shankh', 'coconut', 'naivedyam'];
+  static const offerIcon = 'offer';
+
+  /// The icon that performs [s], or null when the step runs by itself.
+  static String? iconFor(PoojaStep s) {
+    if (s.action == PoojaAction.none) return null;
+    return switch (s.upachara) {
+      'deepam' => 'deepam',
+      'pushpam' || 'mantrapushpam' || 'archana' => 'pushpam',
+      'abhishekam' => 'abhishekam',
+      'dhoopam' => 'dhoopam',
+      'aarti' => 'aarti',
+      'bell' => 'bell',
+      'shankh' => 'shankh',
+      'coconut' => 'coconut',
+      'naivedyam' || 'tambulam' => 'naivedyam',
+      _ => offerIcon,
+    };
+  }
+
+  /// The icon the current step waits for (Hands-on only).
+  String? get expectedIcon => mode == PoojaMode.handsOn && isActive && !_iconBusy ? iconFor(step) : null;
+
+  /// Aarathi: the icon arms the plate; the devotee then circles it by
+  /// dragging. The only time a touch on the scene does anything.
+  bool aartiArmed = false;
+  bool _iconBusy = false;
+
+  /// The recognizer the scene's touches go to: none, except the armed aarti.
+  UpacharaRecognizer? get sceneRecognizer => mode == PoojaMode.handsOn && isActive && aartiArmed ? recognizer : null;
+
+  void _cue(String cue, [Object? arg]) =>
+      bridge.send(SanctumCommand('cue', {'upachara': step.upachara, 'cue': cue, 'arg': arg}));
+
+  /// Performs the step, then completes it after [seconds] (its sound and
+  /// animation play out).
+  void _iconDone(double seconds) {
+    _iconBusy = true;
+    _after(seconds, () {
+      _iconBusy = false;
+      _completeWhenHeard();
+    });
+    notifyListeners();
+  }
+
+  /// A tap on an icon. Returns true when it performed the current step.
+  /// The bell and shankham sound whenever tapped.
+  bool offer(String icon) {
+    if (!isActive || mode != PoojaMode.handsOn) return false;
+    if (namePause) {
+      resumeSankalpam();
+      return true;
+    }
+    if (icon != expectedIcon) {
+      if (icon == 'bell') _cue(CueType.bell.name);
+      if (icon == 'shankh') _cue(CueType.shankh.name);
+      return false;
+    }
+    switch (step.upachara) {
+      case 'aarti':
+        aartiArmed = true;
+        bridge.send(SanctumCommand('effect', {'upachara': step.upachara, 'effect': 'arm:aarti'}));
+        notifyListeners();
+      case 'archana':
+        _cue(CueType.flowers.name, 1);
+        _registerAction();
+      case 'pushpam' || 'mantrapushpam':
+        for (var i = 0; i < 3; i++) {
+          _after(i * 0.6, () => _cue(CueType.flowers.name, 20));
+        }
+        _iconDone(2.6);
+      case 'deepam':
+        _cue(CueType.lightLamp.name);
+        _iconDone(1.6);
+      case 'bell':
+        _cue(CueType.bell.name);
+        _iconDone(1.4);
+      case 'shankh':
+        _cue(CueType.shankh.name);
+        _iconDone(2.6);
+      case 'coconut':
+        _cue(CueType.coconut.name);
+        _iconDone(2.2);
+      case 'naivedyam' || 'tambulam':
+        _cue(CueType.offerTray.name, step.upachara);
+        _iconDone(2.6);
+      case 'vastram' || 'yagnopavitam':
+        _cue(CueType.drape.name, step.upachara);
+        _iconDone(2.2);
+      default:
+        if (step.action == PoojaAction.tap) {
+          final at = stepIndex;
+          while (isActive && stepIndex == at && !_pendingComplete && actionsDone < step.target) {
+            _registerAction();
+          }
+        } else {
+          // Dhoopam (three turns with the ganta), abhishekam (each liquid),
+          // pradakshina: the sanctum performs it.
+          _iconBusy = true;
+          _playTimeline();
+          notifyListeners();
+        }
+    }
+    return true;
   }
 
   void _onEvent(SanctumEvent e) {
@@ -363,6 +483,7 @@ class PoojaSession extends ChangeNotifier {
 
   void _complete() {
     _cancelTimers();
+    _iconBusy = false;
     _pendingComplete = false;
     actionsDone = step.target;
     if (isLastStep) {

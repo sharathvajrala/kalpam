@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 
@@ -85,7 +86,7 @@ class _PoojaScreenState extends State<PoojaScreen> {
     if (widget.useSensors ?? PoojaScreen.debugUseSensors) {
       try {
         _accel = accelerometerEventStream(samplingPeriod: SensorInterval.gameInterval).listen(
-          (e) => _session.recognizer.accel(e.x, e.y, e.z, _clock.elapsedMicroseconds / 1e6),
+          (e) => _session.sceneRecognizer?.accel(e.x, e.y, e.z, _clock.elapsedMicroseconds / 1e6),
           onError: (_) {},
           cancelOnError: true,
         );
@@ -159,7 +160,9 @@ class _PoojaScreenState extends State<PoojaScreen> {
               left: 0,
               right: 0,
               bottom: 0,
-              child: ClipRect(child: SanctumView(bridge: _bridge, deity: widget.deity, recognizer: () => _session.recognizer)),
+              // Touching the scene performs nothing (actions fire only from the
+              // icon bar); only the armed aarti plate follows the finger.
+              child: ClipRect(child: SanctumView(bridge: _bridge, deity: widget.deity, recognizer: () => _session.sceneRecognizer)),
             ),
             Positioned(top: 0, left: 0, right: 0, child: SafeArea(child: _topBar(context))),
             Positioned(left: 0, right: 0, bottom: 0, child: _session.status == PoojaStatus.completed ? _complete(context) : _hud(context)),
@@ -224,9 +227,8 @@ class _PoojaScreenState extends State<PoojaScreen> {
     final archana = step.action == PoojaAction.archana && step.names.isNotEmpty;
     final mantra = step.mantra.of(context.app.lang);
     final onDark = tt.bodyMedium?.copyWith(color: Colors.white);
-    // Gesture steps: the slim strip (title, one-line mantra, hint, buttons).
-    final compact = !watching && step.action != PoojaAction.none && step.options.isEmpty;
-    if (compact) return _gestureStrip(context, s, archana, mantra);
+    // Hands-on action steps: the slim strip with the upachara icon bar.
+    if (!watching && !s.namePause) return _iconStrip(context, s, archana, mantra);
 
     return Container(
       decoration: BoxDecoration(
@@ -335,42 +337,61 @@ class _PoojaScreenState extends State<PoojaScreen> {
     );
   }
 
-  /// The step panel collapsed for a hands-on gesture step: only what the
-  /// devotee needs while their hand is on the sanctum. The mantra is also
-  /// spoken, so one line of it is enough here.
-  Widget _gestureStrip(BuildContext context, PoojaSession s, bool archana, String mantra) {
+  /// Hands-on: the step's title and text (silent: no voice during actions)
+  /// and the upachara icon bar. Actions fire only from these icons; the
+  /// glowing icon is the one this step waits for.
+  Widget _iconStrip(BuildContext context, PoojaSession s, bool archana, String mantra) {
     final tt = Theme.of(context).textTheme;
     final step = s.step;
+    final expected = s.expectedIcon;
+    final hint = s.aartiArmed
+        ? context.l.hintAartiArmed
+        : expected == null
+            ? context.l.beingPerformed
+            : context.l.hintTapIcon;
     return Container(
       key: const Key('gesture-strip'),
-      color: K.maroonDeep.withValues(alpha: 0.86),
-      padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
+      color: K.maroonDeep.withValues(alpha: 0.9),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
       child: SafeArea(
         top: false,
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            Expanded(child: BiL(step.title, style: tt.titleMedium?.copyWith(color: K.goldSoft), secondaryColor: Colors.white70)),
-            if (archana)
-              Text(context.l.nameOf(s.nameIndex + 1, step.names.length), style: tt.labelMedium?.copyWith(color: K.goldSoft))
-            else if (step.target > 1)
-              Text(context.l.countOf(s.actionsDone, step.target), style: tt.labelLarge?.copyWith(color: Colors.white)),
-          ]),
-          if (archana)
-            Text('${step.names[s.nameIndex].script}  ·  ${step.names[s.nameIndex].translit}',
-                key: const Key('archana-name'),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: tt.titleMedium?.copyWith(color: Colors.white, fontFamily: K.teluguSerif))
-          else if (mantra.isNotEmpty)
-            Text(mantra, maxLines: 1, overflow: TextOverflow.ellipsis,
-                style: tt.bodyMedium?.copyWith(color: K.goldSoft, fontFamily: K.teluguSerif)),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Row(children: [
+              Expanded(child: BiL(step.title, style: tt.titleMedium?.copyWith(color: K.goldSoft), secondaryColor: Colors.white70)),
+              if (archana)
+                Text(context.l.nameOf(s.nameIndex + 1, step.names.length), style: tt.labelMedium?.copyWith(color: K.goldSoft)),
+            ]),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: archana
+                ? Text('${step.names[s.nameIndex].script}  ·  ${step.names[s.nameIndex].translit}',
+                    key: const Key('archana-name'), maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: tt.titleMedium?.copyWith(color: Colors.white, fontFamily: K.teluguSerif))
+                : Text(mantra.isNotEmpty ? mantra : context.t(step.instruction), maxLines: 2, overflow: TextOverflow.ellipsis,
+                    style: tt.bodyMedium?.copyWith(color: K.goldSoft, fontFamily: K.teluguSerif)),
+          ),
+          if (step.options.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Wrap(spacing: 8, children: [
+              for (final o in step.options)
+                ChoiceChip(
+                  key: Key('option-$o'),
+                  selected: s.chosenOption == o,
+                  onSelected: (_) => s.chooseOption(o),
+                  label: Text(_liquid(context.l, o)),
+                ),
+            ]),
+          ],
           const SizedBox(height: 6),
+          UpacharaBar(session: s),
           Row(children: [
-            const Icon(Icons.touch_app_outlined, color: K.goldBright, size: 18),
-            const SizedBox(width: 6),
+            const SizedBox(width: 4),
             Expanded(
-              child: Text(_hint(step.action)(context.l),
-                  key: const Key('gesture-hint'), style: tt.labelLarge?.copyWith(color: K.goldBright)),
+              child: Text(hint, key: const Key('gesture-hint'), maxLines: 2,
+                  style: tt.labelLarge?.copyWith(color: K.goldBright)),
             ),
             TextButton(
               key: const Key('do-for-me'),
@@ -438,4 +459,137 @@ class _ModeSwitch extends StatelessWidget {
       icon: Icon(watch ? Icons.back_hand_outlined : Icons.visibility_outlined),
     );
   }
+}
+
+/// The upachara icon bar (Hands-on): Deepam, Pushpam, Abhishekam, Dhoopam,
+/// Aarathi, Bell, Shankham, Coconut, Naivedyam, and "Offer" for a step
+/// without an icon of its own. The icon the step waits for glows.
+class UpacharaBar extends StatelessWidget {
+  const UpacharaBar({super.key, required this.session});
+  final PoojaSession session;
+
+  static const _glyph = {
+    'deepam': '\u{1FA94}', // diya lamp
+    'pushpam': '\u{1F33C}', // blossom
+    'abhishekam': '\u{1F4A7}', // droplet
+    'aarti': '\u{1F525}', // flame
+    'bell': '\u{1F514}',
+    'shankh': '\u{1F41A}', // spiral shell
+    'coconut': '\u{1F965}',
+    'naivedyam': '\u{1F34C}', // banana
+    PoojaSession.offerIcon: '\u{1F64F}', // folded hands
+  };
+
+  String _label(AppLocalizations l, String id) => switch (id) {
+        'deepam' => l.iconDeepam,
+        'pushpam' => l.iconPushpam,
+        'abhishekam' => l.iconAbhishekam,
+        'dhoopam' => l.iconDhoopam,
+        'aarti' => l.iconAarathi,
+        'bell' => l.iconBell,
+        'shankh' => l.iconShankham,
+        'coconut' => l.iconCoconut,
+        'naivedyam' => l.iconNaivedyam,
+        _ => l.iconOffer,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final expected = session.expectedIcon;
+    final ids = [...PoojaSession.icons, if (expected == PoojaSession.offerIcon) PoojaSession.offerIcon];
+    return SizedBox(
+      height: 84,
+      child: ListView(
+        key: const Key('upachara-bar'),
+        scrollDirection: Axis.horizontal,
+        children: [
+          for (final id in ids)
+            _UpacharaIcon(
+              id: id,
+              glyph: _glyph[id],
+              label: _label(context.l, id),
+              glow: id == expected,
+              onTap: () {
+                final ok = session.offer(id);
+                if (!ok && id != 'bell' && id != 'shankh') HapticFeedback.lightImpact();
+                if (ok) HapticFeedback.selectionClick();
+              },
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _UpacharaIcon extends StatelessWidget {
+  const _UpacharaIcon({required this.id, required this.glyph, required this.label, required this.glow, required this.onTap});
+  final String id;
+  final String? glyph;
+  final String label;
+  final bool glow;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+    return Semantics(
+      button: true,
+      label: label,
+      child: InkWell(
+        key: Key('icon-$id'),
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: SizedBox(
+          width: 68,
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 300),
+              width: 50,
+              height: 50,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: glow ? K.goldBright.withValues(alpha: 0.28) : Colors.white10,
+                border: Border.all(color: glow ? K.goldBright : Colors.white24, width: glow ? 2.5 : 1),
+                boxShadow: glow ? [BoxShadow(color: K.goldBright.withValues(alpha: 0.6), blurRadius: 14)] : null,
+              ),
+              child: glyph != null
+                  ? Text(glyph!, style: const TextStyle(fontSize: 26))
+                  : const CustomPaint(size: Size(26, 26), painter: _DhoopamPainter()),
+            ),
+            const SizedBox(height: 4),
+            Text(label, maxLines: 1, overflow: TextOverflow.ellipsis,
+                style: tt.labelSmall?.copyWith(color: glow ? K.goldBright : Colors.white70, fontWeight: glow ? FontWeight.w700 : null)),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// Dhoopam (incense) has no emoji: a stick in its stand with rising smoke.
+class _DhoopamPainter extends CustomPainter {
+  const _DhoopamPainter();
+  @override
+  void paint(Canvas c, Size s) {
+    final stick = Paint()
+      ..color = const Color(0xFFB5651D)
+      ..strokeWidth = 2.4
+      ..strokeCap = StrokeCap.round;
+    c.drawLine(Offset(s.width * 0.5, s.height * 0.95), Offset(s.width * 0.5, s.height * 0.45), stick);
+    c.drawCircle(Offset(s.width * 0.5, s.height * 0.43), 2.2, Paint()..color = const Color(0xFFFF7A1A));
+    c.drawRRect(RRect.fromLTRBR(s.width * 0.28, s.height * 0.88, s.width * 0.72, s.height, const Radius.circular(2)),
+        Paint()..color = const Color(0xFFD4AF37));
+    final smoke = Paint()
+      ..color = Colors.white70
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6
+      ..strokeCap = StrokeCap.round;
+    final p = Path()..moveTo(s.width * 0.5, s.height * 0.38);
+    p.cubicTo(s.width * 0.25, s.height * 0.28, s.width * 0.75, s.height * 0.18, s.width * 0.45, 0);
+    c.drawPath(p, smoke);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

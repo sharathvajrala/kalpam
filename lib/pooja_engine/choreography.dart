@@ -63,7 +63,9 @@ class WatchChoreography {
       case 'pushpam' || 'mantrapushpam':
         repeat(CueType.flowers, step.target.clamp(1, 5), d * 0.15, d * 0.25, 20);
       case 'dhoopam':
+        // Three turns of the dhoopam, the ganta ringing with each.
         repeat(CueType.dhoopCircle, step.target, d * 0.1, d * 0.28);
+        repeat(CueType.bell, step.target, d * 0.1, d * 0.28);
       case 'aarti':
         cues.add(Cue(d * 0.02, CueType.bell));
         repeat(CueType.aartiCircle, step.target, d * 0.1, d * 0.28);
