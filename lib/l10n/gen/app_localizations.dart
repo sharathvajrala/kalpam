@@ -482,6 +482,12 @@ abstract class AppLocalizations {
   /// **'{n} min'**
   String minutes(int n);
 
+  /// No description provided for @choosePooja.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your pooja'**
+  String get choosePooja;
+
   /// No description provided for @beginPooja.
   ///
   /// In en, this message translates to:

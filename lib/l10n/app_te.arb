@@ -64,6 +64,7 @@
  "modeWatchDesc": "ఆలయ దీపారాధనలా పూజ మీ కోసం జరుగుతుంది",
  "chooseLength": "పూజ నిడివి",
  "minutes": "{n} నిమి",
+ "choosePooja": "మీ పూజను ఎంచుకోండి",
  "beginPooja": "పూజ ప్రారంభించండి",
  "stepOf": "{total}లో {n}వ ఉపచారం",
  "doItForMe": "నా కోసం చేయండి",

@@ -428,18 +428,10 @@ class AppState extends ChangeNotifier {
     return n;
   }
 
-  /// Full (108) or short (16) archana: chosen per day, the last choice is
-  /// remembered as the next day's default.
-  ArchanaForm archanaFormFor(DateTime day) {
-    final v = _prefs.getString('archanaForm:${DeekshaRecord.iso(day)}') ?? _prefs.getString('archanaFormLast');
-    return v == 'short' ? ArchanaForm.short : ArchanaForm.full;
-  }
-
-  Future<void> setArchanaForm(ArchanaForm f) async {
-    await _prefs.setString('archanaForm:${DeekshaRecord.iso(today)}', f.name);
-    await _prefs.setString('archanaFormLast', f.name);
-    notifyListeners();
-  }
+  /// The Archana is one form everywhere (founder decision, 29 Nov 2026: no
+  /// Short/Full choice): the 16-name Archana, Guruswamy's recording where
+  /// there is one.
+  ArchanaForm archanaFormFor(DateTime day) => ArchanaForm.short;
 
   Future<void> setEveningAnchor(EveningAnchor a) async {
     eveningAnchor = a;

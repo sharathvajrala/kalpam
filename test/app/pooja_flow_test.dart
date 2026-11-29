@@ -31,9 +31,16 @@ void main() {
     await t.tap(find.byKey(const Key('mode-watch')));
     await t.pump();
     final list = find.descendant(of: find.byType(PoojaSetupBody), matching: find.byType(Scrollable)).first;
-    await t.scrollUntilVisible(find.byKey(const Key('archana-short')), 200, scrollable: list);
-    await t.tap(find.byKey(const Key('archana-short')));
-    await t.pump();
+    expect(find.byKey(const Key('deity-plate-ayyappa')), findsOneWidget, reason: 'the plate image on the Sannidhanam home');
+    // Exactly two poojas, and no Short/Full archana choice.
+    await t.scrollUntilVisible(find.byKey(const Key('pooja-choice-guruswamy_nitya')), 200, scrollable: list);
+    expect(find.byKey(const Key('pooja-choice-archana5')), findsOneWidget);
+    expect(find.byKey(const Key('pooja-choice-guruswamy_nitya')), findsOneWidget);
+    expect(find.text('5-minute Archana'), findsOneWidget);
+    expect(find.text('Guruswamy Nitya Pooja'), findsOneWidget);
+    expect(find.byKey(const Key('archana-short')), findsNothing);
+    expect(find.byKey(const Key('length-nitya15')), findsNothing);
+    await t.scrollUntilVisible(find.byKey(const Key('begin-pooja')), 200, scrollable: list);
     expect(find.textContaining('Sharath'), findsWidgets, reason: 'Sankalpam preview names the devotee');
     await t.scrollUntilVisible(find.byKey(const Key('begin-pooja')), 200, scrollable: list);
     await t.drag(list, const Offset(0, -300));

@@ -109,6 +109,13 @@ class PoojaStep {
         voiceNamePrompt: _media((j['voiceSplit'] as Map?)?['prompt']),
       );
 
+  /// This step voiced by [ref] (e.g. an archana with its recording).
+  PoojaStep withVoice(MediaRef ref) => PoojaStep(
+        upachara: upachara, title: title, instruction: instruction, mantra: mantra, voice: ref, action: action,
+        target: target, autoDurationSec: autoDurationSec, options: options, names: names,
+        voiceBeforeName: voiceBeforeName, voiceAfterName: voiceAfterName, voiceNamePrompt: voiceNamePrompt,
+      );
+
   /// Builds an archana step from a list of names (target = names.length).
   factory PoojaStep.archana({required LocalizedText title, required LocalizedText instruction, required List<TextLine> names}) =>
       PoojaStep(

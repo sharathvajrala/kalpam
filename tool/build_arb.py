@@ -36,6 +36,7 @@ S = {
  "modeHandsOn": ("Hands-on Pooja", "స్వయంగా పూజ"), "modeHandsOnDesc": ("Perform every upachara yourself", "ప్రతి ఉపచారం మీరే చేయండి"),
  "modeWatch": ("Watch Mode", "దర్శన మోడ్"), "modeWatchDesc": ("The pooja is performed for you, like a temple deeparadhana", "ఆలయ దీపారాధనలా పూజ మీ కోసం జరుగుతుంది"),
  "chooseLength": ("Pooja length", "పూజ నిడివి"), "minutes": ("{n} min", "{n} నిమి"),
+ "choosePooja": ("Choose your pooja", "మీ పూజను ఎంచుకోండి"),
  "beginPooja": ("Begin Pooja", "పూజ ప్రారంభించండి"), "stepOf": ("Step {n} of {total}", "{total}లో {n}వ ఉపచారం"),
  "doItForMe": ("Do this for me", "నా కోసం చేయండి"), "pause": ("Pause", "ఆపు"), "resume": ("Resume", "కొనసాగించు"),
  "endPooja": ("End pooja", "పూజ ముగించు"), "poojaComplete": ("Pooja complete", "పూజ సంపూర్ణం"),

@@ -44,11 +44,6 @@ class RitualsCard extends StatelessWidget {
           when: context.l.reminderAt(
               app.eveningAnchor == EveningAnchor.sunset ? fmtTime(context, app.panchang.sunset) : app.eveningReminder.display),
         ),
-        if (!app.ritualDone(RitualSlot.morning)) ...[
-          const SizedBox(height: 4),
-          const ArchanaFormChips(slot: RitualSlot.morning),
-          const SizedBox(height: 6),
-        ],
       ]),
     );
   }

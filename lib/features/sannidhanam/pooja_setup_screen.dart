@@ -4,13 +4,12 @@ import '../../app/app_scope.dart';
 import '../../app/theme.dart';
 import '../../core/content/localized.dart';
 import '../../core/content/models.dart';
+import '../../core/content/pack_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../pooja_engine/pooja_session.dart';
 import '../../pooja_engine/sanctum_bridge.dart';
 import 'placeholder_sanctum.dart';
 import 'pooja_screen.dart';
-
-enum ArchanaChoice { none, short, full }
 
 /// Only the Ayyappa sanctum opens until it has been reviewed (build addendum:
 /// demo the engine with Ayyappa before any other god).
@@ -34,8 +33,9 @@ class PoojaSetupScreen extends StatelessWidget {
   }
 }
 
-/// Mode (Hands-on / Watch), length (5 / 15 / Shodashopachara), optional
-/// archana, and a preview of the Sankalpam that will be spoken.
+/// The god's plate, mode (Hands-on / Watch), and exactly two poojas (founder
+/// decision, 29 Nov 2026, for elderly devotees): the 5-minute Archana and the
+/// Guruswamy Nitya Pooja. The Archana is one form everywhere (no Short/Full).
 class PoojaSetupBody extends StatefulWidget {
   const PoojaSetupBody({super.key, required this.deityId, this.header});
   final String deityId;
@@ -48,17 +48,7 @@ class PoojaSetupBody extends StatefulWidget {
 class _PoojaSetupBodyState extends State<PoojaSetupBody> {
   PoojaMode? _mode;
   String? _vidhanamId;
-  ArchanaChoice _archana = ArchanaChoice.none;
   final _previewBridge = SanctumBridge();
-
-  List<TextLine> _names(DeityPack d) {
-    final repo = context.app.repo;
-    for (final id in [...d.stotras, ...d.chantings]) {
-      final s = repo.stotras[id];
-      if (s != null && (s.category == 'ashtottaram' || s.category == 'saranam')) return s.lines;
-    }
-    return const [];
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,9 +57,8 @@ class _PoojaSetupBodyState extends State<PoojaSetupBody> {
     final requested = app.repo.deities[widget.deityId]!;
     final deity = app.repo.deities[PoojaSetupBodyGate.openFor(requested.id)]!;
     final mode = _mode ?? (app.elderMode ? PoojaMode.watch : PoojaMode.handsOn);
-    final vidhanam = deity.poojas.firstWhere((p) => p.id == _vidhanamId, orElse: () => deity.poojas.first);
-    final names = _names(deity);
-    final shortN = names.length < 16 ? names.length : 16;
+    final choices = PoojaChoices.of(app.repo, deity);
+    final choice = choices.firstWhere((c) => c.id == _vidhanamId, orElse: () => choices.first);
     final sankalpam = app.sankalpam(deity: deity, vratam: null);
 
     Widget section(Widget title) => Padding(padding: const EdgeInsets.fromLTRB(4, 20, 4, 8), child: title);
@@ -92,11 +81,8 @@ class _PoojaSetupBodyState extends State<PoojaSetupBody> {
         ClipRRect(
           borderRadius: BorderRadius.circular(K.radius),
           child: SizedBox(
-            height: 240,
-            child: Stack(children: [
-              Positioned.fill(child: PlaceholderSanctum(bridge: _previewBridge, deity: deity)),
-              Positioned(left: 12, bottom: 12, child: PlaceholderChip(context.l.placeholderSanctum)),
-            ]),
+            height: 300,
+            child: DeityPlate(deity: deity, fallback: PlaceholderSanctum(bridge: _previewBridge, deity: deity)),
           ),
         ),
         section(Bi((l) => l.poojaHow, style: tt.titleMedium)),
@@ -109,33 +95,26 @@ class _PoojaSetupBodyState extends State<PoojaSetupBody> {
               title: (l) => l.modeWatch, desc: (l) => l.modeWatchDesc, key: const Key('mode-watch'),
               onTap: () => setState(() => _mode = PoojaMode.watch))),
         ]),
-        section(Bi((l) => l.chooseLength, style: tt.titleMedium)),
-        Wrap(spacing: 8, runSpacing: 8, children: [
-          for (final p in deity.poojas)
-            ChoiceChip(
-              key: Key('length-${p.id}'),
-              selected: p.id == vidhanam.id,
-              onSelected: (_) => setState(() => _vidhanamId = p.id),
-              label: BiPair(context.t(p.name), context.t2(p.name), style: tt.labelLarge),
+        section(Bi((l) => l.choosePooja, style: tt.titleMedium)),
+        for (final c in choices)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: GoldCard(
+              key: Key('pooja-choice-${c.id}'),
+              onTap: () => setState(() => _vidhanamId = c.id),
+              color: c.id == choice.id ? K.maroon : null,
+              child: Row(children: [
+                Icon(c.id == PoojaChoices.archanaId ? Icons.local_florist_outlined : Icons.record_voice_over_outlined,
+                    color: c.id == choice.id ? K.goldSoft : K.maroon),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: BiPair(context.t(c.vidhanam.name), context.t2(c.vidhanam.name),
+                      style: tt.titleMedium?.copyWith(color: c.id == choice.id ? Colors.white : K.maroon)),
+                ),
+                if (c.id == choice.id) const Icon(Icons.check_circle, color: K.goldSoft),
+              ]),
             ),
-        ]),
-        if (names.isNotEmpty) ...[
-          section(Bi((l) => l.archana, style: tt.titleMedium)),
-          Padding(padding: const EdgeInsets.only(left: 4, bottom: 8), child: Bi((l) => l.archanaDesc, style: tt.bodySmall)),
-          Wrap(spacing: 8, children: [
-            for (final c in ArchanaChoice.values)
-              ChoiceChip(
-                key: Key('archana-${c.name}'),
-                selected: _archana == c,
-                onSelected: (_) => setState(() => _archana = c),
-                label: Bi((l) => switch (c) {
-                      ArchanaChoice.none => l.archanaOff,
-                      ArchanaChoice.short => l.archanaShort(shortN),
-                      ArchanaChoice.full => l.archanaFull(names.length),
-                    }, style: tt.labelLarge),
-              ),
-          ]),
-        ],
+          ),
         section(Bi((l) => l.sankalpamFor(app.devoteeName.isEmpty ? l.devotee : app.devoteeName), style: tt.titleMedium)),
         GoldCard(
           child: Text(sankalpam.full, style: tt.bodyMedium?.copyWith(height: 1.6)),
@@ -144,21 +123,10 @@ class _PoojaSetupBodyState extends State<PoojaSetupBody> {
         FilledButton(
           key: const Key('begin-pooja'),
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(60)),
-          onPressed: () {
-            var v = vidhanam;
-            if (_archana != ArchanaChoice.none) {
-              final list = _archana == ArchanaChoice.short ? names.take(shortN).toList() : names;
-              v = v.withArchana(PoojaStep.archana(
-                title: const LocalizedText({'en': 'Archana', 'te': 'అర్చన'}),
-                instruction: const LocalizedText({'en': 'Offer one flower for each name.', 'te': 'ప్రతి నామానికి ఒక పుష్పం సమర్పించండి.'}),
-                names: list,
-              ));
-            }
-            Navigator.of(context).push(MaterialPageRoute(
-              fullscreenDialog: true,
-              builder: (_) => PoojaScreen(deity: deity, vidhanam: v, mode: mode, sankalpamText: sankalpam.full),
-            ));
-          },
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+            fullscreenDialog: true,
+            builder: (_) => PoojaScreen(deity: deity, vidhanam: choice.vidhanam, mode: mode, sankalpamText: sankalpam.full),
+          )),
           child: Bi((l) => l.beginPooja, style: tt.titleMedium?.copyWith(color: Colors.white), align: CrossAxisAlignment.center,
               secondaryColor: K.goldSoft),
         ),
@@ -193,5 +161,79 @@ class _ModeCard extends StatelessWidget {
         Text(desc(context.l), style: tt.bodySmall?.copyWith(color: selected ? Colors.white70 : K.inkSoft)),
       ]),
     );
+  }
+}
+
+/// The two poojas a devotee chooses from in the Sannidhanam.
+class PoojaChoice {
+  const PoojaChoice(this.id, this.vidhanam);
+  final String id;
+  final PoojaVidhanam vidhanam;
+}
+
+class PoojaChoices {
+  static const archanaId = 'archana5';
+  static const guruswamyId = 'guruswamy_nitya';
+
+  /// The god's one Archana: its namavali, voiced by the short recording
+  /// when there is one (Ayyappa: Guruswamy's 16-name Archana), else the full
+  /// recording, else shown silently.
+  static PoojaStep? archanaStep(PackRepository repo, DeityPack d) {
+    for (final id in [...d.stotras, ...d.chantings]) {
+      final s = repo.stotras[id];
+      if (s == null || !(s.category == 'ashtottaram' || s.category == 'saranam')) continue;
+      final rec = !s.shortSung.isPlaceholder ? s.shortSung : s.sung;
+      final names = s.lines.length > 16 && !s.shortSung.isPlaceholder ? s.lines.take(16).toList() : s.lines;
+      final step = PoojaStep.archana(
+        title: const LocalizedText({'en': 'Archana', 'te': 'అర్చన'}),
+        instruction: const LocalizedText({'en': 'Offer one flower for each name.', 'te': 'ప్రతి నామానికి ఒక పుష్పం సమర్పించండి.'}),
+        names: names,
+      );
+      return step.withVoice(rec);
+    }
+    return null;
+  }
+
+  /// 1. 5-minute Archana: the short nitya pooja with the Archana in it.
+  /// 2. Guruswamy Nitya Pooja: every step in Guruswamy's voice.
+  static List<PoojaChoice> of(PackRepository repo, DeityPack d) {
+    final base = d.pooja('nitya5') ?? d.poojas.first;
+    final archana = archanaStep(repo, d);
+    final five = PoojaVidhanam(
+      id: archanaId,
+      name: const LocalizedText({'en': '5-minute Archana', 'te': '5 నిమిషాల అర్చన'}),
+      lengthMin: 5,
+      steps: archana == null ? base.steps : base.withArchana(archana).steps,
+    );
+    final gs = d.pooja(guruswamyId);
+    return [
+      PoojaChoice(archanaId, five),
+      if (gs != null)
+        PoojaChoice(guruswamyId, PoojaVidhanam(
+          id: gs.id,
+          name: const LocalizedText({'en': 'Guruswamy Nitya Pooja', 'te': 'గురుస్వామి నిత్య పూజ'}),
+          lengthMin: gs.lengthMin,
+          steps: gs.steps,
+        )),
+    ];
+  }
+}
+
+/// The god's painted sanctum plate (Ayyappa today); other gods keep the
+/// stand-in until the team supplies their plates.
+class DeityPlate extends StatelessWidget {
+  const DeityPlate({super.key, required this.deity, required this.fallback});
+  final DeityPack deity;
+  final Widget fallback;
+
+  static const plates = {'ayyappa'};
+  static String? assetFor(String id) => plates.contains(id) ? 'assets/plates/$id.jpg' : null;
+
+  @override
+  Widget build(BuildContext context) {
+    final a = assetFor(deity.id);
+    if (a == null) return fallback;
+    return Image.asset(a, key: Key('deity-plate-${deity.id}'), fit: BoxFit.cover, alignment: const Alignment(0, -0.35),
+        errorBuilder: (_, _, _) => fallback);
   }
 }

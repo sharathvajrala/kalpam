@@ -159,8 +159,8 @@ void main() {
     await shot(t, '01-sannidhanam-setup');
     await tapKey(t, const Key('mode-handsOn'));
     final list = find.descendant(of: find.byType(PoojaSetupBody), matching: find.byType(Scrollable)).first;
-    await t.scrollUntilVisible(find.byKey(const Key('archana-short')), 200, scrollable: list);
-    await tapKey(t, const Key('archana-short'));
+    await t.scrollUntilVisible(find.byKey(const Key('pooja-choice-archana5')), 200, scrollable: list);
+    await tapKey(t, const Key('pooja-choice-archana5'));
     await t.scrollUntilVisible(find.byKey(const Key('begin-pooja')), 200, scrollable: list);
     await tapKey(t, const Key('begin-pooja'));
 

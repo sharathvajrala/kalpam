@@ -413,10 +413,6 @@ class _RitualScreenState extends State<RitualScreen> {
             Expanded(child: BiL(plan.deity.name, style: tt.titleMedium?.copyWith(color: K.maroon))),
             if (app.dayGodMode) Bi((l) => l.godByDay, style: tt.labelSmall?.copyWith(color: K.gold), align: CrossAxisAlignment.end),
           ]),
-          if (widget.slot == RitualSlot.morning && plan.archana != null && _step == 0 && !_complete) ...[
-            const SizedBox(height: 12),
-            ArchanaFormChips(slot: widget.slot),
-          ],
           if (sanctumOpen) ...[
             const SizedBox(height: 12),
             OutlinedButton.icon(
@@ -691,29 +687,3 @@ class _RitualScreenState extends State<RitualScreen> {
   }
 }
 
-/// Full / short archana for today (remembered as the next day's default).
-class ArchanaFormChips extends StatelessWidget {
-  const ArchanaFormChips({super.key, required this.slot});
-  final RitualSlot slot;
-  @override
-  Widget build(BuildContext context) {
-    final app = context.app;
-    final planner = app.ritualPlanner;
-    final form = app.archanaFormFor(app.today);
-    final tt = Theme.of(context).textTheme;
-    return Wrap(spacing: 8, children: [
-      for (final f in ArchanaForm.values)
-        ChoiceChip(
-          key: Key('archana-form-${f.name}'),
-          selected: form == f,
-          onSelected: (_) => app.setArchanaForm(f),
-          label: Bi(
-            (l) => f == ArchanaForm.full
-                ? l.archanaFullN(planner.archanaNames(app.deity, f).length)
-                : l.archanaShortN(planner.archanaNames(app.deity, f).length),
-            style: tt.labelLarge,
-          ),
-        ),
-    ]);
-  }
-}

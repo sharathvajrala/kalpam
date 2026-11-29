@@ -119,6 +119,7 @@
    }
   }
  },
+ "choosePooja": "Choose your pooja",
  "beginPooja": "Begin Pooja",
  "stepOf": "Step {n} of {total}",
  "@stepOf": {
