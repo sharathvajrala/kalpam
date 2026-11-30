@@ -20,6 +20,7 @@ import 'package:kalpam/app/app.dart';
 import 'package:kalpam/app/app_state.dart';
 import 'package:kalpam/core/audio/audio_manifest.dart';
 import 'package:kalpam/core/audio/kalpam_audio.dart';
+import 'package:kalpam/core/audio/sequence_program.dart';
 import 'package:kalpam/core/content/pack_repository.dart';
 import 'package:kalpam/core/rituals/daily_rituals.dart' show RitualSlot;
 import 'package:kalpam/features/rituals/ritual_screen.dart';
@@ -94,11 +95,13 @@ void main() {
       await t.tap(play);
     }
     var last = '';
+    SequenceProgram? ritualQueue;
     var pauseShot = false, archanaShot = false, songShot = false;
     final clock = Stopwatch()..start();
     for (var i = 0; i < 1500 && find.byKey(const Key('ritual-complete')).evaluate().isEmpty; i++) {
       await wait(t, 1000);
       final p = KalpamAudio.instance.program;
+      if (p is SequenceProgram) ritualQueue = p;
       final heard = p != null && p.playing;
       final desc = heard ? '${p.id} ${p.title}' : 'nothing';
       if (desc != last) {
@@ -143,13 +146,38 @@ void main() {
     archanaRecited = false;
     await wait(t, 1000);
     await shot(t, '$god-ritual-complete');
+    // The queue's own timestamps: prompt end -> 05b start must be ~5.0 s.
+    for (final x in ritualQueue?.log ?? const <String>[]) {
+      _log('KALPAM_AUDIT $god ritual queue $x');
+    }
+    final q = ritualQueue;
+    if (q != null) {
+      int? at(String id) {
+        final i = q.segments.indexWhere((x) => x.id == id);
+        if (i < 0) return null;
+        final m = q.log.map((l) => RegExp('start #${i + 1} $id at=(\\d+)ms').firstMatch(l)).whereType<RegExpMatch>().firstOrNull;
+        return m == null ? null : int.parse(m.group(1)!);
+      }
+      final pi = q.segments.indexWhere((x) => x.id == 'sankalpam-prompt');
+      final promptStart = at('sankalpam-prompt'), b = at('sankalpam-05b');
+      final promptLen = pi < 0 ? null : q.durationOf(pi)?.inMilliseconds;
+      if (promptStart != null && b != null && promptLen != null) {
+        _log('KALPAM_AUDIT $god ritual PAUSE prompt end=${promptStart + promptLen}ms 05b start=${b}ms gap=${b - promptStart - promptLen}ms (no tap)');
+      } else {
+        _log('KALPAM_AUDIT $god ritual PAUSE could not measure (prompt=$promptStart len=$promptLen 05b=$b)');
+      }
+    }
     _log('KALPAM_AUDIT $god ritual complete=${find.byKey(const Key('ritual-complete')).evaluate().isNotEmpty} in ${clock.elapsed.inSeconds}s');
     KalpamApp.navigatorKey.currentState!.popUntil((r) => r.isFirst);
     await wait(t, 1500);
   }
 
+  /// The god's pooja in the Sannidhanam: the 5-minute Archana, or for
+  /// Ayyappa the full Guruswamy Nitya Pooja (build 20 proof: 36 steps,
+  /// 36 starts in order).
   Future<void> dailyPooja(WidgetTester t, AppState state) async {
     final god = state.deity.id;
+    final choiceId = god == 'ayyappa' ? PoojaChoices.guruswamyId : PoojaChoices.archanaId;
     KalpamShell.go(0);
     await wait(t, 1200);
     final btn = find.byKey(const ValueKey('my-god-pooja'));
@@ -166,7 +194,7 @@ void main() {
       return;
     }
     final list = find.descendant(of: setup, matching: find.byType(Scrollable)).first;
-    final choice = find.byKey(const Key('pooja-choice-${PoojaChoices.archanaId}'));
+    final choice = find.byKey(Key('pooja-choice-$choiceId'));
     await t.scrollUntilVisible(choice, 200, scrollable: list);
     await t.tap(choice);
     await wait(t, 400);
@@ -178,7 +206,7 @@ void main() {
     }
     await shot(t, '$god-sannidhanam-setup');
     await t.scrollUntilVisible(find.byKey(const Key('begin-pooja')), 200, scrollable: list);
-    _log('KALPAM_INPUT $god tap Begin (5-minute Archana, Watch Mode)');
+    _log('KALPAM_INPUT $god tap Begin ($choiceId, Watch Mode)');
     TtsVoice.log.clear();
     await t.tap(find.byKey(const Key('begin-pooja')));
     for (var i = 0; i < 60 && (PoojaScreen.debugSession.value?.status ?? PoojaStatus.notStarted) == PoojaStatus.notStarted; i++) {
@@ -195,7 +223,7 @@ void main() {
     }
     var lastStep = -1, pauseShot = false;
     final clock = Stopwatch()..start();
-    for (var i = 0; i < 900 && s.status != PoojaStatus.completed; i++) {
+    for (var i = 0; i < 2700 && s.status != PoojaStatus.completed; i++) {
       await wait(t, 1000);
       if (s.stepIndex != lastStep) {
         lastStep = s.stepIndex;
@@ -215,6 +243,14 @@ void main() {
     for (final x in s.playLog) {
       _log('KALPAM_AUDIT $god pooja log $x');
     }
+    for (final x in s.program?.log ?? const <String>[]) {
+      _log('KALPAM_AUDIT $god pooja queue $x');
+    }
+    final starts = [
+      for (final x in s.playLog)
+        if (RegExp(r'start step (\d+)/').hasMatch(x)) RegExp(r'start step (\d+)/').firstMatch(x)!.group(1)!,
+    ];
+    _log('KALPAM_AUDIT $god pooja step starts (${starts.length} of ${s.stepCount}): ${starts.join(',')}');
     _log('KALPAM_AUDIT $god pooja completed=${s.status == PoojaStatus.completed} in ${clock.elapsed.inSeconds}s');
     KalpamApp.navigatorKey.currentState!.popUntil((r) => r.isFirst);
     await wait(t, 2000);

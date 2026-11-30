@@ -149,6 +149,19 @@ class SequenceProgram extends AudioProgram {
   static Duration watchdogGrace = const Duration(seconds: 15);
   Duration _segPlayed = Duration.zero;
 
+  /// Stall guard (build 20 defect): while playing, the position must move.
+  /// When it has not moved for [stallAfter], the player is nudged to go on
+  /// from the SAME position (never the start of the step); after
+  /// [stallNudges] nudges with no movement the queue moves to the next
+  /// segment. The name pause is a fixed 5.0 s: it is never held longer
+  /// than [pauseCap].
+  static Duration stallAfter = const Duration(seconds: 4);
+  static int stallNudges = 2;
+  static Duration pauseCap = const Duration(milliseconds: 6000);
+  Duration _still = Duration.zero;
+  int _nudges = 0;
+  int _lastPos = -1;
+
   void _onTick() {
     if (_player.completed) {
       _end();
@@ -156,7 +169,43 @@ class SequenceProgram extends AudioProgram {
     }
     if (_playing) {
       _segPlayed += tick;
-      final len = _player.durationOf(_index);
+      if (segments[_index].isPause && _segPlayed > pauseCap && _player.index == _index) {
+        _log('pause #${_index + 1} held ${_segPlayed.inMilliseconds}ms: going on to the next segment by itself');
+        _segPlayed = Duration.zero;
+        if (_index + 1 >= segments.length) {
+          unawaited(_player.pause());
+          _end();
+        } else {
+          unawaited(_goTo(_index + 1, reason: 'pause-cap'));
+        }
+        return;
+      }
+      final now = _player.position.inMilliseconds;
+      if (now == _lastPos && _player.index == _index) {
+        _still += tick;
+        if (_still >= stallAfter) {
+          _still = Duration.zero;
+          if (_nudges < stallNudges) {
+            _nudges++;
+            _log('stall #${_index + 1} ${segments[_index].id} at ${now}ms: resuming from the same position (nudge $_nudges)');
+            unawaited(_player.seek(Duration(milliseconds: now), index: _index).then((_) => _player.play()));
+          } else if (_index + 1 >= segments.length) {
+            _log('stall #${_index + 1} ${segments[_index].id} at ${now}ms: last segment, ending');
+            unawaited(_player.pause());
+            _end();
+            return;
+          } else {
+            _log('stall #${_index + 1} ${segments[_index].id} at ${now}ms: moving on to the next segment');
+            _nudges = 0;
+            unawaited(_goTo(_index + 1, reason: 'stall'));
+            return;
+          }
+        }
+      } else {
+        _still = Duration.zero;
+        _lastPos = now;
+      }
+      final len = _player.durationOf(_index) ?? (segments[_index].isPause ? namePauseDuration : null);
       if (len != null && _segPlayed > len + watchdogGrace) {
         _log(
           'watchdog #${_index + 1} ${segments[_index].id}: no end after ${_segPlayed.inMilliseconds}ms '
@@ -183,6 +232,8 @@ class SequenceProgram extends AudioProgram {
     if (i != _index) {
       _index = i;
       _segPlayed = Duration.zero;
+      _nudges = 0;
+      _still = Duration.zero;
       // at= the real start (this tick minus how far the segment already is),
       // so joins are measured without the 50 ms tick.
       _log('start #${i + 1} ${segments[i].id} at=${_since.elapsedMilliseconds - pos}ms');
@@ -235,13 +286,17 @@ class SequenceProgram extends AudioProgram {
   @override
   Future<void> setVolume(double v) => _player.setVolume(v);
 
-  Future<void> _goTo(int i) async {
+  Future<void> _goTo(int i, {String reason = 'skip'}) async {
     if (i < 0 || i >= segments.length) return;
     await _ensureLoaded();
     await _player.seek(Duration.zero, index: i);
     _index = i;
     _segPlayed = Duration.zero;
-    _log('skip to #${i + 1} ${segments[i].id}');
+    _nudges = 0;
+    _still = Duration.zero;
+    _lastPos = -1;
+    _log('${reason == 'skip' ? 'skip to' : 'start'} #${i + 1} ${segments[i].id}${reason == 'skip' ? '' : ' ($reason)'}');
+    if (_playing) unawaited(_player.play());
     onSegment?.call(i);
     notifyListeners();
   }

@@ -59,7 +59,13 @@ class RitualScreen extends StatefulWidget {
     if (a == null) return null;
     final prompt = Recitation.recordingFor(st!.voiceNamePrompt);
     final archana = plan.archana;
-    final archanaRec = archana == null ? null : Recitation.recordingFor(archana.stotra?.shortSung ?? MediaRef.none);
+    // The short (16-name) recording when there is one, else the god's full
+    // Archana recording: the queue never stops at the Archana to wait for a
+    // tap (build 20: Shiva's flow went quiet after the name pause).
+    final archanaRec = archana == null
+        ? null
+        : Recitation.recordingFor(archana.stotra?.shortSung ?? MediaRef.none) ??
+            Recitation.recordingFor(archana.stotra?.sung ?? MediaRef.none);
     // The moola mantram opens the Archana (founder, 29 Nov 2026); it enters
     // the queue once its recording is bundled.
     final mantram = stepRecording(plan.steps.where((s) => s.kind == RitualStepKind.mantram).firstOrNull);

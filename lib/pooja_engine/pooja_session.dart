@@ -167,7 +167,12 @@ class PoojaSession extends ChangeNotifier {
   /// through the morning ritual's sequence engine (05a, prompt, the 5.0 s
   /// pause, 05b ...). The sanctum follows the queue step by step.
   static const dailyPoojaId = 'guruswamy_daily';
-  bool get sequenced => vidhanam.id == dailyPoojaId && sequencePlayer != null;
+  ///
+  /// The Guruswamy Nitya Pooja plays through the same queue (build 20
+  /// defect: a stall or interruption restarted the whole step, so the
+  /// founder heard steps repeat). In the queue a pause, a call or a stall
+  /// resumes inside the step; nothing restarts a step from its beginning.
+  bool get sequenced => (vidhanam.id == dailyPoojaId || vidhanam.id == guidedPoojaId) && sequencePlayer != null;
   SequenceProgram? program;
   List<int> _segStep = const [];
 
