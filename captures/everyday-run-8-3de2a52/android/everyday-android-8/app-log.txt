@@ -1,0 +1,458 @@
+I/flutter (10438): KALPAM_AUDIT bundle: 81 audio assets in the built app
+I/flutter (10438): KALPAM_AUDIT ===== shiva (2026-11-30) platform=android
+I/flutter (10438): KALPAM_CAPTURE shiva-start t=2026-11-30T04:45:21.670694
+I/flutter (10438): KALPAM_AUDIT shiva today ready=true
+I/flutter (10438): KALPAM_AUDIT shiva ritual plan 1. sankalpam-05a=assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 in-bundle=yes
+I/flutter (10438): KALPAM_AUDIT shiva ritual plan 2. sankalpam-prompt=assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 in-bundle=yes
+I/flutter (10438): KALPAM_AUDIT shiva ritual plan 3. name-pause=assets/audio/pause-5s.wav in-bundle=yes
+I/flutter (10438): KALPAM_AUDIT shiva ritual plan 4. sankalpam-05b=assets/audio/guruswamy/shiva-step-05b-sankalpam-after-name.mp3 in-bundle=yes
+I/flutter (10438): KALPAM_AUDIT shiva ritual plan 5. mantram=assets/audio/guruswamy/shiva-moola-mantram-guruswamy.mp3 in-bundle=yes
+I/flutter (10438): KALPAM_AUDIT shiva ritual plan 6. archana:16=silent 
+I/flutter (10438): KALPAM_AUDIT shiva ritual plan 7. song:lingashtakam=assets/audio/lingashtakam.mp3 in-bundle=yes
+I/flutter (10438): KALPAM_AUDIT shiva ritual plan 8. aarti=silent 
+I/flutter (10438): KALPAM_QUEUE ritual-steps:shiva:morning 8 parts: 1.sankalpam-05a=assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 2.sankalpam-prompt=assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 3.name-pause=assets/audio/pause-5s.wav 4.sankalpam-05b=assets/audio/guruswamy/shiva-step-05b-sankalpam-after-name.mp3 5.mantram=assets/audio/guruswamy/shiva-moola-mantram-guruswamy.mp3 6.archana:16=silent 7.song:lingashtakam=assets/audio/lingashtakam.mp3 8.aarti=silent
+I/flutter (10438): KALPAM_SHOT e01-shiva-ritual-open
+I/flutter (10438): KALPAM_AUDIT shiva ritual sankalpam play-button=true placeholder-chip=false
+I/flutter (10438): KALPAM_INPUT shiva tap Play
+I/flutter (10438): KALPAM_QUEUE ritual:shiva repeat=off shuffle=off 5 segments: 1.sankalpam-05a 2.sankalpam-prompt 3.name-pause 4.sankalpam-05b 5.mantram
+I/flutter (10438): KALPAM_AUDIT shiva ritual t=1s now: ఉదయ నిత్య అర్చన | శ్రీ శివుడు | సంకల్పం | 1/5 | paused | 0s/0s
+I/flutter (10438): KALPAM_SEQ ritual:shiva +5ms start #1 sankalpam-05a
+I/flutter (10438): KALPAM_SEQ ritual:shiva +327ms audible #1 at=13ms
+I/flutter (10438): KALPAM_AUDIT shiva ritual t=2s now: ఉదయ నిత్య అర్చన | శ్రీ శివుడు | సంకల్పం | 1/5 | playing | 0s/53s
+I/flutter (10438): KALPAM_SEQ ritual:shiva +53813ms start #2 sankalpam-prompt at=53786ms
+I/flutter (10438): KALPAM_SEQ ritual:shiva +58311ms start #3 name-pause at=58281ms
+I/flutter (10438): KALPAM_SANKALPAM name pause: Bharadwaja గోత్రోద్భవస్య Rama నామధేయస్య (5.0 s)
+I/flutter (10438): KALPAM_VOICE sankalpam name line: te-in-x-tem-network [te-IN] - male te-IN voice (te-in-x-tem)
+I/flutter (10438): KALPAM_SHOT e02-shiva-ritual-name-pause
+I/flutter (10438): KALPAM_SEQ ritual:shiva +63362ms start #4 sankalpam-05b at=63354ms
+I/flutter (10438): KALPAM_SEQ ritual:shiva +102561ms start #5 mantram at=102541ms
+I/flutter (10438): KALPAM_SEQ ritual:shiva +109662ms end of queue
+I/flutter (10438): KALPAM_RITUAL shiva archana has no recording: names on screen, moving on by itself
+I/flutter (10438): KALPAM_AUDIT shiva ritual t=111s now: idle
+I/flutter (10438): KALPAM_SHOT e03-shiva-ritual-archana
+I/flutter (10438): KALPAM_RITUAL recording lingashtakam for shiva
+I/flutter (10438): KALPAM_AUDIT shiva ritual t=159s now: లింగాష్టకం | శ్రీ శివుడు | లింగాష్టకం | 1/1 | playing | 0s/198s
+I/flutter (10438): KALPAM_SHOT e04-shiva-ritual-day-song
+I/flutter (10438): KALPAM_AUDIT shiva ritual t=359s now: idle
+I/flutter (10438): KALPAM_RITUAL shiva step 6 aarti: text only, moving on by itself
+I/flutter (10438): KALPAM_SHOT e05-shiva-ritual-complete
+I/flutter (10438): KALPAM_AUDIT shiva ritual queue KALPAM_SEQ ritual:shiva +5ms start #1 sankalpam-05a
+I/flutter (10438): KALPAM_AUDIT shiva ritual queue KALPAM_SEQ ritual:shiva +327ms audible #1 at=13ms
+I/flutter (10438): KALPAM_AUDIT shiva ritual queue KALPAM_SEQ ritual:shiva +53813ms start #2 sankalpam-prompt at=53786ms
+I/flutter (10438): KALPAM_AUDIT shiva ritual queue KALPAM_SEQ ritual:shiva +58311ms start #3 name-pause at=58281ms
+I/flutter (10438): KALPAM_AUDIT shiva ritual queue KALPAM_SEQ ritual:shiva +63362ms start #4 sankalpam-05b at=63354ms
+I/flutter (10438): KALPAM_AUDIT shiva ritual queue KALPAM_SEQ ritual:shiva +102561ms start #5 mantram at=102541ms
+I/flutter (10438): KALPAM_AUDIT shiva ritual queue KALPAM_SEQ ritual:shiva +109662ms end of queue
+I/flutter (10438): KALPAM_AUDIT shiva ritual PAUSE prompt end=58298ms 05b start=63354ms gap=5056ms (no tap)
+I/flutter (10438): KALPAM_AUDIT shiva ritual complete=true in 368s
+I/flutter (10438): KALPAM_INPUT shiva tap Daily Pooja
+I/flutter (10438): KALPAM_SHOT e06-shiva-sannidhanam-setup
+I/flutter (10438): KALPAM_QUEUE pooja:archana5 mode=watch repeat=off 10 steps, 5 recordings, repeated=none: 1.sankalpam=step_05a 1.sankalpam=step_05_prompt 1.sankalpam=step_05b 3.deepam=step_03 6.moolamantram=moola_mantram
+I/flutter (10438): KALPAM_SEQ pooja:archana5 +0ms start step 1/10 sankalpam placeholder://audio/voiceguide/sankalpam
+I/flutter (10438): KALPAM_VOICE +0ms play assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 preloaded=false
+I/flutter (10438): KALPAM_INPUT shiva tap Begin (archana5, Watch Mode) attempt 1
+I/flutter (10438): KALPAM_AUDIT shiva pooja plan 1. sankalpam voice=placeholder://audio/voiceguide/sankalpam split=manifest://audio.gs.shiva.step_05a+manifest://audio.gs.shiva.step_05_prompt+pause+manifest://audio.gs.shiva.step_05b
+I/flutter (10438): KALPAM_AUDIT shiva pooja plan 2. bell voice=placeholder://audio/voiceguide/bell
+I/flutter (10438): KALPAM_AUDIT shiva pooja plan 3. deepam voice=manifest://audio.gs.shiva.step_03
+I/flutter (10438): KALPAM_AUDIT shiva pooja plan 4. pushpam voice=placeholder://audio/voiceguide/pushpam
+I/flutter (10438): KALPAM_AUDIT shiva pooja plan 5. naivedyam voice=placeholder://audio/voiceguide/naivedyam
+I/flutter (10438): KALPAM_AUDIT shiva pooja plan 6. moolamantram voice=manifest://audio.gs.shiva.moola_mantram
+I/flutter (10438): KALPAM_AUDIT shiva pooja plan 7. archana voice=placeholder://audio/stotra/shiva_ashtottaram/sung
+I/flutter (10438): KALPAM_AUDIT shiva pooja plan 8. aarti voice=placeholder://audio/voiceguide/aarti
+I/flutter (10438): KALPAM_AUDIT shiva pooja plan 9. namaskaram voice=placeholder://audio/voiceguide/namaskaram
+I/flutter (10438): KALPAM_AUDIT shiva pooja plan 10. closing voice=placeholder://audio/voiceguide/closing
+I/flutter (10438): KALPAM_AUDIT shiva pooja t=1s step 1 sankalpam
+I/flutter (10438): KALPAM_SHOT e07-shiva-pooja-step-01-sankalpam
+I/flutter (10438): KALPAM_VOICE +53262ms done assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3
+I/flutter (10438): KALPAM_VOICE +53266ms play assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 preloaded=true
+I/flutter (10438): KALPAM_VOICE +57851ms done assets/audio/guruswamy/step-05-prompt-guruswamy.mp3
+I/flutter (10438): KALPAM_SEQ pooja:archana5 +58089ms name pause start (5.0 s)
+I/flutter (10438): KALPAM_VOICE sankalpam name line: te-in-x-tem-network [te-IN] - male te-IN voice (te-in-x-tem)
+I/flutter (10438): KALPAM_SHOT e08-shiva-pooja-name-pause
+I/flutter (10438): KALPAM_SEQ pooja:archana5 +63091ms name pause end
+I/flutter (10438): KALPAM_VOICE +62856ms play assets/audio/guruswamy/shiva-step-05b-sankalpam-after-name.mp3 preloaded=true
+I/flutter (10438): KALPAM_VOICE +102115ms done assets/audio/guruswamy/shiva-step-05b-sankalpam-after-name.mp3
+I/flutter (10438): KALPAM_SEQ pooja:archana5 +102354ms start step 2/10 bell placeholder://audio/voiceguide/bell
+I/flutter (10438): KALPAM_AUDIT shiva pooja t=101s step 2 bell
+I/flutter (10438): KALPAM_SHOT e09-shiva-pooja-step-02-bell
+I/flutter (10438): KALPAM_SEQ pooja:archana5 +107358ms start step 3/10 deepam manifest://audio.gs.shiva.step_03
+I/flutter (10438): KALPAM_VOICE +107122ms play assets/audio/guruswamy/step-03-deeparadhana.mp3 preloaded=true
+I/flutter (10438): KALPAM_AUDIT shiva pooja t=107s step 3 deepam
+I/flutter (10438): KALPAM_SHOT e10-shiva-pooja-step-03-deepam
+I/flutter (10438): KALPAM_VOICE +128145ms done assets/audio/guruswamy/step-03-deeparadhana.mp3
+I/flutter (10438): KALPAM_SEQ pooja:archana5 +128384ms start step 4/10 pushpam placeholder://audio/voiceguide/pushpam
+I/flutter (10438): KALPAM_AUDIT shiva pooja t=127s step 4 pushpam
+I/flutter (10438): KALPAM_SHOT e11-shiva-pooja-step-04-pushpam
+I/flutter (10438): KALPAM_SEQ pooja:archana5 +140385ms start step 5/10 naivedyam placeholder://audio/voiceguide/naivedyam
+I/flutter (10438): KALPAM_AUDIT shiva pooja t=139s step 5 naivedyam
+I/flutter (10438): KALPAM_SHOT e12-shiva-pooja-step-05-naivedyam
+I/flutter (10438): KALPAM_SEQ pooja:archana5 +150389ms start step 6/10 moolamantram manifest://audio.gs.shiva.moola_mantram
+I/flutter (10438): KALPAM_VOICE +150154ms play assets/audio/guruswamy/shiva-moola-mantram-guruswamy.mp3 preloaded=true
+I/flutter (10438): KALPAM_AUDIT shiva pooja t=150s step 6 moolamantram
+I/flutter (10438): KALPAM_SHOT e13-shiva-pooja-step-06-moolamantram
+I/flutter (10438): KALPAM_VOICE +157270ms done assets/audio/guruswamy/shiva-moola-mantram-guruswamy.mp3
+I/flutter (10438): KALPAM_SEQ pooja:archana5 +157510ms start step 7/10 archana placeholder://audio/stotra/shiva_ashtottaram/sung
+I/flutter (10438): KALPAM_AUDIT shiva pooja t=157s step 7 archana
+I/flutter (10438): KALPAM_SHOT e14-shiva-pooja-step-07-archana
+I/flutter (10438): KALPAM_SEQ pooja:archana5 +197512ms start step 8/10 aarti placeholder://audio/voiceguide/aarti
+I/flutter (10438): KALPAM_AUDIT shiva pooja t=197s step 8 aarti
+I/flutter (10438): KALPAM_SHOT e15-shiva-pooja-step-08-aarti
+I/flutter (10438): KALPAM_SEQ pooja:archana5 +217514ms start step 9/10 namaskaram placeholder://audio/voiceguide/namaskaram
+I/flutter (10438): KALPAM_AUDIT shiva pooja t=216s step 9 namaskaram
+I/flutter (10438): KALPAM_SHOT e16-shiva-pooja-step-09-namaskaram
+I/flutter (10438): KALPAM_SEQ pooja:archana5 +227518ms start step 10/10 closing placeholder://audio/voiceguide/closing
+I/flutter (10438): KALPAM_AUDIT shiva pooja t=227s step 10 closing
+I/flutter (10438): KALPAM_SHOT e17-shiva-pooja-step-10-closing
+I/flutter (10438): KALPAM_SHOT e18-shiva-pooja-complete
+I/flutter (10438): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +53262ms done assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3
+I/flutter (10438): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +53266ms play assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 preloaded=true in-bundle=yes
+I/flutter (10438): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +57851ms done assets/audio/guruswamy/step-05-prompt-guruswamy.mp3
+I/flutter (10438): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +62856ms play assets/audio/guruswamy/shiva-step-05b-sankalpam-after-name.mp3 preloaded=true in-bundle=yes
+I/flutter (10438): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +102115ms done assets/audio/guruswamy/shiva-step-05b-sankalpam-after-name.mp3
+I/flutter (10438): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +107122ms play assets/audio/guruswamy/step-03-deeparadhana.mp3 preloaded=true in-bundle=yes
+I/flutter (10438): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +128145ms done assets/audio/guruswamy/step-03-deeparadhana.mp3
+I/flutter (10438): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +150154ms play assets/audio/guruswamy/shiva-moola-mantram-guruswamy.mp3 preloaded=true in-bundle=yes
+I/flutter (10438): KALPAM_AUDIT shiva pooja voice KALPAM_VOICE +157270ms done assets/audio/guruswamy/shiva-moola-mantram-guruswamy.mp3
+I/flutter (10438): KALPAM_AUDIT shiva pooja log KALPAM_QUEUE pooja:archana5 mode=watch repeat=off 10 steps, 5 recordings, repeated=none: 1.sankalpam=step_05a 1.sankalpam=step_05_prompt 1.sankalpam=step_05b 3.deepam=step_03 6.moolamantram=moola_mantram
+I/flutter (10438): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +0ms start step 1/10 sankalpam placeholder://audio/voiceguide/sankalpam
+I/flutter (10438): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +58089ms name pause start (5.0 s)
+I/flutter (10438): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +63091ms name pause end
+I/flutter (10438): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +102354ms start step 2/10 bell placeholder://audio/voiceguide/bell
+I/flutter (10438): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +107358ms start step 3/10 deepam manifest://audio.gs.shiva.step_03
+I/flutter (10438): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +128384ms start step 4/10 pushpam placeholder://audio/voiceguide/pushpam
+I/flutter (10438): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +140385ms start step 5/10 naivedyam placeholder://audio/voiceguide/naivedyam
+I/flutter (10438): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +150389ms start step 6/10 moolamantram manifest://audio.gs.shiva.moola_mantram
+I/flutter (10438): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +157510ms start step 7/10 archana placeholder://audio/stotra/shiva_ashtottaram/sung
+I/flutter (10438): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +197512ms start step 8/10 aarti placeholder://audio/voiceguide/aarti
+I/flutter (10438): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +217514ms start step 9/10 namaskaram placeholder://audio/voiceguide/namaskaram
+I/flutter (10438): KALPAM_AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +227518ms start step 10/10 closing placeholder://audio/voiceguide/closing
+I/flutter (10438): KALPAM_AUDIT shiva pooja step starts (10 of 10): 1,2,3,4,5,6,7,8,9,10
+I/flutter (10438): KALPAM_AUDIT shiva pooja completed=true in 257s
+I/flutter (10438): KALPAM_AUDIT ===== ayyappa (2026-12-01) platform=android
+I/flutter (10438): KALPAM_CAPTURE ayyappa-start t=2026-11-30T04:56:16.314270
+I/flutter (10438): KALPAM_AUDIT ayyappa today ready=true
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual plan 1. opening=assets/audio/guruswamy/ayyappa-saranam-x3-guruswamy.mp3 in-bundle=yes
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual plan 2. sankalpam-05a=assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 in-bundle=yes
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual plan 3. sankalpam-prompt=assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 in-bundle=yes
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual plan 4. name-pause=assets/audio/pause-5s.wav in-bundle=yes
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual plan 5. sankalpam-05b=assets/audio/guruswamy/step-05b-sankalpam-after-name.mp3 in-bundle=yes
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual plan 6. mantram=assets/audio/guruswamy/ayyappa-saranam-x3-guruswamy.mp3 in-bundle=yes
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual plan 7. archana-16=assets/audio/guruswamy/archana-16-names-guruswamy.mp3 in-bundle=yes
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual plan 8. archana-closing=assets/audio/guruswamy/archana-closing-guruswamy.mp3 in-bundle=yes
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual plan 9. song:harivarasanam=assets/audio/harivarasanam.mp3 in-bundle=yes
+I/flutter (10438): KALPAM_QUEUE ritual-steps:ayyappa:morning 9 parts: 1.opening=assets/audio/guruswamy/ayyappa-saranam-x3-guruswamy.mp3 2.sankalpam-05a=assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 3.sankalpam-prompt=assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 4.name-pause=assets/audio/pause-5s.wav 5.sankalpam-05b=assets/audio/guruswamy/step-05b-sankalpam-after-name.mp3 6.mantram=assets/audio/guruswamy/ayyappa-saranam-x3-guruswamy.mp3 7.archana-16=assets/audio/guruswamy/archana-16-names-guruswamy.mp3 8.archana-closing=assets/audio/guruswamy/archana-closing-guruswamy.mp3 9.song:harivarasanam=assets/audio/harivarasanam.mp3
+I/flutter (10438): KALPAM_SHOT e19-ayyappa-ritual-open
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual sankalpam play-button=true placeholder-chip=false
+I/flutter (10438): KALPAM_INPUT ayyappa tap Play
+I/flutter (10438): KALPAM_QUEUE ritual:ayyappa repeat=off shuffle=off 9 segments: 1.opening 2.sankalpam-05a 3.sankalpam-prompt 4.name-pause 5.sankalpam-05b 6.mantram 7.archana-16 8.archana-closing 9.song:harivarasanam
+I/flutter (10438): KALPAM_SEQ ritual:ayyappa +0ms start #1 opening
+I/flutter (10438): KALPAM_SEQ ritual:ayyappa +187ms audible #1 at=1ms
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual t=1s now: ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/9 | playing | 0s/7s
+I/flutter (10438): KALPAM_SEQ ritual:ayyappa +8151ms start #2 sankalpam-05a at=8106ms
+I/flutter (10438): KALPAM_SEQ ritual:ayyappa +61201ms start #3 sankalpam-prompt at=61140ms
+I/flutter (10438): KALPAM_SEQ ritual:ayyappa +65651ms start #4 name-pause at=65616ms
+I/flutter (10438): KALPAM_SANKALPAM name pause: Bharadwaja గోత్రోద్భవస్య Rama నామధేయస్య (5.0 s)
+I/flutter (10438): KALPAM_VOICE sankalpam name line: te-in-x-tem-network [te-IN] - male te-IN voice (te-in-x-tem)
+I/flutter (10438): KALPAM_SHOT e20-ayyappa-ritual-name-pause
+I/flutter (10438): KALPAM_SEQ ritual:ayyappa +70701ms start #5 sankalpam-05b at=70684ms
+I/flutter (10438): KALPAM_SEQ ritual:ayyappa +104801ms start #6 mantram at=104762ms
+I/flutter (10438): KALPAM_SEQ ritual:ayyappa +112401ms start #7 archana-16 at=112351ms
+I/flutter (10438): KALPAM_SHOT e21-ayyappa-ritual-archana
+I/flutter (10438): KALPAM_SEQ ritual:ayyappa +148351ms start #8 archana-closing at=148312ms
+I/flutter (10438): KALPAM_SEQ ritual:ayyappa +154401ms start #9 song:harivarasanam at=154352ms
+I/flutter (10438): KALPAM_SEQ ritual:ayyappa +460351ms end of queue
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual t=461s now: ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 9/9 | paused | 305s/305s
+I/flutter (10438): KALPAM_SHOT e22-ayyappa-ritual-complete
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +0ms start #1 opening
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +187ms audible #1 at=1ms
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +8151ms start #2 sankalpam-05a at=8106ms
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +61201ms start #3 sankalpam-prompt at=61140ms
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +65651ms start #4 name-pause at=65616ms
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +70701ms start #5 sankalpam-05b at=70684ms
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +104801ms start #6 mantram at=104762ms
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +112401ms start #7 archana-16 at=112351ms
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +148351ms start #8 archana-closing at=148312ms
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +154401ms start #9 song:harivarasanam at=154352ms
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +460351ms end of queue
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual PAUSE prompt end=65652ms 05b start=70684ms gap=5032ms (no tap)
+I/flutter (10438): KALPAM_AUDIT ayyappa ritual complete=true in 463s
+I/flutter (10438): KALPAM_INPUT ayyappa tap Daily Pooja
+I/flutter (10438): KALPAM_SHOT e23-ayyappa-sannidhanam-setup
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +0ms start step 1/36 prarthana (queue)
+I/flutter (10438): KALPAM_QUEUE pooja:guruswamy_nitya repeat=off shuffle=off 40 segments: 1.1.prarthana 2.2.achamanam 3.3.deepam 4.4.pranayamam 5.opening 6.sankalpam-05a 7.sankalpam-prompt 8.name-pause 9.sankalpam-05b 10.6.ganapathi_dhyanam 11.7.punah_sankalpam 12.8.dhyanam 13.9.avahanam 14.10.asanam 15.11.padyam 16.12.arghyam 17.13.achamaniyam 18.14.madhuparkam 19.15.abhishekam 20.16.shuddhodaka_snanam 21.17.vastram 22.18.yagnopavitam 23.19.gandham 24.20.akshatalu 25.21.anga_pooja 26.22.moolamantram 27.23.namaskaram 28.24.pushpam 29.25.dhoopam 30.26.deepam 31.27.naivedyam 32.28.tambulam 33.29.aarti 34.30.pancharatna_namaskaram 35.31.mantrapushpam 36.32.pradakshina 37.33.kshama_prarthana 38.34.sharanu_ghosha 39.35.udvasanam 40.36.closing
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +0ms start #1 1.prarthana
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +91ms audible #1 at=3ms
+I/flutter (10438): KALPAM_INPUT ayyappa tap Begin (guruswamy_nitya, Watch Mode) attempt 1
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 1. prarthana voice=manifest://audio.gs.ayyappa.step_01
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 2. achamanam voice=manifest://audio.gs.ayyappa.step_02
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 3. deepam voice=manifest://audio.gs.ayyappa.step_03
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 4. pranayamam voice=manifest://audio.gs.ayyappa.step_04
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 5. sankalpam voice=manifest://audio.gs.ayyappa.step_05 split=manifest://audio.gs.ayyappa.step_05a+manifest://audio.gs.ayyappa.step_05_prompt+pause+manifest://audio.gs.ayyappa.step_05b
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 6. ganapathi_dhyanam voice=manifest://audio.gs.ayyappa.step_06
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 7. punah_sankalpam voice=manifest://audio.gs.ayyappa.step_07
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 8. dhyanam voice=manifest://audio.gs.ayyappa.step_08
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 9. avahanam voice=manifest://audio.gs.ayyappa.step_09
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 10. asanam voice=manifest://audio.gs.ayyappa.step_10
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 11. padyam voice=manifest://audio.gs.ayyappa.step_11
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 12. arghyam voice=manifest://audio.gs.ayyappa.step_12
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 13. achamaniyam voice=manifest://audio.gs.ayyappa.step_13
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 14. madhuparkam voice=manifest://audio.gs.ayyappa.step_14
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 15. abhishekam voice=manifest://audio.gs.ayyappa.step_15
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 16. shuddhodaka_snanam voice=manifest://audio.gs.ayyappa.step_16
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 17. vastram voice=manifest://audio.gs.ayyappa.step_17
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 18. yagnopavitam voice=manifest://audio.gs.ayyappa.step_18
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 19. gandham voice=manifest://audio.gs.ayyappa.step_19
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 20. akshatalu voice=manifest://audio.gs.ayyappa.step_20
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 21. anga_pooja voice=manifest://audio.gs.ayyappa.step_21
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 22. moolamantram voice=manifest://audio.gs.ayyappa.step_22
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 23. namaskaram voice=manifest://audio.gs.ayyappa.step_23
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 24. pushpam voice=manifest://audio.gs.ayyappa.step_24
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 25. dhoopam voice=manifest://audio.gs.ayyappa.step_25
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 26. deepam voice=manifest://audio.gs.ayyappa.step_26
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 27. naivedyam voice=manifest://audio.gs.ayyappa.step_27
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 28. tambulam voice=manifest://audio.gs.ayyappa.step_28
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 29. aarti voice=manifest://audio.gs.ayyappa.step_29
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 30. pancharatna_namaskaram voice=manifest://audio.gs.ayyappa.step_30
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 31. mantrapushpam voice=manifest://audio.gs.ayyappa.step_31
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 32. pradakshina voice=manifest://audio.gs.ayyappa.step_32
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 33. kshama_prarthana voice=manifest://audio.gs.ayyappa.step_33
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 34. sharanu_ghosha voice=manifest://audio.gs.ayyappa.step_34
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 35. udvasanam voice=manifest://audio.gs.ayyappa.step_35
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja plan 36. closing voice=manifest://audio.gs.ayyappa.step_36
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=1s step 1 prarthana
+I/flutter (10438): KALPAM_SHOT e24-ayyappa-pooja-step-01-prarthana
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +17353ms start #2 2.achamanam at=17313ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +17690ms start step 2/36 achamanam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=17s step 2 achamanam
+I/flutter (10438): KALPAM_SHOT e25-ayyappa-pooja-step-02-achamanam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +91703ms start #3 3.deepam at=91668ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +92040ms start step 3/36 deepam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=92s step 3 deepam
+I/flutter (10438): KALPAM_SHOT e26-ayyappa-pooja-step-03-deepam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +112653ms start #4 4.pranayamam at=112609ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +112990ms start step 4/36 pranayamam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=112s step 4 pranayamam
+I/flutter (10438): KALPAM_SHOT e27-ayyappa-pooja-step-04-pranayamam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +139853ms start #5 opening at=139808ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +140190ms start step 5/36 sankalpam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=140s step 5 sankalpam
+I/flutter (10438): KALPAM_SHOT e28-ayyappa-pooja-step-05-sankalpam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +147453ms start #6 sankalpam-05a at=147410ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +200453ms start #7 sankalpam-prompt at=200428ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +204953ms start #8 name-pause at=204918ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +205290ms name pause start (5.0 s WAV)
+I/flutter (10438): KALPAM_VOICE sankalpam name line: te-in-x-tem-network [te-IN] - male te-IN voice (te-in-x-tem)
+I/flutter (10438): KALPAM_SHOT e29-ayyappa-pooja-name-pause
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +210003ms start #9 sankalpam-05b at=209995ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +210340ms name pause end
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +244103ms start #10 6.ganapathi_dhyanam at=244060ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +244441ms start step 6/36 ganapathi_dhyanam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=244s step 6 ganapathi_dhyanam
+I/flutter (10438): KALPAM_SHOT e30-ayyappa-pooja-step-06-ganapathi_dhyanam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +262203ms start #11 7.punah_sankalpam at=262140ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +262540ms start step 7/36 punah_sankalpam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=262s step 7 punah_sankalpam
+I/flutter (10438): KALPAM_SHOT e31-ayyappa-pooja-step-07-punah_sankalpam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +282603ms start #12 8.dhyanam at=282548ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +282941ms start step 8/36 dhyanam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=283s step 8 dhyanam
+I/flutter (10438): KALPAM_SHOT e32-ayyappa-pooja-step-08-dhyanam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +307905ms start #13 9.avahanam at=307852ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +308243ms start step 9/36 avahanam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=307s step 9 avahanam
+I/flutter (10438): KALPAM_SHOT e33-ayyappa-pooja-step-09-avahanam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +315003ms start #14 10.asanam at=314958ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +315340ms start step 10/36 asanam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=315s step 10 asanam
+I/flutter (10438): KALPAM_SHOT e34-ayyappa-pooja-step-10-asanam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +322903ms start #15 11.padyam at=322868ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +323240ms start step 11/36 padyam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=323s step 11 padyam
+I/flutter (10438): KALPAM_SHOT e35-ayyappa-pooja-step-11-padyam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +331903ms start #16 12.arghyam at=331851ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +332240ms start step 12/36 arghyam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=331s step 12 arghyam
+I/flutter (10438): KALPAM_SHOT e36-ayyappa-pooja-step-12-arghyam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +340704ms start #17 13.achamaniyam at=340638ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +341041ms start step 13/36 achamaniyam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=340s step 13 achamaniyam
+I/flutter (10438): KALPAM_SHOT e37-ayyappa-pooja-step-13-achamaniyam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +349053ms start #18 14.madhuparkam at=349022ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +349390ms start step 14/36 madhuparkam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=349s step 14 madhuparkam
+I/flutter (10438): KALPAM_SHOT e38-ayyappa-pooja-step-14-madhuparkam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +357653ms start #19 15.abhishekam at=357584ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +357990ms start step 15/36 abhishekam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=357s step 15 abhishekam
+I/flutter (10438): KALPAM_SHOT e39-ayyappa-pooja-step-15-abhishekam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +432253ms start #20 16.shuddhodaka_snanam at=432225ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +432590ms start step 16/36 shuddhodaka_snanam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=432s step 16 shuddhodaka_snanam
+I/flutter (10438): KALPAM_SHOT e40-ayyappa-pooja-step-16-shuddhodaka_snanam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +442353ms start #21 17.vastram at=442316ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +442690ms start step 17/36 vastram (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=442s step 17 vastram
+I/flutter (10438): KALPAM_SHOT e41-ayyappa-pooja-step-17-vastram
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +450406ms start #22 18.yagnopavitam at=450386ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +450744ms start step 18/36 yagnopavitam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=450s step 18 yagnopavitam
+I/flutter (10438): KALPAM_SHOT e42-ayyappa-pooja-step-18-yagnopavitam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +459403ms start #23 19.gandham at=459346ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +459740ms start step 19/36 gandham (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=459s step 19 gandham
+I/flutter (10438): KALPAM_SHOT e43-ayyappa-pooja-step-19-gandham
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +522356ms start #24 20.akshatalu at=522332ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +522693ms start step 20/36 akshatalu (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=522s step 20 akshatalu
+I/flutter (10438): KALPAM_SHOT e44-ayyappa-pooja-step-20-akshatalu
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +531303ms start #25 21.anga_pooja at=531242ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +531640ms start step 21/36 anga_pooja (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=530s step 21 anga_pooja
+I/flutter (10438): KALPAM_SHOT e45-ayyappa-pooja-step-21-anga_pooja
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +654803ms start #26 22.moolamantram at=654748ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +655140ms start step 22/36 moolamantram (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=655s step 22 moolamantram
+I/flutter (10438): KALPAM_SHOT e46-ayyappa-pooja-step-22-moolamantram
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +673555ms start #27 23.namaskaram at=673504ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +673893ms start step 23/36 namaskaram (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=673s step 23 namaskaram
+I/flutter (10438): KALPAM_SHOT e47-ayyappa-pooja-step-23-namaskaram
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +694153ms start #28 24.pushpam at=694102ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +694490ms start step 24/36 pushpam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=693s step 24 pushpam
+I/flutter (10438): KALPAM_SHOT e48-ayyappa-pooja-step-24-pushpam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +901154ms start #29 25.dhoopam at=901139ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +901491ms start step 25/36 dhoopam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=901s step 25 dhoopam
+I/flutter (10438): KALPAM_SHOT e49-ayyappa-pooja-step-25-dhoopam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +915203ms start #30 26.deepam at=915185ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +915540ms start step 26/36 deepam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=915s step 26 deepam
+I/flutter (10438): KALPAM_SHOT e50-ayyappa-pooja-step-26-deepam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +931953ms start #31 27.naivedyam at=931917ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +932290ms start step 27/36 naivedyam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=932s step 27 naivedyam
+I/flutter (10438): KALPAM_SHOT e51-ayyappa-pooja-step-27-naivedyam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +977303ms start #32 28.tambulam at=977237ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +977640ms start step 28/36 tambulam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=977s step 28 tambulam
+I/flutter (10438): KALPAM_SHOT e52-ayyappa-pooja-step-28-tambulam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +990304ms start #33 29.aarti at=990255ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +990641ms start step 29/36 aarti (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=990s step 29 aarti
+I/flutter (10438): KALPAM_SHOT e53-ayyappa-pooja-step-29-aarti
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +1011053ms start #34 30.pancharatna_namaskaram at=1010997ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +1011390ms start step 30/36 pancharatna_namaskaram (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=1011s step 30 pancharatna_namaskaram
+I/flutter (10438): KALPAM_SHOT e54-ayyappa-pooja-step-30-pancharatna_namaskaram
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +1113253ms start #35 31.mantrapushpam at=1113224ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +1113590ms start step 31/36 mantrapushpam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=1113s step 31 mantrapushpam
+I/flutter (10438): KALPAM_SHOT e55-ayyappa-pooja-step-31-mantrapushpam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +1130804ms start #36 32.pradakshina at=1130750ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +1131140ms start step 32/36 pradakshina (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=1130s step 32 pradakshina
+I/flutter (10438): KALPAM_SHOT e56-ayyappa-pooja-step-32-pradakshina
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +1160554ms start #37 33.kshama_prarthana at=1160522ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +1160891ms start step 33/36 kshama_prarthana (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=1160s step 33 kshama_prarthana
+I/flutter (10438): KALPAM_SHOT e57-ayyappa-pooja-step-33-kshama_prarthana
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +1279753ms start #38 34.sharanu_ghosha at=1279708ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +1280090ms start step 34/36 sharanu_ghosha (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=1279s step 34 sharanu_ghosha
+I/flutter (10438): KALPAM_SHOT e58-ayyappa-pooja-step-34-sharanu_ghosha
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +1355253ms start #39 35.udvasanam at=1355220ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +1355590ms start step 35/36 udvasanam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=1355s step 35 udvasanam
+I/flutter (10438): KALPAM_SHOT e59-ayyappa-pooja-step-35-udvasanam
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +1375554ms start #40 36.closing at=1375490ms
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +1375891ms start step 36/36 closing (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja t=1375s step 36 closing
+I/flutter (10438): KALPAM_SHOT e60-ayyappa-pooja-step-36-closing
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +1384053ms end of queue
+I/flutter (10438): KALPAM_SEQ pooja:guruswamy_nitya +1384390ms end of queue
+I/flutter (10438): KALPAM_SHOT e61-ayyappa-pooja-complete
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +0ms start step 1/36 prarthana (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +17690ms start step 2/36 achamanam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +92040ms start step 3/36 deepam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +112990ms start step 4/36 pranayamam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +140190ms start step 5/36 sankalpam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +205290ms name pause start (5.0 s WAV)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +210340ms name pause end
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +244441ms start step 6/36 ganapathi_dhyanam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +262540ms start step 7/36 punah_sankalpam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +282941ms start step 8/36 dhyanam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +308243ms start step 9/36 avahanam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +315340ms start step 10/36 asanam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +323240ms start step 11/36 padyam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +332240ms start step 12/36 arghyam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +341041ms start step 13/36 achamaniyam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +349390ms start step 14/36 madhuparkam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +357990ms start step 15/36 abhishekam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +432590ms start step 16/36 shuddhodaka_snanam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +442690ms start step 17/36 vastram (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +450744ms start step 18/36 yagnopavitam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +459740ms start step 19/36 gandham (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +522693ms start step 20/36 akshatalu (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +531640ms start step 21/36 anga_pooja (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +655140ms start step 22/36 moolamantram (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +673893ms start step 23/36 namaskaram (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +694490ms start step 24/36 pushpam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +901491ms start step 25/36 dhoopam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +915540ms start step 26/36 deepam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +932290ms start step 27/36 naivedyam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +977640ms start step 28/36 tambulam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +990641ms start step 29/36 aarti (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +1011390ms start step 30/36 pancharatna_namaskaram (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +1113590ms start step 31/36 mantrapushpam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +1131140ms start step 32/36 pradakshina (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +1160891ms start step 33/36 kshama_prarthana (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +1280090ms start step 34/36 sharanu_ghosha (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +1355590ms start step 35/36 udvasanam (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +1375891ms start step 36/36 closing (queue)
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +1384390ms end of queue
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +0ms start #1 1.prarthana
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +91ms audible #1 at=3ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +17353ms start #2 2.achamanam at=17313ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +91703ms start #3 3.deepam at=91668ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +112653ms start #4 4.pranayamam at=112609ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +139853ms start #5 opening at=139808ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +147453ms start #6 sankalpam-05a at=147410ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +200453ms start #7 sankalpam-prompt at=200428ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +204953ms start #8 name-pause at=204918ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +210003ms start #9 sankalpam-05b at=209995ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +244103ms start #10 6.ganapathi_dhyanam at=244060ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +262203ms start #11 7.punah_sankalpam at=262140ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +282603ms start #12 8.dhyanam at=282548ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +307905ms start #13 9.avahanam at=307852ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +315003ms start #14 10.asanam at=314958ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +322903ms start #15 11.padyam at=322868ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +331903ms start #16 12.arghyam at=331851ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +340704ms start #17 13.achamaniyam at=340638ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +349053ms start #18 14.madhuparkam at=349022ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +357653ms start #19 15.abhishekam at=357584ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +432253ms start #20 16.shuddhodaka_snanam at=432225ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +442353ms start #21 17.vastram at=442316ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +450406ms start #22 18.yagnopavitam at=450386ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +459403ms start #23 19.gandham at=459346ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +522356ms start #24 20.akshatalu at=522332ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +531303ms start #25 21.anga_pooja at=531242ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +654803ms start #26 22.moolamantram at=654748ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +673555ms start #27 23.namaskaram at=673504ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +694153ms start #28 24.pushpam at=694102ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +901154ms start #29 25.dhoopam at=901139ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +915203ms start #30 26.deepam at=915185ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +931953ms start #31 27.naivedyam at=931917ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +977303ms start #32 28.tambulam at=977237ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +990304ms start #33 29.aarti at=990255ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +1011053ms start #34 30.pancharatna_namaskaram at=1010997ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +1113253ms start #35 31.mantrapushpam at=1113224ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +1130804ms start #36 32.pradakshina at=1130750ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +1160554ms start #37 33.kshama_prarthana at=1160522ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +1279753ms start #38 34.sharanu_ghosha at=1279708ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +1355253ms start #39 35.udvasanam at=1355220ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +1375554ms start #40 36.closing at=1375490ms
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +1384053ms end of queue
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja step starts (36 of 36): 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36
+I/flutter (10438): KALPAM_AUDIT ayyappa pooja completed=true in 1385s
+I/flutter (10438): KALPAM_CAPTURE end t=2026-11-30T05:27:27.494861

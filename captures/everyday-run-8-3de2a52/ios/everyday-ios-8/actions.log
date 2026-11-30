@@ -1,0 +1,325 @@
+03:24:15 audio recording started (BlackHole 2ch)
+03:37:08 app: AUDIT bundle: 81 audio assets in the built app
+03:37:14 app: AUDIT ===== shiva (2026-11-30) platform=ios
+03:37:14 app: CAPTURE shiva-start t=2026-11-30T03:37:13.668468
+03:37:14 app: AUDIT shiva today ready=true
+03:37:14 app: AUDIT shiva ritual plan 1. sankalpam-05a=assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 in-bundle=yes
+03:37:14 app: AUDIT shiva ritual plan 2. sankalpam-prompt=assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 in-bundle=yes
+03:37:14 app: AUDIT shiva ritual plan 3. name-pause=assets/audio/pause-5s.wav in-bundle=yes
+03:37:14 app: AUDIT shiva ritual plan 4. sankalpam-05b=assets/audio/guruswamy/shiva-step-05b-sankalpam-after-name.mp3 in-bundle=yes
+03:37:14 app: AUDIT shiva ritual plan 5. mantram=assets/audio/guruswamy/shiva-moola-mantram-guruswamy.mp3 in-bundle=yes
+03:37:14 app: AUDIT shiva ritual plan 6. archana:16=silent 
+03:37:14 app: AUDIT shiva ritual plan 7. song:lingashtakam=assets/audio/lingashtakam.mp3 in-bundle=yes
+03:37:14 app: AUDIT shiva ritual plan 8. aarti=silent 
+03:37:18 app: SHOT e01-shiva-ritual-open
+03:37:18 app: AUDIT shiva ritual sankalpam play-button=true placeholder-chip=false
+03:37:18 app: INPUT shiva tap Play
+03:37:20 app: AUDIT shiva ritual t=1s now: ఉదయ నిత్య అర్చన | శ్రీ శివుడు | సంకల్పం | 1/5 | paused | 0s/0s
+03:37:24 app: AUDIT shiva ritual t=3s now: ఉదయ నిత్య అర్చన | శ్రీ శివుడు | సంకల్పం | 1/5 | playing | 0s/53s
+03:38:22 app: SHOT e02-shiva-ritual-name-pause
+03:39:12 app: AUDIT shiva ritual t=112s now: idle
+03:39:12 app: SHOT e03-shiva-ritual-archana
+03:40:00 app: AUDIT shiva ritual t=160s now: లింగాష్టకం | శ్రీ శివుడు | లింగాష్టకం | 1/1 | playing | 0s/198s
+03:40:03 app: SHOT e04-shiva-ritual-day-song
+03:43:19 app: AUDIT shiva ritual t=360s now: idle
+03:43:28 app: SHOT e05-shiva-ritual-complete
+03:43:28 app: AUDIT shiva ritual queue KALPAM_SEQ ritual:shiva +9ms start #1 sankalpam-05a
+03:43:28 app: AUDIT shiva ritual queue KALPAM_SEQ ritual:shiva +136ms audible #1 at=35ms
+03:43:28 app: AUDIT shiva ritual queue KALPAM_SEQ ritual:shiva +53404ms start #2 sankalpam-prompt at=53339ms
+03:43:28 app: AUDIT shiva ritual queue KALPAM_SEQ ritual:shiva +57936ms start #3 name-pause at=57919ms
+03:43:28 app: AUDIT shiva ritual queue KALPAM_SEQ ritual:shiva +63031ms start #4 sankalpam-05b at=63013ms
+03:43:28 app: AUDIT shiva ritual queue KALPAM_SEQ ritual:shiva +102283ms start #5 mantram at=102242ms
+03:43:29 app: AUDIT shiva ritual queue KALPAM_SEQ ritual:shiva +109384ms end of queue
+03:43:29 app: AUDIT shiva ritual PAUSE prompt end=57851ms 05b start=63013ms gap=5162ms (no tap)
+03:43:29 app: AUDIT shiva ritual complete=true in 369s
+03:43:32 app: INPUT shiva tap Daily Pooja
+03:43:43 app: SHOT e06-shiva-sannidhanam-setup
+03:43:55 app: INPUT shiva tap Begin (archana5, Watch Mode) attempt 1
+03:43:56 app: AUDIT shiva pooja plan 1. sankalpam voice=placeholder://audio/voiceguide/sankalpam split=manifest://audio.gs.shiva.step_05a+manifest://audio.gs.shiva.step_05_prompt+pause+manifest://audio.gs.shiva.step_05b
+03:43:58 app: AUDIT shiva pooja plan 2. bell voice=placeholder://audio/voiceguide/bell
+03:43:58 app: AUDIT shiva pooja plan 3. deepam voice=manifest://audio.gs.shiva.step_03
+03:43:59 app: AUDIT shiva pooja plan 4. pushpam voice=placeholder://audio/voiceguide/pushpam
+03:43:59 app: AUDIT shiva pooja plan 5. naivedyam voice=placeholder://audio/voiceguide/naivedyam
+03:44:00 app: AUDIT shiva pooja plan 6. moolamantram voice=manifest://audio.gs.shiva.moola_mantram
+03:44:00 app: AUDIT shiva pooja plan 7. archana voice=placeholder://audio/stotra/shiva_ashtottaram/sung
+03:44:00 app: AUDIT shiva pooja plan 8. aarti voice=placeholder://audio/voiceguide/aarti
+03:44:00 app: AUDIT shiva pooja plan 9. namaskaram voice=placeholder://audio/voiceguide/namaskaram
+03:44:00 app: AUDIT shiva pooja plan 10. closing voice=placeholder://audio/voiceguide/closing
+03:44:00 app: AUDIT shiva pooja t=1s step 1 sankalpam
+03:44:01 app: SHOT e07-shiva-pooja-step-01-sankalpam
+03:44:45 app: SHOT e08-shiva-pooja-name-pause
+03:45:29 app: AUDIT shiva pooja t=102s step 2 bell
+03:45:29 app: SHOT e09-shiva-pooja-step-02-bell
+03:45:33 app: AUDIT shiva pooja t=107s step 3 deepam
+03:45:33 app: SHOT e10-shiva-pooja-step-03-deepam
+03:45:55 app: AUDIT shiva pooja t=129s step 4 pushpam
+03:45:55 app: SHOT e11-shiva-pooja-step-04-pushpam
+03:46:07 app: AUDIT shiva pooja t=141s step 5 naivedyam
+03:46:07 app: SHOT e12-shiva-pooja-step-05-naivedyam
+03:46:17 app: AUDIT shiva pooja t=151s step 6 moolamantram
+03:46:17 app: SHOT e13-shiva-pooja-step-06-moolamantram
+03:46:24 app: AUDIT shiva pooja t=158s step 7 archana
+03:46:24 app: SHOT e14-shiva-pooja-step-07-archana
+03:47:05 app: AUDIT shiva pooja t=198s step 8 aarti
+03:47:05 app: SHOT e15-shiva-pooja-step-08-aarti
+03:47:24 app: AUDIT shiva pooja t=218s step 9 namaskaram
+03:47:24 app: SHOT e16-shiva-pooja-step-09-namaskaram
+03:47:35 app: AUDIT shiva pooja t=228s step 10 closing
+03:47:35 app: SHOT e17-shiva-pooja-step-10-closing
+03:48:04 app: SHOT e18-shiva-pooja-complete
+03:48:05 app: AUDIT shiva pooja voice KALPAM_VOICE +0ms play assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 preloaded=false in-bundle=yes
+03:48:05 app: AUDIT shiva pooja voice KALPAM_VOICE +53260ms done assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3
+03:48:05 app: AUDIT shiva pooja voice KALPAM_VOICE +53268ms play assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 preloaded=true in-bundle=yes
+03:48:05 app: AUDIT shiva pooja voice KALPAM_VOICE +57941ms done assets/audio/guruswamy/step-05-prompt-guruswamy.mp3
+03:48:05 app: AUDIT shiva pooja voice KALPAM_VOICE +62950ms play assets/audio/guruswamy/shiva-step-05b-sankalpam-after-name.mp3 preloaded=true in-bundle=yes
+03:48:05 app: AUDIT shiva pooja voice KALPAM_VOICE +102286ms done assets/audio/guruswamy/shiva-step-05b-sankalpam-after-name.mp3
+03:48:05 app: AUDIT shiva pooja voice KALPAM_VOICE +107306ms play assets/audio/guruswamy/step-03-deeparadhana.mp3 preloaded=true in-bundle=yes
+03:48:05 app: AUDIT shiva pooja voice KALPAM_VOICE +128427ms done assets/audio/guruswamy/step-03-deeparadhana.mp3
+03:48:05 app: AUDIT shiva pooja voice KALPAM_VOICE +150464ms play assets/audio/guruswamy/shiva-moola-mantram-guruswamy.mp3 preloaded=true in-bundle=yes
+03:48:05 app: AUDIT shiva pooja voice KALPAM_VOICE +157716ms done assets/audio/guruswamy/shiva-moola-mantram-guruswamy.mp3
+03:48:05 app: AUDIT shiva pooja log KALPAM_QUEUE pooja:archana5 mode=watch repeat=off 10 steps, 5 recordings, repeated=none: 1.sankalpam=step_05a 1.sankalpam=step_05_prompt 1.sankalpam=step_05b 3.deepam=step_03 6.moolamantram=moola_mantram
+03:48:05 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +0ms start step 1/10 sankalpam placeholder://audio/voiceguide/sankalpam
+03:48:05 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +58590ms name pause start (5.0 s)
+03:48:05 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +63594ms name pause end
+03:48:05 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +102939ms start step 2/10 bell placeholder://audio/voiceguide/bell
+03:48:05 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +107951ms start step 3/10 deepam manifest://audio.gs.shiva.step_03
+03:48:05 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +129077ms start step 4/10 pushpam placeholder://audio/voiceguide/pushpam
+03:48:06 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +141082ms start step 5/10 naivedyam placeholder://audio/voiceguide/naivedyam
+03:48:06 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +151107ms start step 6/10 moolamantram manifest://audio.gs.shiva.moola_mantram
+03:48:06 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +158367ms start step 7/10 archana placeholder://audio/stotra/shiva_ashtottaram/sung
+03:48:06 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +198376ms start step 8/10 aarti placeholder://audio/voiceguide/aarti
+03:48:06 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +218382ms start step 9/10 namaskaram placeholder://audio/voiceguide/namaskaram
+03:48:06 app: AUDIT shiva pooja log KALPAM_SEQ pooja:archana5 +228392ms start step 10/10 closing placeholder://audio/voiceguide/closing
+03:48:06 app: AUDIT shiva pooja step starts (10 of 10): 1,2,3,4,5,6,7,8,9,10
+03:48:06 app: AUDIT shiva pooja completed=true in 258s
+03:48:09 app: AUDIT ===== ayyappa (2026-12-01) platform=ios
+03:48:09 app: CAPTURE ayyappa-start t=2026-11-30T03:48:08.729809
+03:48:09 app: AUDIT ayyappa today ready=true
+03:48:09 app: AUDIT ayyappa ritual plan 1. opening=assets/audio/guruswamy/ayyappa-saranam-x3-guruswamy.mp3 in-bundle=yes
+03:48:09 app: AUDIT ayyappa ritual plan 2. sankalpam-05a=assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3 in-bundle=yes
+03:48:09 app: AUDIT ayyappa ritual plan 3. sankalpam-prompt=assets/audio/guruswamy/step-05-prompt-guruswamy.mp3 in-bundle=yes
+03:48:09 app: AUDIT ayyappa ritual plan 4. name-pause=assets/audio/pause-5s.wav in-bundle=yes
+03:48:09 app: AUDIT ayyappa ritual plan 5. sankalpam-05b=assets/audio/guruswamy/step-05b-sankalpam-after-name.mp3 in-bundle=yes
+03:48:09 app: AUDIT ayyappa ritual plan 6. mantram=assets/audio/guruswamy/ayyappa-saranam-x3-guruswamy.mp3 in-bundle=yes
+03:48:10 app: AUDIT ayyappa ritual plan 7. archana-16=assets/audio/guruswamy/archana-16-names-guruswamy.mp3 in-bundle=yes
+03:48:10 app: AUDIT ayyappa ritual plan 8. archana-closing=assets/audio/guruswamy/archana-closing-guruswamy.mp3 in-bundle=yes
+03:48:10 app: AUDIT ayyappa ritual plan 9. song:harivarasanam=assets/audio/harivarasanam.mp3 in-bundle=yes
+03:48:12 app: SHOT e19-ayyappa-ritual-open
+03:48:14 app: AUDIT ayyappa ritual sankalpam play-button=true placeholder-chip=false
+03:48:14 app: INPUT ayyappa tap Play
+03:48:15 app: AUDIT ayyappa ritual t=1s now: ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | సంకల్పం | 1/9 | playing | 0s/7s
+03:49:20 app: SHOT e20-ayyappa-ritual-name-pause
+03:50:08 app: SHOT e21-ayyappa-ritual-archana
+03:55:55 app: AUDIT ayyappa ritual t=461s now: ఉదయ నిత్య అర్చన | స్వామి అయ్యప్ప | హరివరాసనం | 9/9 | paused | 305s/305s
+03:55:57 app: SHOT e22-ayyappa-ritual-complete
+03:55:57 app: AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +0ms start #1 opening
+03:55:57 app: AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +64ms audible #1 at=24ms
+03:55:57 app: AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +7802ms start #2 sankalpam-05a at=7750ms
+03:55:57 app: AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +60869ms start #3 sankalpam-prompt at=60847ms
+03:55:57 app: AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +65403ms start #4 name-pause at=65389ms
+03:55:57 app: AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +70518ms start #5 sankalpam-05b at=70501ms
+03:55:57 app: AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +104655ms start #6 mantram at=104605ms
+03:55:57 app: AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +112304ms start #7 archana-16 at=112268ms
+03:55:57 app: AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +148348ms start #8 archana-closing at=142300ms
+03:55:57 app: AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +154404ms start #9 song:harivarasanam at=154364ms
+03:55:57 app: AUDIT ayyappa ritual queue KALPAM_SEQ ritual:ayyappa +460468ms end of queue
+03:55:57 app: AUDIT ayyappa ritual PAUSE prompt end=65359ms 05b start=70501ms gap=5142ms (no tap)
+03:55:57 app: AUDIT ayyappa ritual complete=true in 463s
+03:56:00 app: INPUT ayyappa tap Daily Pooja
+03:56:09 app: SHOT e23-ayyappa-sannidhanam-setup
+03:56:13 app: INPUT ayyappa tap Begin (guruswamy_nitya, Watch Mode) attempt 1
+03:56:13 app: AUDIT ayyappa pooja plan 1. prarthana voice=manifest://audio.gs.ayyappa.step_01
+03:56:13 app: AUDIT ayyappa pooja plan 2. achamanam voice=manifest://audio.gs.ayyappa.step_02
+03:56:13 app: AUDIT ayyappa pooja plan 3. deepam voice=manifest://audio.gs.ayyappa.step_03
+03:56:13 app: AUDIT ayyappa pooja plan 4. pranayamam voice=manifest://audio.gs.ayyappa.step_04
+03:56:13 app: AUDIT ayyappa pooja plan 5. sankalpam voice=manifest://audio.gs.ayyappa.step_05 split=manifest://audio.gs.ayyappa.step_05a+manifest://audio.gs.ayyappa.step_05_prompt+pause+manifest://audio.gs.ayyappa.step_05b
+03:56:13 app: AUDIT ayyappa pooja plan 6. ganapathi_dhyanam voice=manifest://audio.gs.ayyappa.step_06
+03:56:13 app: AUDIT ayyappa pooja plan 7. punah_sankalpam voice=manifest://audio.gs.ayyappa.step_07
+03:56:13 app: AUDIT ayyappa pooja plan 8. dhyanam voice=manifest://audio.gs.ayyappa.step_08
+03:56:13 app: AUDIT ayyappa pooja plan 9. avahanam voice=manifest://audio.gs.ayyappa.step_09
+03:56:13 app: AUDIT ayyappa pooja plan 10. asanam voice=manifest://audio.gs.ayyappa.step_10
+03:56:14 app: AUDIT ayyappa pooja plan 11. padyam voice=manifest://audio.gs.ayyappa.step_11
+03:56:14 app: AUDIT ayyappa pooja plan 12. arghyam voice=manifest://audio.gs.ayyappa.step_12
+03:56:14 app: AUDIT ayyappa pooja plan 13. achamaniyam voice=manifest://audio.gs.ayyappa.step_13
+03:56:14 app: AUDIT ayyappa pooja plan 14. madhuparkam voice=manifest://audio.gs.ayyappa.step_14
+03:56:14 app: AUDIT ayyappa pooja plan 15. abhishekam voice=manifest://audio.gs.ayyappa.step_15
+03:56:14 app: AUDIT ayyappa pooja plan 16. shuddhodaka_snanam voice=manifest://audio.gs.ayyappa.step_16
+03:56:14 app: AUDIT ayyappa pooja plan 17. vastram voice=manifest://audio.gs.ayyappa.step_17
+03:56:14 app: AUDIT ayyappa pooja plan 18. yagnopavitam voice=manifest://audio.gs.ayyappa.step_18
+03:56:14 app: AUDIT ayyappa pooja plan 19. gandham voice=manifest://audio.gs.ayyappa.step_19
+03:56:15 app: AUDIT ayyappa pooja plan 20. akshatalu voice=manifest://audio.gs.ayyappa.step_20
+03:56:15 app: AUDIT ayyappa pooja plan 21. anga_pooja voice=manifest://audio.gs.ayyappa.step_21
+03:56:15 app: AUDIT ayyappa pooja plan 22. moolamantram voice=manifest://audio.gs.ayyappa.step_22
+03:56:15 app: AUDIT ayyappa pooja plan 23. namaskaram voice=manifest://audio.gs.ayyappa.step_23
+03:56:15 app: AUDIT ayyappa pooja plan 24. pushpam voice=manifest://audio.gs.ayyappa.step_24
+03:56:15 app: AUDIT ayyappa pooja plan 25. dhoopam voice=manifest://audio.gs.ayyappa.step_25
+03:56:15 app: AUDIT ayyappa pooja plan 26. deepam voice=manifest://audio.gs.ayyappa.step_26
+03:56:15 app: AUDIT ayyappa pooja plan 27. naivedyam voice=manifest://audio.gs.ayyappa.step_27
+03:56:15 app: AUDIT ayyappa pooja plan 28. tambulam voice=manifest://audio.gs.ayyappa.step_28
+03:56:15 app: AUDIT ayyappa pooja plan 29. aarti voice=manifest://audio.gs.ayyappa.step_29
+03:56:15 app: AUDIT ayyappa pooja plan 30. pancharatna_namaskaram voice=manifest://audio.gs.ayyappa.step_30
+03:56:15 app: AUDIT ayyappa pooja plan 31. mantrapushpam voice=manifest://audio.gs.ayyappa.step_31
+03:56:15 app: AUDIT ayyappa pooja plan 32. pradakshina voice=manifest://audio.gs.ayyappa.step_32
+03:56:15 app: AUDIT ayyappa pooja plan 33. kshama_prarthana voice=manifest://audio.gs.ayyappa.step_33
+03:56:15 app: AUDIT ayyappa pooja plan 34. sharanu_ghosha voice=manifest://audio.gs.ayyappa.step_34
+03:56:15 app: AUDIT ayyappa pooja plan 35. udvasanam voice=manifest://audio.gs.ayyappa.step_35
+03:56:15 app: AUDIT ayyappa pooja plan 36. closing voice=manifest://audio.gs.ayyappa.step_36
+03:56:16 app: AUDIT ayyappa pooja t=1s step 1 prarthana
+03:56:16 app: SHOT e24-ayyappa-pooja-step-01-prarthana
+03:56:31 app: AUDIT ayyappa pooja t=17s step 2 achamanam
+03:56:31 app: SHOT e25-ayyappa-pooja-step-02-achamanam
+03:57:46 app: AUDIT ayyappa pooja t=92s step 3 deepam
+03:57:46 app: SHOT e26-ayyappa-pooja-step-03-deepam
+03:58:06 app: AUDIT ayyappa pooja t=113s step 4 pranayamam
+03:58:06 app: SHOT e27-ayyappa-pooja-step-04-pranayamam
+03:58:33 app: AUDIT ayyappa pooja t=139s step 5 sankalpam
+03:58:33 app: SHOT e28-ayyappa-pooja-step-05-sankalpam
+03:59:38 app: SHOT e29-ayyappa-pooja-name-pause
+04:00:19 app: AUDIT ayyappa pooja t=245s step 6 ganapathi_dhyanam
+04:00:19 app: SHOT e30-ayyappa-pooja-step-06-ganapathi_dhyanam
+04:00:35 app: AUDIT ayyappa pooja t=262s step 7 punah_sankalpam
+04:00:36 app: SHOT e31-ayyappa-pooja-step-07-punah_sankalpam
+04:00:56 app: AUDIT ayyappa pooja t=283s step 8 dhyanam
+04:00:56 app: SHOT e32-ayyappa-pooja-step-08-dhyanam
+04:01:22 app: AUDIT ayyappa pooja t=308s step 9 avahanam
+04:01:22 app: SHOT e33-ayyappa-pooja-step-09-avahanam
+04:01:29 app: AUDIT ayyappa pooja t=315s step 10 asanam
+04:01:29 app: SHOT e34-ayyappa-pooja-step-10-asanam
+04:01:36 app: AUDIT ayyappa pooja t=323s step 11 padyam
+04:01:37 app: SHOT e35-ayyappa-pooja-step-11-padyam
+04:01:47 app: AUDIT ayyappa pooja t=333s step 12 arghyam
+04:01:47 app: SHOT e36-ayyappa-pooja-step-12-arghyam
+04:01:55 app: AUDIT ayyappa pooja t=341s step 13 achamaniyam
+04:01:55 app: SHOT e37-ayyappa-pooja-step-13-achamaniyam
+04:02:04 app: AUDIT ayyappa pooja t=350s step 14 madhuparkam
+04:02:04 app: SHOT e38-ayyappa-pooja-step-14-madhuparkam
+04:02:12 app: AUDIT ayyappa pooja t=358s step 15 abhishekam
+04:02:12 app: SHOT e39-ayyappa-pooja-step-15-abhishekam
+04:03:27 app: AUDIT ayyappa pooja t=433s step 16 shuddhodaka_snanam
+04:03:27 app: SHOT e40-ayyappa-pooja-step-16-shuddhodaka_snanam
+04:03:37 app: AUDIT ayyappa pooja t=443s step 17 vastram
+04:03:37 app: SHOT e41-ayyappa-pooja-step-17-vastram
+04:03:45 app: AUDIT ayyappa pooja t=451s step 18 yagnopavitam
+04:03:45 app: SHOT e42-ayyappa-pooja-step-18-yagnopavitam
+04:03:53 app: AUDIT ayyappa pooja t=460s step 19 gandham
+04:03:53 app: SHOT e43-ayyappa-pooja-step-19-gandham
+04:04:57 app: AUDIT ayyappa pooja t=523s step 20 akshatalu
+04:04:57 app: SHOT e44-ayyappa-pooja-step-20-akshatalu
+04:05:05 app: AUDIT ayyappa pooja t=532s step 21 anga_pooja
+04:05:07 app: SHOT e45-ayyappa-pooja-step-21-anga_pooja
+04:07:09 app: AUDIT ayyappa pooja t=656s step 22 moolamantram
+04:07:09 app: SHOT e46-ayyappa-pooja-step-22-moolamantram
+04:07:29 app: AUDIT ayyappa pooja t=675s step 23 namaskaram
+04:07:29 app: SHOT e47-ayyappa-pooja-step-23-namaskaram
+04:07:49 app: AUDIT ayyappa pooja t=696s step 24 pushpam
+04:07:49 app: SHOT e48-ayyappa-pooja-step-24-pushpam
+04:11:17 app: AUDIT ayyappa pooja t=903s step 25 dhoopam
+04:11:17 app: SHOT e49-ayyappa-pooja-step-25-dhoopam
+04:11:31 app: AUDIT ayyappa pooja t=917s step 26 deepam
+04:11:31 app: SHOT e50-ayyappa-pooja-step-26-deepam
+04:11:46 app: AUDIT ayyappa pooja t=934s step 27 naivedyam
+04:11:47 app: SHOT e51-ayyappa-pooja-step-27-naivedyam
+04:12:33 app: AUDIT ayyappa pooja t=979s step 28 tambulam
+04:12:33 app: SHOT e52-ayyappa-pooja-step-28-tambulam
+04:12:45 app: AUDIT ayyappa pooja t=992s step 29 aarti
+04:12:46 app: SHOT e53-ayyappa-pooja-step-29-aarti
+04:13:06 app: AUDIT ayyappa pooja t=1012s step 30 pancharatna_namaskaram
+04:13:06 app: SHOT e54-ayyappa-pooja-step-30-pancharatna_namaskaram
+04:14:49 app: AUDIT ayyappa pooja t=1115s step 31 mantrapushpam
+04:14:49 app: SHOT e55-ayyappa-pooja-step-31-mantrapushpam
+04:15:06 app: AUDIT ayyappa pooja t=1132s step 32 pradakshina
+04:15:06 app: SHOT e56-ayyappa-pooja-step-32-pradakshina
+04:15:36 app: AUDIT ayyappa pooja t=1162s step 33 kshama_prarthana
+04:15:36 app: SHOT e57-ayyappa-pooja-step-33-kshama_prarthana
+04:17:35 app: AUDIT ayyappa pooja t=1281s step 34 sharanu_ghosha
+04:17:35 app: SHOT e58-ayyappa-pooja-step-34-sharanu_ghosha
+04:18:51 app: AUDIT ayyappa pooja t=1358s step 35 udvasanam
+04:18:51 app: SHOT e59-ayyappa-pooja-step-35-udvasanam
+04:19:11 app: AUDIT ayyappa pooja t=1378s step 36 closing
+04:19:12 app: SHOT e60-ayyappa-pooja-step-36-closing
+04:19:20 app: SHOT e61-ayyappa-pooja-complete
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +0ms start step 1/36 prarthana (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +17653ms start step 2/36 achamanam (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +92107ms start step 3/36 deepam (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +113102ms start step 4/36 pranayamam (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +140356ms start step 5/36 sankalpam (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +205628ms name pause start (5.0 s WAV)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +210717ms name pause end
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +244862ms start step 6/36 ganapathi_dhyanam (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +263000ms start step 7/36 punah_sankalpam (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +283502ms start step 8/36 dhyanam (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +308866ms start step 9/36 avahanam (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +316051ms start step 10/36 asanam (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +324003ms start step 11/36 padyam (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +333052ms start step 12/36 arghyam (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +341926ms start step 13/36 achamaniyam (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +350356ms start step 14/36 madhuparkam (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +358954ms start step 15/36 abhishekam (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +433703ms start step 16/36 shuddhodaka_snanam (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +443850ms start step 17/36 vastram (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +451956ms start step 18/36 yagnopavitam (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +461004ms start step 19/36 gandham (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +524052ms start step 20/36 akshatalu (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +533002ms start step 21/36 anga_pooja (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +656565ms start step 22/36 moolamantram (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +675404ms start step 23/36 namaskaram (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +696054ms start step 24/36 pushpam (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +903154ms start step 25/36 dhoopam (queue)
+04:19:20 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +917254ms start step 26/36 deepam (queue)
+04:19:21 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +934051ms start step 27/36 naivedyam (queue)
+04:19:21 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +979452ms start step 28/36 tambulam (queue)
+04:19:21 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +992510ms start step 29/36 aarti (queue)
+04:19:21 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +1013480ms start step 30/36 pancharatna_namaskaram (queue)
+04:19:21 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +1115606ms start step 31/36 mantrapushpam (queue)
+04:19:21 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +1133202ms start step 32/36 pradakshina (queue)
+04:19:21 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +1163052ms start step 33/36 kshama_prarthana (queue)
+04:19:21 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +1282305ms start step 34/36 sharanu_ghosha (queue)
+04:19:21 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +1357909ms start step 35/36 udvasanam (queue)
+04:19:21 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +1378252ms start step 36/36 closing (queue)
+04:19:21 app: AUDIT ayyappa pooja log KALPAM_SEQ pooja:guruswamy_nitya +1386810ms end of queue
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +0ms start #1 1.prarthana
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +80ms audible #1 at=21ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +17154ms start #2 2.achamanam at=17116ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +91609ms start #3 3.deepam at=91558ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +112604ms start #4 4.pranayamam at=112555ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +139855ms start #5 opening at=139815ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +147502ms start #6 sankalpam-05a at=147473ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +200604ms start #7 sankalpam-prompt at=200559ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +205130ms start #8 name-pause at=205113ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +210219ms start #9 sankalpam-05b at=210211ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +244362ms start #10 6.ganapathi_dhyanam at=244318ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +262502ms start #11 7.punah_sankalpam at=262473ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +283005ms start #12 8.dhyanam at=282967ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +308367ms start #13 9.avahanam at=301191ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +315554ms start #14 10.asanam at=315510ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +323506ms start #15 11.padyam at=323475ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +332555ms start #16 12.arghyam at=332520ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +341428ms start #17 13.achamaniyam at=341378ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +349858ms start #18 14.madhuparkam at=349824ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +358456ms start #19 15.abhishekam at=358439ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +433204ms start #20 16.shuddhodaka_snanam at=433155ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +443352ms start #21 17.vastram at=443302ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +451457ms start #22 18.yagnopavitam at=451444ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +460507ms start #23 19.gandham at=460465ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +523554ms start #24 20.akshatalu at=523517ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +532504ms start #25 21.anga_pooja at=532470ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +656063ms start #26 22.moolamantram at=656038ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +674906ms start #27 23.namaskaram at=674861ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +695556ms start #28 24.pushpam at=695521ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +902654ms start #29 25.dhoopam at=902621ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +916756ms start #30 26.deepam at=916729ms
+04:19:21 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +933552ms start #31 27.naivedyam at=933532ms
+04:19:22 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +978954ms start #32 28.tambulam at=978915ms
+04:19:22 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +992011ms start #33 29.aarti at=978915ms
+04:19:22 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +1012979ms start #34 30.pancharatna_namaskaram at=1012802ms
+04:19:22 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +1115106ms start #35 31.mantrapushpam at=1115094ms
+04:19:22 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +1132704ms start #36 32.pradakshina at=1132679ms
+04:19:22 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +1162554ms start #37 33.kshama_prarthana at=1162515ms
+04:19:22 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +1281806ms start #38 34.sharanu_ghosha at=1281792ms
+04:19:22 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +1357411ms start #39 35.udvasanam at=1357378ms
+04:19:22 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +1377754ms start #40 36.closing at=1377712ms
+04:19:22 app: AUDIT ayyappa pooja queue KALPAM_SEQ pooja:guruswamy_nitya +1386308ms end of queue
+04:19:22 app: AUDIT ayyappa pooja step starts (36 of 36): 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36
+04:19:22 app: AUDIT ayyappa pooja completed=true in 1387s
+04:25:02 muxed everyday-flow.mp4 (video + Simulator sound)
+audio check: 3492 s recorded, 1887 s with sound above the noise floor

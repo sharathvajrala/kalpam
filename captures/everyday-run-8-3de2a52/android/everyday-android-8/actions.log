@@ -1,0 +1,19 @@
+tts_default_synth: null
+package:com.google.android.tts
+pulse client: 0	module-systemd-login.c	(null)
+pulse client: 6	protocol-native.c	pactl
+04:37:17.132 device recording started (scrcpy: screen + the phone's own playback sound)
+04:37:17.147 audio recording started
+04:45:21.894 app: CAPTURE shiva-start t=2026-11-30T04:45:21.670694
+04:45:29.425 app: INPUT shiva tap Play
+04:51:41.391 app: INPUT shiva tap Daily Pooja
+04:51:54.204 app: INPUT shiva tap Begin (archana5, Watch Mode) attempt 1
+04:56:16.532 app: CAPTURE ayyappa-start t=2026-11-30T04:56:16.314270
+04:56:20.876 app: INPUT ayyappa tap Play
+05:04:07.333 app: INPUT ayyappa tap Daily Pooja
+05:04:20.337 app: INPUT ayyappa tap Begin (guruswamy_nitya, Watch Mode) attempt 1
+05:27:27.710 app: CAPTURE end t=2026-11-30T05:27:27.494861
+05:29:05.717 wrote everyday-flow-device.mp4 (screen + device sound)
+device audio check: 3087 s recorded, 2194 s with sound above the noise floor
+wrote captures/android/archana-locked.mp4
+audio check: 3026 s recorded, 0 s with sound above the noise floor
