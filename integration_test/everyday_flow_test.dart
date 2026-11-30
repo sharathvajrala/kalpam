@@ -46,7 +46,6 @@ void main() {
   var n = 0;
   var converted = false;
   late Set<String> bundle;
-  var archanaRecited = false;
 
   Future<void> wait(WidgetTester t, int ms) async {
     final end = DateTime.now().add(Duration(milliseconds: ms));
@@ -122,28 +121,11 @@ void main() {
         await shot(t, '$god-ritual-day-song');
       }
       if (heard) continue;
-      // Nothing is playing: a step with no recording. The devotee reads it
-      // and taps Next (or starts the Archana recording when there is one).
-      await wait(t, 2500);
-      if (KalpamAudio.instance.program?.playing ?? false) continue;
-      final recite = find.byKey(const Key('recite-archana'));
-      final next = find.byKey(const Key('ritual-next'));
-      final offer = find.byKey(const Key('offer-flower'));
-      if (recite.evaluate().isNotEmpty && !archanaRecited) {
-        archanaRecited = true;
-        await t.ensureVisible(recite);
-        _log('KALPAM_INPUT $god tap Recite Archana');
-        await t.tap(recite);
-      } else if (next.evaluate().isNotEmpty) {
-        await t.ensureVisible(next.first);
-        _log('KALPAM_INPUT $god tap Next (silent step)');
-        await t.tap(next.first);
-      } else if (offer.evaluate().isNotEmpty) {
-        await t.ensureVisible(offer);
-        await t.tap(offer);
-      }
+      // Nothing is playing: a step with no recording. The founder rule is
+      // no tap anywhere, so the test only watches; the ritual must move on
+      // by itself (KALPAM_INPUT stays at the one Play tap).
+      continue;
     }
-    archanaRecited = false;
     await wait(t, 1000);
     await shot(t, '$god-ritual-complete');
     // The queue's own timestamps: prompt end -> 05b start must be ~5.0 s.
