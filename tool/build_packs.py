@@ -144,22 +144,40 @@ GS_BY_UPACHARA = {"ayyappa": {u: n for (n, _, u, *_r) in GS_STEPS if u}}
 # use the 16-name Archana instead.
 NITYA_ONLY = {24}
 
+# Every god's everyday flow runs on the Ayyappa template (founder, 29 Nov
+# 2026): the same Guruswamy step numbers and track ids, audio.gs.<god>.*
+# (tool/gs_slots.py puts the slots in the manifest). A slot is wired as soon
+# as its MP3 is in the repo; until then the step shows its text silently.
+UP_TO_STEP = {u: n for (n, _, u, *_r) in GS_STEPS if u}
+
+def gs(did, slot):
+    """manifest:// ref of god [did]'s Guruswamy slot once its MP3 exists, else None."""
+    tid = f"audio.gs.{did}.{slot}"
+    t = MANIFEST.get(tid)
+    return rec(tid) if t and (ROOT.parent.parent / t["file"]).exists() else None
+
 def gs_voice(did, u):
-    n = GS_BY_UPACHARA.get(did, {}).get(u)
+    n = UP_TO_STEP.get(u)
     if n in NITYA_ONLY:
         n = None
-    return rec(f"audio.gs.{did}.step_{n:02d}") if n else f"placeholder://audio/voiceguide/{u}"
+    return (gs(did, f"step_{n:02d}") if n else None) or f"placeholder://audio/voiceguide/{u}"
 
 def add_split(did, st):
     """Sankalpam: 05a, the gotram-and-name pause, 05b (founder decision,
     28 Nov 2026). The app falls back to the whole step 05 until both halves
     are bundled."""
-    a, b = f"audio.gs.{did}.step_05a", f"audio.gs.{did}.step_05b"
-    pr = f"audio.gs.{did}.step_05_prompt"
-    if st["upachara"] == "sankalpam" and a in MANIFEST and b in MANIFEST:
-        st["voiceSplit"] = {"beforeName": rec(a), "afterName": rec(b)}
-        if pr in MANIFEST:
-            st["voiceSplit"]["prompt"] = rec(pr)
+    a, b, pr = gs(did, "step_05a"), gs(did, "step_05b"), gs(did, "step_05_prompt")
+    # 05a and the prompt are god-neutral (shared files); 05b is the god's own
+    # half and joins the moment its render lands.
+    # Ayyappa only: Swamiye Saranam Ayyappa x3 opens the Sankalpam (founder,
+    # 29 Nov 2026, 16:01 MST: openings only, never inside a step).
+    op = gs(did, "opening")
+    if st["upachara"] == "sankalpam" and a:
+        st["voiceSplit"] = {**({"opening": op} if op else {}), "beforeName": a, **({"afterName": b} if b else {}), **({"prompt": pr} if pr else {})}
+        # The step lasts 05a + prompt + the 5.0 s name pause + 05b.
+        if did != "ayyappa":
+            st["autoDurationSec"] = round(sum(MANIFEST[f"audio.gs.{did}.{x}"]["duration_sec"] for x in ("opening", "step_05a", "step_05b", "step_05_prompt")
+                                              if gs(did, x)) + 5.0, 2)
 
 LISTEN = L("Listen to Guruswamy and follow along.", "గురుస్వామి చెప్పినట్లు అనుసరించండి.")
 
@@ -197,15 +215,15 @@ def pooja(deity, pid):
         # the real ones. Sankalpam = 05a + prompt + 5.0 s pause + 05b as
         # measured (96.46 s); the Pushpam step speaks step 31 (17.59 s),
         # since step 24 is Nitya-only.
-        if pid == "nitya5" and deity["id"] == "ayyappa":
-            if u == "sankalpam":
-                st["autoDurationSec"] = 96.46
-            elif u == "pushpam":
+        if pid == "nitya5" and deity["id"] == "ayyappa" and u == "sankalpam":
+            st["autoDurationSec"] = 96.46
+        if pid == "nitya5" and gs(deity["id"], "step_31"):
+            if u == "pushpam":
                 # Founder, 29 Nov 2026 15:16 UTC: Guruswamy's step 31
                 # (Mantrapushpam) is this step's voice; no silent step.
                 # One-file-once holds per session (nitya5 has no step 31).
-                st["voice"] = rec("audio.gs.ayyappa.step_31")
-                st["autoDurationSec"] = 17.59
+                st["voice"] = gs(deity["id"], "step_31")
+                st["autoDurationSec"] = MANIFEST[f"audio.gs.{deity['id']}.step_31"]["duration_sec"] if deity["id"] != "ayyappa" else 17.59
         if u == "abhishekam":
             st["options"] = deity["liquids"]
         add_split(deity["id"], st)
@@ -352,12 +370,23 @@ RECORDED = {
  "lalitha_sahasranamam": ["audio.cc.lalitha_sahasranamam", "audio.cc.lalitha_sahasranamam_alt", "audio.cc.lalitha_sahasranamam_peetika"],
  "gayatri_mantra": ["audio.free.gayatri_mantra"],
  "maha_mrityunjaya": ["audio.free.maha_mrityunjaya"],
- # Shiva's own Om Namah Shivaya (5 s japa recording) opens his Archana.
- "moola_mantram_shiva": ["audio.free.om_namah_shivaya"],
 }
 
-# Short-form archana recordings (the ritual's Short 16), Guruswamy.
+# Short-form archana recordings (the ritual's Short 16), Guruswamy: each
+# god's audio.gs.<god>.archana_16 once its file lands.
 SHORT_RECORDING = {"ayyappa_saranam_108": "audio.gs.ayyappa.archana_16"}
+for _g, _r in RITUALS.items():
+    if _r.get("archana") and gs(_g, "archana_16"):
+        SHORT_RECORDING[_r["archana"]] = f"audio.gs.{_g}.archana_16"
+# Moola mantram: Guruswamy's render (Puppy, 29 Nov 2026), x3, for every god.
+# Shiva's old 5 s library japa loop is replaced, not kept as an alternate.
+for _g in MOOLA:
+    if gs(_g, "moola_mantram"):
+        RECORDED[f"moola_mantram_{_g}"] = [f"audio.gs.{_g}.moola_mantram"]
+# Wednesday's after-Archana song, Om Gam Ganapataye Namah (founder-confirmed),
+# is Ganesha's moola mantram render (founder brief, 29 Nov 2026).
+if gs("ganapathy", "moola_mantram"):
+    RECORDED["om_gam_ganapataye"] = ["audio.gs.ganapathy.moola_mantram"]
 
 # Closing chant / aarti per god (the pooja closing and the ritual's aarti
 # step). The Sanskrit aarti is a Govinda aarti, so it goes to Venkateswara

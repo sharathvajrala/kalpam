@@ -112,6 +112,30 @@ void main() {
     VoiceGuide.spokenLog = null;
   });
 
+  testWidgets('Monday morning: the Archana with no recording yet goes by on screen and the ritual moves on with no tap', (t) async {
+    RitualScreen.silentNameDwell = const Duration(milliseconds: 100);
+    final state = await boot(t, '2026-11-30T06:30:00+05:30');
+    expect(state.deity.id, 'shiva');
+    await open(t, 'morning');
+    await markDone(t); // Sankalpam
+    await markDone(t); // Deepam
+    tracks.last.skipAhead(const Duration(seconds: 5)); // the mantram ends
+    await pumps(t);
+    expect(find.byKey(const Key('ritual-name')), findsOneWidget);
+    // No tap: the 16 names go by, then the day song starts by itself.
+    for (var i = 0; i < 40 && find.byKey(const Key('ritual-name')).evaluate().isNotEmpty; i++) {
+      await t.pump(const Duration(milliseconds: 110));
+    }
+    expect(find.byKey(const Key('ritual-name')), findsNothing, reason: 'the ritual moved on from the Archana by itself');
+    expect(KalpamAudio.instance.program?.title, contains('Lingashtakam'));
+    expect(VoiceGuide.spokenLog, isEmpty, reason: 'no device voice');
+    await KalpamAudio.instance.pause();
+    await t.tap(find.byType(BackButton));
+    await t.pumpAndSettle();
+    VoiceGuide.spokenLog = null;
+    RitualScreen.silentNameDwell = const Duration(seconds: 3);
+  });
+
   testWidgets('Monday evening: the chant step plays the Lingashtakam recording (no Listen button, no device voice)', (t) async {
     await boot(t, '2026-11-30T18:30:00+05:30');
     await open(t, 'evening');
@@ -128,7 +152,7 @@ void main() {
     VoiceGuide.spokenLog = null;
   });
 
-  testWidgets('Wednesday: Ganesha; his mantram and Archana show silently, no other god\'s recording plays', (t) async {
+  testWidgets('Wednesday: Ganesha; his mantram plays Guruswamy\'s render, no other god\'s recording plays', (t) async {
     final state = await boot(t, '2026-12-02T06:30:00+05:30');
     expect(state.deity.id, 'ganapathy');
     await open(t, 'morning');
@@ -136,9 +160,11 @@ void main() {
     await markDone(t); // Deepam
     expect(find.byKey(const Key('ritual-mantram')), findsOneWidget);
     expect(find.text('Om Gam Ganapataye Namah'), findsOneWidget);
-    expect(KalpamAudio.instance.program?.playing ?? false, isFalse, reason: 'no recording yet: shown silently');
-    expect(find.text("Guruswamy's voice for this is coming. Follow the text on screen."), findsOneWidget);
-    expect(VoiceGuide.spokenLog, isEmpty);
+    // Puppy's render (29 Nov 2026): the mantram step plays it when it opens.
+    final p = KalpamAudio.instance.program;
+    expect(p?.playing ?? false, isTrue, reason: 'Guruswamy render plays');
+    expect(p!.id, 'mantram:ganapathy');
+    expect(VoiceGuide.spokenLog, isEmpty, reason: 'never the device voice');
     await t.tap(find.byType(BackButton));
     await t.pumpAndSettle();
     VoiceGuide.spokenLog = null;
@@ -169,7 +195,12 @@ void main() {
         for (final a in assets) {
           expect(File(a).existsSync(), isTrue, reason: '$want ${slot.name} $a');
         }
-        expect(assets.toSet().length, assets.length, reason: '$want ${slot.name}: each file once');
+        // Each file once, except the founder's two openings (29 Nov 2026):
+        // Ayyappa's saranam x3 and Ganesha's mantram (Wednesday's song), twice.
+        for (final a in assets.toSet()) {
+          final n = assets.where((x) => x == a).length;
+          expect(n, QueueGuard.founderRepeats.contains(a.split('/').last) ? lessThanOrEqualTo(2) : 1, reason: '$want ${slot.name}: $a');
+        }
         if (slot == RitualSlot.morning) {
           final i = parts.indexWhere((x) => x.startsWith('mantram'));
           expect(i, greaterThanOrEqualTo(0), reason: '$want: mantram');

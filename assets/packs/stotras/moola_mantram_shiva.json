@@ -15,16 +15,16 @@
  "verifiedBy": null,
  "complete": true,
  "audio": {
-  "sung": "manifest://audio.free.om_namah_shivaya",
+  "sung": "manifest://audio.gs.shiva.moola_mantram",
   "alternates": [],
   "learn": "placeholder://audio/stotra/moola_mantram_shiva/learn"
  },
  "license": [
   {
-   "holder": "Wikimedia Commons contributor (see source page)",
-   "license": "CC-BY-SA 4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Om_Namah_Shivaya_audio.wav",
-   "track": "audio.free.om_namah_shivaya"
+   "holder": "Guruswamy (Kalpam voice)",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "source": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "track": "audio.gs.shiva.moola_mantram"
   }
  ],
  "lines": [

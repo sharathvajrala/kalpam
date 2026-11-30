@@ -570,12 +570,16 @@ class _PoojaScreenState extends State<PoojaScreen> {
                     onPressed: s.stop,
                     icon: const Icon(Icons.stop_circle_outlined, color: K.goldSoft, size: 30),
                   ),
+                // Narrow phones (402 pt, Telugu): the label wraps instead of
+                // pushing the row past the screen edge (iOS run 6).
                 if (s.mode == PoojaMode.handsOn && !s.guided)
-                  TextButton(
-                    key: const Key('do-for-me'),
-                    onPressed: s.performForMe,
-                    style: TextButton.styleFrom(foregroundColor: K.goldSoft, minimumSize: const Size(0, 44)),
-                    child: Text(context.l.doItForMe),
+                  Flexible(
+                    child: TextButton(
+                      key: const Key('do-for-me'),
+                      onPressed: s.performForMe,
+                      style: TextButton.styleFrom(foregroundColor: K.goldSoft, minimumSize: const Size(0, 44)),
+                      child: Text(context.l.doItForMe, maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis),
+                    ),
                   ),
                 _ModeSwitch(session: s),
               ],

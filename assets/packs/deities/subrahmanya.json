@@ -81,7 +81,12 @@
      "voice": "placeholder://audio/voiceguide/sankalpam",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 25
+     "autoDurationSec": 96.75,
+     "voiceSplit": {
+      "beforeName": "manifest://audio.gs.subrahmanya.step_05a",
+      "afterName": "manifest://audio.gs.subrahmanya.step_05b",
+      "prompt": "manifest://audio.gs.subrahmanya.step_05_prompt"
+     }
     },
     {
      "upachara": "bell",
@@ -116,7 +121,7 @@
       "en": "Om Sri Subrahmanyaya Namaha — deepam darshayami",
       "te": "ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః దీపం దర్శయామి"
      },
-     "voice": "placeholder://audio/voiceguide/deepam",
+     "voice": "manifest://audio.gs.subrahmanya.step_03",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 8
@@ -243,7 +248,12 @@
      "voice": "placeholder://audio/voiceguide/sankalpam",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 25
+     "autoDurationSec": 96.75,
+     "voiceSplit": {
+      "beforeName": "manifest://audio.gs.subrahmanya.step_05a",
+      "afterName": "manifest://audio.gs.subrahmanya.step_05b",
+      "prompt": "manifest://audio.gs.subrahmanya.step_05_prompt"
+     }
     },
     {
      "upachara": "dhyanam",
@@ -378,7 +388,7 @@
       "en": "Om Sri Subrahmanyaya Namaha — deepam darshayami",
       "te": "ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః దీపం దర్శయామి"
      },
-     "voice": "placeholder://audio/voiceguide/deepam",
+     "voice": "manifest://audio.gs.subrahmanya.step_03",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 8
@@ -543,7 +553,12 @@
      "voice": "placeholder://audio/voiceguide/sankalpam",
      "action": "tap",
      "target": 1,
-     "autoDurationSec": 25
+     "autoDurationSec": 96.75,
+     "voiceSplit": {
+      "beforeName": "manifest://audio.gs.subrahmanya.step_05a",
+      "afterName": "manifest://audio.gs.subrahmanya.step_05b",
+      "prompt": "manifest://audio.gs.subrahmanya.step_05_prompt"
+     }
     },
     {
      "upachara": "dhyanam",
@@ -811,7 +826,7 @@
       "en": "Om Sri Subrahmanyaya Namaha — deepam darshayami",
       "te": "ఓం శ్రీ సుబ్రహ్మణ్యాయ నమః దీపం దర్శయామి"
      },
-     "voice": "placeholder://audio/voiceguide/deepam",
+     "voice": "manifest://audio.gs.subrahmanya.step_03",
      "action": "tap",
      "target": 1,
      "autoDurationSec": 8

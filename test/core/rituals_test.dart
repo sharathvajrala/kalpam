@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kalpam/features/common/deity_avatar.dart';
 import 'package:kalpam/app/app_state.dart';
 import 'package:kalpam/core/content/pack_repository.dart';
 import 'package:kalpam/core/profile/family_profile.dart';
@@ -58,10 +59,9 @@ void main() {
       final icons = {for (final s in steps) PoojaSession.iconFor(s)}..remove(null);
       expect(icons, containsAll(['deepam', 'pushpam', 'naivedyam', 'aarti', 'bell']), reason: id);
       for (final s in steps) {
-        // The moola mantram may be the god's own licensed recording (Shiva:
-        // Om Namah Shivaya); every other step is Guruswamy or silent.
+        // The moola mantram is the god's own Guruswamy render (Puppy, 29 Nov).
         if (s.upachara == 'moolamantram') {
-          expect(s.voice.uri, anyOf(startsWith('placeholder://'), 'manifest://audio.free.om_namah_shivaya'), reason: id);
+          expect(s.voice.uri, 'manifest://audio.gs.$id.moola_mantram', reason: id);
           continue;
         }
         expect(s.voice.isPlaceholder || s.voice.uri.startsWith('manifest://audio.gs.'), isTrue, reason: '$id ${s.upachara}');
@@ -107,15 +107,21 @@ void main() {
     for (final id in [...g.chantings, ?g.rituals.eveningChant]) {
       expect(repo.stotras[id]!.deityIds, contains('ganapathy'), reason: id);
     }
-    // Wednesday's song (founder, 29 Nov): Om Gam Ganapataye Namah, his own,
-    // a silent-text slot until Puppy's Guruswamy render lands; never
-    // another god's recording.
+    // Wednesday's song (founder, 29 Nov): Om Gam Ganapataye Namah, his own
+    // moola mantram render by Guruswamy; never another god's recording.
     final songs = DailyRitualPlanner(repo).daySongs(g);
     expect(songs.map((x) => x.id), ['om_gam_ganapataye']);
     expect(songs.single.title.en, 'Om Gam Ganapataye Namah');
-    expect(songs.single.audio.uri, startsWith('placeholder://'));
+    expect(songs.single.audio.uri, 'manifest://audio.gs.ganapathy.moola_mantram');
     // Shiva's signature (Lingashtakam) leads his Today chanting.
     expect(repo.deities['shiva']!.chantings.first, 'lingashtakam');
+  });
+
+  test('every god with a sanctum plate has its display pic (founder report, 29 Nov 2026)', () {
+    for (final id in DeityPlate.plates) {
+      expect(File(DeityAvatar.faceAsset(id)).existsSync(), isTrue, reason: id);
+    }
+    expect(DeityAvatar.faceAsset('subrahmanya'), 'assets/plates/subrahmanya_face.jpg', reason: 'lands with his plate, no code change');
   });
 
   test('every everyday Archana opens with the god\'s moola mantram (founder texts)', () {
@@ -137,10 +143,12 @@ void main() {
       final v = planner.toVidhanam(plan).steps.map((s) => s.upachara).toList();
       expect(v[v.indexOf('archana') - 1], 'moolamantram', reason: e.key);
     }
-    // Shiva's own recording; no other god borrows it.
-    expect(repo.stotras['moola_mantram_shiva']!.sung.uri, 'manifest://audio.free.om_namah_shivaya');
-    for (final g in want.keys.where((g) => g != 'shiva')) {
-      expect(repo.stotras['moola_mantram_$g']!.sung.isPlaceholder, isTrue, reason: g);
+    // Every god's own Guruswamy render (Puppy, 29 Nov 2026); Shiva's old
+    // library japa loop is replaced, not kept as an alternate.
+    for (final g in want.keys) {
+      final st = repo.stotras['moola_mantram_$g']!;
+      expect(st.sung.uri, 'manifest://audio.gs.$g.moola_mantram', reason: g);
+      expect(st.alternates, isEmpty, reason: g);
     }
   });
 

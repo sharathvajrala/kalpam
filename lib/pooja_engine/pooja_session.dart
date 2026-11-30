@@ -167,7 +167,16 @@ class PoojaSession extends ChangeNotifier {
   /// through the morning ritual's sequence engine (05a, prompt, the 5.0 s
   /// pause, 05b ...). The sanctum follows the queue step by step.
   static const dailyPoojaId = 'guruswamy_daily';
-  bool get sequenced => vidhanam.id == dailyPoojaId && sequencePlayer != null;
+  ///
+  /// The Guruswamy Nitya Pooja plays through the same queue (build 20
+  /// defect: a stall or interruption restarted the whole step, so the
+  /// founder heard steps repeat). In the queue a pause, a call or a stall
+  /// resumes inside the step; nothing restarts a step from its beginning.
+  bool get sequenced => (vidhanam.id == dailyPoojaId || vidhanam.id == guidedPoojaId) && sequencePlayer != null && !_noQueue;
+
+  /// No recording resolved (the manifest is missing): the pooja runs step
+  /// by step instead of starting an empty queue.
+  bool _noQueue = false;
   SequenceProgram? program;
   List<int> _segStep = const [];
 
@@ -185,8 +194,13 @@ class PoojaSession extends ChangeNotifier {
     if (!guided && mode == PoojaMode.handsOn && st.action != PoojaAction.none && st.upachara != 'sankalpam' && !_archanaVoiced(st)) {
       return const [];
     }
-    if (st.upachara == 'sankalpam' && !st.voiceBeforeName.isPlaceholder && !st.voiceAfterName.isPlaceholder) {
-      return [st.voiceBeforeName.uri, if (!st.voiceNamePrompt.isPlaceholder) st.voiceNamePrompt.uri, st.voiceAfterName.uri];
+    if (st.upachara == 'sankalpam' && !st.voiceBeforeName.isPlaceholder) {
+      return [
+        if (!st.voiceOpening.isPlaceholder) st.voiceOpening.uri,
+        st.voiceBeforeName.uri,
+        if (!st.voiceNamePrompt.isPlaceholder) st.voiceNamePrompt.uri,
+        if (!st.voiceAfterName.isPlaceholder) st.voiceAfterName.uri,
+      ];
     }
     return st.voice.isPlaceholder ? const [] : [st.voice.uri];
   }
@@ -256,6 +270,7 @@ class PoojaSession extends ChangeNotifier {
     );
     // The constructed queue, every pooja (repetition guard: any file listed
     // twice would show here before a build ships).
+    if (sequenced && _segments().isEmpty) _noQueue = true;
     if (sequenced) {
       await _startSequence();
       notifyListeners();
@@ -295,7 +310,10 @@ class PoojaSession extends ChangeNotifier {
     for (final (i, st) in vidhanam.steps.indexed) {
       final t = st.title.of(lang);
       final a5 = a(st.voiceBeforeName), b5 = a(st.voiceAfterName);
-      if (st.upachara == 'sankalpam' && a5 != null && b5 != null) {
+      // 05b is the god's own half: until its render lands the queue goes
+      // on from the pause (its text stays on screen).
+      if (st.upachara == 'sankalpam' && a5 != null) {
+        add(i, 'opening', t, a(st.voiceOpening));
         add(i, 'sankalpam-05a', t, a5);
         add(i, 'sankalpam-prompt', t, a(st.voiceNamePrompt));
         add(i, 'name-pause', t, pauseAsset);
@@ -435,16 +453,35 @@ class PoojaSession extends ChangeNotifier {
     }
   }
 
-  /// 05a, the gotram-and-name pause, then 05b. Null when either half is
-  /// not bundled (the whole-step recording plays instead).
+  /// 05a, the gotram-and-name pause, then 05b. Null when 05a is not
+  /// bundled (the whole-step recording plays instead). 05b is the god's own
+  /// half; until its render lands the step ends after the pause.
   Future<void>? _splitSankalpam() {
     final s = step;
-    if (s.voiceBeforeName.isPlaceholder || s.voiceAfterName.isPlaceholder) return null;
+    if (s.voiceBeforeName.isPlaceholder) return null;
+    // Ayyappa's saranam x3 opens his Sankalpam (founder, 29 Nov 2026).
+    final open = s.voiceOpening.isPlaceholder ? null : _play(s.voiceOpening);
+    final at = stepIndex;
+    bool stale() => at != stepIndex || !isActive;
+    if (open != null) {
+      final pv0 = voice;
+      if (pv0 is PreloadingVoice) (pv0 as PreloadingVoice).preload(s.voiceBeforeName);
+      return () async {
+        await open;
+        if (stale()) return;
+        // 05a not bundled: the whole-step recording, as without the opening.
+        final rest = _splitAfterOpening(s, at) ?? (s.voice.isPlaceholder ? null : _play(s.voice));
+        if (rest != null) await rest;
+      }();
+    }
+    return _splitAfterOpening(s, at);
+  }
+
+  Future<void>? _splitAfterOpening(PoojaStep s, int at) {
     final a = _play(s.voiceBeforeName);
     if (a == null) return null;
     final pv = voice;
     if (pv is PreloadingVoice) (pv as PreloadingVoice).preload(s.voiceNamePrompt);
-    final at = stepIndex;
     bool stale() => at != stepIndex || !isActive;
     return () async {
       await a;
@@ -473,7 +510,7 @@ class PoojaSession extends ChangeNotifier {
       _resumeName = null;
       if (stale()) return;
       notifyListeners();
-      final b = _play(s.voiceAfterName);
+      final b = s.voiceAfterName.isPlaceholder ? null : _play(s.voiceAfterName);
       if (b != null) await b;
     }();
   }

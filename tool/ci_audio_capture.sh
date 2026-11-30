@@ -31,6 +31,18 @@ pactl list short sink-inputs | sed 's/^/pulse sink-input: /' | tee -a "$LOG"
 pactl list short clients | sed 's/^/pulse client: /' | tee -a "$LOG"
 parecord -d cap.monitor --file-format=wav "$OUT/audio.wav" &
 AREC=$!
+# Device-side capture as well: scrcpy records the phone's own playback
+# (Android AudioPlaybackCapture) together with the screen into one file, so
+# the clip has sound even when the emulator cannot open a host audio driver
+# ("Could not init 'pa' audio driver" in run 2 left every pulse clip silent).
+SCRCPY_PID=""
+if [ -x "${SCRCPY_BIN:-}" ]; then
+  SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy ADB="$(command -v adb)" "$SCRCPY_BIN" \
+    --no-playback --no-window --max-size=1080 --video-bit-rate=2M \
+    --audio-source=playback --audio-codec=aac --record="$OUT/device-run.mkv" > "$OUT/scrcpy.log" 2>&1 &
+  SCRCPY_PID=$!
+  act "device recording started (scrcpy: screen + the phone's own playback sound)"
+fi
 AUDIO_T0=$(date +%s.%N)
 act "audio recording started"
 
@@ -124,10 +136,35 @@ adb shell pkill -INT screenrecord || true
 sleep 4
 kill $REC 2>/dev/null || true
 kill -INT $AREC 2>/dev/null || true
-sleep 2
+[ -n "$SCRCPY_PID" ] && kill -INT "$SCRCPY_PID" 2>/dev/null || true
+sleep 4
+if [ -s "$OUT/device-run.mkv" ]; then
+  # Small enough for the captures branch (GitHub's 100 MB file limit).
+  ffmpeg -loglevel error -y -i "$OUT/device-run.mkv" -vf scale=-2:960 -r 15 -c:v libx264 -preset veryfast -crf 30 \
+    -c:a aac -b:a 128k -movflags +faststart \
+    "$OUT/${KALPAM_CLIP:-archana-locked}-device.mp4" && act "wrote ${KALPAM_CLIP:-archana-locked}-device.mp4 (screen + device sound)"
+  ffmpeg -loglevel error -y -i "$OUT/device-run.mkv" -vn -ac 1 -ar 16000 "$OUT/device-audio.wav" || true
+  python3 - "$OUT/device-audio.wav" <<'PY' | tee -a "$LOG"
+import sys, wave, struct, math
+try:
+    w = wave.open(sys.argv[1])
+except Exception as e:
+    print("device audio check failed:", e); sys.exit(0)
+rate = w.getframerate(); loud = total = 0
+while True:
+    b = w.readframes(rate)
+    if not b: break
+    total += 1
+    v = struct.unpack('<%dh' % (len(b) // 2), b)[::8]
+    if v and math.sqrt(sum(x * x for x in v) / len(v)) > 150: loud += 1
+print(f"device audio check: {total} s recorded, {loud} s with sound above the noise floor")
+PY
+else
+  act "scrcpy wrote no device recording (see scrcpy.log)"
+fi
 for i in 1 2 3 4 5; do adb pull /data/local/tmp/audio-$i.mp4 "$OUT/" >/dev/null 2>&1 || true; done
 echo "$AUDIO_T0" > "$OUT/audio_t0.txt"
-grep -E "KALPAM_(NOW_PLAYING|REPORT|VOICE|CAPTURE|SEQ|QUEUE|JOIN|PROOF|INPUT|SHOT|SANKALPAM)" "$DRIVE_LOG" > "$OUT/app-log.txt" || true
+grep -E "KALPAM_(NOW_PLAYING|REPORT|VOICE|CAPTURE|SEQ|QUEUE|JOIN|PROOF|INPUT|SHOT|SANKALPAM|AUDIT|RITUAL)" "$DRIVE_LOG" > "$OUT/app-log.txt" || true
 python3 tool/mux_capture.py "$OUT" 2>&1 | tee -a "$LOG" || true
 echo "----- flutter drive log (tail) -----"; grep -vE "^\s*$" "$DRIVE_LOG" | tail -70
 ls -la "$OUT"

@@ -1,0 +1,11 @@
+run 2026-11-29 everyday audit, short 8 s windows (run 2 truncated long Telugu windows)
+file assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3
+file assets/audio/guruswamy/step-05b-sankalpam-after-name.mp3
+file assets/audio/guruswamy/archana-16-names-guruswamy.mp3
+file assets/audio/guruswamy/step-03-deeparadhana.mp3
+file assets/audio/guruswamy/step-23-namaskaram.mp3
+file assets/audio/guruswamy/step-27-naivedyam.mp3
+file assets/audio/guruswamy/step-29-neerajanam.mp3
+file assets/audio/guruswamy/step-31-mantrapushpam.mp3
+file assets/audio/guruswamy/step-36-ending.mp3
+file assets/audio/guruswamy/step-22-moolamantram.mp3

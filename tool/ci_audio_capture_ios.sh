@@ -16,7 +16,10 @@ LOG="$OUT/actions.log"
 : > "$LOG"
 act() { echo "$(date -u +%H:%M:%S) $*" | tee -a "$LOG"; }
 
-ffmpeg -nostdin -hide_banner -loglevel error -f avfoundation -i ":BlackHole 2ch" -ac 2 -ar 44100 "$OUT/audio.wav" &
+# Wall-clock timestamps + async resampling: without them the BlackHole
+# recorder drifts and stops at ~288 s (run 2), cutting long flows short.
+ffmpeg -nostdin -hide_banner -loglevel warning -use_wallclock_as_timestamps 1 -f avfoundation -i ":BlackHole 2ch" \
+  -af aresample=async=1000 -ac 2 -ar 44100 "$OUT/audio.wav" 2> "$OUT/ffmpeg.log" &
 AREC=$!
 AUDIO_T0=$(python3 -c 'import time; print(time.time())')
 act "audio recording started (BlackHole 2ch)"

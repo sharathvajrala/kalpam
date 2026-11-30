@@ -32,6 +32,10 @@ class QueueGuard {
   QueueGuard(this.session);
   final String session;
   final Map<String, Object?> _seen = {};
+  final Set<String> _second = {};
+
+  /// Files the founder placed at two positions of one flow (29 Nov 2026).
+  static const founderRepeats = {'ayyappa-saranam-x3-guruswamy.mp3', 'ganapathy-moola-mantram-guruswamy.mp3'};
 
   /// Every refusal in this app run (playback proof).
   static final List<String> log = [];
@@ -45,6 +49,17 @@ class QueueGuard {
       return true;
     }
     if (slot != null && _seen[file] == slot) return true;
+    // The founder's own repeats (29 Nov 2026), each at most twice: Ayyappa's
+    // saranam x3 opens his Sankalpam AND his Archana, and Ganesha's moola
+    // mantram opens his Archana AND is Wednesday's after-Archana song.
+    final name = file.split('/').last;
+    if (founderRepeats.contains(name) && !_second.contains(file)) {
+      _second.add(file);
+      final s = 'KALPAM_REPEAT_FOUNDER $session $file (second position, founder decision)';
+      log.add(s);
+      debugPrint(s);
+      return true;
+    }
     final s = 'KALPAM_REPEAT_BLOCKED $session $file (already queued${_seen[file] == null ? '' : ' at ${_seen[file]}'})';
     log.add(s);
     debugPrint(s);
