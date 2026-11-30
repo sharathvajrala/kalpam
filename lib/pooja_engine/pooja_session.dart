@@ -172,7 +172,11 @@ class PoojaSession extends ChangeNotifier {
   /// defect: a stall or interruption restarted the whole step, so the
   /// founder heard steps repeat). In the queue a pause, a call or a stall
   /// resumes inside the step; nothing restarts a step from its beginning.
-  bool get sequenced => (vidhanam.id == dailyPoojaId || vidhanam.id == guidedPoojaId) && sequencePlayer != null;
+  bool get sequenced => (vidhanam.id == dailyPoojaId || vidhanam.id == guidedPoojaId) && sequencePlayer != null && !_noQueue;
+
+  /// No recording resolved (the manifest is missing): the pooja runs step
+  /// by step instead of starting an empty queue.
+  bool _noQueue = false;
   SequenceProgram? program;
   List<int> _segStep = const [];
 
@@ -266,6 +270,7 @@ class PoojaSession extends ChangeNotifier {
     );
     // The constructed queue, every pooja (repetition guard: any file listed
     // twice would show here before a build ships).
+    if (sequenced && _segments().isEmpty) _noQueue = true;
     if (sequenced) {
       await _startSequence();
       notifyListeners();

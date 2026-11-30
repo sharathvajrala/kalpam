@@ -190,11 +190,12 @@ jobs:
           [ -d dl/everyday-android-${{ github.run_number }} ] && cp -r dl/everyday-android-${{ github.run_number }} "$DEST/android"
           # Keep the branch light: raw segments / audio stay in the run artifact only.
           find "$DEST" \( -name 'device-run.mkv' -o -name 'device-audio.wav' -o -name 'audio-[0-9].mp4' -o -name 'audio.wav' -o -name 'run.mp4' -o -name 'ui-*.xml' \) -delete || true
-          # GitHub refuses files over 100 MB: long clips go up in 10-minute
-          # parts (cut at keyframes, no re-encode, sound kept).
-          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+          # GitHub refuses files over 100 MB: long clips are made smaller
+          # (960 px, 15 fps, sound kept) and go up in 10-minute parts.
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           find "$DEST" -name '*.mp4' -size +90M | while read -r f; do
-            ffmpeg -loglevel error -y -i "$f" -map 0 -c copy -f segment -segment_time 600 -reset_timestamps 1 "${f%.mp4}-part%02d.mp4" && rm "$f"
+            ffmpeg -nostdin -loglevel error -y -i "$f" -vf "scale=960:-2,fps=15" -c:v libx264 -preset veryfast -crf 30 \
+              -c:a aac -b:a 96k -f segment -segment_time 600 -reset_timestamps 1 "${f%.mp4}-part%02d.mp4" && rm "$f"
           done
           find "$DEST" -name '*.mp4' -size +95M -delete
           cd out

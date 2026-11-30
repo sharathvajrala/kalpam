@@ -176,21 +176,36 @@ void main() {
       return;
     }
     final list = find.descendant(of: setup, matching: find.byType(Scrollable)).first;
-    final choice = find.byKey(Key('pooja-choice-$choiceId'));
-    await t.scrollUntilVisible(choice, 200, scrollable: list);
-    await t.tap(choice);
-    await wait(t, 400);
-    final watch = find.byKey(const Key('mode-watch'));
-    if (watch.evaluate().isNotEmpty) {
-      await t.ensureVisible(watch);
-      await t.tap(watch);
-      await wait(t, 400);
+    // iOS scrolls with momentum: a tap while the list is still moving only
+    // stops the scroll (run 6 began the 5-minute Archana in Hands-on). Let
+    // the list come to rest before each tap, then check the setup took it.
+    Future<void> settleTap(Finder f) async {
+      await t.scrollUntilVisible(f, 200, scrollable: list);
+      await wait(t, 1200);
+      await t.ensureVisible(f);
+      await wait(t, 1200);
+      await t.tap(f);
+      await wait(t, 600);
     }
-    await shot(t, '$god-sannidhanam-setup');
-    await t.scrollUntilVisible(find.byKey(const Key('begin-pooja')), 200, scrollable: list);
-    _log('KALPAM_INPUT $god tap Begin ($choiceId, Watch Mode)');
-    TtsVoice.log.clear();
-    await t.tap(find.byKey(const Key('begin-pooja')));
+    final want = PoojaChoices.of(state.repo, state.deity).firstWhere((c) => c.id == choiceId).vidhanam.id;
+    for (var attempt = 1; attempt <= 3; attempt++) {
+      await settleTap(find.byKey(Key('pooja-choice-$choiceId')));
+      final watch = find.byKey(const Key('mode-watch'));
+      if (watch.evaluate().isNotEmpty) await settleTap(watch);
+      await shot(t, '$god-sannidhanam-setup');
+      await settleTap(find.byKey(const Key('begin-pooja')));
+      _log('KALPAM_INPUT $god tap Begin ($choiceId, Watch Mode) attempt $attempt');
+      TtsVoice.log.clear();
+      for (var i = 0; i < 60 && PoojaScreen.debugSession.value == null; i++) {
+        await wait(t, 250);
+      }
+      final got = PoojaScreen.debugSession.value;
+      if (got != null && got.vidhanam.id == want && got.mode == PoojaMode.watch) break;
+      _log('KALPAM_AUDIT $god setup took ${got?.vidhanam.id}/${got?.mode.name}, not $want/watch: back and again');
+      got?.stop();
+      KalpamApp.navigatorKey.currentState!.pop();
+      await wait(t, 1500);
+    }
     for (var i = 0; i < 60 && (PoojaScreen.debugSession.value?.status ?? PoojaStatus.notStarted) == PoojaStatus.notStarted; i++) {
       await wait(t, 500);
     }
