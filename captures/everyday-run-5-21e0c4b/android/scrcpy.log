@@ -1,0 +1,22 @@
+/tmp/scrcpy/scrcpy-server: 1 file pushed, 0 skipped. 0.9 MB/s (90640 bytes in 0.102s)
+[server] INFO: Device: [Google] google sdk_gphone64_x86_64 (Android 14)
+[server] WARN: Could not get initial audio timestamp
+WARN: [FFmpeg] Starting new cluster due to timestamp
+WARN: [FFmpeg] Starting new cluster due to timestamp
+WARN: [FFmpeg] Starting new cluster due to timestamp
+WARN: [FFmpeg] Starting new cluster due to timestamp
+WARN: [FFmpeg] Starting new cluster due to timestamp
+WARN: [FFmpeg] Starting new cluster due to timestamp
+WARN: [FFmpeg] Starting new cluster due to timestamp
+WARN: [FFmpeg] Starting new cluster due to timestamp
+WARN: [FFmpeg] Starting new cluster due to timestamp
+WARN: [FFmpeg] Starting new cluster due to timestamp
+WARN: [FFmpeg] Starting new cluster due to timestamp
+WARN: [FFmpeg] Starting new cluster due to timestamp
+WARN: Device disconnected
+scrcpy 3.1 <https://github.com/Genymobile/scrcpy>
+INFO: Using ANDROID_SERIAL: emulator-5554
+INFO: ADB device found:
+INFO:     --> (tcpip)  emulator-5554                   device  sdk_gphone64_x86_64
+INFO: Recording started to matroska file: captures/android/device-run.mkv
+INFO: Recording complete to matroska file: captures/android/device-run.mkv
