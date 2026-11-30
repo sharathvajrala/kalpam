@@ -31,6 +31,12 @@ class RitualScreen extends StatefulWidget {
   const RitualScreen({super.key, required this.slot});
   final RitualSlot slot;
 
+  /// With no recording, a text-only step stays [silentStepDwell] and each
+  /// Archana name [silentNameDwell] on screen, then the ritual moves on by
+  /// itself (founder contract: no tap anywhere once started).
+  static Duration silentStepDwell = const Duration(seconds: 8);
+  static Duration silentNameDwell = const Duration(seconds: 3);
+
   /// The god's recorded Sankalpam, split around the devotee's own name and
   /// gotram (Ayyappa: Guruswamy 05a, his prompt, the pause, 05b). Null when
   /// the god has no recorded Sankalpam yet.
@@ -196,6 +202,10 @@ class _RitualScreenState extends State<RitualScreen> {
   SequenceProgram? _seq;
   Timer? _seqTicker;
 
+  /// A step with no recording shows its text, then the ritual moves on by
+  /// itself (founder contract, 29 Nov 2026: no tap anywhere once started).
+  Timer? _autoNext;
+
   /// The completion line on screen (Sankalpam / Archana finished).
   String? _banner;
 
@@ -220,6 +230,7 @@ class _RitualScreenState extends State<RitualScreen> {
 
   @override
   void dispose() {
+    _autoNext?.cancel();
     _endSequence();
     _sankalpamRun++;
     if (!(_resumeName?.isCompleted ?? true)) _resumeName!.complete();
@@ -567,6 +578,45 @@ class _RitualScreenState extends State<RitualScreen> {
       _startRecordings(plan, [chantRec], current!.kind.name);
       return;
     }
+    // The Archana starts by itself: Guruswamy's recording, or with none yet
+    // the names one by one on screen; then the ritual goes on.
+    if (current?.kind == RitualStepKind.archana) {
+      final st = current!.stotra;
+      final rec = Recitation.recordingFor(st?.shortSung ?? MediaRef.none) ?? Recitation.recordingFor(st?.sung ?? MediaRef.none);
+      if (rec != null) {
+        debugPrint('KALPAM_RITUAL ${plan.deity.id} archana recording starts by itself');
+        unawaited(_startRecite(plan, current));
+        return;
+      }
+      // No recording yet: the names go by on screen, one every
+      // [RitualScreen.silentNameDwell], silently (no device voice), then the ritual
+      // moves on. A flower tap still offers the name at the devotee's pace.
+      final at = _step;
+      debugPrint('KALPAM_RITUAL ${plan.deity.id} archana has no recording: names on screen, moving on by itself');
+      _autoNext?.cancel();
+      _autoNext = Timer.periodic(RitualScreen.silentNameDwell, (tm) {
+        if (!mounted || _complete || _step != at || _voice != null) {
+          tm.cancel();
+          return;
+        }
+        if (_offered < current.names.length - 1) {
+          setState(() => _offered++);
+        } else {
+          tm.cancel();
+          _next(plan);
+        }
+      });
+      return;
+    }
+    if (current != null) {
+      final at = _step;
+      _autoNext?.cancel();
+      _autoNext = Timer(RitualScreen.silentStepDwell, () {
+        if (!mounted || _complete || _step != at || _voice != null || _songs != null) return;
+        debugPrint('KALPAM_RITUAL ${plan.deity.id} step ${at + 1} ${current.kind.name}: text only, moving on by itself');
+        _next(plan);
+      });
+    }
     if (!app.elderMode) return;
     if (_complete) {
       _speak('${l.ritualComplete}. ${l.poojaCompleteMsg(plan.deity.name.of(app.lang))}');
@@ -632,6 +682,7 @@ class _RitualScreenState extends State<RitualScreen> {
   }
 
   void _next(RitualPlan plan) {
+    _autoNext?.cancel();
     if (_sankalpamOn) _stopSankalpam();
     _endVoice();
     if (_songs != null) _endSongs();

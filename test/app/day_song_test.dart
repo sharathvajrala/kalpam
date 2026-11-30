@@ -260,18 +260,16 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('ritual-morning')));
     await t.pumpAndSettle();
-    for (var guard = 0; guard < 10 && find.byKey(const Key('recite-archana')).evaluate().isEmpty; guard++) {
+    bool archanaOn() => KalpamAudio.instance.program?.id == 'archana:ayyappa:recording';
+    for (var guard = 0; guard < 10 && !archanaOn() && find.byKey(const Key('recite-archana')).evaluate().isEmpty; guard++) {
       await t.ensureVisible(find.byKey(const Key('ritual-next')));
       await t.tap(find.byKey(const Key('ritual-next')));
       for (var i = 0; i < 4; i++) {
         await t.pump(const Duration(milliseconds: 150));
       }
     }
-    await t.ensureVisible(find.byKey(const Key('recite-archana')));
-    await t.tap(find.byKey(const Key('recite-archana')));
-    for (var i = 0; i < 4; i++) {
-      await t.pump(const Duration(milliseconds: 150));
-    }
+    // The Archana recording starts by itself when its step opens (no tap).
+    expect(archanaOn(), isTrue, reason: 'the Archana starts by itself');
     final p = KalpamAudio.instance.program as ChantProgram;
     expect(p.id, 'archana:ayyappa:recording');
     expect(p.recordingAsset, 'assets/audio/guruswamy/archana-16-names-guruswamy.mp3', reason: 'Short 16 plays the 16-name file');

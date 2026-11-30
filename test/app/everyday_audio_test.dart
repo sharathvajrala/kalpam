@@ -112,6 +112,30 @@ void main() {
     VoiceGuide.spokenLog = null;
   });
 
+  testWidgets('Monday morning: the Archana with no recording yet goes by on screen and the ritual moves on with no tap', (t) async {
+    RitualScreen.silentNameDwell = const Duration(milliseconds: 100);
+    final state = await boot(t, '2026-11-30T06:30:00+05:30');
+    expect(state.deity.id, 'shiva');
+    await open(t, 'morning');
+    await markDone(t); // Sankalpam
+    await markDone(t); // Deepam
+    tracks.last.skipAhead(const Duration(seconds: 5)); // the mantram ends
+    await pumps(t);
+    expect(find.byKey(const Key('ritual-name')), findsOneWidget);
+    // No tap: the 16 names go by, then the day song starts by itself.
+    for (var i = 0; i < 40 && find.byKey(const Key('ritual-name')).evaluate().isNotEmpty; i++) {
+      await t.pump(const Duration(milliseconds: 110));
+    }
+    expect(find.byKey(const Key('ritual-name')), findsNothing, reason: 'the ritual moved on from the Archana by itself');
+    expect(KalpamAudio.instance.program?.title, contains('Lingashtakam'));
+    expect(VoiceGuide.spokenLog, isEmpty, reason: 'no device voice');
+    await KalpamAudio.instance.pause();
+    await t.tap(find.byType(BackButton));
+    await t.pumpAndSettle();
+    VoiceGuide.spokenLog = null;
+    RitualScreen.silentNameDwell = const Duration(seconds: 3);
+  });
+
   testWidgets('Monday evening: the chant step plays the Lingashtakam recording (no Listen button, no device voice)', (t) async {
     await boot(t, '2026-11-30T18:30:00+05:30');
     await open(t, 'evening');
