@@ -1,0 +1,352 @@
+{
+ "track": "audio.cc.hanuman_chalisa",
+ "duration_s": 377.25,
+ "text_file": "hanuman_chalisa.md",
+ "method": "Measured by Puppy 2026-11-30: faster-whisper (small, Hindi) word timestamps on the actual recording, sequence-aligned to the verified text in hanuman_chalisa.md (363 of 421 words aligned). tSung = start time (seconds) of the line's first sung word. 'anchored'/'aligned' = the line's first word was recognized in the recording; 'interpolated' = estimated between measured neighbours (only L68). If cues and text ever disagree, the text file wins and Puppy corrects the cues.",
+ "lines": {
+  "L1": {
+   "tSung": 0.0,
+   "confidence": "aligned"
+  },
+  "L2": {
+   "tSung": 12.5,
+   "confidence": "anchored"
+  },
+  "L3": {
+   "tSung": 25.0,
+   "confidence": "anchored"
+  },
+  "L4": {
+   "tSung": 37.2,
+   "confidence": "anchored"
+  },
+  "L5": {
+   "tSung": 49.9,
+   "confidence": "aligned"
+  },
+  "L6": {
+   "tSung": 54.7,
+   "confidence": "aligned"
+  },
+  "L7": {
+   "tSung": 61.5,
+   "confidence": "aligned"
+  },
+  "L8": {
+   "tSung": 69.3,
+   "confidence": "aligned"
+  },
+  "L9": {
+   "tSung": 73.0,
+   "confidence": "anchored"
+  },
+  "L10": {
+   "tSung": 79.0,
+   "confidence": "anchored"
+  },
+  "L11": {
+   "tSung": 86.0,
+   "confidence": "anchored"
+  },
+  "L12": {
+   "tSung": 92.0,
+   "confidence": "anchored"
+  },
+  "L13": {
+   "tSung": 99.8,
+   "confidence": "aligned"
+  },
+  "L14": {
+   "tSung": 104.9,
+   "confidence": "aligned"
+  },
+  "L15": {
+   "tSung": 110.7,
+   "confidence": "anchored"
+  },
+  "L16": {
+   "tSung": 117.2,
+   "confidence": "anchored"
+  },
+  "L17": {
+   "tSung": 124.7,
+   "confidence": "anchored"
+  },
+  "L18": {
+   "tSung": 127.7,
+   "confidence": "anchored"
+  },
+  "L19": {
+   "tSung": 132.0,
+   "confidence": "anchored"
+  },
+  "L20": {
+   "tSung": 133.9,
+   "confidence": "anchored"
+  },
+  "L21": {
+   "tSung": 137.0,
+   "confidence": "anchored"
+  },
+  "L22": {
+   "tSung": 140.2,
+   "confidence": "anchored"
+  },
+  "L23": {
+   "tSung": 143.3,
+   "confidence": "anchored"
+  },
+  "L24": {
+   "tSung": 147.6,
+   "confidence": "anchored"
+  },
+  "L25": {
+   "tSung": 149.5,
+   "confidence": "aligned"
+  },
+  "L26": {
+   "tSung": 152.5,
+   "confidence": "anchored"
+  },
+  "L27": {
+   "tSung": 156.2,
+   "confidence": "aligned"
+  },
+  "L28": {
+   "tSung": 158.8,
+   "confidence": "anchored"
+  },
+  "L29": {
+   "tSung": 167.7,
+   "confidence": "anchored"
+  },
+  "L30": {
+   "tSung": 171.3,
+   "confidence": "anchored"
+  },
+  "L31": {
+   "tSung": 174.8,
+   "confidence": "aligned"
+  },
+  "L32": {
+   "tSung": 177.6,
+   "confidence": "anchored"
+  },
+  "L33": {
+   "tSung": 180.6,
+   "confidence": "anchored"
+  },
+  "L34": {
+   "tSung": 183.7,
+   "confidence": "anchored"
+  },
+  "L35": {
+   "tSung": 186.9,
+   "confidence": "anchored"
+  },
+  "L36": {
+   "tSung": 190.1,
+   "confidence": "anchored"
+  },
+  "L37": {
+   "tSung": 193.3,
+   "confidence": "aligned"
+  },
+  "L38": {
+   "tSung": 197.4,
+   "confidence": "aligned"
+  },
+  "L39": {
+   "tSung": 199.3,
+   "confidence": "anchored"
+  },
+  "L40": {
+   "tSung": 203.2,
+   "confidence": "anchored"
+  },
+  "L41": {
+   "tSung": 205.6,
+   "confidence": "anchored"
+  },
+  "L42": {
+   "tSung": 208.7,
+   "confidence": "aligned"
+  },
+  "L43": {
+   "tSung": 211.9,
+   "confidence": "anchored"
+  },
+  "L44": {
+   "tSung": 214.9,
+   "confidence": "anchored"
+  },
+  "L45": {
+   "tSung": 218.0,
+   "confidence": "anchored"
+  },
+  "L46": {
+   "tSung": 220.7,
+   "confidence": "aligned"
+  },
+  "L47": {
+   "tSung": 224.3,
+   "confidence": "anchored"
+  },
+  "L48": {
+   "tSung": 227.4,
+   "confidence": "anchored"
+  },
+  "L49": {
+   "tSung": 230.5,
+   "confidence": "anchored"
+  },
+  "L50": {
+   "tSung": 233.6,
+   "confidence": "anchored"
+  },
+  "L51": {
+   "tSung": 236.7,
+   "confidence": "anchored"
+  },
+  "L52": {
+   "tSung": 240.4,
+   "confidence": "anchored"
+  },
+  "L53": {
+   "tSung": 243.2,
+   "confidence": "aligned"
+  },
+  "L54": {
+   "tSung": 246.4,
+   "confidence": "anchored"
+  },
+  "L55": {
+   "tSung": 249.2,
+   "confidence": "anchored"
+  },
+  "L56": {
+   "tSung": 252.4,
+   "confidence": "aligned"
+  },
+  "L57": {
+   "tSung": 255.4,
+   "confidence": "anchored"
+  },
+  "L58": {
+   "tSung": 258.2,
+   "confidence": "aligned"
+  },
+  "L59": {
+   "tSung": 261.8,
+   "confidence": "anchored"
+  },
+  "L60": {
+   "tSung": 270.9,
+   "confidence": "anchored"
+  },
+  "L61": {
+   "tSung": 274.4,
+   "confidence": "aligned"
+  },
+  "L62": {
+   "tSung": 278.5,
+   "confidence": "anchored"
+  },
+  "L63": {
+   "tSung": 280.3,
+   "confidence": "aligned"
+  },
+  "L64": {
+   "tSung": 283.6,
+   "confidence": "anchored"
+  },
+  "L65": {
+   "tSung": 286.6,
+   "confidence": "anchored"
+  },
+  "L66": {
+   "tSung": 289.8,
+   "confidence": "aligned"
+  },
+  "L67": {
+   "tSung": 292.9,
+   "confidence": "anchored"
+  },
+  "L68": {
+   "tSung": 294.9,
+   "confidence": "interpolated"
+  },
+  "L69": {
+   "tSung": 299.1,
+   "confidence": "anchored"
+  },
+  "L70": {
+   "tSung": 302.1,
+   "confidence": "anchored"
+  },
+  "L71": {
+   "tSung": 305.3,
+   "confidence": "anchored"
+  },
+  "L72": {
+   "tSung": 308.4,
+   "confidence": "anchored"
+  },
+  "L73": {
+   "tSung": 311.5,
+   "confidence": "anchored"
+  },
+  "L74": {
+   "tSung": 314.8,
+   "confidence": "anchored"
+  },
+  "L75": {
+   "tSung": 321.0,
+   "confidence": "anchored"
+  },
+  "L76": {
+   "tSung": 324.0,
+   "confidence": "anchored"
+  },
+  "L77": {
+   "tSung": 328.0,
+   "confidence": "anchored"
+  },
+  "L78": {
+   "tSung": 330.1,
+   "confidence": "aligned"
+  },
+  "L79": {
+   "tSung": 333.2,
+   "confidence": "anchored"
+  },
+  "L80": {
+   "tSung": 336.4,
+   "confidence": "anchored"
+  },
+  "L81": {
+   "tSung": 339.5,
+   "confidence": "anchored"
+  },
+  "L82": {
+   "tSung": 342.7,
+   "confidence": "aligned"
+  },
+  "L83": {
+   "tSung": 347.1,
+   "confidence": "anchored"
+  },
+  "L84": {
+   "tSung": 350.1,
+   "confidence": "aligned"
+  },
+  "L85": {
+   "tSung": 362.6,
+   "confidence": "anchored"
+  },
+  "L86": {
+   "tSung": 367.0,
+   "confidence": "anchored"
+  }
+ }
+}
