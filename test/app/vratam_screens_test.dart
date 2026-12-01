@@ -1,0 +1,89 @@
+// Build-21 audit N1 / brief item 5: the flagship vratam screens are real
+// (Tracker, Katha, Samagri, Udyapanam), and no main tab is a construction page.
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kalpam/app/app.dart';
+import 'package:kalpam/app/app_state.dart';
+import 'package:kalpam/core/content/pack_repository.dart';
+import 'package:kalpam/features/common/pending_screen.dart';
+import 'package:kalpam/features/vratam/vratam_screen.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  Future<AppState> boot(WidgetTester t, {String at = '2026-11-27T04:00:00+05:30'}) async {
+    t.view.physicalSize = const Size(1170, 2532);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    SharedPreferences.setMockInitialValues({
+      'onboarded': true, 'lang': 'en', 'deity': 'ayyappa', 'godPinned': true, 'city': 'hyderabad',
+      'profiles': '[{"id":"p1","name":"Sharath","gotra":"Bharadwaja"}]', 'activeProfile': 'p1',
+      'notifPrefs': '{"permissionAsked":true}',
+    });
+    final repo = await t.runAsync(() => PackRepository.load((p) => File(p).readAsString()));
+    final state = AppState(repo: repo!, prefs: await SharedPreferences.getInstance(), clock: () => DateTime.parse(at));
+    KalpamShell.tabIndex.value = 0;
+    return state;
+  }
+
+  testWidgets('hero Join opens a REAL tracker: day ring, checklists that persist, Sankalpam, no construction page', (t) async {
+    final state = await boot(t);
+    await t.pumpWidget(KalpamApp(state: state));
+    await t.pumpAndSettle();
+    await t.drag(find.byType(Scrollable).first, const Offset(0, -150));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('hero-join')));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const Key('join-begin')));
+    await t.tap(find.byKey(const Key('join-begin')));
+    await t.pumpAndSettle();
+
+    expect(find.byType(VratamScreen), findsOneWidget);
+    expect(find.byType(PendingScreen), findsNothing, reason: 'no "Screen group 3 — in review queue" stub');
+    expect(find.textContaining('in review queue'), findsNothing);
+    expect(find.byKey(const ValueKey('vratam-tracker')), findsOneWidget);
+    expect(find.text('Day 1 of 41'), findsOneWidget);
+    expect(find.text('40 days left'), findsOneWidget);
+    // Morning checklist from the pack; a tick is saved on the deeksha record.
+    final wake = find.byKey(const ValueKey('check-m:wake'));
+    await t.ensureVisible(wake);
+    await t.tap(wake);
+    await t.pumpAndSettle();
+    expect(state.deekshas['ayyappa_mandala']!.checksOn(state.today), contains('m:wake'));
+    await t.scrollUntilVisible(find.byKey(const ValueKey('vratam-sankalpam')), 300,
+        scrollable: find.descendant(of: find.byType(VratamScreen), matching: find.byType(Scrollable)).first);
+    expect(find.textContaining('Sharath'), findsWidgets, reason: 'the Sankalpam names the devotee');
+
+    // Katha: chapters from the pack, today's marked, text only (no fake play).
+    await t.tap(find.byKey(const ValueKey('vratam-tab-katha')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('katha-1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('katha-today')), findsOneWidget);
+    expect(find.text('The child of Pampa'), findsOneWidget);
+    expect(find.byIcon(Icons.play_arrow), findsNothing);
+
+    // Samagri: a checklist that remembers.
+    await t.tap(find.byKey(const ValueKey('vratam-tab-samagri')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('samagri-samagri-mala')));
+    await t.pumpAndSettle();
+    expect(state.checklist('ayyappa_mandala:samagri'), contains('mala'));
+    expect(find.textContaining('1/'), findsWidgets);
+
+    // Udyapanam: the closing steps and a real Begin.
+    await t.tap(find.byKey(const ValueKey('vratam-tab-udyapanam')));
+    await t.pumpAndSettle();
+    expect(find.text('Udyapana Sankalpam'), findsOneWidget);
+    expect(find.byKey(const ValueKey('udyapanam-begin')), findsOneWidget);
+  });
+
+  testWidgets('Groups is hidden, not stubbed: four tabs', (t) async {
+    final state = await boot(t);
+    await t.pumpWidget(KalpamApp(state: state));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('tab-3')), findsOneWidget);
+    expect(find.byKey(const ValueKey('tab-4')), findsNothing);
+    expect(find.text('Groups'), findsNothing);
+  });
+}

@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../features/bhajans/bhajans_screen.dart';
 import '../features/elder/elder_mode.dart';
 import '../features/grantham/grantham_screen.dart';
-import '../features/groups/groups_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/sannidhanam/sannidhanam_screen.dart';
 import '../features/today/today_screen.dart';
@@ -32,10 +31,7 @@ class KalpamApp extends StatelessWidget {
           theme: kalpamTheme(elder: state.elderMode),
           locale: Locale(state.lang),
           supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: const [
-            AppLocalizations.delegate,
-            ...GlobalMaterialLocalizations.delegates,
-          ],
+          localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
           builder: (context, child) {
             // Elder Mode: large text everywhere.
             final mq = MediaQuery.of(context);
@@ -52,13 +48,17 @@ class KalpamApp extends StatelessWidget {
   }
 }
 
-/// Bottom tab shell: Today, Sannidhanam, Grantham, Bhajans, Groups.
+/// Bottom tab shell: Today, Sannidhanam, Grantham, Bhajans. Groups (Phase B,
+/// with Makaravilakku) is hidden until it is built: a main tab may not be a
+/// construction page at launch (build-21 audit N1).
 class KalpamShell extends StatefulWidget {
   const KalpamShell({super.key});
   static final tabIndex = ValueNotifier<int>(const int.fromEnvironment('KALPAM_TAB'));
 
   /// Lets any screen switch tabs (e.g. My God -> Sannidhanam).
-  static void go(int i) => tabIndex.value = i;
+  static void go(int i) => tabIndex.value = i.clamp(0, tabCount - 1);
+
+  static const tabCount = 4;
 
   @override
   State<KalpamShell> createState() => _KalpamShellState();
@@ -69,17 +69,23 @@ class _KalpamShellState extends State<KalpamShell> {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<int>(
       valueListenable: KalpamShell.tabIndex,
-      builder: (context, index, _) => Scaffold(
-        // Hidden tabs keep their state but stop animating (the sanctum
-        // ticker must not run off-screen).
-        body: IndexedStack(index: index, children: [
-          for (final (i, tab) in const [TodayScreen(), SannidhanamScreen(), GranthamScreen(), BhajansScreen(), GroupsScreen()].indexed)
-            TickerMode(enabled: i == index, child: tab),
-        ]),
-        bottomNavigationBar: _BiTabBar(index: index),
-        // Elder Mode voice navigation (not over the sanctum's controls).
-        floatingActionButton: context.app.elderMode && index != 1 ? const VoiceMicButton() : null,
-      ),
+      builder: (context, i, _) {
+        final index = i.clamp(0, KalpamShell.tabCount - 1);
+        return Scaffold(
+          // Hidden tabs keep their state but stop animating (the sanctum
+          // ticker must not run off-screen).
+          body: IndexedStack(
+            index: index,
+            children: [
+              for (final (i, tab) in const [TodayScreen(), SannidhanamScreen(), GranthamScreen(), BhajansScreen()].indexed)
+                TickerMode(enabled: i == index, child: tab),
+            ],
+          ),
+          bottomNavigationBar: _BiTabBar(index: index),
+          // Elder Mode voice navigation (not over the sanctum's controls).
+          floatingActionButton: context.app.elderMode && index != 1 ? const VoiceMicButton() : null,
+        );
+      },
     );
   }
 }
@@ -99,59 +105,63 @@ class _BiTabBar extends StatelessWidget {
       (Icons.temple_hindu_outlined, Icons.temple_hindu, l.tabSannidhanam, l2.tabSannidhanam),
       (Icons.menu_book_outlined, Icons.menu_book, l.tabGrantham, l2.tabGrantham),
       (Icons.library_music_outlined, Icons.library_music, l.tabBhajans, l2.tabBhajans),
-      (Icons.groups_outlined, Icons.groups, l.tabGroups, l2.tabGroups),
     ];
     return Material(
       color: K.card,
       child: Container(
-        decoration: BoxDecoration(border: Border(top: BorderSide(color: K.gold.withValues(alpha: 0.5)))),
+        decoration: BoxDecoration(
+          border: Border(top: BorderSide(color: K.gold.withValues(alpha: 0.5))),
+        ),
         child: SafeArea(
           top: false,
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Row(children: [
-              for (var i = 0; i < tabs.length; i++)
-                Expanded(
-                  child: Semantics(
-                    selected: i == index,
-                    button: true,
-                    label: '${tabs[i].$3}, ${tabs[i].$4}',
-                    child: InkWell(
-                      key: ValueKey('tab-$i'),
-                      borderRadius: BorderRadius.circular(14),
-                      onTap: () => KalpamShell.go(i),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 4),
-                        child: Column(mainAxisSize: MainAxisSize.min, children: [
-                          AnimatedContainer(
-                            duration: const Duration(milliseconds: 200),
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: i == index ? K.goldSoft : Colors.transparent,
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Icon(i == index ? tabs[i].$2 : tabs[i].$1, color: K.maroon, size: elder ? 28 : 24),
+            child: Row(
+              children: [
+                for (var i = 0; i < tabs.length; i++)
+                  Expanded(
+                    child: Semantics(
+                      selected: i == index,
+                      button: true,
+                      label: '${tabs[i].$3}, ${tabs[i].$4}',
+                      child: InkWell(
+                        key: ValueKey('tab-$i'),
+                        borderRadius: BorderRadius.circular(14),
+                        onTap: () => KalpamShell.go(i),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              AnimatedContainer(
+                                duration: const Duration(milliseconds: 200),
+                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                                decoration: BoxDecoration(color: i == index ? K.goldSoft : Colors.transparent, borderRadius: BorderRadius.circular(16)),
+                                child: Icon(i == index ? tabs[i].$2 : tabs[i].$1, color: K.maroon, size: elder ? 28 : 24),
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                tabs[i].$3,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                textScaler: TextScaler.noScaling,
+                                style: TextStyle(fontSize: elder ? 13 : 11, fontWeight: i == index ? FontWeight.w700 : FontWeight.w600, color: K.maroon),
+                              ),
+                              Text(
+                                tabs[i].$4,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                textScaler: TextScaler.noScaling,
+                                style: TextStyle(fontSize: elder ? 11 : 9, color: K.inkSoft),
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: 3),
-                          Text(tabs[i].$3,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              textScaler: TextScaler.noScaling,
-                              style: TextStyle(
-                                  fontSize: elder ? 13 : 11,
-                                  fontWeight: i == index ? FontWeight.w700 : FontWeight.w600,
-                                  color: K.maroon)),
-                          Text(tabs[i].$4,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              textScaler: TextScaler.noScaling,
-                              style: TextStyle(fontSize: elder ? 11 : 9, color: K.inkSoft)),
-                        ]),
+                        ),
                       ),
                     ),
                   ),
-                ),
-            ]),
+              ],
+            ),
           ),
         ),
       ),

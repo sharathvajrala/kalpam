@@ -1283,4 +1283,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sannidhanamWelcome =>
       'Welcome to the Sannidhanam. Your pooja begins here.';
+
+  @override
+  String get stopDeeksha => 'Stop this deeksha';
+
+  @override
+  String get stopDeekshaConfirm =>
+      'Stop this deeksha? The days and checks kept so far are cleared.';
 }

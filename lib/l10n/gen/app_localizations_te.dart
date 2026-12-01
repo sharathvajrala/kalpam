@@ -1281,4 +1281,11 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get sannidhanamWelcome =>
       'సన్నిధానానికి స్వాగతం. మీ పూజ ఇక్కడ ప్రారంభం.';
+
+  @override
+  String get stopDeeksha => 'ఈ దీక్షను ఆపండి';
+
+  @override
+  String get stopDeekshaConfirm =>
+      'ఈ దీక్షను ఆపాలా? ఇప్పటివరకు నమోదైన రోజులు, గుర్తులు తొలగిపోతాయి.';
 }

@@ -2311,6 +2311,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Welcome to the Sannidhanam. Your pooja begins here.'**
   String get sannidhanamWelcome;
+
+  /// No description provided for @stopDeeksha.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop this deeksha'**
+  String get stopDeeksha;
+
+  /// No description provided for @stopDeekshaConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop this deeksha? The days and checks kept so far are cleared.'**
+  String get stopDeekshaConfirm;
 }
 
 class _AppLocalizationsDelegate

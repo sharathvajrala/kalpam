@@ -903,5 +903,7 @@
  "elderModeOnboard": "Larger text and voice guidance?",
  "voiceComingShort": "Voice coming",
  "shortRecordingNote": "Guruswamy recites the Archana names in this recording. The saranam text below has no recording yet.",
- "sannidhanamWelcome": "Welcome to the Sannidhanam. Your pooja begins here."
+ "sannidhanamWelcome": "Welcome to the Sannidhanam. Your pooja begins here.",
+ "stopDeeksha": "Stop this deeksha",
+ "stopDeekshaConfirm": "Stop this deeksha? The days and checks kept so far are cleared."
 }

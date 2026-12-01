@@ -137,7 +137,8 @@ void runVoiceCommand(BuildContext context, VoiceCommand? c) {
     case VoiceCommand.bhajans:
       tab(3, l.tabBhajans);
     case VoiceCommand.groups:
-      tab(4, l.tabGroups);
+      // Groups is not open yet (Phase B): say when, stay where we are.
+      say(l.groupsOpening);
   }
 }
 

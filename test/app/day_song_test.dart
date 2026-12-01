@@ -281,7 +281,7 @@ void main() {
   testWidgets('Settings → About → Audio credits shows the full SOURCES.md', (t) async {
     await boot(t, '2026-11-28T06:30:00+05:30');
     // Reached from Settings → About.
-    KalpamShell.tabIndex.value = 4;
+    KalpamShell.tabIndex.value = 3;
     await t.pumpAndSettle();
     KalpamApp.navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => AudioCreditsScreen(bundle: _FileBundle())));
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
