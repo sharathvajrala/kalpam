@@ -122,7 +122,14 @@ choreography() {
 }
 
 DRIVE_LOG="$OUT/drive.log"
-flutter drive --driver test_driver/integration_test.dart --target "${KALPAM_TARGET:-integration_test/audio_background_test.dart}" \
+# Crash evidence even when the run hangs: stream logcat to a file and echo
+# fatal lines into the job log as they happen.
+adb logcat -c || true
+adb logcat -v time > "$OUT/logcat.txt" 2>/dev/null &
+LOGCAT_PID=$!
+( tail -F "$OUT/logcat.txt" 2>/dev/null | grep --line-buffered -E "FATAL|AndroidRuntime|Caused by|F DEBUG|F libc|Abort message|lowmemorykiller|has died|ANR in" | sed -u 's/^/logcat: /' ) &
+LOGCAT_TAIL=$!
+timeout "${KALPAM_DRIVE_TIMEOUT:-5400}" flutter drive --driver test_driver/integration_test.dart --target "${KALPAM_TARGET:-integration_test/audio_background_test.dart}" \
   --dart-define=KALPAM_LANG="${KALPAM_LANG:-te}" 2>&1 | tee "$DRIVE_LOG" | while IFS= read -r line; do
     case "$line" in
       *"KALPAM_CAPTURE lock-now"*) choreography & ;;
@@ -130,9 +137,8 @@ flutter drive --driver test_driver/integration_test.dart --target "${KALPAM_TARG
     esac
   done
 STATUS=${PIPESTATUS[0]}
-# Crash evidence: the app's own process log, and any fatal lines echoed.
-adb logcat -d -v time > "$OUT/logcat.txt" 2>/dev/null || true
-grep -E "FATAL|AndroidRuntime|Caused by|F DEBUG|F libc|Abort message|backtrace:|#0[0-9] pc" "$OUT/logcat.txt" | head -80 | sed 's/^/logcat: /' || true
+kill $LOGCAT_PID $LOGCAT_TAIL 2>/dev/null || true
+gzip -f "$OUT/logcat.txt" || true
 sleep 1
 sleep 2
 adb shell pkill -INT screenrecord || true

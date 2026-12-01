@@ -257,24 +257,28 @@ void main() {
     final close = find.byKey(const Key('pooja-close'));
     if (close.evaluate().isNotEmpty) await t.tap(close);
     await wait(t, 1000);
+    _log('KALPAM_PROOF trace pooja closed');
 
     // ------------------------------------------------ 5. hero Join → tracker
     // (last: in runs 2-3 the Android app process ended right after Join.)
     await home(t);
     KalpamShell.go(0);
     await wait(t, 1500);
+    _log('KALPAM_PROOF trace item 5 start (Today tab)');
     final join = find.byKey(const ValueKey('hero-join'));
     if (join.evaluate().isEmpty) {
       await t.scrollUntilVisible(join, 200, scrollable: find.byType(Scrollable).first, maxScrolls: 20);
     }
     await t.ensureVisible(join);
     await wait(t, 300);
+    _log('KALPAM_PROOF trace tap hero Join');
     await t.tap(join);
     await wait(t, 1500);
     final begin = find.byKey(const Key('join-begin'));
     await t.ensureVisible(begin);
     await wait(t, 300);
     await shot(t, 'item5-join-sheet');
+    _log('KALPAM_PROOF trace tap Begin the Sankalpam');
     await t.tap(begin);
     await wait(t, 2000);
     check('5', find.byType(VratamScreen).evaluate().isNotEmpty && find.byKey(const ValueKey('vratam-tracker')).evaluate().isNotEmpty,

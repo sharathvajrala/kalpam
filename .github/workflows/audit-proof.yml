@@ -142,6 +142,7 @@ jobs:
         env:
           KALPAM_TARGET: integration_test/audit21_proof_test.dart
           KALPAM_CLIP: audit21-proof
+          KALPAM_DRIVE_TIMEOUT: "2700"
           QEMU_AUDIO_DRV: pa
           PULSE_SINK: cap
           PULSE_SERVER: unix:/tmp/kalpam-pulse.sock
