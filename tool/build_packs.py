@@ -563,7 +563,10 @@ for d in DEITIES:
 GRANTHAM_ONLY = {"sai_baba_ashtottaram": "audio.cc.sai_ashtottaram"}
 # Measured starts (s) of the pack's lines in that recording (speech
 # recognition word timings, captures/bhajan-verification/SAI-ASHTOTTARAM-CYCLE.md).
-GRANTHAM_CUES = {}
+GRANTHAM_CUES = {"sai_baba_ashtottaram": [0.0, 8.16, 14.76, 23.40, 30.60, 39.14, 46.04, 52.70, 58.98,
+                                          67.20, 73.30, 78.96,  # names 10-12: estimated (glued recognition words)
+                                          84.46, 91.62, 97.82, 104.98,
+                                          111.98]}  # end of name 16 = name 17 starts
 
 def stotra(sid, title, deities, cat, days, source, lines, complete=False):
     recs = RECORDED.get(sid, []) + ([GRANTHAM_ONLY[sid]] if sid in GRANTHAM_ONLY else [])
@@ -571,8 +574,8 @@ def stotra(sid, title, deities, cat, days, source, lines, complete=False):
     rows = []
     for i, (te, tr, m) in enumerate(lines):
         row = {"id": f"l{i+1}", "te": te, "translit": tr, "meaning": m}
-        if cues and i < len(cues):
-            row["tSung"] = [round(cues[i] * 1000), round(cues[i + 1] * 1000)] if i + 1 < len(cues) else [round(cues[i] * 1000), round(cues[i] * 1000) + 8000]
+        if cues and i + 1 < len(cues):
+            row["tSung"] = [round(cues[i] * 1000), round(cues[i + 1] * 1000)]
         rows.append(row)
     write(f"stotras/{sid}.json", {"schema": "kalpam.stotra/1", "id": sid, "version": 1, "title": title,
         "deityIds": deities, "category": cat, "parayanamDays": days, "source": source, "verifiedBy": None,

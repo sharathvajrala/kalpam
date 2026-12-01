@@ -264,3 +264,14 @@ The player shows "Chant: one name, sung in 3 blocks" and the name once per block
 - source: Full text: content/lyrics/harivarasanam.md (Puppy, verified).
 - first line: `harivarāsanaṃ viśvamohanaṃ` / హరివరాసనం విశ్వమోహనం; last: `śaraṇaṃ ayyappā svāmi śaraṇaṃ ayyappā`
 - No harivarasanam.cues.json exists; the old sample line "Harivarasanam vishwamohanam" appears nowhere in the packs.
+
+## Founder follow-ups (1 Dec 2026)
+
+### Thursday after the Archana: Guru Stotram, then Sai Saranam (audio only)
+- `deities/sai_baba.json` rituals.afterArchana = `["guru_stotram", "sai_saranam"]`.
+- Thursday morning plan (test "Thursday: after the Archana…"): the song step comes right after the Archana:
+  `KALPAM_PROOF thursday after-archana: guru_stotram assets/audio/guru-stotram.mp3 | sai_saranam assets/audio/sai-saranam.mp3`
+- Sai Saranam has no `songLyrics` and the player shows no lyrics view (`bhajan-lyrics` absent); the Appendix A draft is not shipped. Its Bhajans entry is unchanged.
+
+### Sai Ashtottaram audio
+See [SAI-ASHTOTTARAM-CYCLE.md](SAI-ASHTOTTARAM-CYCLE.md): cycle 0.00–767.25 s of the source (12:47), Grantham only, the 30 MB track gone (assets −23.4 MiB).

@@ -150,6 +150,43 @@ void main() {
     await t.pumpAndSettle();
   });
 
+  testWidgets('Grantham Sai Ashtottaram plays its one 108-name cycle; rituals and Bhajans never pick it up', (t) async {
+    final state = await boot(t, '2026-12-03T06:30:00+05:30');
+    final st = state.repo.stotras['sai_baba_ashtottaram']!;
+    expect(Recitation.recordingFor(st.granthamSung), 'assets/audio/sai-ashtottaram.mp3');
+    expect(Recitation.recordingFor(st.sung), isNull, reason: 'not the ritual or sanctum Archana recording');
+    expect(Recitation.hasAnyRecording(st), isTrue, reason: 'Grantham shows a play control, no voice-coming chip');
+    expect(Recitation.firstHeard(['sai_baba_ashtottaram'], state.repo.stotras), isNull, reason: 'My God chanting does not pick it up');
+    KalpamApp.navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const ChantPlayerScreen(stotraId: 'sai_baba_ashtottaram')));
+    await t.pump(const Duration(milliseconds: 500));
+    await t.pump(const Duration(milliseconds: 500));
+    final p = KalpamAudio.instance.program!;
+    expect(p.id, 'stotra:sai_baba_ashtottaram#0');
+    expect((p as ChantProgram).recordingAsset, 'assets/audio/sai-ashtottaram.mp3');
+    expect(p.playing, isTrue, reason: 'one tap: it opens playing');
+    debugPrint('KALPAM_PROOF grantham sai_baba_ashtottaram plays ${p.recordingAsset}');
+    expect(st.lines.first.tSung, (0, 8160));
+    expect(st.lines.last.tSung, (104980, 111980), reason: 'name 16 ends where name 17 begins');
+    expect(find.byKey(const ValueKey('chant-beyond-text')), findsNothing);
+    KalpamApp.navigatorKey.currentState!.pop();
+    await t.pumpAndSettle();
+    // Thursday ritual: the Archana stays the devotee's own; Bhajans unchanged.
+    final plan = state.ritualPlan(RitualSlot.morning);
+    final archana = plan.steps.firstWhere((s) => s.kind == RitualStepKind.archana);
+    expect(Recitation.recordingFor(archana.stotra!.sung), isNull);
+    expect(RitualScreen.morningQueue(plan, lookupAppLocalizations(const Locale('en')))!.map((s) => s.asset), isNot(contains('assets/audio/sai-ashtottaram.mp3')));
+    expect(state.repo.bhajans.values.map((b) => b.audio.uri), isNot(contains('manifest://audio.cc.sai_ashtottaram')));
+  });
+
+  testWidgets('the full 64-min Sai track is gone from the manifest and the bundle', (t) async {
+    final j = jsonDecode(File('assets/audio/manifest.json').readAsStringSync()) as Map<String, dynamic>;
+    final files = [for (final x in j['tracks'] as List) (x as Map)['file'] as String];
+    expect(files, isNot(contains('assets/audio/sai-telugu-songs.mp3')));
+    expect(File('assets/audio/sai-telugu-songs.mp3').existsSync(), isFalse);
+    expect(files, contains('assets/audio/sai-ashtottaram.mp3'));
+    expect(File('assets/audio/sai-ashtottaram.mp3').lengthSync(), lessThan(7 * 1024 * 1024));
+  });
+
   testWidgets('Morning ritual plays as one queue: 05a, prompt, 5.0 s pause, 05b, Archana 16, closing slot, day song; no taps after Play', (
     t,
   ) async {
