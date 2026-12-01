@@ -185,10 +185,11 @@ jobs:
           [ -d dl/audit-android-${{ github.run_number }} ] && cp -r dl/audit-android-${{ github.run_number }} "$DEST/android"
           # Keep the branch light: raw segments / audio stay in the run artifact only.
           # GitHub refuses files over 100 MB: shrink a long clip, keep it under 95 MB.
-          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+          (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null 2>&1 || true
           find "$DEST" -name '*.mp4' -size +95M | while read -r f; do
-            ffmpeg -loglevel error -y -i "$f" -vf scale=-2:640 -r 8 -c:v libx264 -preset veryfast -crf 36 -c:a aac -b:a 64k -movflags +faststart "${f%.mp4}-small.mp4" && rm -f "$f"
-            [ -f "${f%.mp4}-small.mp4" ] && [ "$(stat -c %s "${f%.mp4}-small.mp4")" -gt 99000000 ] && rm -f "${f%.mp4}-small.mp4" && echo "$f too large even when shrunk; it stays in the run artifact" > "$(dirname "$f")/too-large.txt"
+            ffmpeg -loglevel error -y -i "$f" -vf scale=-2:640 -r 8 -c:v libx264 -preset veryfast -crf 36 -c:a aac -b:a 64k -movflags +faststart "${f%.mp4}-small.mp4" && rm -f "$f" || true
+            [ -f "${f%.mp4}-small.mp4" ] && [ "$(stat -c %s "${f%.mp4}-small.mp4")" -gt 99000000 ] && rm -f "${f%.mp4}-small.mp4" && echo "$f too large even when shrunk; it stays in the run artifact" > "$(dirname "$f")/too-large.txt" || true
+          [ -f "$f" ] && rm -f "$f" && echo "$f over 95 MB; it stays in the run artifact" >> "$(dirname "$f")/too-large.txt" || true
           done
           find "$DEST" \( -name 'audio-[0-9].mp4' -o -name 'audio.wav' -o -name 'run.mp4' -o -name 'ui-*.xml' \) -delete || true
           cd out
