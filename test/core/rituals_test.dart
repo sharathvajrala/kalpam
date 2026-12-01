@@ -180,10 +180,9 @@ void main() {
       'shiva': ['manifest://audio.free.lingashtakam'],
       'hanuman': ['manifest://audio.cc.hanuman_chalisa'],
       'ayyappa': ['manifest://audio.cc.harivarasanam_sailaja'],
-      // Founder's map (28 Nov): Guru Stotram, then the Sai Baba Telugu songs;
-      // the "songs" track is a mislabelled Ashtottara loop and was pulled
-      // (bhajan verification, 30 Nov 2026), so Guru Stotram alone.
-      'sai_baba': ['manifest://audio.free.guru_stotram'],
+      // Founder (1 Dec 2026): Guru Stotram, then Sai Saranam (audio only); the
+      // "Telugu songs" track was a mislabelled Ashtottara loop and is gone.
+      'sai_baba': ['manifest://audio.free.guru_stotram', 'manifest://audio.cc.sai_saranam'],
       'lakshmi': ['manifest://audio.free.lakshmi_aarti', 'manifest://audio.cc.lalitha_sahasranamam'],
       'durga': ['manifest://audio.free.lakshmi_aarti', 'manifest://audio.cc.lalitha_sahasranamam'],
       'venkateswara': ['manifest://audio.cc.vishnu_sahasranamam'],

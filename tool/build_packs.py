@@ -432,7 +432,7 @@ RITUALS = {
  "subrahmanya": {"purpose": L("for good health and victory over difficulties", "ఆరోగ్య సిద్ధ్యర్థం, సర్వ కష్ట నివారణార్థం"),
                  "suprabhatam": None, "archana": "subrahmanya_ashtottaram", "shortCount": 16, "eveningChant": None},
  "sai_baba": {"purpose": L("for faith and patience (shraddha and saburi)", "శ్రద్ధా సబూరీ సిద్ధ్యర్థం"),
-              "suprabhatam": None, "archana": "sai_baba_ashtottaram", "shortCount": 16, "eveningChant": "sai_baba_namajapam", "afterArchana": ["guru_stotram"]},
+              "suprabhatam": None, "archana": "sai_baba_ashtottaram", "shortCount": 16, "eveningChant": "sai_baba_namajapam", "afterArchana": ["guru_stotram", "sai_saranam"]},
  "surya": {"purpose": L("for long life, good health and a bright mind", "ఆయురారోగ్య తేజస్సిద్ధ్యర్థం"),
            "suprabhatam": None, "morningChant": "aditya_hridayam", "morningOffering": "arghyam",
            "archana": "surya_dwadasa_namavali", "shortCount": 12, "eveningChant": "surya_dwadasa_namavali"},

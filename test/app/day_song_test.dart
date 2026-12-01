@@ -13,6 +13,7 @@ import 'package:kalpam/core/content/pack_repository.dart';
 import 'package:kalpam/features/bhajans/bhajan_player_screen.dart';
 import 'package:kalpam/features/grantham/chant_player_screen.dart';
 import 'package:kalpam/features/settings/audio_credits_screen.dart';
+import 'package:kalpam/core/voice/recitation.dart';
 import 'package:kalpam/core/voice/voice_guide.dart';
 import 'package:kalpam/core/rituals/daily_rituals.dart';
 import 'package:kalpam/features/rituals/ritual_screen.dart';
@@ -125,6 +126,28 @@ void main() {
     expect(q[5].asset, q[0].asset, reason: 'one file, two openings (founder repeat)');
     expect(q[7].asset, 'assets/audio/guruswamy/archana-closing-guruswamy.mp3');
     expect(RitualScreen.morningQueue(state.ritualPlan(RitualSlot.evening), lookupAppLocalizations(const Locale('en'))), isNull);
+  });
+
+  testWidgets('Thursday: after the Archana, Guru Stotram then Sai Saranam (audio only, no lyrics view)', (t) async {
+    final state = await boot(t, '2026-12-03T06:30:00+05:30'); // Thursday, Sai Baba
+    expect(state.deity.id, 'sai_baba');
+    // Sai's Archana is the devotee's own (names on screen, no recording), so
+    // the songs play as the step right after it, in this order.
+    final steps = state.ritualPlan(RitualSlot.morning).steps;
+    final kinds = steps.map((s) => s.kind).toList();
+    expect(kinds.indexOf(RitualStepKind.song), kinds.indexOf(RitualStepKind.archana) + 1);
+    final songs = steps.firstWhere((s) => s.kind == RitualStepKind.song).songs;
+    expect([for (final s in songs) s.id], ['guru_stotram', 'sai_saranam']);
+    expect([for (final s in songs) Recitation.recordingFor(s.audio)], ['assets/audio/guru-stotram.mp3', 'assets/audio/sai-saranam.mp3']);
+    debugPrint('KALPAM_PROOF thursday after-archana: ${[for (final s in songs) '${s.id} ${Recitation.recordingFor(s.audio)}'].join(' | ')}');
+    expect(state.repo.bhajans['sai_saranam']!.songLyrics, isNull, reason: 'no Appendix A draft shipped');
+    KalpamApp.navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const BhajanPlayerScreen(bhajanId: 'sai_saranam')));
+    await t.pump(const Duration(milliseconds: 500));
+    await t.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const ValueKey('bhajan-title')), findsOneWidget);
+    expect(find.byKey(const Key('bhajan-lyrics')), findsNothing, reason: 'audio only');
+    KalpamApp.navigatorKey.currentState!.pop();
+    await t.pumpAndSettle();
   });
 
   testWidgets('Morning ritual plays as one queue: 05a, prompt, 5.0 s pause, 05b, Archana 16, closing slot, day song; no taps after Play', (
