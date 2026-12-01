@@ -1,0 +1,4 @@
+I/flutter ( 6439): KALPAM_PROOF platform=android deviceTts=false
+I/flutter ( 6439): KALPAM_PROOF item=8 PASS Durga's greeting shown: 'ఓం శ్రీ దుర్గాయై నమః'; Ayyappa's absent
+I/flutter ( 6439): KALPAM_SHOT a01-item8-durga-greeting
+I/flutter ( 6439): KALPAM_SHOT a02-item5-join-sheet

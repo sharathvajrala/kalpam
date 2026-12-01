@@ -1,0 +1,9 @@
+tts_default_synth: null
+package:com.google.android.tts
+pulse client: 0	module-systemd-login.c	(null)
+pulse client: 6	protocol-native.c	pactl
+03:49:28.544 audio recording started
+03:54:37.158 app: PROOF platform=android deviceTts=false
+03:54:37.291 app: PROOF item=8 PASS Durga's greeting shown: 'ఓం శ్రీ దుర్గాయై నమః'; Ayyappa's absent
+03:55:52.456 scrcpy wrote no device recording (see scrcpy.log)
+audio check: 377 s recorded, 0 s with sound above the noise floor

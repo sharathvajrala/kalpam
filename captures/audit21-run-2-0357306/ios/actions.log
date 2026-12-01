@@ -1,0 +1,56 @@
+03:55:52 audio recording started (BlackHole 2ch)
+04:21:14 app: PROOF platform=ios deviceTts=false
+04:21:14 app: PROOF item=8 PASS Durga's greeting shown: 'ఓం శ్రీ దుర్గాయై నమః'; Ayyappa's absent
+04:21:14 app: SHOT a01-item8-durga-greeting
+04:21:18 app: SHOT a02-item5-join-sheet
+04:21:20 app: PROOF item=5 PASS hero Join -> VratamScreen tracker (deekshas: ayyappa_mandala)
+04:21:21 app: SHOT a03-item5-tracker
+04:21:22 app: SHOT a04-item5-katha
+04:21:24 app: SHOT a05-item5-samagri
+04:21:25 app: SHOT a06-item5-udyapanam
+04:21:29 app: PROOF item=3 PASS 108 Saranams: text + voice-coming chip, chant-play present=false
+04:21:29 app: SHOT a07-item3-saranams-text-chip
+04:21:31 app: INPUT tap short recording (Guruswamy Archana, 16 names)
+04:21:44 app: PROOF item=3 PASS short recording playing: గురుస్వామి అర్చన (16 నామాలు) | స్వామి అయ్యప్ప | గురుస్వామి అర్చన (16 నామాలు) | 1/1 | playing | 9s/36s
+04:21:45 app: SHOT a08-item3-short-recording-playing
+04:22:09 app: PROOF item=2 program=ChantProgram maxPasses=11
+04:22:09 app: SHOT a09-item2-moola-1-of-11
+04:22:09 app: PROOF item=2 pass 1 / 11 at +0s
+04:22:09 app: PROOF item=2 pass 2 / 11 at +3s
+04:22:16 app: PROOF item=2 pass 3 / 11 at +11s
+04:22:21 app: PROOF item=2 pass 4 / 11 at +18s
+04:22:27 app: PROOF item=2 pass 5 / 11 at +25s
+04:22:35 app: PROOF item=2 pass 6 / 11 at +32s
+04:22:35 app: SHOT a10-item2-moola-6-of-11
+04:22:42 app: PROOF item=2 pass 7 / 11 at +39s
+04:22:51 app: PROOF item=2 pass 8 / 11 at +47s
+04:22:59 app: PROOF item=2 pass 9 / 11 at +54s
+04:23:09 app: PROOF item=2 pass 10 / 11 at +62s
+04:23:18 app: PROOF item=2 pass 11 / 11 at +69s
+04:23:23 app: PROOF item=2 PASS moola x11: passes=11, counter shows 11 / 11 = true
+04:23:23 app: SHOT a11-item2-moola-11-of-11
+04:23:29 app: PROOF item=7 PASS Hanuman plate at the top of the chant player
+04:23:29 app: SHOT a12-item7-plate-top
+04:24:30 app: PROOF item=4 PASS Chalisa at 60s: audio=62.0s singer L7 highlight L7 "Ramaduta atulita bala dhama"
+04:24:30 app: SHOT a13-item4-chalisa-60s
+04:26:30 app: PROOF item=4 PASS Chalisa at 180s: audio=182.1s singer L33 highlight L33 "Yama kubera digapala jahan te"
+04:26:30 app: SHOT a14-item4-chalisa-180s
+04:28:29 app: PROOF item=4 PASS Chalisa at 300s: audio=301.8s singer L69 highlight L69 "Tumhare bhajana rama ko pavai"
+04:28:29 app: SHOT a15-item4-chalisa-300s
+04:28:38 app: PROOF item=6 PASS Vishnu Sahasranamam: rendition switcher shown=false (alternates removed), Learn toggle hidden
+04:28:40 app: SHOT a16-item6-vishnu-no-switcher
+04:28:44 app: INPUT tap Begin (Hands-on)
+04:28:44 app: PROOF item=1 mode=handsOn guided=false
+04:30:16 app: PROOF item=1 first action step 3 deepam waits for icon deepam
+04:30:16 app: SHOT a17-item1-handson-waiting-start
+04:31:17 app: PROOF item=1 PASS Hands-on: after 60 s still on step 3 (deepam), waiting for deepam
+04:31:17 app: SHOT a18-item1-handson-after-60s
+04:31:17 app: INPUT tap switch-mode (to Watch)
+04:31:20 app: SHOT a19-item1-watch-playing-step
+04:31:41 app: PROOF item=1 PASS Watch: step 3 played by itself, moved to step 4 after 23s with no tap
+04:31:51 app: SHOT a20-item1-watch-next-step
+04:31:52 app: PROOF item=3 PASS D-A: nothing sent to a device voice in the whole run
+04:31:52 app: PROOF summary fails=0 
+04:31:53 app: REPORT done
+04:34:26 muxed audit21-proof.mp4 (video + Simulator sound)
+audio check: 2257 s recorded, 434 s with sound above the noise floor
