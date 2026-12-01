@@ -121,35 +121,6 @@ void main() {
     KalpamShell.go(0);
     await wait(t, 1500);
 
-    // ------------------------------------------------ 5. hero Join → tracker
-    final join = find.byKey(const ValueKey('hero-join'));
-    if (join.evaluate().isEmpty) {
-      await t.scrollUntilVisible(join, 200, scrollable: find.byType(Scrollable).first, maxScrolls: 20);
-    }
-    await t.ensureVisible(join);
-    await wait(t, 300);
-    await t.tap(join);
-    await wait(t, 1500);
-    final begin = find.byKey(const Key('join-begin'));
-    await t.ensureVisible(begin);
-    await wait(t, 300);
-    await shot(t, 'item5-join-sheet');
-    await t.tap(begin);
-    await wait(t, 2000);
-    check('5', find.byType(VratamScreen).evaluate().isNotEmpty && find.byKey(const ValueKey('vratam-tracker')).evaluate().isNotEmpty,
-        'hero Join -> VratamScreen tracker (deekshas: ${state.deekshas.keys.join(',')})');
-    await shot(t, 'item5-tracker');
-    await t.tap(find.byKey(const ValueKey('vratam-tab-katha')));
-    await wait(t, 1000);
-    await shot(t, 'item5-katha');
-    await t.tap(find.byKey(const ValueKey('vratam-tab-samagri')));
-    await wait(t, 1000);
-    await shot(t, 'item5-samagri');
-    await t.tap(find.byKey(const ValueKey('vratam-tab-udyapanam')));
-    await wait(t, 1000);
-    await shot(t, 'item5-udyapanam');
-    await home(t);
-
     // ------------------------------------------------ 3. 108 Saranams
     await openStotra(t, 'ayyappa_saranam_108');
     final chip = find.byKey(const ValueKey('voice-coming-chip')).evaluate().isNotEmpty;
@@ -286,6 +257,39 @@ void main() {
     final close = find.byKey(const Key('pooja-close'));
     if (close.evaluate().isNotEmpty) await t.tap(close);
     await wait(t, 1000);
+
+    // ------------------------------------------------ 5. hero Join → tracker
+    // (last: in runs 2-3 the Android app process ended right after Join.)
+    await home(t);
+    KalpamShell.go(0);
+    await wait(t, 1500);
+    final join = find.byKey(const ValueKey('hero-join'));
+    if (join.evaluate().isEmpty) {
+      await t.scrollUntilVisible(join, 200, scrollable: find.byType(Scrollable).first, maxScrolls: 20);
+    }
+    await t.ensureVisible(join);
+    await wait(t, 300);
+    await t.tap(join);
+    await wait(t, 1500);
+    final begin = find.byKey(const Key('join-begin'));
+    await t.ensureVisible(begin);
+    await wait(t, 300);
+    await shot(t, 'item5-join-sheet');
+    await t.tap(begin);
+    await wait(t, 2000);
+    check('5', find.byType(VratamScreen).evaluate().isNotEmpty && find.byKey(const ValueKey('vratam-tracker')).evaluate().isNotEmpty,
+        'hero Join -> VratamScreen tracker (deekshas: ${state.deekshas.keys.join(',')})');
+    await shot(t, 'item5-tracker');
+    await t.tap(find.byKey(const ValueKey('vratam-tab-katha')));
+    await wait(t, 1000);
+    await shot(t, 'item5-katha');
+    await t.tap(find.byKey(const ValueKey('vratam-tab-samagri')));
+    await wait(t, 1000);
+    await shot(t, 'item5-samagri');
+    await t.tap(find.byKey(const ValueKey('vratam-tab-udyapanam')));
+    await wait(t, 1000);
+    await shot(t, 'item5-udyapanam');
+    await home(t);
 
     check('3', (VoiceGuide.spokenLog ?? const []).isEmpty, 'D-A: nothing sent to a device voice in the whole run');
     _log('KALPAM_PROOF summary fails=${fails.length} ${fails.join(' | ')}');

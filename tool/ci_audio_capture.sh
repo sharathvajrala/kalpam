@@ -130,6 +130,9 @@ flutter drive --driver test_driver/integration_test.dart --target "${KALPAM_TARG
     esac
   done
 STATUS=${PIPESTATUS[0]}
+# Crash evidence: the app's own process log, and any fatal lines echoed.
+adb logcat -d -v time > "$OUT/logcat.txt" 2>/dev/null || true
+grep -E "FATAL|AndroidRuntime|Caused by|F DEBUG|F libc|Abort message|backtrace:|#0[0-9] pc" "$OUT/logcat.txt" | head -80 | sed 's/^/logcat: /' || true
 sleep 1
 sleep 2
 adb shell pkill -INT screenrecord || true
