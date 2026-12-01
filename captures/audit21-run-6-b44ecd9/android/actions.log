@@ -1,0 +1,42 @@
+tts_default_synth: null
+package:com.google.android.tts
+pulse client: 0	module-systemd-login.c	(null)
+pulse client: 6	protocol-native.c	pactl
+09:41:36.704 audio recording started
+09:47:41.468 app: PROOF platform=android deviceTts=false
+09:47:41.570 app: PROOF item=8 PASS Durga's greeting shown: 'ఓం శ్రీ దుర్గాయై నమః'; Ayyappa's absent
+09:47:46.654 app: PROOF item=3 PASS 108 Saranams: text + voice-coming chip, chant-play present=false
+09:47:47.354 app: INPUT tap short recording (Guruswamy Archana, 16 names)
+09:47:59.619 app: PROOF item=3 PASS short recording playing: గురుస్వామి అర్చన (16 నామాలు) | స్వామి అయ్యప్ప | గురుస్వామి అర్చన (16 నామాలు) | 1/1 | playing | 10s/36s
+09:48:12.298 app: PROOF item=2 program=ChantProgram maxPasses=11
+09:48:14.248 app: PROOF item=2 pass 1 / 11 at +0s
+09:48:19.716 app: PROOF item=2 pass 2 / 11 at +5s
+09:48:27.260 app: PROOF item=2 pass 3 / 11 at +12s
+09:48:35.514 app: PROOF item=2 pass 4 / 11 at +20s
+09:48:43.761 app: PROOF item=2 pass 5 / 11 at +28s
+09:48:51.353 app: PROOF item=2 pass 6 / 11 at +35s
+09:48:58.981 app: PROOF item=2 pass 7 / 11 at +42s
+09:49:06.540 app: PROOF item=2 pass 8 / 11 at +49s
+09:49:15.211 app: PROOF item=2 pass 9 / 11 at +57s
+09:49:22.703 app: PROOF item=2 pass 10 / 11 at +64s
+09:49:31.191 app: PROOF item=2 pass 11 / 11 at +72s
+09:49:38.749 app: PROOF item=2 PASS moola x11: passes=11, counter shows 11 / 11 = true
+09:49:43.384 app: PROOF item=7 PASS Hanuman plate at the top of the chant player
+09:50:43.609 app: PROOF item=4 PASS Chalisa at 60s: audio=60.4s singer L6 highlight L6 "Jaya kapisa tihun loka ujagara"
+09:52:43.769 app: PROOF item=4 PASS Chalisa at 180s: audio=180.6s singer L32 highlight L32 "Narada sarada sahita ahisa"
+09:54:43.789 app: PROOF item=4 PASS Chalisa at 300s: audio=300.6s singer L69 highlight L69 "Tumhare bhajana rama ko pavai"
+09:54:58.501 app: PROOF item=6 PASS Vishnu Sahasranamam: rendition switcher shown=false (alternates removed), Learn toggle hidden
+09:55:03.141 app: INPUT tap Begin (Hands-on)
+09:55:04.425 app: PROOF item=1 mode=handsOn guided=false
+09:56:36.101 app: PROOF item=1 first action step 3 deepam waits for icon deepam
+09:57:36.333 app: PROOF item=1 PASS Hands-on: after 60 s still on step 3 (deepam), waiting for deepam
+09:57:36.463 app: INPUT tap switch-mode (to Watch)
+09:57:58.539 app: PROOF item=1 PASS Watch: step 3 played by itself, moved to step 4 after 22s with no tap
+09:58:09.835 app: PROOF trace pooja closed
+09:58:09.849 app: PROOF item=5 SKIP on the Android emulator (see the iOS capture and test/app/vratam_screens_test.dart)
+09:58:09.861 app: PROOF item=3 PASS D-A: nothing sent to a device voice in the whole run
+09:58:09.876 app: PROOF summary fails=0 
+09:58:09.887 app: REPORT done
+09:58:22.970 scrcpy wrote no device recording (see scrcpy.log)
+wrote captures/android/archana-locked.mp4
+audio check: 1000 s recorded, 0 s with sound above the noise floor
