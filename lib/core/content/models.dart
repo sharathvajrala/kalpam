@@ -501,6 +501,7 @@ class StotraItem {
     required this.complete,
     this.alternates = const [],
     this.shortSung = MediaRef.none,
+    this.granthamSung = MediaRef.none,
     this.songLyrics,
   });
   final String id;
@@ -518,6 +519,11 @@ class StotraItem {
 
   /// The short-form archana recording (the ritual's Short 16), if any.
   final MediaRef shortSung;
+
+  /// A recording played ONLY by the Grantham chant player (founder, 1 Dec
+  /// 2026: the Sai Ashtottaram's one 108-name cycle). The rituals, the
+  /// sanctum Archana and the Bhajans tab never pick it up.
+  final MediaRef granthamSung;
   final List<TextLine> lines;
 
   /// false while only a verified sample is bundled (ASSETS_TODO.md).
@@ -542,6 +548,7 @@ class StotraItem {
       learn: _media(audio['learn']),
       alternates: [for (final a in (audio['alternates'] as List? ?? const [])) MediaRef(a.toString())],
       shortSung: _media(audio['short']),
+      granthamSung: _media(audio['grantham']),
       lines: _list(j['lines'], TextLine.fromJson),
       complete: j['complete'] as bool? ?? false,
       songLyrics: SongLyrics.fromJson(j['songLyrics']),

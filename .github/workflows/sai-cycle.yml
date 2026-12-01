@@ -30,7 +30,7 @@ jobs:
           line=$(grep '^range ' .github/sai-cycle-run.txt | sed -n "$(( ${{ matrix.part }} + 1 ))p")
           [ -z "$line" ] && exit 0
           set -- $line
-          python3 tool/sai_cycle_transcribe.py out assets/audio/sai-telugu-songs.mp3 $2 $3 $4
+          python3 tool/sai_cycle_transcribe.py out assets/audio/sai-ashtottaram.mp3 $2 $3 $4
       - uses: actions/upload-artifact@v4
         with:
           name: sai-cycle-${{ matrix.part }}

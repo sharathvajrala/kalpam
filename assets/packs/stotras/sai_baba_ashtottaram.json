@@ -16,9 +16,18 @@
  "complete": false,
  "audio": {
   "sung": "placeholder://audio/stotra/sai_baba_ashtottaram/sung",
+  "grantham": "manifest://audio.cc.sai_ashtottaram",
   "alternates": [],
   "learn": "placeholder://audio/stotra/sai_baba_ashtottaram/learn"
  },
+ "license": [
+  {
+   "holder": "Swansea Creations (YouTube)",
+   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
+   "source": "https://www.youtube.com/watch?v=ge3-d9DHfug",
+   "track": "audio.cc.sai_ashtottaram"
+  }
+ ],
  "lines": [
   {
    "id": "l1",

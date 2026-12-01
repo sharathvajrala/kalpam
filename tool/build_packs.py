@@ -557,15 +557,32 @@ for d in DEITIES:
 
 # --------------------------------------------------------------- stotras
 
+# Recordings played ONLY by the Grantham chant player (audio.grantham), never
+# by a ritual, the sanctum Archana or the Bhajans tab. Founder, 1 Dec 2026:
+# one 108-name cycle cut from the Sai Ashtottara Namavali loop.
+GRANTHAM_ONLY = {"sai_baba_ashtottaram": "audio.cc.sai_ashtottaram"}
+# Measured starts (s) of the pack's lines in that recording (speech
+# recognition word timings, captures/bhajan-verification/SAI-ASHTOTTARAM-CYCLE.md).
+GRANTHAM_CUES = {}
+
 def stotra(sid, title, deities, cat, days, source, lines, complete=False):
+    recs = RECORDED.get(sid, []) + ([GRANTHAM_ONLY[sid]] if sid in GRANTHAM_ONLY else [])
+    cues = GRANTHAM_CUES.get(sid)
+    rows = []
+    for i, (te, tr, m) in enumerate(lines):
+        row = {"id": f"l{i+1}", "te": te, "translit": tr, "meaning": m}
+        if cues and i < len(cues):
+            row["tSung"] = [round(cues[i] * 1000), round(cues[i + 1] * 1000)] if i + 1 < len(cues) else [round(cues[i] * 1000), round(cues[i] * 1000) + 8000]
+        rows.append(row)
     write(f"stotras/{sid}.json", {"schema": "kalpam.stotra/1", "id": sid, "version": 1, "title": title,
         "deityIds": deities, "category": cat, "parayanamDays": days, "source": source, "verifiedBy": None,
         "complete": complete,
         "audio": {"sung": rec(RECORDED[sid][0]) if sid in RECORDED else f"placeholder://audio/stotra/{sid}/sung",
                   **({"short": rec(SHORT_RECORDING[sid])} if sid in SHORT_RECORDING else {}),
+                  **({"grantham": rec(GRANTHAM_ONLY[sid])} if sid in GRANTHAM_ONLY else {}),
                   "alternates": [rec(x) for x in RECORDED.get(sid, [])[1:]], "learn": f"placeholder://audio/stotra/{sid}/learn"},
-        **({"license": [lic(x) for x in RECORDED[sid]]} if sid in RECORDED else ({"license": [lic(SHORT_RECORDING[sid])]} if sid in SHORT_RECORDING else {})),
-        "lines": [{"id": f"l{i+1}", "te": te, "translit": tr, "meaning": m} for i, (te, tr, m) in enumerate(lines)]})
+        **({"license": [lic(x) for x in recs]} if recs else ({"license": [lic(SHORT_RECORDING[sid])]} if sid in SHORT_RECORDING else {})),
+        "lines": rows})
 
 SAR = [
  ("స్వామియే శరణం అయ్యప్ప", "Swamiye saranam Ayyappa", L("Lord, you are my refuge, Ayyappa", "స్వామీ, నీవే నాకు శరణు")),
@@ -954,8 +971,9 @@ REC_ONLY = "Recording only: lyrics to follow after verification. See Audio credi
 bhajan("guru_stotram", L("Guru Stotram", "గురు స్తోత్రం"), ["sai_baba"], [], [], 240, source=REC_ONLY, track="audio.free.guru_stotram", language="sa")
 bhajan("sai_saranam", L("Sai Saranam", "సాయి శరణం"), ["sai_baba"], [], [], 300, source=REC_ONLY, track="audio.cc.sai_saranam")
 bhajan("sai_baba_chalisa", L("Sai Baba Chalisa (Telugu)", "సాయిబాబా చాలీసా"), ["sai_baba"], [], [], 600, source=REC_ONLY, track="audio.cc.sai_baba_chalisa_telugu")
-# sai_telugu_songs: pulled from Bhajans (mislabelled Ashtottara loop), see SHIPPED_BHAJANS.
-bhajan("sai_telugu_songs", L("Sai Baba Telugu devotional songs", "సాయిబాబా తెలుగు భక్తి గీతాలు"), ["sai_baba"], [], [], 1800, source=REC_ONLY, track="audio.cc.sai_telugu_songs")
+# sai_telugu_songs: pulled from Bhajans (a mislabelled Ashtottara loop). Its
+# full 64-min track is no longer bundled; one 108-name cycle cut from it is the
+# Grantham Sai Ashtottaram (GRANTHAM_ONLY below, founder 1 Dec 2026).
 bhajan("lakshmi_aarti", L("Lakshmi Aarti", "లక్ష్మీ హారతి"), ["lakshmi", "durga"], [], [], 240, source=REC_ONLY, track="audio.free.lakshmi_aarti",
        language="hi")  # Hindi aarti, title unchanged; script only after the Appendix B proof-listen
 bhajan("subrahmanya_ahvanam", L("Subrahmanya Ahvanam", "సుబ్రహ్మణ్య ఆవాహనం"), ["subrahmanya"], [], [], 120,

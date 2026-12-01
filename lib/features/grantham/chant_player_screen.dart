@@ -60,7 +60,7 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> {
       japa: JapaCounter(target: app.japaTarget(_stotra.id), initial: app.japaCount(_stotra.id)),
     );
     _recordings = [
-      for (final r in [_stotra.sung, ..._stotra.alternates]) ?Recitation.recordingFor(r),
+      for (final r in [_stotra.granthamSung, _stotra.sung, ..._stotra.alternates]) ?Recitation.recordingFor(r),
     ];
     // The bundled recording when there is one; otherwise the placeholder
     // voice reads each line (flagged on screen).
