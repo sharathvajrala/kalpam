@@ -1,0 +1,121 @@
+{
+ "track": "audio.free.guru_stotram",
+ "duration_s": 294.6,
+ "text_file": "guru_stotram.md",
+ "method": "Measured by Puppy 2026-11-30: speech recognition of the recording (Hindi model) returned the 14 traditional verses in order; verse/half-verse boundaries are the recognition segment boundaries. L2 and L4 fall inside single segments and are split by syllable weight (marked interpolated). Closing quarter-line repeats at ~287.3s.",
+ "lines": {
+  "L1": {
+   "tSung": 0.0,
+   "confidence": "anchored"
+  },
+  "L2": {
+   "tSung": 9.6,
+   "confidence": "interpolated"
+  },
+  "L3": {
+   "tSung": 19.2,
+   "confidence": "anchored"
+  },
+  "L4": {
+   "tSung": 29.2,
+   "confidence": "interpolated"
+  },
+  "L5": {
+   "tSung": 40.2,
+   "confidence": "anchored"
+  },
+  "L6": {
+   "tSung": 51.0,
+   "confidence": "anchored"
+  },
+  "L7": {
+   "tSung": 60.5,
+   "confidence": "anchored"
+  },
+  "L8": {
+   "tSung": 71.3,
+   "confidence": "anchored"
+  },
+  "L9": {
+   "tSung": 80.3,
+   "confidence": "anchored"
+  },
+  "L10": {
+   "tSung": 91.2,
+   "confidence": "anchored"
+  },
+  "L11": {
+   "tSung": 100.4,
+   "confidence": "anchored"
+  },
+  "L12": {
+   "tSung": 110.4,
+   "confidence": "anchored"
+  },
+  "L13": {
+   "tSung": 120.8,
+   "confidence": "anchored"
+  },
+  "L14": {
+   "tSung": 132.9,
+   "confidence": "anchored"
+  },
+  "L15": {
+   "tSung": 142.2,
+   "confidence": "anchored"
+  },
+  "L16": {
+   "tSung": 153.4,
+   "confidence": "anchored"
+  },
+  "L17": {
+   "tSung": 162.6,
+   "confidence": "anchored"
+  },
+  "L18": {
+   "tSung": 172.7,
+   "confidence": "anchored"
+  },
+  "L19": {
+   "tSung": 181.8,
+   "confidence": "anchored"
+  },
+  "L20": {
+   "tSung": 192.8,
+   "confidence": "anchored"
+  },
+  "L21": {
+   "tSung": 202.7,
+   "confidence": "anchored"
+  },
+  "L22": {
+   "tSung": 213.5,
+   "confidence": "anchored"
+  },
+  "L23": {
+   "tSung": 222.7,
+   "confidence": "anchored"
+  },
+  "L24": {
+   "tSung": 233.3,
+   "confidence": "anchored"
+  },
+  "L25": {
+   "tSung": 243.7,
+   "confidence": "anchored"
+  },
+  "L26": {
+   "tSung": 253.0,
+   "confidence": "anchored"
+  },
+  "L27": {
+   "tSung": 262.0,
+   "confidence": "anchored"
+  },
+  "L28": {
+   "tSung": 272.9,
+   "confidence": "anchored"
+  }
+ },
+ "notes": "L28 (tvameva vidya...) begins at 272.9s; its final quarter (tvameva sarvam mama devadeva) is sung at ~281.2s and repeated at ~287.3s."
+}

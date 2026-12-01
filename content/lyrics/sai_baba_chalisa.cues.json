@@ -1,0 +1,356 @@
+{
+ "track": "audio.cc.sai_baba_chalisa_telugu",
+ "duration_s": 835.1,
+ "text_file": "sai_baba_chalisa.md",
+ "method": "Measured by Puppy 2026-11-30: published text (Vaidika Vignanam) verified against the recording at six recognition anchors (V4 ~188s, V5 ~242s, V6 ~310s, V7 ~360s, V14 ~720s, closing ~788s). Anchored blocks use recognition times; remaining blocks are placed on the measured ~54s verse+refrain cycle and split within blocks by line length (marked estimated).",
+ "lines": {
+  "L1": {
+   "tSung": 0.0,
+   "confidence": "estimated"
+  },
+  "L2": {
+   "tSung": 14.3,
+   "confidence": "estimated"
+  },
+  "L3": {
+   "tSung": 28.0,
+   "confidence": "estimated"
+  },
+  "L4": {
+   "tSung": 39.7,
+   "confidence": "estimated"
+  },
+  "L5": {
+   "tSung": 54.0,
+   "confidence": "estimated"
+  },
+  "L6": {
+   "tSung": 67.3,
+   "confidence": "estimated"
+  },
+  "L7": {
+   "tSung": 80.0,
+   "confidence": "estimated"
+  },
+  "L8": {
+   "tSung": 87.5,
+   "confidence": "estimated"
+  },
+  "L9": {
+   "tSung": 93.7,
+   "confidence": "estimated"
+  },
+  "L10": {
+   "tSung": 100.9,
+   "confidence": "estimated"
+  },
+  "L11": {
+   "tSung": 107.0,
+   "confidence": "estimated"
+  },
+  "L12": {
+   "tSung": 120.8,
+   "confidence": "estimated"
+  },
+  "L13": {
+   "tSung": 134.0,
+   "confidence": "estimated"
+  },
+  "L14": {
+   "tSung": 140.8,
+   "confidence": "estimated"
+  },
+  "L15": {
+   "tSung": 147.5,
+   "confidence": "estimated"
+  },
+  "L16": {
+   "tSung": 154.5,
+   "confidence": "estimated"
+  },
+  "L17": {
+   "tSung": 161.0,
+   "confidence": "estimated"
+  },
+  "L18": {
+   "tSung": 174.9,
+   "confidence": "estimated"
+  },
+  "L19": {
+   "tSung": 188.1,
+   "confidence": "anchored"
+  },
+  "L20": {
+   "tSung": 195.0,
+   "confidence": "anchored"
+  },
+  "L21": {
+   "tSung": 201.8,
+   "confidence": "anchored"
+  },
+  "L22": {
+   "tSung": 208.8,
+   "confidence": "anchored"
+  },
+  "L23": {
+   "tSung": 215.7,
+   "confidence": "anchored"
+  },
+  "L24": {
+   "tSung": 229.4,
+   "confidence": "anchored"
+  },
+  "L25": {
+   "tSung": 242.5,
+   "confidence": "anchored"
+  },
+  "L26": {
+   "tSung": 249.3,
+   "confidence": "anchored"
+  },
+  "L27": {
+   "tSung": 255.6,
+   "confidence": "anchored"
+  },
+  "L28": {
+   "tSung": 261.6,
+   "confidence": "anchored"
+  },
+  "L29": {
+   "tSung": 268.0,
+   "confidence": "estimated"
+  },
+  "L30": {
+   "tSung": 282.3,
+   "confidence": "estimated"
+  },
+  "L31": {
+   "tSung": 296.0,
+   "confidence": "estimated"
+  },
+  "L32": {
+   "tSung": 304.1,
+   "confidence": "estimated"
+  },
+  "L33": {
+   "tSung": 311.0,
+   "confidence": "estimated"
+  },
+  "L34": {
+   "tSung": 318.2,
+   "confidence": "estimated"
+  },
+  "L35": {
+   "tSung": 326.0,
+   "confidence": "anchored"
+  },
+  "L36": {
+   "tSung": 339.8,
+   "confidence": "anchored"
+  },
+  "L37": {
+   "tSung": 353.0,
+   "confidence": "estimated"
+  },
+  "L38": {
+   "tSung": 360.9,
+   "confidence": "estimated"
+  },
+  "L39": {
+   "tSung": 367.2,
+   "confidence": "estimated"
+  },
+  "L40": {
+   "tSung": 373.6,
+   "confidence": "estimated"
+  },
+  "L41": {
+   "tSung": 380.5,
+   "confidence": "anchored"
+  },
+  "L42": {
+   "tSung": 387.9,
+   "confidence": "anchored"
+  },
+  "L43": {
+   "tSung": 395.0,
+   "confidence": "estimated"
+  },
+  "L44": {
+   "tSung": 401.9,
+   "confidence": "estimated"
+  },
+  "L45": {
+   "tSung": 408.5,
+   "confidence": "estimated"
+  },
+  "L46": {
+   "tSung": 415.2,
+   "confidence": "estimated"
+  },
+  "L47": {
+   "tSung": 422.0,
+   "confidence": "estimated"
+  },
+  "L48": {
+   "tSung": 435.8,
+   "confidence": "estimated"
+  },
+  "L49": {
+   "tSung": 449.0,
+   "confidence": "estimated"
+  },
+  "L50": {
+   "tSung": 455.7,
+   "confidence": "estimated"
+  },
+  "L51": {
+   "tSung": 462.7,
+   "confidence": "estimated"
+  },
+  "L52": {
+   "tSung": 468.7,
+   "confidence": "estimated"
+  },
+  "L53": {
+   "tSung": 476.0,
+   "confidence": "estimated"
+  },
+  "L54": {
+   "tSung": 489.8,
+   "confidence": "estimated"
+  },
+  "L55": {
+   "tSung": 503.0,
+   "confidence": "estimated"
+  },
+  "L56": {
+   "tSung": 509.1,
+   "confidence": "estimated"
+  },
+  "L57": {
+   "tSung": 516.4,
+   "confidence": "estimated"
+  },
+  "L58": {
+   "tSung": 522.0,
+   "confidence": "estimated"
+  },
+  "L59": {
+   "tSung": 530.0,
+   "confidence": "estimated"
+  },
+  "L60": {
+   "tSung": 543.8,
+   "confidence": "estimated"
+  },
+  "L61": {
+   "tSung": 557.0,
+   "confidence": "estimated"
+  },
+  "L62": {
+   "tSung": 563.4,
+   "confidence": "estimated"
+  },
+  "L63": {
+   "tSung": 570.2,
+   "confidence": "estimated"
+  },
+  "L64": {
+   "tSung": 576.4,
+   "confidence": "estimated"
+  },
+  "L65": {
+   "tSung": 584.0,
+   "confidence": "estimated"
+  },
+  "L66": {
+   "tSung": 597.8,
+   "confidence": "estimated"
+  },
+  "L67": {
+   "tSung": 611.0,
+   "confidence": "estimated"
+  },
+  "L68": {
+   "tSung": 618.4,
+   "confidence": "estimated"
+  },
+  "L69": {
+   "tSung": 624.9,
+   "confidence": "estimated"
+  },
+  "L70": {
+   "tSung": 631.6,
+   "confidence": "estimated"
+  },
+  "L71": {
+   "tSung": 638.0,
+   "confidence": "estimated"
+  },
+  "L72": {
+   "tSung": 651.8,
+   "confidence": "estimated"
+  },
+  "L73": {
+   "tSung": 665.0,
+   "confidence": "estimated"
+  },
+  "L74": {
+   "tSung": 672.3,
+   "confidence": "estimated"
+  },
+  "L75": {
+   "tSung": 678.8,
+   "confidence": "estimated"
+  },
+  "L76": {
+   "tSung": 685.3,
+   "confidence": "estimated"
+  },
+  "L77": {
+   "tSung": 692.0,
+   "confidence": "estimated"
+  },
+  "L78": {
+   "tSung": 706.3,
+   "confidence": "estimated"
+  },
+  "L79": {
+   "tSung": 720.0,
+   "confidence": "anchored"
+  },
+  "L80": {
+   "tSung": 730.5,
+   "confidence": "anchored"
+  },
+  "L81": {
+   "tSung": 742.1,
+   "confidence": "anchored"
+  },
+  "L82": {
+   "tSung": 753.4,
+   "confidence": "anchored"
+  },
+  "L83": {
+   "tSung": 765.0,
+   "confidence": "anchored"
+  },
+  "L84": {
+   "tSung": 776.6,
+   "confidence": "anchored"
+  },
+  "L85": {
+   "tSung": 787.6,
+   "confidence": "anchored"
+  },
+  "L86": {
+   "tSung": 800.8,
+   "confidence": "anchored"
+  },
+  "L87": {
+   "tSung": 814.4,
+   "confidence": "anchored"
+  }
+ }
+}
