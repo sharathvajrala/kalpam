@@ -24,4 +24,6 @@ for s in segs:
            "words": [[round(a + w.start, 2), round(a + w.end, 2), w.word] for w in (s.words or [])]}
     rows.append(row)
     print(f"{row['start']:8.2f}-{row['end']:8.2f} {row['text']}", flush=True)
+    for w in row["words"]:
+        print(f"WORD {w[0]:8.2f} {w[1]:8.2f} {w[2].strip()}", flush=True)
 (out / f"sai-cycle-{lang}-{int(a)}-{int(b)}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")

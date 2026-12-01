@@ -1,5 +1,3 @@
-range 0 210 hi
-range 200 410 hi
-range 400 610 hi
-range 600 800 hi
-# run 2
+range 0 125 hi
+range 740 770 hi
+# run 3: word timings for the first 16 names and the cycle end
