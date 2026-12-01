@@ -1,0 +1,4 @@
+range 0 210 hi
+range 200 410 hi
+range 400 610 hi
+range 600 800 hi
