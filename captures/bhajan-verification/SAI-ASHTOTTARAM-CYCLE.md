@@ -57,3 +57,25 @@ Manifest: `audio.cc.sai_ashtottaram` → `assets/audio/sai-ashtottaram.mp3` (usa
 `test/app/day_song_test.dart`: "Grantham Sai Ashtottaram plays its one 108-name cycle…" (KALPAM_PROOF line:
 `grantham sai_baba_ashtottaram plays assets/audio/sai-ashtottaram.mp3`) and "the full 64-min Sai track is
 gone from the manifest and the bundle".
+
+## Archana labels vs real runtime (founder, 1 Dec 2026, 23:54 UTC)
+The sanctum's first pooja choice was "5-minute Archana" for every god. Sai's now reads
+**"Sai Baba Archana — with full Ashtottaram"** (Telugu "సాయిబాబా అర్చన — సంపూర్ణ అష్టోత్తరంతో"), no time promise.
+The rule is general: any god whose Archana plays its full namavali recording (no short recording) drops the
+"5-minute" label.
+
+Measured runtime of each god's first choice (sum of its recordings' real lengths from the MP3 headers, plus the
+5 s name pause, against each step's Watch Mode timeline; Hands-on adds the devotee's own tap time to the voice total):
+
+| God | Label | Voice total | Watch Mode | Verdict |
+|---|---|---|---|---|
+| Ayyappa | 5-minute Archana | 4:42 | **5:08** | over by 8 s in Watch Mode |
+| Durga | 5-minute Archana | 2:02 | 4:09 | ok |
+| Ganapathy | 5-minute Archana | 2:10 | 4:17 | ok |
+| Hanuman | 5-minute Archana | 2:04 | 4:11 | ok |
+| Lakshmi | 5-minute Archana | 2:07 | 4:14 | ok |
+| Sai Baba | Sai Baba Archana — with full Ashtottaram | 14:51 | 16:18 | renamed |
+| Shiva | 5-minute Archana | 2:10 | 4:17 | ok |
+| Subrahmanya | 5-minute Archana | 2:05 | 4:12 | ok |
+| Surya | 5-minute Archana | 2:05 | 4:02 | ok |
+| Venkateswara | 5-minute Archana | 2:14 | 4:21 | ok |

@@ -186,6 +186,14 @@ void main() {
     // Sanctum 5-minute Archana: the same file as its voice.
     final step = PoojaChoices.archanaStep(state.repo, state.repo.deities['sai_baba']!)!;
     expect(Recitation.recordingFor(step.voice), cycle);
+    // Founder, 1 Dec 2026: no "5-minute" promise on Sai's Archana; other gods keep it.
+    final sai = PoojaChoices.of(state.repo, state.repo.deities['sai_baba']!).first.vidhanam;
+    expect(sai.name.of('en'), 'Sai Baba Archana — with full Ashtottaram');
+    expect(sai.name.of('te'), 'సాయిబాబా అర్చన — సంపూర్ణ అష్టోత్తరంతో');
+    expect(sai.name.of('en'), isNot(contains('5')));
+    for (final id in ['shiva', 'hanuman', 'ganapathy', 'lakshmi', 'venkateswara', 'surya', 'ayyappa']) {
+      expect(PoojaChoices.of(state.repo, state.repo.deities[id]!).first.vidhanam.name.of('en'), '5-minute Archana', reason: id);
+    }
     // Bhajans tab: the stotra's recording is the cycle (listed as a recorded song).
     expect(Recitation.hasRecording(st), isTrue);
   });

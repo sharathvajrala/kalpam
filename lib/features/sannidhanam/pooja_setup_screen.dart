@@ -213,6 +213,17 @@ class PoojaChoices {
     return null;
   }
 
+  /// Short names for the Archana label (the pack names are long).
+  static const _short = {'sai_baba': ('Sai Baba', 'సాయిబాబా')};
+
+  /// True when the god's Archana plays the whole namavali recording (no
+  /// short-form recording), so it runs far past five minutes.
+  static bool archanaIsFullNamavali(PackRepository repo, DeityPack d) {
+    final own = d.rituals.archana;
+    final s = own == null ? null : repo.stotras[own];
+    return s != null && Recitation.recordingFor(s.shortSung) == null && Recitation.recordingFor(s.sung) != null;
+  }
+
   /// Founder brief, 29 Nov 2026: three poojas, in this order.
   /// 1. Archana: the short nitya pooja with the 16-name Archana (under 5 min).
   /// 2. Daily Pooja: the full vidhanam with step 24 replaced by the 16-name
@@ -227,10 +238,19 @@ class PoojaChoices {
     // The Daily Pooja is one gapless Guruswamy queue: the mantram enters it
     // only once its recording is bundled (no silent gap in the queue).
     final heardOpening = opening != null && Recitation.recordingFor(opening.voice) != null ? opening : null;
+    // Founder, 1 Dec 2026: a label never promises a time it does not keep.
+    // An Archana voiced by the god's full namavali recording (Sai Baba: the
+    // 108-name cycle, about 13 min) drops the "5-minute" promise.
+    final full = archana != null && archanaIsFullNamavali(repo, d);
     final five = PoojaVidhanam(
       id: archanaId,
-      name: const LocalizedText({'en': '5-minute Archana', 'te': '5 నిమిషాల అర్చన'}),
-      lengthMin: 5,
+      name: full
+          ? LocalizedText({
+              'en': '${_short[d.id]?.$1 ?? d.name.of('en')} Archana — with full Ashtottaram',
+              'te': '${_short[d.id]?.$2 ?? d.name.of('te')} అర్చన — సంపూర్ణ అష్టోత్తరంతో',
+            })
+          : const LocalizedText({'en': '5-minute Archana', 'te': '5 నిమిషాల అర్చన'}),
+      lengthMin: full ? 16 : 5,
       steps: archana == null ? base.steps : base.withArchana(archana, opening: opening).steps,
     );
     final gs = d.pooja(guruswamyId);
