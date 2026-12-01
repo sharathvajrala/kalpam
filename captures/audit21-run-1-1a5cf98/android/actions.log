@@ -1,0 +1,13 @@
+tts_default_synth: null
+package:com.google.android.tts
+pulse client: 0	module-systemd-login.c	(null)
+pulse client: 6	protocol-native.c	pactl
+03:38:50.610 audio recording started
+03:43:54.648 scrcpy wrote no device recording (see scrcpy.log)
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x5a5463128fc0] moov atom not found
+[in#0 @ 0x5a5463128d00] Error opening input: Invalid data found when processing input
+Error opening input file captures/android/audio-3.mp4.
+Error opening input files: Invalid data found when processing input
+skipped unreadable segment audio-3.mp4
+wrote captures/android/archana-locked.mp4
+audio check: 297 s recorded, 0 s with sound above the noise floor
