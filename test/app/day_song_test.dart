@@ -232,7 +232,8 @@ void main() {
 
   testWidgets('bhajan player: title and god only, no lyrics, loops by itself, Stop', (t) async {
     await boot(t, '2026-11-26T06:30:00+05:30');
-    KalpamApp.navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const BhajanPlayerScreen(bhajanId: 'sai_baba_chalisa')));
+    // Sai Saranam has no verified script yet (bhajan verification, Appendix A).
+    KalpamApp.navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const BhajanPlayerScreen(bhajanId: 'sai_saranam')));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('bhajan-title')), findsOneWidget);
     expect(find.byKey(const ValueKey('bhajan-god')), findsOneWidget);
@@ -245,6 +246,27 @@ void main() {
     await t.tap(find.byKey(const ValueKey('bhajan-stop')));
     await t.pump(const Duration(milliseconds: 100));
     expect(KalpamAudio.instance.program!.playing, isFalse, reason: 'Stop ends the sound');
+    KalpamApp.navigatorKey.currentState!.pop();
+    await t.pumpAndSettle();
+  });
+
+  testWidgets('bhajan verification: Guru Stotram shows its verified text line by line; Subrahmanya Ahvanam is a chant', (t) async {
+    await boot(t, '2026-11-26T06:30:00+05:30');
+    KalpamApp.navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const BhajanPlayerScreen(bhajanId: 'guru_stotram')));
+    await t.pump(const Duration(milliseconds: 500));
+    await t.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const Key('bhajan-lyrics')), findsOneWidget);
+    expect(find.text('akhaṇḍamaṇḍalākāraṃ vyāptaṃ yena carācaram'), findsOneWidget);
+    expect(find.byKey(const ValueKey('bhajan-current-verse')), findsOneWidget);
+    expect(find.byKey(const ValueKey('bhajan-chant')), findsNothing);
+    KalpamApp.navigatorKey.currentState!.pop();
+    await t.pumpAndSettle();
+    KalpamApp.navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const BhajanPlayerScreen(bhajanId: 'subrahmanya_ahvanam')));
+    await t.pump(const Duration(milliseconds: 500));
+    await t.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const ValueKey('bhajan-chant')), findsOneWidget);
+    expect(find.text('Chant: one name, sung in 3 blocks'), findsOneWidget);
+    expect(find.text('Subrahmanyam'), findsNWidgets(3));
     KalpamApp.navigatorKey.currentState!.pop();
     await t.pumpAndSettle();
   });

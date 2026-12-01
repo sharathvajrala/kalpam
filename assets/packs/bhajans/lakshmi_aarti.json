@@ -10,7 +10,8 @@
   "lakshmi",
   "durga"
  ],
- "language": "te",
+ "language": "hi",
+ "kind": "song",
  "artist": "Shri Hari Om Sharan ji",
  "audio": "manifest://audio.free.lakshmi_aarti",
  "license": {

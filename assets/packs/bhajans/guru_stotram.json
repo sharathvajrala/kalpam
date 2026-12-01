@@ -9,7 +9,8 @@
  "deityIds": [
   "sai_baba"
  ],
- "language": "te",
+ "language": "sa",
+ "kind": "song",
  "artist": "Swami Atmananda",
  "audio": "manifest://audio.free.guru_stotram",
  "license": {
@@ -20,7 +21,467 @@
  },
  "durationSec": 295,
  "seasons": [],
- "source": "Recording only: lyrics to follow after verification. See Audio credits for the recording's licence.",
- "lyricsVerified": false,
- "lyrics": []
+ "source": "Full text: content/lyrics/guru_stotram.md (Puppy, verified against this recording, audits/BHAJAN-VERIFICATION-2026-11-30.md); line timings measured from the recording (guru_stotram.cues.json).",
+ "lyricsVerified": true,
+ "lyrics": [],
+ "lines": [
+  {
+   "id": "L1",
+   "te": "అఖండమండలాకారం వ్యాప్తం యేన చరాచరమ్",
+   "translit": "akhaṇḍamaṇḍalākāraṃ vyāptaṃ yena carācaram",
+   "tSung": [
+    0,
+    9600
+   ]
+  },
+  {
+   "id": "L2",
+   "te": "తత్పదం దర్శితం యేన తస్మై శ్రీగురవే నమః",
+   "translit": "tatpadaṃ darśitaṃ yena tasmai śrīgurave namaḥ",
+   "tSung": [
+    9600,
+    19200
+   ]
+  },
+  {
+   "id": "L3",
+   "te": "అజ్ఞానతిమిరాంధస్య జ్ఞానాంజనశలాకయా",
+   "translit": "ajñānatimirāndhasya jñānāñjanaśalākayā",
+   "tSung": [
+    19200,
+    29200
+   ]
+  },
+  {
+   "id": "L4",
+   "te": "చక్షురున్మీలితం యేన తస్మై శ్రీగురవే నమః",
+   "translit": "cakṣurunmīlitaṃ yena tasmai śrīgurave namaḥ",
+   "tSung": [
+    29200,
+    40200
+   ]
+  },
+  {
+   "id": "L5",
+   "te": "గురుర్బ్రహ్మా గురుర్విష్ణుః గురుర్దేవో మహేశ్వరః",
+   "translit": "gururbrahmā gururviṣṇuḥ gururdevo maheśvaraḥ",
+   "tSung": [
+    40200,
+    51000
+   ]
+  },
+  {
+   "id": "L6",
+   "te": "గురుః సాక్షాత్ పరబ్రహ్మ తస్మై శ్రీగురవే నమః",
+   "translit": "guruḥ sākṣāt parabrahma tasmai śrīgurave namaḥ",
+   "tSung": [
+    51000,
+    60500
+   ]
+  },
+  {
+   "id": "L7",
+   "te": "స్థావరం జంగమం వ్యాప్తం యత్కించిత్ సచరాచరమ్",
+   "translit": "sthāvaraṃ jaṅgamaṃ vyāptaṃ yatkiñcit sacarācaram",
+   "tSung": [
+    60500,
+    71300
+   ]
+  },
+  {
+   "id": "L8",
+   "te": "తత్పదం దర్శితం యేన తస్మై శ్రీగురవే నమః",
+   "translit": "tatpadaṃ darśitaṃ yena tasmai śrīgurave namaḥ",
+   "tSung": [
+    71300,
+    80300
+   ]
+  },
+  {
+   "id": "L9",
+   "te": "చిన్మయం వ్యాపి యత్సర్వం త్రైలోక్యం సచరాచరమ్",
+   "translit": "cinmayaṃ vyāpi yatsarvaṃ trailokyaṃ sacarācaram",
+   "tSung": [
+    80300,
+    91200
+   ]
+  },
+  {
+   "id": "L10",
+   "te": "తత్పదం దర్శితం యేన తస్మై శ్రీగురవే నమః",
+   "translit": "tatpadaṃ darśitaṃ yena tasmai śrīgurave namaḥ",
+   "tSung": [
+    91200,
+    100400
+   ]
+  },
+  {
+   "id": "L11",
+   "te": "సర్వశ్రుతిశిరోరత్నవిరాజితపదాంబుజః",
+   "translit": "sarvaśrutiśiroratna-virājitapadāmbujaḥ",
+   "tSung": [
+    100400,
+    110400
+   ]
+  },
+  {
+   "id": "L12",
+   "te": "వేదాంతాంబుజసూర్యో యః తస్మై శ్రీగురవే నమః",
+   "translit": "vedāntāmbujasūryo yaḥ tasmai śrīgurave namaḥ",
+   "tSung": [
+    110400,
+    120800
+   ]
+  },
+  {
+   "id": "L13",
+   "te": "చైతన్యం శాశ్వతం శాంతం వ్యోమాతీతం నిరంజనమ్",
+   "translit": "caitanyaṃ śāśvataṃ śāntaṃ vyomātītaṃ nirañjanam",
+   "tSung": [
+    120800,
+    132900
+   ]
+  },
+  {
+   "id": "L14",
+   "te": "బిందునాదకలాతీతః తస్మై శ్రీగురవే నమః",
+   "translit": "bindunādakalātītaḥ tasmai śrīgurave namaḥ",
+   "tSung": [
+    132900,
+    142200
+   ]
+  },
+  {
+   "id": "L15",
+   "te": "జ్ఞానశక్తిసమారూఢః తత్త్వమాలావిభూషితః",
+   "translit": "jñānaśaktisamārūḍhaḥ tattvamālāvibhūṣitaḥ",
+   "tSung": [
+    142200,
+    153400
+   ]
+  },
+  {
+   "id": "L16",
+   "te": "భుక్తిముక్తిప్రదాతా చ తస్మై శ్రీగురవే నమః",
+   "translit": "bhuktimuktipradātā ca tasmai śrīgurave namaḥ",
+   "tSung": [
+    153400,
+    162600
+   ]
+  },
+  {
+   "id": "L17",
+   "te": "అనేకజన్మసంప్రాప్తకర్మబంధవిదాహినే",
+   "translit": "anekajanmasamprāpta-karmabandhavidāhine",
+   "tSung": [
+    162600,
+    172700
+   ]
+  },
+  {
+   "id": "L18",
+   "te": "ఆత్మజ్ఞానప్రదానేన తస్మై శ్రీగురవే నమః",
+   "translit": "ātmajñānapradānena tasmai śrīgurave namaḥ",
+   "tSung": [
+    172700,
+    181800
+   ]
+  },
+  {
+   "id": "L19",
+   "te": "శోషణం భవసింధోశ్చ జ్ఞాపనం సారసంపదః",
+   "translit": "śoṣaṇaṃ bhavasindhośca jñāpanaṃ sārasampadaḥ",
+   "tSung": [
+    181800,
+    192800
+   ]
+  },
+  {
+   "id": "L20",
+   "te": "గురోః పాదోదకం సమ్యక్ తస్మై శ్రీగురవే నమః",
+   "translit": "guroḥ pādodakaṃ samyak tasmai śrīgurave namaḥ",
+   "tSung": [
+    192800,
+    202700
+   ]
+  },
+  {
+   "id": "L21",
+   "te": "న గురోరధికం తత్త్వం న గురోరధికం తపః",
+   "translit": "na guroradhikaṃ tattvaṃ na guroradhikaṃ tapaḥ",
+   "tSung": [
+    202700,
+    213500
+   ]
+  },
+  {
+   "id": "L22",
+   "te": "తత్త్వజ్ఞానాత్ పరం నాస్తి తస్మై శ్రీగురవే నమః",
+   "translit": "tattvajñānāt paraṃ nāsti tasmai śrīgurave namaḥ",
+   "tSung": [
+    213500,
+    222700
+   ]
+  },
+  {
+   "id": "L23",
+   "te": "మన్నాథః శ్రీజగన్నాథః మద్గురుః శ్రీజగద్గురుః",
+   "translit": "mannāthaḥ śrījagannāthaḥ madguruḥ śrījagadguruḥ",
+   "tSung": [
+    222700,
+    233300
+   ]
+  },
+  {
+   "id": "L24",
+   "te": "మదాత్మా సర్వభూతాత్మా తస్మై శ్రీగురవే నమః",
+   "translit": "madātmā sarvabhūtātmā tasmai śrīgurave namaḥ",
+   "tSung": [
+    233300,
+    243700
+   ]
+  },
+  {
+   "id": "L25",
+   "te": "గురురాదిరనాదిశ్చ గురుః పరమదైవతమ్",
+   "translit": "gururādiranādiśca guruḥ paramadaivatam",
+   "tSung": [
+    243700,
+    253000
+   ]
+  },
+  {
+   "id": "L26",
+   "te": "గురోః పరతరం నాస్తి తస్మై శ్రీగురవే నమః",
+   "translit": "guroḥ parataraṃ nāsti tasmai śrīgurave namaḥ",
+   "tSung": [
+    253000,
+    262000
+   ]
+  },
+  {
+   "id": "L27",
+   "te": "త్వమేవ మాతా చ పితా త్వమేవ, త్వమేవ బంధుశ్చ సఖా త్వమేవ",
+   "translit": "tvameva mātā ca pitā tvameva, tvameva bandhuśca sakhā tvameva",
+   "tSung": [
+    262000,
+    272900
+   ]
+  },
+  {
+   "id": "L28",
+   "te": "త్వమేవ విద్యా ద్రవిణం త్వమేవ, త్వమేవ సర్వం మమ దేవదేవ",
+   "translit": "tvameva vidyā draviṇaṃ tvameva, tvameva sarvaṃ mama devadeva",
+   "tSung": [
+    272900,
+    294600
+   ]
+  }
+ ],
+ "songLyrics": {
+  "script": "iast",
+  "source": "content/lyrics/guru_stotram.md",
+  "verses": [
+   [
+    "akhaṇḍamaṇḍalākāraṃ vyāptaṃ yena carācaram"
+   ],
+   [
+    "tatpadaṃ darśitaṃ yena tasmai śrīgurave namaḥ"
+   ],
+   [
+    "ajñānatimirāndhasya jñānāñjanaśalākayā"
+   ],
+   [
+    "cakṣurunmīlitaṃ yena tasmai śrīgurave namaḥ"
+   ],
+   [
+    "gururbrahmā gururviṣṇuḥ gururdevo maheśvaraḥ"
+   ],
+   [
+    "guruḥ sākṣāt parabrahma tasmai śrīgurave namaḥ"
+   ],
+   [
+    "sthāvaraṃ jaṅgamaṃ vyāptaṃ yatkiñcit sacarācaram"
+   ],
+   [
+    "tatpadaṃ darśitaṃ yena tasmai śrīgurave namaḥ"
+   ],
+   [
+    "cinmayaṃ vyāpi yatsarvaṃ trailokyaṃ sacarācaram"
+   ],
+   [
+    "tatpadaṃ darśitaṃ yena tasmai śrīgurave namaḥ"
+   ],
+   [
+    "sarvaśrutiśiroratna-virājitapadāmbujaḥ"
+   ],
+   [
+    "vedāntāmbujasūryo yaḥ tasmai śrīgurave namaḥ"
+   ],
+   [
+    "caitanyaṃ śāśvataṃ śāntaṃ vyomātītaṃ nirañjanam"
+   ],
+   [
+    "bindunādakalātītaḥ tasmai śrīgurave namaḥ"
+   ],
+   [
+    "jñānaśaktisamārūḍhaḥ tattvamālāvibhūṣitaḥ"
+   ],
+   [
+    "bhuktimuktipradātā ca tasmai śrīgurave namaḥ"
+   ],
+   [
+    "anekajanmasamprāpta-karmabandhavidāhine"
+   ],
+   [
+    "ātmajñānapradānena tasmai śrīgurave namaḥ"
+   ],
+   [
+    "śoṣaṇaṃ bhavasindhośca jñāpanaṃ sārasampadaḥ"
+   ],
+   [
+    "guroḥ pādodakaṃ samyak tasmai śrīgurave namaḥ"
+   ],
+   [
+    "na guroradhikaṃ tattvaṃ na guroradhikaṃ tapaḥ"
+   ],
+   [
+    "tattvajñānāt paraṃ nāsti tasmai śrīgurave namaḥ"
+   ],
+   [
+    "mannāthaḥ śrījagannāthaḥ madguruḥ śrījagadguruḥ"
+   ],
+   [
+    "madātmā sarvabhūtātmā tasmai śrīgurave namaḥ"
+   ],
+   [
+    "gururādiranādiśca guruḥ paramadaivatam"
+   ],
+   [
+    "guroḥ parataraṃ nāsti tasmai śrīgurave namaḥ"
+   ],
+   [
+    "tvameva mātā ca pitā tvameva, tvameva bandhuśca sakhā tvameva"
+   ],
+   [
+    "tvameva vidyā draviṇaṃ tvameva, tvameva sarvaṃ mama devadeva"
+   ]
+  ],
+  "teVerses": [
+   [
+    "అఖండమండలాకారం వ్యాప్తం యేన చరాచరమ్"
+   ],
+   [
+    "తత్పదం దర్శితం యేన తస్మై శ్రీగురవే నమః"
+   ],
+   [
+    "అజ్ఞానతిమిరాంధస్య జ్ఞానాంజనశలాకయా"
+   ],
+   [
+    "చక్షురున్మీలితం యేన తస్మై శ్రీగురవే నమః"
+   ],
+   [
+    "గురుర్బ్రహ్మా గురుర్విష్ణుః గురుర్దేవో మహేశ్వరః"
+   ],
+   [
+    "గురుః సాక్షాత్ పరబ్రహ్మ తస్మై శ్రీగురవే నమః"
+   ],
+   [
+    "స్థావరం జంగమం వ్యాప్తం యత్కించిత్ సచరాచరమ్"
+   ],
+   [
+    "తత్పదం దర్శితం యేన తస్మై శ్రీగురవే నమః"
+   ],
+   [
+    "చిన్మయం వ్యాపి యత్సర్వం త్రైలోక్యం సచరాచరమ్"
+   ],
+   [
+    "తత్పదం దర్శితం యేన తస్మై శ్రీగురవే నమః"
+   ],
+   [
+    "సర్వశ్రుతిశిరోరత్నవిరాజితపదాంబుజః"
+   ],
+   [
+    "వేదాంతాంబుజసూర్యో యః తస్మై శ్రీగురవే నమః"
+   ],
+   [
+    "చైతన్యం శాశ్వతం శాంతం వ్యోమాతీతం నిరంజనమ్"
+   ],
+   [
+    "బిందునాదకలాతీతః తస్మై శ్రీగురవే నమః"
+   ],
+   [
+    "జ్ఞానశక్తిసమారూఢః తత్త్వమాలావిభూషితః"
+   ],
+   [
+    "భుక్తిముక్తిప్రదాతా చ తస్మై శ్రీగురవే నమః"
+   ],
+   [
+    "అనేకజన్మసంప్రాప్తకర్మబంధవిదాహినే"
+   ],
+   [
+    "ఆత్మజ్ఞానప్రదానేన తస్మై శ్రీగురవే నమః"
+   ],
+   [
+    "శోషణం భవసింధోశ్చ జ్ఞాపనం సారసంపదః"
+   ],
+   [
+    "గురోః పాదోదకం సమ్యక్ తస్మై శ్రీగురవే నమః"
+   ],
+   [
+    "న గురోరధికం తత్త్వం న గురోరధికం తపః"
+   ],
+   [
+    "తత్త్వజ్ఞానాత్ పరం నాస్తి తస్మై శ్రీగురవే నమః"
+   ],
+   [
+    "మన్నాథః శ్రీజగన్నాథః మద్గురుః శ్రీజగద్గురుః"
+   ],
+   [
+    "మదాత్మా సర్వభూతాత్మా తస్మై శ్రీగురవే నమః"
+   ],
+   [
+    "గురురాదిరనాదిశ్చ గురుః పరమదైవతమ్"
+   ],
+   [
+    "గురోః పరతరం నాస్తి తస్మై శ్రీగురవే నమః"
+   ],
+   [
+    "త్వమేవ మాతా చ పితా త్వమేవ, త్వమేవ బంధుశ్చ సఖా త్వమేవ"
+   ],
+   [
+    "త్వమేవ విద్యా ద్రవిణం త్వమేవ, త్వమేవ సర్వం మమ దేవదేవ"
+   ]
+  ],
+  "cues": [
+   0,
+   9600,
+   19200,
+   29200,
+   40200,
+   51000,
+   60500,
+   71300,
+   80300,
+   91200,
+   100400,
+   110400,
+   120800,
+   132900,
+   142200,
+   153400,
+   162600,
+   172700,
+   181800,
+   192800,
+   202700,
+   213500,
+   222700,
+   233300,
+   243700,
+   253000,
+   262000,
+   272900
+  ]
+ }
 }

@@ -10,6 +10,7 @@
   "sai_baba"
  ],
  "language": "te",
+ "kind": "song",
  "artist": "my Devotional Life (YouTube)",
  "audio": "manifest://audio.cc.sai_baba_chalisa_telugu",
  "license": {
@@ -20,7 +21,1411 @@
  },
  "durationSec": 835,
  "seasons": [],
- "source": "Recording only: lyrics to follow after verification. See Audio credits for the recording's licence.",
- "lyricsVerified": false,
- "lyrics": []
+ "source": "Full text: content/lyrics/sai_baba_chalisa.md (Puppy, verified against this recording, audits/BHAJAN-VERIFICATION-2026-11-30.md); line timings measured from the recording (sai_baba_chalisa.cues.json).",
+ "lyricsVerified": true,
+ "lyrics": [],
+ "lines": [
+  {
+   "id": "L1",
+   "te": "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో",
+   "translit": "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō",
+   "tSung": [
+    0,
+    14300
+   ]
+  },
+  {
+   "id": "L2",
+   "te": "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం",
+   "translit": "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram",
+   "tSung": [
+    14300,
+    28000
+   ]
+  },
+  {
+   "id": "L3",
+   "te": "త్రిమూర్తిరూపా ఓ సాయీ కరుణించి కాపాడోయి",
+   "translit": "trimūrtirūpā ō sāyī karuṇiñchi kāpāḍōyi",
+   "tSung": [
+    28000,
+    39700
+   ]
+  },
+  {
+   "id": "L4",
+   "te": "దర్శనమియ్యగ రావయ్యా ముక్తికి మార్గం చూపుమయా",
+   "translit": "darśanamiyya garāvayya muktiki mārgaṃ chūpumayā",
+   "tSung": [
+    39700,
+    54000
+   ]
+  },
+  {
+   "id": "L5",
+   "te": "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో",
+   "translit": "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō",
+   "tSung": [
+    54000,
+    67300
+   ]
+  },
+  {
+   "id": "L6",
+   "te": "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం",
+   "translit": "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram",
+   "tSung": [
+    67300,
+    80000
+   ]
+  },
+  {
+   "id": "L7",
+   "te": "కఫిని వస్త్రము ధరియించి భుజముకు జోలీ తగిలించి",
+   "translit": "kaphini vastramu dhariyiñchi bhujamuku jōlī tagiliñchi",
+   "tSung": [
+    80000,
+    87500
+   ]
+  },
+  {
+   "id": "L8",
+   "te": "నింబ వృక్షపు ఛాయలో ఫకీరు వేషపుధారణలో",
+   "translit": "nimba vṛkṣapu chāyalō phakīru vēṣapu dhāraṇalō",
+   "tSung": [
+    87500,
+    93700
+   ]
+  },
+  {
+   "id": "L9",
+   "te": "కలియుగమందున వెలసితివి త్యాగం సహనం నేర్పితివి",
+   "translit": "kaliyugamanduna velasitivi tyāgaṃ sahanaṃ nērpitivi",
+   "tSung": [
+    93700,
+    100900
+   ]
+  },
+  {
+   "id": "L10",
+   "te": "షిరిడీ గ్రామం నీ వాసం భక్తుల మదిలో నీ రూపం",
+   "translit": "śiriḍī grāmaṃ nī vāsaṃ bhaktula madilō nī rūpam",
+   "tSung": [
+    100900,
+    107000
+   ]
+  },
+  {
+   "id": "L11",
+   "te": "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో",
+   "translit": "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō",
+   "tSung": [
+    107000,
+    120800
+   ]
+  },
+  {
+   "id": "L12",
+   "te": "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం",
+   "translit": "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram",
+   "tSung": [
+    120800,
+    134000
+   ]
+  },
+  {
+   "id": "L13",
+   "te": "చాంద్ పాటిల్ ను కలుసుకుని ఆతని బాధలు తెలుసుకుని",
+   "translit": "chānd pāṭil nu kalusukuni ātani bādhalu telusukuni",
+   "tSung": [
+    134000,
+    140800
+   ]
+  },
+  {
+   "id": "L14",
+   "te": "గుర్రము జాడ తెలిపితివి పాటిల్ బాధను తీర్చితివి",
+   "translit": "gurramu jāḍa telipitivi pāṭil bādhanu tīrchitivi",
+   "tSung": [
+    140800,
+    147500
+   ]
+  },
+  {
+   "id": "L15",
+   "te": "వెలిగించావు జ్యోతులను నీవుపయోగించి జలములను",
+   "translit": "veligiñchāvu jyōtulanu nīvupayōgiñchi jalamulanu",
+   "tSung": [
+    147500,
+    154500
+   ]
+  },
+  {
+   "id": "L16",
+   "te": "అచ్చెరువొందెను ఆ గ్రామం చూసి వింతైన ఆ దృశ్యం",
+   "translit": "achcheruvondenu ā grāmaṃ chūsi vintaina ā dṛśyam",
+   "tSung": [
+    154500,
+    161000
+   ]
+  },
+  {
+   "id": "L17",
+   "te": "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో",
+   "translit": "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō",
+   "tSung": [
+    161000,
+    174900
+   ]
+  },
+  {
+   "id": "L18",
+   "te": "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం",
+   "translit": "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram",
+   "tSung": [
+    174900,
+    188100
+   ]
+  },
+  {
+   "id": "L19",
+   "te": "బాయిజా చేసెను నీ సేవ ప్రతిఫలమిచ్చావో దేవా",
+   "translit": "bāyijā chēsenu nī sēva pratiphalamichchāvō dēvā",
+   "tSung": [
+    188100,
+    195000
+   ]
+  },
+  {
+   "id": "L20",
+   "te": "నీ ఆయువును బదులిచ్చి తాత్యాను నీవు బ్రతికించి",
+   "translit": "nī āyuvunu badulichchi tātyānu nīvu bratikiñchi",
+   "tSung": [
+    195000,
+    201800
+   ]
+  },
+  {
+   "id": "L21",
+   "te": "పశుపక్షులను ప్రేమించి ప్రేమతో వాటిని లాలించి",
+   "translit": "paśupakṣulanu prēmiñchi prēmatō vāṭini lāliñchi",
+   "tSung": [
+    201800,
+    208800
+   ]
+  },
+  {
+   "id": "L22",
+   "te": "జీవులపైన మమకారం చిత్రమయా నీ వ్యవహారం",
+   "translit": "jīvulapaina mamakāraṃ chitramayā nī vyavahāram",
+   "tSung": [
+    208800,
+    215700
+   ]
+  },
+  {
+   "id": "L23",
+   "te": "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో",
+   "translit": "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō",
+   "tSung": [
+    215700,
+    229400
+   ]
+  },
+  {
+   "id": "L24",
+   "te": "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం",
+   "translit": "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram",
+   "tSung": [
+    229400,
+    242500
+   ]
+  },
+  {
+   "id": "L25",
+   "te": "నీ ద్వారములో నిలిచితిని నిన్నే నిత్యము కొలిచితిని",
+   "translit": "nī dvāramulō nilichitini ninnē nityamu kolichitini",
+   "tSung": [
+    242500,
+    249300
+   ]
+  },
+  {
+   "id": "L26",
+   "te": "అభయమునిచ్చి బ్రోవుమయా ఓ షిరిడీశా దయామయా",
+   "translit": "abhayamunichchi brōvumayā ō śiriḍīśā dayāmayā",
+   "tSung": [
+    249300,
+    255600
+   ]
+  },
+  {
+   "id": "L27",
+   "te": "ధన్యము ద్వారక ఓ మాయీ నీలో నిలిచెను శ్రీసాయి",
+   "translit": "dhanyamu dvāraka ō māyī nīlō nilichenu śrīsāyi",
+   "tSung": [
+    255600,
+    261600
+   ]
+  },
+  {
+   "id": "L28",
+   "te": "నీ ధుని మంటల వేడిమికి పాపము పోవును తాకిడికి",
+   "translit": "nī dhuni maṇṭala vēḍimiki pāpamu pōvunu tākiḍiki",
+   "tSung": [
+    261600,
+    268000
+   ]
+  },
+  {
+   "id": "L29",
+   "te": "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో",
+   "translit": "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō",
+   "tSung": [
+    268000,
+    282300
+   ]
+  },
+  {
+   "id": "L30",
+   "te": "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం",
+   "translit": "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram",
+   "tSung": [
+    282300,
+    296000
+   ]
+  },
+  {
+   "id": "L31",
+   "te": "ప్రళయ కాలము ఆపితివి భక్తులను నీవు బ్రోచితివి",
+   "translit": "praḻaya kālamu āpitivi bhaktulanu nīvu brōchitivi",
+   "tSung": [
+    296000,
+    304100
+   ]
+  },
+  {
+   "id": "L32",
+   "te": "చేసి మహమ్మారీ నాశం కాపాడి షిరిడీ గ్రామం",
+   "translit": "chēsi mahammārī nāśaṃ kāpāḍi śiriḍī grāmaṃ",
+   "tSung": [
+    304100,
+    311000
+   ]
+  },
+  {
+   "id": "L33",
+   "te": "అగ్నిహోత్రి శాస్త్రికి లీలా మహాత్మ్యం చూపించి",
+   "translit": "agnihōtri śāstriki līlā mahātmyaṃ chūpiñchi",
+   "tSung": [
+    311000,
+    318200
+   ]
+  },
+  {
+   "id": "L34",
+   "te": "శ్యామాను బ్రతికించితివి పాము విషము తొలిగించి",
+   "translit": "śyāmānu bratikiñchitivi pāmu viṣamu toligiñchi",
+   "tSung": [
+    318200,
+    326000
+   ]
+  },
+  {
+   "id": "L35",
+   "te": "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో",
+   "translit": "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō",
+   "tSung": [
+    326000,
+    339800
+   ]
+  },
+  {
+   "id": "L36",
+   "te": "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం",
+   "translit": "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram",
+   "tSung": [
+    339800,
+    353000
+   ]
+  },
+  {
+   "id": "L37",
+   "te": "భక్త భీమాజీకి క్షయరోగం నశియించే ఆతని సహనం",
+   "translit": "bhakta bhīmājīki kṣayarōgaṃ naśiyiñchē ātani sahanaṃ",
+   "tSung": [
+    353000,
+    360900
+   ]
+  },
+  {
+   "id": "L38",
+   "te": "ఊదీ వైద్యం చేసావు వ్యాధిని మాయం చేసావు",
+   "translit": "ūdī vaidyaṃ chēsāvu vyādhini māyaṃ chēsāvu",
+   "tSung": [
+    360900,
+    367200
+   ]
+  },
+  {
+   "id": "L39",
+   "te": "కాకాజీకి ఓ సాయి విఠల దర్శన మిచ్చితివి",
+   "translit": "kākājīki ō sāyi viṭhala darśana michchitivi",
+   "tSung": [
+    367200,
+    373600
+   ]
+  },
+  {
+   "id": "L40",
+   "te": "దామూకిచ్చి సంతానం కలిగించితివి సంతోషం",
+   "translit": "dāmūkichchi santānaṃ kaligiñchitivi santōṣam",
+   "tSung": [
+    373600,
+    380500
+   ]
+  },
+  {
+   "id": "L41",
+   "te": "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో",
+   "translit": "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō",
+   "tSung": [
+    380500,
+    387900
+   ]
+  },
+  {
+   "id": "L42",
+   "te": "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం",
+   "translit": "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram",
+   "tSung": [
+    387900,
+    395000
+   ]
+  },
+  {
+   "id": "L43",
+   "te": "కరుణాసింధూ కరుణించు మాపై కరుణ కురిపించు",
+   "translit": "karuṇāsindhū karuṇiñchu māpai karuṇa kuripiñchu",
+   "tSung": [
+    395000,
+    401900
+   ]
+  },
+  {
+   "id": "L44",
+   "te": "సర్వం నీకే అర్పితము పెంచుము భక్తి భావమును",
+   "translit": "sarvaṃ nīkē arpitamu peñchumu bhakti bhāvamunu",
+   "tSung": [
+    401900,
+    408500
+   ]
+  },
+  {
+   "id": "L45",
+   "te": "ముస్లిం అనుకొని నిను మేఘూ తెలుసుకుని ఆతని బాధ",
+   "translit": "musliṃ anukoni ninu mēghū telusukuni ātani bādha",
+   "tSung": [
+    408500,
+    415200
+   ]
+  },
+  {
+   "id": "L46",
+   "te": "దాల్చి శివశంకర రూపం ఇచ్చావయ్యా దర్శనము",
+   "translit": "dālchi śivaśaṅkara rūpaṃ ichchāvayyā darśanamu",
+   "tSung": [
+    415200,
+    422000
+   ]
+  },
+  {
+   "id": "L47",
+   "te": "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో",
+   "translit": "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō",
+   "tSung": [
+    422000,
+    435800
+   ]
+  },
+  {
+   "id": "L48",
+   "te": "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం",
+   "translit": "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram",
+   "tSung": [
+    435800,
+    449000
+   ]
+  },
+  {
+   "id": "L49",
+   "te": "డాక్టరుకు నీవు రామునిగా బల్వంతకు శ్రీదత్తునిగా",
+   "translit": "ḍākṭaruku nīvu rāmunigā balvantaku śrīdattunigā",
+   "tSung": [
+    449000,
+    455700
+   ]
+  },
+  {
+   "id": "L50",
+   "te": "నిమోనుకరకు మారుతిగా చిదంబరకు శ్రీగణపతిగా",
+   "translit": "nimōnukaraku mārutigā chidambaraku śrīgaṇapatigā",
+   "tSung": [
+    455700,
+    462700
+   ]
+  },
+  {
+   "id": "L51",
+   "te": "మార్తాండకు ఖండోబాగా గణూకు సత్యదేవునిగా",
+   "translit": "mārtāṇḍaku khaṇḍōbāgā gaṇūku satyadēvunigā",
+   "tSung": [
+    462700,
+    468700
+   ]
+  },
+  {
+   "id": "L52",
+   "te": "నరసింహస్వామిగా జోషికి దర్శనము నిచ్చిన శ్రీసాయి",
+   "translit": "narasiṃhasvāmigā jōṣiki darśanamu nichchina śrīsāyi",
+   "tSung": [
+    468700,
+    476000
+   ]
+  },
+  {
+   "id": "L53",
+   "te": "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో",
+   "translit": "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō",
+   "tSung": [
+    476000,
+    489800
+   ]
+  },
+  {
+   "id": "L54",
+   "te": "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం",
+   "translit": "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram",
+   "tSung": [
+    489800,
+    503000
+   ]
+  },
+  {
+   "id": "L55",
+   "te": "రేయి పగలు నీ ధ్యానం నిత్యం నీ లీలా పఠనం",
+   "translit": "rēyi pagalu nī dhyānaṃ nityaṃ nī līlā paṭhanaṃ",
+   "tSung": [
+    503000,
+    509100
+   ]
+  },
+  {
+   "id": "L56",
+   "te": "భక్తితో చేయండి ధ్యానం లభించును ముక్తికి మార్గం",
+   "translit": "bhaktitō chēyaṇḍi dhyānaṃ labhiñchunu muktiki mārgaṃ",
+   "tSung": [
+    509100,
+    516400
+   ]
+  },
+  {
+   "id": "L57",
+   "te": "పదకొండు నీ వచనాలు బాబా మాకవి వేదాలు",
+   "translit": "padakoṇḍu nī vachanālu bābā mākavi vēdālu",
+   "tSung": [
+    516400,
+    522000
+   ]
+  },
+  {
+   "id": "L58",
+   "te": "శరణని వచ్చిన భక్తులను కరుణించి నీవు బ్రోచితివి",
+   "translit": "śaraṇani vachchina bhaktulanu karuṇiñchi nīvu brōchitivi",
+   "tSung": [
+    522000,
+    530000
+   ]
+  },
+  {
+   "id": "L59",
+   "te": "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో",
+   "translit": "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō",
+   "tSung": [
+    530000,
+    543800
+   ]
+  },
+  {
+   "id": "L60",
+   "te": "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం",
+   "translit": "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram",
+   "tSung": [
+    543800,
+    557000
+   ]
+  },
+  {
+   "id": "L61",
+   "te": "అందరిలోన నీ రూపం నీ మహిమ అతి శక్తిమయం",
+   "translit": "andarilōna nī rūpaṃ nī mahima ati śaktimayaṃ",
+   "tSung": [
+    557000,
+    563400
+   ]
+  },
+  {
+   "id": "L62",
+   "te": "ఓ సాయి మేము మూఢులము ఒసగుమయా మాకు జ్ఞానమును",
+   "translit": "ō sāyi mēmu mūḍhulamu osagumayā māku jñānamunu",
+   "tSung": [
+    563400,
+    570200
+   ]
+  },
+  {
+   "id": "L63",
+   "te": "సృష్టికి నీవేనయ మూలం సాయి మేము సేవకులం",
+   "translit": "sṛṣṭiki nīvēnaya mūlaṃ sāyi mēmu sēvakulaṃ",
+   "tSung": [
+    570200,
+    576400
+   ]
+  },
+  {
+   "id": "L64",
+   "te": "సాయి నామము తలచెదము నిత్యము సాయిని కొలిచెదము",
+   "translit": "sāyi nāmamu talachedamu nityamu sāyini kolichedamu",
+   "tSung": [
+    576400,
+    584000
+   ]
+  },
+  {
+   "id": "L65",
+   "te": "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో",
+   "translit": "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō",
+   "tSung": [
+    584000,
+    597800
+   ]
+  },
+  {
+   "id": "L66",
+   "te": "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం",
+   "translit": "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram",
+   "tSung": [
+    597800,
+    611000
+   ]
+  },
+  {
+   "id": "L67",
+   "te": "భక్తి భావన తెలుసుకొని సాయిని మదిలో నిలుపుకొని",
+   "translit": "bhakti bhāvana telusukoni sāyini madilō nilupukoni",
+   "tSung": [
+    611000,
+    618400
+   ]
+  },
+  {
+   "id": "L68",
+   "te": "చిత్తముతో సాయీ ధ్యానం చేయండి ప్రతినిత్యం",
+   "translit": "chittamutō sāyī dhyānaṃ chēyaṇḍi pratinityaṃ",
+   "tSung": [
+    618400,
+    624900
+   ]
+  },
+  {
+   "id": "L69",
+   "te": "బాబా కాల్చిన ధుని ఊది నివారించును అది వ్యాధి",
+   "translit": "bābā kālchina dhuni ūdi nivāriñchunu adi vyādhi",
+   "tSung": [
+    624900,
+    631600
+   ]
+  },
+  {
+   "id": "L70",
+   "te": "సమాధి నుండి శ్రీసాయి భక్తులను కాపాడేనోయి",
+   "translit": "samādhi nuṇḍi śrīsāyi bhaktulanu kāpāḍēnōyi",
+   "tSung": [
+    631600,
+    638000
+   ]
+  },
+  {
+   "id": "L71",
+   "te": "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో",
+   "translit": "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō",
+   "tSung": [
+    638000,
+    651800
+   ]
+  },
+  {
+   "id": "L72",
+   "te": "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం",
+   "translit": "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram",
+   "tSung": [
+    651800,
+    665000
+   ]
+  },
+  {
+   "id": "L73",
+   "te": "మన ప్రశ్నలకు జవాబులు తెలుపును సాయి చరితములు",
+   "translit": "mana praśnalaku javābulu telupunu sāyi charitamulu",
+   "tSung": [
+    665000,
+    672300
+   ]
+  },
+  {
+   "id": "L74",
+   "te": "వినండి లేక చదవండి సాయి సత్యము చూడండి",
+   "translit": "vinaṇḍi lēka chadavaṇḍi sāyi satyamu chūḍaṇḍi",
+   "tSung": [
+    672300,
+    678800
+   ]
+  },
+  {
+   "id": "L75",
+   "te": "సత్సంగమును చేయండి సాయి స్వప్నము పొందండి",
+   "translit": "satsaṅgamunu chēyaṇḍi sāyi svapnamu pondaṇḍi",
+   "tSung": [
+    678800,
+    685300
+   ]
+  },
+  {
+   "id": "L76",
+   "te": "భేద భావమును మానండి సాయి మన సద్గురువండి",
+   "translit": "bhēda bhāvamunu mānaṇḍi sāyi mana sadguruvaṇḍi",
+   "tSung": [
+    685300,
+    692000
+   ]
+  },
+  {
+   "id": "L77",
+   "te": "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో",
+   "translit": "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō",
+   "tSung": [
+    692000,
+    706300
+   ]
+  },
+  {
+   "id": "L78",
+   "te": "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం",
+   "translit": "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram",
+   "tSung": [
+    706300,
+    720000
+   ]
+  },
+  {
+   "id": "L79",
+   "te": "వందనమయ్యా పరమేశా ఆపద్బాంధవ సాయీశా",
+   "translit": "vandanamayyā paramēśā āpadbāndhava sāyīśā",
+   "tSung": [
+    720000,
+    730500
+   ]
+  },
+  {
+   "id": "L80",
+   "te": "మా పాపములూ కడతేర్చు మా మది కోరిక నెరవేర్చు",
+   "translit": "mā pāpamulū kaḍatērchu mā madi kōrika neravērchu",
+   "tSung": [
+    730500,
+    742100
+   ]
+  },
+  {
+   "id": "L81",
+   "te": "కరుణామూర్తి ఓ సాయి కరుణతో మము దరిచేర్చోయీ",
+   "translit": "karuṇāmūrti ō sāyi karuṇatō mamu darichērchōyī",
+   "tSung": [
+    742100,
+    753400
+   ]
+  },
+  {
+   "id": "L82",
+   "te": "మా మనసే నీ మందిరము మా పలుకులే నీకు నైవేద్యం",
+   "translit": "mā manasē nī mandiramu mā palukulē nīku naivēdyam",
+   "tSung": [
+    753400,
+    765000
+   ]
+  },
+  {
+   "id": "L83",
+   "te": "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో",
+   "translit": "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō",
+   "tSung": [
+    765000,
+    776600
+   ]
+  },
+  {
+   "id": "L84",
+   "te": "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం",
+   "translit": "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram",
+   "tSung": [
+    776600,
+    787600
+   ]
+  },
+  {
+   "id": "L85",
+   "te": "అఖిలాండకోటి బ్రహ్మాండనాయకా",
+   "translit": "akhilāṇḍakōṭi brahmāṇḍanāyaka",
+   "tSung": [
+    787600,
+    800800
+   ]
+  },
+  {
+   "id": "L86",
+   "te": "రాజాధిరాజ యోగిరాజ పరబ్రహ్మ",
+   "translit": "rājādhirāja yōgirāja parabrahma",
+   "tSung": [
+    800800,
+    814400
+   ]
+  },
+  {
+   "id": "L87",
+   "te": "శ్రీసచ్చిదానంద సద్గురు సాయినాథ్ మహరాజ్ కీ జై",
+   "translit": "śrīsachchidānanda sadguru sāyināth maharāj kī jai",
+   "tSung": [
+    814400,
+    835100
+   ]
+  }
+ ],
+ "songLyrics": {
+  "script": "iast",
+  "source": "content/lyrics/sai_baba_chalisa.md",
+  "verses": [
+   [
+    "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō"
+   ],
+   [
+    "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram"
+   ],
+   [
+    "trimūrtirūpā ō sāyī karuṇiñchi kāpāḍōyi"
+   ],
+   [
+    "darśanamiyya garāvayya muktiki mārgaṃ chūpumayā"
+   ],
+   [
+    "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō"
+   ],
+   [
+    "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram"
+   ],
+   [
+    "kaphini vastramu dhariyiñchi bhujamuku jōlī tagiliñchi"
+   ],
+   [
+    "nimba vṛkṣapu chāyalō phakīru vēṣapu dhāraṇalō"
+   ],
+   [
+    "kaliyugamanduna velasitivi tyāgaṃ sahanaṃ nērpitivi"
+   ],
+   [
+    "śiriḍī grāmaṃ nī vāsaṃ bhaktula madilō nī rūpam"
+   ],
+   [
+    "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō"
+   ],
+   [
+    "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram"
+   ],
+   [
+    "chānd pāṭil nu kalusukuni ātani bādhalu telusukuni"
+   ],
+   [
+    "gurramu jāḍa telipitivi pāṭil bādhanu tīrchitivi"
+   ],
+   [
+    "veligiñchāvu jyōtulanu nīvupayōgiñchi jalamulanu"
+   ],
+   [
+    "achcheruvondenu ā grāmaṃ chūsi vintaina ā dṛśyam"
+   ],
+   [
+    "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō"
+   ],
+   [
+    "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram"
+   ],
+   [
+    "bāyijā chēsenu nī sēva pratiphalamichchāvō dēvā"
+   ],
+   [
+    "nī āyuvunu badulichchi tātyānu nīvu bratikiñchi"
+   ],
+   [
+    "paśupakṣulanu prēmiñchi prēmatō vāṭini lāliñchi"
+   ],
+   [
+    "jīvulapaina mamakāraṃ chitramayā nī vyavahāram"
+   ],
+   [
+    "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō"
+   ],
+   [
+    "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram"
+   ],
+   [
+    "nī dvāramulō nilichitini ninnē nityamu kolichitini"
+   ],
+   [
+    "abhayamunichchi brōvumayā ō śiriḍīśā dayāmayā"
+   ],
+   [
+    "dhanyamu dvāraka ō māyī nīlō nilichenu śrīsāyi"
+   ],
+   [
+    "nī dhuni maṇṭala vēḍimiki pāpamu pōvunu tākiḍiki"
+   ],
+   [
+    "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō"
+   ],
+   [
+    "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram"
+   ],
+   [
+    "praḻaya kālamu āpitivi bhaktulanu nīvu brōchitivi"
+   ],
+   [
+    "chēsi mahammārī nāśaṃ kāpāḍi śiriḍī grāmaṃ"
+   ],
+   [
+    "agnihōtri śāstriki līlā mahātmyaṃ chūpiñchi"
+   ],
+   [
+    "śyāmānu bratikiñchitivi pāmu viṣamu toligiñchi"
+   ],
+   [
+    "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō"
+   ],
+   [
+    "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram"
+   ],
+   [
+    "bhakta bhīmājīki kṣayarōgaṃ naśiyiñchē ātani sahanaṃ"
+   ],
+   [
+    "ūdī vaidyaṃ chēsāvu vyādhini māyaṃ chēsāvu"
+   ],
+   [
+    "kākājīki ō sāyi viṭhala darśana michchitivi"
+   ],
+   [
+    "dāmūkichchi santānaṃ kaligiñchitivi santōṣam"
+   ],
+   [
+    "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō"
+   ],
+   [
+    "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram"
+   ],
+   [
+    "karuṇāsindhū karuṇiñchu māpai karuṇa kuripiñchu"
+   ],
+   [
+    "sarvaṃ nīkē arpitamu peñchumu bhakti bhāvamunu"
+   ],
+   [
+    "musliṃ anukoni ninu mēghū telusukuni ātani bādha"
+   ],
+   [
+    "dālchi śivaśaṅkara rūpaṃ ichchāvayyā darśanamu"
+   ],
+   [
+    "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō"
+   ],
+   [
+    "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram"
+   ],
+   [
+    "ḍākṭaruku nīvu rāmunigā balvantaku śrīdattunigā"
+   ],
+   [
+    "nimōnukaraku mārutigā chidambaraku śrīgaṇapatigā"
+   ],
+   [
+    "mārtāṇḍaku khaṇḍōbāgā gaṇūku satyadēvunigā"
+   ],
+   [
+    "narasiṃhasvāmigā jōṣiki darśanamu nichchina śrīsāyi"
+   ],
+   [
+    "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō"
+   ],
+   [
+    "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram"
+   ],
+   [
+    "rēyi pagalu nī dhyānaṃ nityaṃ nī līlā paṭhanaṃ"
+   ],
+   [
+    "bhaktitō chēyaṇḍi dhyānaṃ labhiñchunu muktiki mārgaṃ"
+   ],
+   [
+    "padakoṇḍu nī vachanālu bābā mākavi vēdālu"
+   ],
+   [
+    "śaraṇani vachchina bhaktulanu karuṇiñchi nīvu brōchitivi"
+   ],
+   [
+    "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō"
+   ],
+   [
+    "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram"
+   ],
+   [
+    "andarilōna nī rūpaṃ nī mahima ati śaktimayaṃ"
+   ],
+   [
+    "ō sāyi mēmu mūḍhulamu osagumayā māku jñānamunu"
+   ],
+   [
+    "sṛṣṭiki nīvēnaya mūlaṃ sāyi mēmu sēvakulaṃ"
+   ],
+   [
+    "sāyi nāmamu talachedamu nityamu sāyini kolichedamu"
+   ],
+   [
+    "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō"
+   ],
+   [
+    "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram"
+   ],
+   [
+    "bhakti bhāvana telusukoni sāyini madilō nilupukoni"
+   ],
+   [
+    "chittamutō sāyī dhyānaṃ chēyaṇḍi pratinityaṃ"
+   ],
+   [
+    "bābā kālchina dhuni ūdi nivāriñchunu adi vyādhi"
+   ],
+   [
+    "samādhi nuṇḍi śrīsāyi bhaktulanu kāpāḍēnōyi"
+   ],
+   [
+    "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō"
+   ],
+   [
+    "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram"
+   ],
+   [
+    "mana praśnalaku javābulu telupunu sāyi charitamulu"
+   ],
+   [
+    "vinaṇḍi lēka chadavaṇḍi sāyi satyamu chūḍaṇḍi"
+   ],
+   [
+    "satsaṅgamunu chēyaṇḍi sāyi svapnamu pondaṇḍi"
+   ],
+   [
+    "bhēda bhāvamunu mānaṇḍi sāyi mana sadguruvaṇḍi"
+   ],
+   [
+    "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō"
+   ],
+   [
+    "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram"
+   ],
+   [
+    "vandanamayyā paramēśā āpadbāndhava sāyīśā"
+   ],
+   [
+    "mā pāpamulū kaḍatērchu mā madi kōrika neravērchu"
+   ],
+   [
+    "karuṇāmūrti ō sāyi karuṇatō mamu darichērchōyī"
+   ],
+   [
+    "mā manasē nī mandiramu mā palukulē nīku naivēdyam"
+   ],
+   [
+    "śiriḍīvāsā sāyiprabhō jagatiki mūlaṃ nīvē prabhō"
+   ],
+   [
+    "datta digambara avatāraṃ nīlō sṛṣṭi vyavahāram"
+   ],
+   [
+    "akhilāṇḍakōṭi brahmāṇḍanāyaka"
+   ],
+   [
+    "rājādhirāja yōgirāja parabrahma"
+   ],
+   [
+    "śrīsachchidānanda sadguru sāyināth maharāj kī jai"
+   ]
+  ],
+  "teVerses": [
+   [
+    "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో"
+   ],
+   [
+    "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం"
+   ],
+   [
+    "త్రిమూర్తిరూపా ఓ సాయీ కరుణించి కాపాడోయి"
+   ],
+   [
+    "దర్శనమియ్యగ రావయ్యా ముక్తికి మార్గం చూపుమయా"
+   ],
+   [
+    "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో"
+   ],
+   [
+    "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం"
+   ],
+   [
+    "కఫిని వస్త్రము ధరియించి భుజముకు జోలీ తగిలించి"
+   ],
+   [
+    "నింబ వృక్షపు ఛాయలో ఫకీరు వేషపుధారణలో"
+   ],
+   [
+    "కలియుగమందున వెలసితివి త్యాగం సహనం నేర్పితివి"
+   ],
+   [
+    "షిరిడీ గ్రామం నీ వాసం భక్తుల మదిలో నీ రూపం"
+   ],
+   [
+    "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో"
+   ],
+   [
+    "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం"
+   ],
+   [
+    "చాంద్ పాటిల్ ను కలుసుకుని ఆతని బాధలు తెలుసుకుని"
+   ],
+   [
+    "గుర్రము జాడ తెలిపితివి పాటిల్ బాధను తీర్చితివి"
+   ],
+   [
+    "వెలిగించావు జ్యోతులను నీవుపయోగించి జలములను"
+   ],
+   [
+    "అచ్చెరువొందెను ఆ గ్రామం చూసి వింతైన ఆ దృశ్యం"
+   ],
+   [
+    "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో"
+   ],
+   [
+    "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం"
+   ],
+   [
+    "బాయిజా చేసెను నీ సేవ ప్రతిఫలమిచ్చావో దేవా"
+   ],
+   [
+    "నీ ఆయువును బదులిచ్చి తాత్యాను నీవు బ్రతికించి"
+   ],
+   [
+    "పశుపక్షులను ప్రేమించి ప్రేమతో వాటిని లాలించి"
+   ],
+   [
+    "జీవులపైన మమకారం చిత్రమయా నీ వ్యవహారం"
+   ],
+   [
+    "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో"
+   ],
+   [
+    "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం"
+   ],
+   [
+    "నీ ద్వారములో నిలిచితిని నిన్నే నిత్యము కొలిచితిని"
+   ],
+   [
+    "అభయమునిచ్చి బ్రోవుమయా ఓ షిరిడీశా దయామయా"
+   ],
+   [
+    "ధన్యము ద్వారక ఓ మాయీ నీలో నిలిచెను శ్రీసాయి"
+   ],
+   [
+    "నీ ధుని మంటల వేడిమికి పాపము పోవును తాకిడికి"
+   ],
+   [
+    "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో"
+   ],
+   [
+    "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం"
+   ],
+   [
+    "ప్రళయ కాలము ఆపితివి భక్తులను నీవు బ్రోచితివి"
+   ],
+   [
+    "చేసి మహమ్మారీ నాశం కాపాడి షిరిడీ గ్రామం"
+   ],
+   [
+    "అగ్నిహోత్రి శాస్త్రికి లీలా మహాత్మ్యం చూపించి"
+   ],
+   [
+    "శ్యామాను బ్రతికించితివి పాము విషము తొలిగించి"
+   ],
+   [
+    "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో"
+   ],
+   [
+    "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం"
+   ],
+   [
+    "భక్త భీమాజీకి క్షయరోగం నశియించే ఆతని సహనం"
+   ],
+   [
+    "ఊదీ వైద్యం చేసావు వ్యాధిని మాయం చేసావు"
+   ],
+   [
+    "కాకాజీకి ఓ సాయి విఠల దర్శన మిచ్చితివి"
+   ],
+   [
+    "దామూకిచ్చి సంతానం కలిగించితివి సంతోషం"
+   ],
+   [
+    "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో"
+   ],
+   [
+    "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం"
+   ],
+   [
+    "కరుణాసింధూ కరుణించు మాపై కరుణ కురిపించు"
+   ],
+   [
+    "సర్వం నీకే అర్పితము పెంచుము భక్తి భావమును"
+   ],
+   [
+    "ముస్లిం అనుకొని నిను మేఘూ తెలుసుకుని ఆతని బాధ"
+   ],
+   [
+    "దాల్చి శివశంకర రూపం ఇచ్చావయ్యా దర్శనము"
+   ],
+   [
+    "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో"
+   ],
+   [
+    "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం"
+   ],
+   [
+    "డాక్టరుకు నీవు రామునిగా బల్వంతకు శ్రీదత్తునిగా"
+   ],
+   [
+    "నిమోనుకరకు మారుతిగా చిదంబరకు శ్రీగణపతిగా"
+   ],
+   [
+    "మార్తాండకు ఖండోబాగా గణూకు సత్యదేవునిగా"
+   ],
+   [
+    "నరసింహస్వామిగా జోషికి దర్శనము నిచ్చిన శ్రీసాయి"
+   ],
+   [
+    "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో"
+   ],
+   [
+    "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం"
+   ],
+   [
+    "రేయి పగలు నీ ధ్యానం నిత్యం నీ లీలా పఠనం"
+   ],
+   [
+    "భక్తితో చేయండి ధ్యానం లభించును ముక్తికి మార్గం"
+   ],
+   [
+    "పదకొండు నీ వచనాలు బాబా మాకవి వేదాలు"
+   ],
+   [
+    "శరణని వచ్చిన భక్తులను కరుణించి నీవు బ్రోచితివి"
+   ],
+   [
+    "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో"
+   ],
+   [
+    "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం"
+   ],
+   [
+    "అందరిలోన నీ రూపం నీ మహిమ అతి శక్తిమయం"
+   ],
+   [
+    "ఓ సాయి మేము మూఢులము ఒసగుమయా మాకు జ్ఞానమును"
+   ],
+   [
+    "సృష్టికి నీవేనయ మూలం సాయి మేము సేవకులం"
+   ],
+   [
+    "సాయి నామము తలచెదము నిత్యము సాయిని కొలిచెదము"
+   ],
+   [
+    "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో"
+   ],
+   [
+    "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం"
+   ],
+   [
+    "భక్తి భావన తెలుసుకొని సాయిని మదిలో నిలుపుకొని"
+   ],
+   [
+    "చిత్తముతో సాయీ ధ్యానం చేయండి ప్రతినిత్యం"
+   ],
+   [
+    "బాబా కాల్చిన ధుని ఊది నివారించును అది వ్యాధి"
+   ],
+   [
+    "సమాధి నుండి శ్రీసాయి భక్తులను కాపాడేనోయి"
+   ],
+   [
+    "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో"
+   ],
+   [
+    "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం"
+   ],
+   [
+    "మన ప్రశ్నలకు జవాబులు తెలుపును సాయి చరితములు"
+   ],
+   [
+    "వినండి లేక చదవండి సాయి సత్యము చూడండి"
+   ],
+   [
+    "సత్సంగమును చేయండి సాయి స్వప్నము పొందండి"
+   ],
+   [
+    "భేద భావమును మానండి సాయి మన సద్గురువండి"
+   ],
+   [
+    "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో"
+   ],
+   [
+    "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం"
+   ],
+   [
+    "వందనమయ్యా పరమేశా ఆపద్బాంధవ సాయీశా"
+   ],
+   [
+    "మా పాపములూ కడతేర్చు మా మది కోరిక నెరవేర్చు"
+   ],
+   [
+    "కరుణామూర్తి ఓ సాయి కరుణతో మము దరిచేర్చోయీ"
+   ],
+   [
+    "మా మనసే నీ మందిరము మా పలుకులే నీకు నైవేద్యం"
+   ],
+   [
+    "షిరిడీవాసా సాయిప్రభో జగతికి మూలం నీవే ప్రభో"
+   ],
+   [
+    "దత్త దిగంబర అవతారం నీలో సృష్టి వ్యవహారం"
+   ],
+   [
+    "అఖిలాండకోటి బ్రహ్మాండనాయకా"
+   ],
+   [
+    "రాజాధిరాజ యోగిరాజ పరబ్రహ్మ"
+   ],
+   [
+    "శ్రీసచ్చిదానంద సద్గురు సాయినాథ్ మహరాజ్ కీ జై"
+   ]
+  ],
+  "cues": [
+   0,
+   14300,
+   28000,
+   39700,
+   54000,
+   67300,
+   80000,
+   87500,
+   93700,
+   100900,
+   107000,
+   120800,
+   134000,
+   140800,
+   147500,
+   154500,
+   161000,
+   174900,
+   188100,
+   195000,
+   201800,
+   208800,
+   215700,
+   229400,
+   242500,
+   249300,
+   255600,
+   261600,
+   268000,
+   282300,
+   296000,
+   304100,
+   311000,
+   318200,
+   326000,
+   339800,
+   353000,
+   360900,
+   367200,
+   373600,
+   380500,
+   387900,
+   395000,
+   401900,
+   408500,
+   415200,
+   422000,
+   435800,
+   449000,
+   455700,
+   462700,
+   468700,
+   476000,
+   489800,
+   503000,
+   509100,
+   516400,
+   522000,
+   530000,
+   543800,
+   557000,
+   563400,
+   570200,
+   576400,
+   584000,
+   597800,
+   611000,
+   618400,
+   624900,
+   631600,
+   638000,
+   651800,
+   665000,
+   672300,
+   678800,
+   685300,
+   692000,
+   706300,
+   720000,
+   730500,
+   742100,
+   753400,
+   765000,
+   776600,
+   787600,
+   800800,
+   814400
+  ]
+ }
 }

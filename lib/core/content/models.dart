@@ -564,12 +564,20 @@ class BhajanItem {
     this.source = '',
     this.lyricsVerified = false,
     this.songLyrics,
+    this.isChant = false,
   });
   final String id;
   final int version;
   final LocalizedText title;
   final List<String> deityIds;
+
+  /// The language that is sung: 'te', 'sa' (Guru Stotram), 'hi' (Lakshmi
+  /// Aarti), per the bhajan verification of 30 Nov 2026.
   final String language;
+
+  /// A nama-japa chant (one name sung in blocks), not a song with lyrics
+  /// (`"kind": "chant"`, e.g. Subrahmanya Ahvanam).
+  final bool isChant;
   final String source;
 
   /// false until the lyrics are verified (the UI shows a "Sample" flag).
@@ -604,6 +612,7 @@ class BhajanItem {
       source: j['source'] as String? ?? '',
       lyricsVerified: j['lyricsVerified'] as bool? ?? false,
       songLyrics: SongLyrics.fromJson(j['songLyrics']),
+      isChant: j['kind'] == 'chant',
     );
   }
 }
