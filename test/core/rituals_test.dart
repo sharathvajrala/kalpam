@@ -64,6 +64,11 @@ void main() {
           expect(s.voice.uri, 'manifest://audio.gs.$id.moola_mantram', reason: id);
           continue;
         }
+        // Founder, 1 Dec 2026: the Sai Ashtottaram cycle plays on every surface.
+        if (id == 'sai_baba' && s.upachara == 'archana') {
+          expect(s.voice.uri, 'manifest://audio.cc.sai_ashtottaram');
+          continue;
+        }
         expect(s.voice.isPlaceholder || s.voice.uri.startsWith('manifest://audio.gs.'), isTrue, reason: '$id ${s.upachara}');
       }
       // The Archana opens with the god's moola mantram.

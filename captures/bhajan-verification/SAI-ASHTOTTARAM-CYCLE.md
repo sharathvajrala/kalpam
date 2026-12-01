@@ -27,13 +27,24 @@ Ashtottara Namavali loop that was mislabelled "Telugu devotional songs".
 | File | `assets/audio/sai-ashtottaram.mp3`, 64 kbps mono, 6,138,610 bytes, sha256 prefix c70c2636cd306d11 |
 | Manifest | `audio.cc.sai_ashtottaram` (same artist, licence and source page; `derived_from` records the cut) |
 
-## Wiring
-- Grantham → Sai Baba Ashtottaram (`stotras/sai_baba_ashtottaram.json`, `audio.grantham`) plays it,
-  one tap, with a play control instead of the "voice coming" chip.
-- Grantham-only: the Thursday ritual Archana, the sanctum 5-min Archana, My God → Chanting and the
-  Bhajans tab do not use it (they read `audio.sung`, still a placeholder).
-- The 16 names on screen carry measured timings (names 10–12 estimated); after name 16 (111.98 s) no line
-  is lit and the screen says the remaining names are being chanted and their text is coming.
+## Wiring (founder, 1 Dec 2026, 22:15 UTC: every surface)
+The pack's `audio.sung` is the cycle, one file on every surface (no copies, no variants):
+
+```diff
+ "audio": {
+-  "sung": "placeholder://audio/stotra/sai_baba_ashtottaram/sung",
+-  "grantham": "manifest://audio.cc.sai_ashtottaram",
++  "sung": "manifest://audio.cc.sai_ashtottaram",
+```
+Manifest: `audio.cc.sai_ashtottaram` → `assets/audio/sai-ashtottaram.mp3` (usage: every surface).
+
+| Surface | Plays | Text shown |
+|---|---|---|
+| Grantham → Sai Baba Ashtottaram | the cycle, one tap | 16 names with measured timings (10–12 estimated); after name 16 (111.98 s) no line lit + "remaining names are being chanted; their text is coming" |
+| My God → Chanting (Sai) | the cycle (same chant player, same treatment) | as Grantham. Test proof: `KALPAM_PROOF my-god chanting plays assets/audio/sai-ashtottaram.mp3 (Sai Baba Ashtottaram)` |
+| Thursday ritual Archana | the cycle as the queue's `archana-16` segment, then Guru Stotram, Sai Saranam | the 16 names, one flower per name at the devotee's pace (no timed highlight) |
+| Sanctum 5-minute Archana | the cycle as the Archana voice; the step ends when it ends (about 13 min) | the 16 names, flower-paced |
+| Bhajans tab (Sai) | the cycle, title + god only | no text |
 
 ## Bundle size (assets/ as committed)
 | | assets/ | assets/audio/ |

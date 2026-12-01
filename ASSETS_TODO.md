@@ -234,6 +234,6 @@ captures/audio-wiring.md (regenerate: `python3 tool/audio_wiring_report.py`).
   Ashtottara Namavali loop, not songs). Thursday after the Archana = Guru Stotram, then Sai Saranam (audio only,
   founder 1 Dec 2026).
 - DONE (founder 1 Dec 2026): one 108-name cycle (0.00-767.25 s) cut from that loop is the Grantham Sai Ashtottaram
-  audio (audio.cc.sai_ashtottaram, Grantham only); the full 30 MB track is no longer bundled. OWED: the full 108-name
+  audio (audio.cc.sai_ashtottaram, audio.sung: every surface since 1 Dec 22:15 UTC); the full 30 MB track is no longer bundled. OWED: the full 108-name
   text (the pack shows 16; names 10-12 timings are estimates).
 - Lyrics never shown: the dead pack `lyrics[]` lines of every other bhajan stay unused.

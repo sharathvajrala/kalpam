@@ -15,8 +15,7 @@
  "verifiedBy": null,
  "complete": false,
  "audio": {
-  "sung": "placeholder://audio/stotra/sai_baba_ashtottaram/sung",
-  "grantham": "manifest://audio.cc.sai_ashtottaram",
+  "sung": "manifest://audio.cc.sai_ashtottaram",
   "alternates": [],
   "learn": "placeholder://audio/stotra/sai_baba_ashtottaram/learn"
  },

@@ -17,6 +17,7 @@ import 'package:kalpam/core/voice/recitation.dart';
 import 'package:kalpam/core/voice/voice_guide.dart';
 import 'package:kalpam/core/rituals/daily_rituals.dart';
 import 'package:kalpam/features/rituals/ritual_screen.dart';
+import 'package:kalpam/features/sannidhanam/pooja_setup_screen.dart';
 import 'package:kalpam/l10n/gen/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -150,32 +151,43 @@ void main() {
     await t.pumpAndSettle();
   });
 
-  testWidgets('Grantham Sai Ashtottaram plays its one 108-name cycle; rituals and Bhajans never pick it up', (t) async {
-    final state = await boot(t, '2026-12-03T06:30:00+05:30');
+  testWidgets('Sai Ashtottaram: one 108-name cycle on every surface (Grantham, ritual, sanctum, My God, Bhajans)', (t) async {
+    const cycle = 'assets/audio/sai-ashtottaram.mp3';
+    final state = await boot(t, '2026-12-03T06:30:00+05:30'); // Thursday, Sai Baba
+    expect(state.deity.id, 'sai_baba');
     final st = state.repo.stotras['sai_baba_ashtottaram']!;
-    expect(Recitation.recordingFor(st.granthamSung), 'assets/audio/sai-ashtottaram.mp3');
-    expect(Recitation.recordingFor(st.sung), isNull, reason: 'not the ritual or sanctum Archana recording');
-    expect(Recitation.hasAnyRecording(st), isTrue, reason: 'Grantham shows a play control, no voice-coming chip');
-    expect(Recitation.firstHeard(['sai_baba_ashtottaram'], state.repo.stotras), isNull, reason: 'My God chanting does not pick it up');
-    KalpamApp.navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const ChantPlayerScreen(stotraId: 'sai_baba_ashtottaram')));
+    expect(st.sung.uri, 'manifest://audio.cc.sai_ashtottaram');
+    expect(Recitation.recordingFor(st.sung), cycle);
+    // My God -> Chanting: the first chant that can be heard is this one, and it plays the cycle.
+    expect(Recitation.firstHeard([...state.deity.chantings, ...state.deity.stotras], state.repo.stotras)!.id, 'sai_baba_ashtottaram');
+    final chant = find.byKey(const ValueKey('my-god-chant'));
+    await t.scrollUntilVisible(chant, 300);
+    await t.ensureVisible(chant);
+    await t.pumpAndSettle();
+    await t.tap(chant);
     await t.pump(const Duration(milliseconds: 500));
     await t.pump(const Duration(milliseconds: 500));
-    final p = KalpamAudio.instance.program!;
+    final p = KalpamAudio.instance.program! as ChantProgram;
     expect(p.id, 'stotra:sai_baba_ashtottaram#0');
-    expect((p as ChantProgram).recordingAsset, 'assets/audio/sai-ashtottaram.mp3');
+    expect(p.recordingAsset, cycle);
     expect(p.playing, isTrue, reason: 'one tap: it opens playing');
-    debugPrint('KALPAM_PROOF grantham sai_baba_ashtottaram plays ${p.recordingAsset}');
+    debugPrint('KALPAM_PROOF my-god chanting plays ${p.recordingAsset} (${p.title})');
+    // The 16 names on screen keep their measured timings; nothing lit beyond name 16.
     expect(st.lines.first.tSung, (0, 8160));
     expect(st.lines.last.tSung, (104980, 111980), reason: 'name 16 ends where name 17 begins');
     expect(find.byKey(const ValueKey('chant-beyond-text')), findsNothing);
     KalpamApp.navigatorKey.currentState!.pop();
     await t.pumpAndSettle();
-    // Thursday ritual: the Archana stays the devotee's own; Bhajans unchanged.
-    final plan = state.ritualPlan(RitualSlot.morning);
-    final archana = plan.steps.firstWhere((s) => s.kind == RitualStepKind.archana);
-    expect(Recitation.recordingFor(archana.stotra!.sung), isNull);
-    expect(RitualScreen.morningQueue(plan, lookupAppLocalizations(const Locale('en')))!.map((s) => s.asset), isNot(contains('assets/audio/sai-ashtottaram.mp3')));
-    expect(state.repo.bhajans.values.map((b) => b.audio.uri), isNot(contains('manifest://audio.cc.sai_ashtottaram')));
+    // Thursday ritual: the Archana plays the cycle, then Guru Stotram and Sai Saranam.
+    final q = RitualScreen.morningQueue(state.ritualPlan(RitualSlot.morning), lookupAppLocalizations(const Locale('en')))!;
+    final archana = q.firstWhere((s) => s.id == 'archana-16');
+    expect(archana.asset, cycle);
+    expect([for (final s in q) if (s.id.startsWith('song:')) s.id], ['song:guru_stotram', 'song:sai_saranam']);
+    // Sanctum 5-minute Archana: the same file as its voice.
+    final step = PoojaChoices.archanaStep(state.repo, state.repo.deities['sai_baba']!)!;
+    expect(Recitation.recordingFor(step.voice), cycle);
+    // Bhajans tab: the stotra's recording is the cycle (listed as a recorded song).
+    expect(Recitation.hasRecording(st), isTrue);
   });
 
   testWidgets('the full 64-min Sai track is gone from the manifest and the bundle', (t) async {

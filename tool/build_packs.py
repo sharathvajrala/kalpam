@@ -489,6 +489,10 @@ RECORDED = {
  "lalitha_sahasranamam": ["audio.cc.lalitha_sahasranamam"],
  "gayatri_mantra": ["audio.free.gayatri_mantra"],
  "maha_mrityunjaya": ["audio.free.maha_mrityunjaya"],
+ # Founder, 1 Dec 2026: one 108-name cycle cut from the Sai Ashtottara loop
+ # plays EVERYWHERE the Sai Ashtottaram appears (Grantham, Thursday ritual
+ # Archana, sanctum Archana, My God -> Chanting, Bhajans). One file, no variants.
+ "sai_baba_ashtottaram": ["audio.cc.sai_ashtottaram"],
 }
 
 # Short-form archana recordings (the ritual's Short 16), Guruswamy: each
@@ -558,9 +562,10 @@ for d in DEITIES:
 # --------------------------------------------------------------- stotras
 
 # Recordings played ONLY by the Grantham chant player (audio.grantham), never
-# by a ritual, the sanctum Archana or the Bhajans tab. Founder, 1 Dec 2026:
-# one 108-name cycle cut from the Sai Ashtottara Namavali loop.
-GRANTHAM_ONLY = {"sai_baba_ashtottaram": "audio.cc.sai_ashtottaram"}
+# by a ritual, the sanctum Archana or the Bhajans tab. Empty: the Sai
+# Ashtottaram cycle was Grantham-only for an hour, then the founder put it on
+# every surface (RECORDED above, 1 Dec 2026).
+GRANTHAM_ONLY = {}
 # Measured starts (s) of the pack's lines in that recording (speech
 # recognition word timings, captures/bhajan-verification/SAI-ASHTOTTARAM-CYCLE.md).
 GRANTHAM_CUES = {"sai_baba_ashtottaram": [0.0, 8.16, 14.76, 23.40, 30.60, 39.14, 46.04, 52.70, 58.98,
