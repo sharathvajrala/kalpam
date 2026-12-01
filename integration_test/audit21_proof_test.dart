@@ -43,7 +43,6 @@ void _log(String line) {
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   var n = 0;
-  var converted = false;
   final fails = <String>[];
 
   void check(String item, bool ok, String what) {
@@ -59,14 +58,13 @@ void main() {
   }
 
   Future<void> shot(WidgetTester t, String name) async {
-    if (Platform.isAndroid && !converted) {
-      await binding.convertFlutterSurfaceToImage();
-      converted = true;
-    }
     await t.pump(const Duration(milliseconds: 100));
     n++;
     final id = 'a${n.toString().padLeft(2, '0')}-$name';
     _log('KALPAM_SHOT $id');
+    // Android: the device recording (screen + sound) is the capture; the
+    // driver screenshot path lost the app in run 2 right after a02.
+    if (Platform.isAndroid) return;
     await binding.takeScreenshot(id);
   }
 
