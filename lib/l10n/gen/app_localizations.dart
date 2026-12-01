@@ -848,6 +848,36 @@ abstract class AppLocalizations {
   /// **'Deeksha day counts, announcements, yatra poll, Virtual Queue list and expense split.'**
   String get guruswamyDesc;
 
+  /// No description provided for @voiceComingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice coming'**
+  String get voiceComingShort;
+
+  /// No description provided for @shortRecordingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Guruswamy recites the Archana names in this recording. The saranam text below has no recording yet.'**
+  String get shortRecordingNote;
+
+  /// No description provided for @sannidhanamWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to the Sannidhanam. Your pooja begins here.'**
+  String get sannidhanamWelcome;
+
+  /// No description provided for @stopDeeksha.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop this deeksha'**
+  String get stopDeeksha;
+
+  /// No description provided for @stopDeekshaConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop this deeksha? The days and checks kept so far are cleared.'**
+  String get stopDeekshaConfirm;
+
   /// No description provided for @groupsOpening.
   ///
   /// In en, this message translates to:
@@ -2293,36 +2323,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Larger text and voice guidance?'**
   String get elderModeOnboard;
-
-  /// No description provided for @voiceComingShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Voice coming'**
-  String get voiceComingShort;
-
-  /// No description provided for @shortRecordingNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Guruswamy recites the Archana names in this recording. The saranam text below has no recording yet.'**
-  String get shortRecordingNote;
-
-  /// No description provided for @sannidhanamWelcome.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome to the Sannidhanam. Your pooja begins here.'**
-  String get sannidhanamWelcome;
-
-  /// No description provided for @stopDeeksha.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop this deeksha'**
-  String get stopDeeksha;
-
-  /// No description provided for @stopDeekshaConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop this deeksha? The days and checks kept so far are cleared.'**
-  String get stopDeekshaConfirm;
 }
 
 class _AppLocalizationsDelegate
