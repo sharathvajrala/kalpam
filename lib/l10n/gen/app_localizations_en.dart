@@ -1272,4 +1272,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get elderModeOnboard => 'Larger text and voice guidance?';
+
+  @override
+  String get voiceComingShort => 'Voice coming';
+
+  @override
+  String get shortRecordingNote =>
+      'Guruswamy recites the Archana names in this recording. The saranam text below has no recording yet.';
+
+  @override
+  String get sannidhanamWelcome =>
+      'Welcome to the Sannidhanam. Your pooja begins here.';
 }

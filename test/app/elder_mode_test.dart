@@ -91,11 +91,12 @@ void main() {
     for (final w in ['missed', 'late', 'streak']) {
       expect(text.toLowerCase(), isNot(contains(w)));
     }
-    await t.drag(find.descendant(of: find.byType(ListView), matching: find.byKey(const ValueKey('elder-today'))), const Offset(0, -200));
-    await frames(t);
-    await t.tap(find.byKey(const ValueKey('elder-listen-today')));
-    await t.pump();
-    expect(VoiceGuide.spokenLog, [text]);
+    // D-A (founder, 30 Nov 2026): no device-TTS voice, and the digest can
+    // have no recording, so "Listen to today" is hidden (never a silent
+    // button). The digest text itself stays (Panchangam screen).
+    expect(find.byKey(const ValueKey('elder-today')), findsOneWidget);
+    expect(find.byKey(const ValueKey('elder-listen-today'), skipOffstage: false), findsNothing);
+    expect(VoiceGuide.spokenLog, isEmpty);
   });
 
   testWidgets('Elder Today: one tap runs the pooja in Watch Mode in the sanctum', (t) async {
@@ -139,21 +140,28 @@ void main() {
     await frames(t);
     expect(fake.listens, 1);
     expect(KalpamShell.tabIndex.value, 3);
-    expect(VoiceGuide.spokenLog!.last, 'Bhajans');
+    expect(VoiceGuide.spokenLog, isEmpty, reason: 'D-A: confirmations are shown, never sent to a device voice');
 
     fake.heard = 'పంచాంగం';
     await frames(t, 50); // let the "Heard" note clear
     await t.tap(find.byKey(const ValueKey('voice-mic')));
     await frames(t);
     expect(find.byType(PanchangamScreen), findsOneWidget);
-    expect(VoiceGuide.spokenLog!.last, contains('Sunrise'));
+    expect(VoiceGuide.spokenLog, isEmpty);
 
     fake.heard = 'something else';
     KalpamApp.navigatorKey.currentState!.pop();
     await frames(t, 50);
     await t.tap(find.byKey(const ValueKey('voice-mic')));
     await frames(t);
-    expect(VoiceGuide.spokenLog!.last, contains('Say: Pooja'));
+    // The help is shown (after the "Heard" note), not spoken.
+    var shown = false;
+    for (var i = 0; i < 160 && !shown; i++) {
+      await t.pump(const Duration(milliseconds: 250));
+      shown = find.textContaining('Say: Pooja').evaluate().isNotEmpty;
+    }
+    expect(shown, isTrue);
+    expect(VoiceGuide.spokenLog, isEmpty);
     await t.pump(const Duration(seconds: 5));
   });
 
@@ -162,7 +170,8 @@ void main() {
     await boot(t, lang: 'te');
     await t.tap(find.byKey(const ValueKey('voice-mic')));
     await frames(t);
-    expect(VoiceGuide.spokenLog!.last, contains('వాయిస్ ఆదేశాలు'));
+    expect(find.textContaining('వాయిస్ ఆదేశాలు'), findsOneWidget, reason: 'shown kindly');
+    expect(VoiceGuide.spokenLog, isEmpty);
     await t.pump(const Duration(seconds: 5));
   });
 

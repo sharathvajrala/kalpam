@@ -71,6 +71,10 @@ class ChantEngine extends ChangeNotifier {
   /// voice is never cut off mid-name.
   bool voiceDriven = false;
 
+  /// Seconds per line set by the player from real timing (measured cues,
+  /// or a verified text paced by verse); wins over the text estimate.
+  List<double>? timing;
+
   int lineIndex = 0;
   int repeatIndex = 0; // 0-based
   double _t = 0; // seconds into the current repetition
@@ -91,6 +95,8 @@ class ChantEngine extends ChangeNotifier {
   /// recording's cue points when present, else an estimate from the text.
   /// Learn Mode is slower and leaves a pause to repeat after the voice.
   double lineDuration(int i) {
+    final tm = timing;
+    if (tm != null && mode == ChantMode.sung && i < tm.length) return tm[i];
     final l = lines[i];
     final cue = mode == ChantMode.sung ? l.tSung : (l.tLearn ?? l.tSung);
     if (cue != null) {

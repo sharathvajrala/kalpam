@@ -949,6 +949,9 @@ class _RitualScreenState extends State<RitualScreen> {
           const SizedBox(height: 12),
           if (_seq != null)
             const SizedBox.shrink()
+          // D-A: "Recite" only when a recording exists; never a silent read.
+          else if (Recitation.recordingFor(s.stotra?.shortSung ?? MediaRef.none) == null && Recitation.usesPlaceholder(s.stotra?.sung ?? MediaRef.none))
+            const SizedBox.shrink()
           else if (!_reciting || !(_voice?.playing ?? false))
             FilledButton.icon(
               key: const Key('recite-archana'),
@@ -980,7 +983,8 @@ class _RitualScreenState extends State<RitualScreen> {
                 _offered + 1 >= n ? _next(plan) : _voice!.next();
                 return;
               }
-              VoiceGuide.instance.speakLine(cur, lang: app.lang);
+              // D-A: nothing goes to a device voice (the name is on screen).
+              if (VoiceGuide.deviceTts) VoiceGuide.instance.speakLine(cur, lang: app.lang);
               if (_offered + 1 >= n) {
                 _next(plan);
               } else {

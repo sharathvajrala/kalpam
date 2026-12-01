@@ -218,17 +218,14 @@ void main() {
     VoiceGuide.spokenLog = null;
   });
 
-  testWidgets('chant player: Vishnu Sahasranamam plays its recording, alternate rendition selectable', (t) async {
+  testWidgets('chant player: Vishnu Sahasranamam plays its recording; no switcher for an alternate the build does not ship (N6)', (t) async {
     await boot(t, '2026-11-28T06:30:00+05:30');
     KalpamApp.navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const ChantPlayerScreen(stotraId: 'vishnu_sahasranamam')));
     await t.pumpAndSettle();
     expect(find.text("Guruswamy's voice for this is coming. Follow the text on screen."), findsNothing);
-    expect(find.byKey(const ValueKey('rendition-0')), findsOneWidget);
-    expect(find.text('Tangirala Lakshmi Murty'), findsOneWidget);
-    expect(find.text('Shubhakrith'), findsOneWidget);
-    await t.tap(find.byKey(const ValueKey('rendition-1')));
-    await t.pumpAndSettle();
-    expect(KalpamAudio.instance.program!.id, 'stotra:vishnu_sahasranamam#1');
+    expect(KalpamAudio.instance.program!.id, 'stotra:vishnu_sahasranamam#0');
+    expect(find.byKey(const ValueKey('rendition-0')), findsNothing, reason: 'the _alt track is gone from the manifest');
+    expect(find.byKey(const ValueKey('chant-mode')), findsNothing, reason: 'N7: no Learn toggle without a Learn recording');
     KalpamApp.navigatorKey.currentState!.pop();
     await t.pumpAndSettle();
   });

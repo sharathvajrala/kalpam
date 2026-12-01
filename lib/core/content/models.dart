@@ -457,7 +457,7 @@ class VratamPack {
 // ---------------------------------------------------------------- Stotra / Bhajan
 
 class TextLine {
-  TextLine({required this.id, required this.script, required this.translit, required this.meaning, this.tSung, this.tLearn});
+  TextLine({required this.id, required this.script, required this.translit, required this.meaning, this.tSung, this.tLearn, this.verse});
   final String id;
 
   /// Sanskrit/Telugu in Telugu script.
@@ -465,6 +465,10 @@ class TextLine {
   final String translit;
   final LocalizedText meaning;
   final (int, int)? tSung, tLearn;
+
+  /// The verse this line belongs to (verified verse-form texts with no
+  /// measured cues: the player paces them evenly by verse, never by guess).
+  final int? verse;
 
   static (int, int)? _cue(Object? v) {
     if (v is List && v.length == 2) return ((v[0] as num).toInt(), (v[1] as num).toInt());
@@ -478,6 +482,7 @@ class TextLine {
         meaning: LocalizedText.fromJson(j['meaning'] ?? ''),
         tSung: _cue(j['tSung'] ?? j['t']),
         tLearn: _cue(j['tLearn']),
+        verse: (j['verse'] as num?)?.toInt(),
       );
 }
 
@@ -607,10 +612,21 @@ class BhajanItem {
 /// by tool/build_packs.py): verses of lines plus the closing lines, letters
 /// exactly as written. Without line timings the player paces it by verse.
 class SongLyrics {
-  const SongLyrics({required this.verses, this.script = 'iast', this.source = ''});
+  const SongLyrics({required this.verses, this.script = 'iast', this.source = '', this.teVerses, this.cues});
   final List<List<String>> verses;
   final String script;
   final String source;
+
+  /// The same text in Telugu script (`content/lyrics/<id>-te.md`), when
+  /// [verses] are IAST/roman (build-21 N9). Same verse and line split.
+  final List<List<String>>? teVerses;
+
+  /// Measured start (ms) of each verse in the recording (build-21 R1);
+  /// null when only the text was supplied.
+  final List<int>? cues;
+
+  /// The verses to show: Telugu script in the Telugu app when supplied.
+  List<List<String>> versesFor(String lang) => lang == 'te' && script != 'te' && teVerses != null ? teVerses! : verses;
 
   static SongLyrics? fromJson(Object? j) {
     if (j is! Map) return null;
@@ -619,12 +635,36 @@ class SongLyrics {
         [for (final l in (v as List)) l.toString()],
     ].where((v) => v.isNotEmpty).toList();
     if (verses.isEmpty) return null;
-    return SongLyrics(verses: verses, script: j['script'] as String? ?? 'iast', source: j['source'] as String? ?? '');
+    List<List<String>>? te;
+    if (j['teVerses'] case final List tv) {
+      te = [
+        for (final v in tv) [for (final l in (v as List)) l.toString()],
+      ];
+      if (te.length != verses.length) te = null;
+    }
+    final cues = (j['cues'] as List?)?.map((e) => (e as num).toInt()).toList();
+    return SongLyrics(
+      verses: verses,
+      script: j['script'] as String? ?? 'iast',
+      source: j['source'] as String? ?? '',
+      teVerses: te,
+      cues: cues != null && cues.length == verses.length ? cues : null,
+    );
   }
 
-  /// The verse sounding at [position] of a [duration]-long recording, with
-  /// the verses spread evenly over it (verse-paced: no per-line guessing).
+  /// The verse sounding at [position] of a [duration]-long recording: from
+  /// the measured cues when supplied, else with the verses spread evenly
+  /// over it (verse-paced: no per-line guessing).
   int verseAt(Duration position, Duration duration) {
+    final c = cues;
+    if (c != null) {
+      final ms = position.inMilliseconds;
+      var v = 0;
+      for (var i = 0; i < c.length; i++) {
+        if (c[i] <= ms) v = i;
+      }
+      return v;
+    }
     final d = duration.inMilliseconds;
     if (d <= 0) return 0;
     return (position.inMilliseconds * verses.length ~/ d).clamp(0, verses.length - 1);

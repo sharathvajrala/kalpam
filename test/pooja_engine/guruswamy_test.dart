@@ -76,7 +76,7 @@ void main() {
     expect(repo.stotras['ayyappa_saranam_108']!.shortSung.uri, 'manifest://audio.gs.ayyappa.archana_16');
   });
 
-  test('hands-on: a finished step waits for Guruswamy to finish speaking it', () async {
+  test('hands-on: the recited Sankalpam ends on its recording, then the bell waits for its icon', () async {
     final d = repo.deities['ayyappa']!;
     final voice = _RecordedVoice(missing: {'manifest://audio.gs.ayyappa.step_05a'});
     final s = PoojaSession(
@@ -97,9 +97,10 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     expect(voice.played.last, 'manifest://audio.gs.ayyappa.step_05', reason: 'split halves not bundled: the whole step plays');
     expect(voice.spoken, isEmpty, reason: 'the recording replaces the spoken text');
-    s.recognizer.tap(const Vec(0.5, 0.5));
+    // Build-21 R3: the Sankalpam is a recited step in Hands-on: no tap, it
+    // ends on its recording (founder, 29 Nov 2026: no tap anywhere in it).
+    expect(s.expectedIcon, isNull, reason: 'a recited step waits for no icon');
     expect(s.step.upachara, 'sankalpam', reason: 'still speaking');
-    expect(s.waitingForVoice, isTrue);
     voice.finish();
     await Future<void>.delayed(Duration.zero);
     expect(s.step.upachara, 'bell');
@@ -172,7 +173,7 @@ void main() {
     s.dispose();
   });
 
-  test('Guruswamy Nitya Pooja plays steps 01-36 once each, in order, by itself; icons answer but never hold it', () async {
+  test('Watch Mode: Guruswamy Nitya Pooja plays steps 01-36 once each, in order, by itself; icons answer but never hold it', () async {
     final d = repo.deities['ayyappa']!;
     final voice = _RecordedVoice();
     final bridge = SanctumBridge();
@@ -183,7 +184,7 @@ void main() {
     final s = PoojaSession(
       deity: d,
       vidhanam: d.pooja('guruswamy_nitya')!,
-      mode: PoojaMode.handsOn,
+      mode: PoojaMode.watch,
       bridge: bridge,
       lang: 'te',
       devoteeName: 'రాము',
@@ -192,7 +193,7 @@ void main() {
       timeScale: 0.001,
       namePauseSeconds: 5,
     );
-    expect(s.guided, isTrue);
+    expect(s.guided, isTrue, reason: 'Watch Mode is the guided run');
     expect(s.showsIconBar, isTrue);
     await s.start();
     var guard = 0;

@@ -30,5 +30,24 @@ class Recitation {
   /// not in this build stay hidden.
   static bool playable(BhajanItem b) => b.lyrics.isNotEmpty || recordingFor(b.audio) != null;
 
+  /// Founder decision D-A (30 Nov 2026): no device-TTS voice. A stotra is
+  /// "heard" only when one of its own recordings is bundled; otherwise its
+  /// text is shown with the "voice coming" chip and NO play affordance.
+  static bool hasRecording(StotraItem s) => recordingFor(s.sung) != null || s.alternates.any((a) => recordingFor(a) != null);
+
+  /// Its own recording, or its short-form Archana recording (108 Saranams:
+  /// Guruswamy's 16-name Archana).
+  static bool hasAnyRecording(StotraItem s) => hasRecording(s) || recordingFor(s.shortSung) != null;
+
+  /// The first of [ids] that can actually be heard (My God → Chanting,
+  /// build-21 N5): placeholder-only stotras are skipped.
+  static StotraItem? firstHeard(Iterable<String> ids, Map<String, StotraItem> stotras) {
+    for (final id in ids) {
+      final s = stotras[id];
+      if (s != null && hasRecording(s)) return s;
+    }
+    return null;
+  }
+
   static Future<void> stop() => VoiceGuide.instance.stop();
 }

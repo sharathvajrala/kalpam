@@ -212,7 +212,8 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> {
               children: [
                 ...header,
                 const SizedBox(height: 20),
-                for (final (v, lines) in lyrics.verses.indexed) _verseCard(context, v, lines),
+                // Telugu script in the Telugu app when supplied (build-21 N9).
+                for (final (v, lines) in lyrics.versesFor(app.lang).indexed) _verseCard(context, v, lines),
               ],
             ),
       bottomNavigationBar: _controls(context),

@@ -19,9 +19,7 @@
  "complete": false,
  "audio": {
   "sung": "manifest://audio.cc.vishnu_sahasranamam",
-  "alternates": [
-   "manifest://audio.cc.vishnu_sahasranamam_alt"
-  ],
+  "alternates": [],
   "learn": "placeholder://audio/stotra/vishnu_sahasranamam/learn"
  },
  "license": [
@@ -30,12 +28,6 @@
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "source": "https://www.youtube.com/watch?v=MC4cVGCizAk",
    "track": "audio.cc.vishnu_sahasranamam"
-  },
-  {
-   "holder": "Shubhakrith (YouTube)",
-   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
-   "source": "https://www.youtube.com/watch?v=vhm256mN1rU",
-   "track": "audio.cc.vishnu_sahasranamam_alt"
   }
  ],
  "lines": [

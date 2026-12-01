@@ -15,6 +15,8 @@ import '../elder/elder_mode.dart';
 import '../rituals/ritual_screen.dart';
 import '../rituals/rituals_card.dart';
 import '../grantham/chant_player_screen.dart';
+import '../grantham/stotra_tile.dart' show VoiceComingMark;
+import '../../core/voice/recitation.dart';
 import '../sannidhanam/pooja_setup_screen.dart';
 import '../settings/settings_screen.dart';
 import '../vratam/join_sheet.dart';
@@ -395,7 +397,9 @@ class MyGodCard extends StatelessWidget {
     final app = context.app;
     final d = app.deity;
     final tt = Theme.of(context).textTheme;
-    final chant = d.chantings.isEmpty ? null : app.repo.stotras[d.chantings.first];
+    // Build-21 N5: the first chanting that can be HEARD (placeholder-only
+    // stotras are skipped); none: the Grantham library.
+    final chant = Recitation.firstHeard([...d.chantings, ...d.stotras], app.repo.stotras);
     return GoldCard(
       key: const ValueKey('my-god'),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -540,13 +544,18 @@ class _TodayStrip extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Bi((l) => l.parayanamToday, style: tt.titleMedium?.copyWith(color: K.maroon)),
             const SizedBox(height: 6),
-            for (final s in parayanam)
+            // Build-21 N5: what can be heard first; a text with no
+            // recording shows "voice coming", never a play icon (D-A).
+            for (final s in [...parayanam.where(Recitation.hasAnyRecording), ...parayanam.where((x) => !Recitation.hasAnyRecording(x))])
               ListTile(
+                key: ValueKey('parayanam-${s.id}'),
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(Icons.menu_book, color: K.gold),
                 title: Text(context.t(s.title)),
                 subtitle: Text(context.t2(s.title)),
-                trailing: const Icon(Icons.play_circle_outline, color: K.maroon),
+                trailing: Recitation.hasAnyRecording(s)
+                    ? const Icon(Icons.play_circle_outline, color: K.maroon)
+                    : const VoiceComingMark(),
                 onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ChantPlayerScreen(stotraId: s.id))),
               ),
           ]),

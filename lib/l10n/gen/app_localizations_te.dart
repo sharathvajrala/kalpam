@@ -1270,4 +1270,15 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get elderModeOnboard => 'పెద్ద అక్షరాలు, వాయిస్ మార్గదర్శనం కావాలా?';
+
+  @override
+  String get voiceComingShort => 'స్వరం త్వరలో';
+
+  @override
+  String get shortRecordingNote =>
+      'ఈ రికార్డింగ్‌లో గురుస్వామి అర్చన నామాలు చదువుతారు. కింది శరణాల పాఠానికి ఇంకా రికార్డింగ్ లేదు.';
+
+  @override
+  String get sannidhanamWelcome =>
+      'సన్నిధానానికి స్వాగతం. మీ పూజ ఇక్కడ ప్రారంభం.';
 }

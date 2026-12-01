@@ -170,20 +170,6 @@
    "encoding": "64 kbps mono (voice-dominant recording; re-encoded from the 128 kbps stereo conversion, founder size fix 29 Nov 2026)"
   },
   {
-   "id": "audio.cc.harivarasanam_alt",
-   "title": "Harivarasanam | Makara Jyothi",
-   "file": "assets/audio/harivarasanam-alt.mp3",
-   "duration_sec": 320,
-   "usage": "Alternate Harivarasanam rendition (Ayyappa pack).",
-   "source_url": "https://www.youtube.com/watch?v=BWYvMr7OnZo",
-   "source_page": "https://www.youtube.com/watch?v=BWYvMr7OnZo",
-   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
-   "artist": "Rhythm and Blues (YouTube)",
-   "sha256_mp3_prefix": "64eea67f817befb3",
-   "bundle": false,
-   "note_bundle": "Alternate rendition: kept in the manifest, not shipped in the app (founder size fix, 29 Nov 2026)."
-  },
-  {
    "id": "audio.cc.vishnu_sahasranamam",
    "title": "Sri Vishnu Sahasranamam Stotram",
    "file": "assets/audio/vishnu-sahasranamam.mp3",
@@ -197,21 +183,6 @@
    "encoding": "64 kbps mono (long track; re-encoded from the 128 kbps conversion to fit the Play download limit, 28 Nov 2026)"
   },
   {
-   "id": "audio.cc.vishnu_sahasranamam_alt",
-   "title": "Sri Vishnu Sahasranamam",
-   "file": "assets/audio/vishnu-sahasranamam-alt.mp3",
-   "duration_sec": 1411,
-   "usage": "Alternate Vishnu Sahasranamam rendition.",
-   "source_url": "https://www.youtube.com/watch?v=vhm256mN1rU",
-   "source_page": "https://www.youtube.com/watch?v=vhm256mN1rU",
-   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
-   "artist": "Shubhakrith (YouTube)",
-   "sha256_mp3_prefix": "a220273949c52a3a",
-   "encoding": "64 kbps mono (long track; re-encoded from the 128 kbps conversion to fit the Play download limit, 28 Nov 2026)",
-   "bundle": false,
-   "note_bundle": "Alternate rendition: kept in the manifest, not shipped in the app (founder size fix, 29 Nov 2026)."
-  },
-  {
    "id": "audio.cc.lalitha_sahasranamam",
    "title": "Sri Lalitha Sahasranamam (with lyrics)",
    "file": "assets/audio/lalitha-sahasranamam.mp3",
@@ -223,35 +194,6 @@
    "artist": "Peaceful Aum (YouTube)",
    "sha256_mp3_prefix": "79b53a41b150dd0e",
    "encoding": "64 kbps mono (long track; re-encoded from the 128 kbps conversion to fit the Play download limit, 28 Nov 2026)"
-  },
-  {
-   "id": "audio.cc.lalitha_sahasranamam_alt",
-   "title": "Lalitha Sahasranamam",
-   "file": "assets/audio/lalitha-sahasranamam-alt.mp3",
-   "duration_sec": 267,
-   "usage": "Alternate Lalitha Sahasranamam rendition.",
-   "source_url": "https://www.youtube.com/watch?v=bEnI2qJB3sA",
-   "source_page": "https://www.youtube.com/watch?v=bEnI2qJB3sA",
-   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
-   "artist": "E - Bhakthi (YouTube)",
-   "sha256_mp3_prefix": "a32dbcfe12db1f32",
-   "bundle": false,
-   "note_bundle": "Alternate rendition: kept in the manifest, not shipped in the app (founder size fix, 29 Nov 2026)."
-  },
-  {
-   "id": "audio.cc.lalitha_sahasranamam_peetika",
-   "title": "Sree Lalitha Sahasranama - Peetika and Dhyana Slokas",
-   "file": "assets/audio/lalitha-sahasranamam-peetika.mp3",
-   "duration_sec": 4698,
-   "usage": "Lalitha Sahasranamam introductory sections; verify completeness on download - may not be the full 1000 names.",
-   "source_url": "https://www.youtube.com/watch?v=k_j2US37fdM",
-   "source_page": "https://www.youtube.com/watch?v=k_j2US37fdM",
-   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
-   "artist": "Prasanna Rambhatla (YouTube)",
-   "sha256_mp3_prefix": "ca1fcfb30bed9ad8",
-   "encoding": "48 kbps mono 24 kHz (alternate rendition, 78 min; re-encoded from 64 kbps on 28 Nov 2026 to make room for the Guruswamy voice under Play's 200 MB download cap)",
-   "bundle": false,
-   "note_bundle": "Alternate rendition: kept in the manifest, not shipped in the app (founder size fix, 29 Nov 2026)."
   },
   {
    "id": "audio.cc.sai_saranam",

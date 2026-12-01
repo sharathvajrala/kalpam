@@ -48,11 +48,11 @@ void main() {
     }
     expect(find.byKey(const Key('ritual-complete')), findsOneWidget);
     expect(state.ritualDone(RitualSlot.morning), isTrue);
-    expect(VoiceGuide.spokenLog, contains('ఓం సాయినాథాయ నమః'));
+    expect(VoiceGuide.spokenLog, isNot(contains('ఓం సాయినాథాయ నమః')), reason: 'D-A: a flower never sends the name to a device voice');
     VoiceGuide.spokenLog = null;
   });
 
-  testWidgets('every morning ritual: spoken Sankalpam for the day god and the archana read aloud (short 16)', (t) async {
+  testWidgets('every morning ritual: Sankalpam for the day god and the archana (16 names), no fake voice', (t) async {
     t.view.physicalSize = const Size(1170, 2532);
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
@@ -84,26 +84,27 @@ void main() {
     expect(find.byKey(const Key('speak-sankalpam')), findsNothing);
     expect(find.text("Guruswamy's voice for this is coming. Follow the text on screen."), findsWidgets);
 
-    for (var guard = 0; guard < 10 && find.byKey(const Key('recite-archana')).evaluate().isEmpty; guard++) {
+    for (var guard = 0; guard < 10 && find.byKey(const Key('offer-flower')).evaluate().isEmpty; guard++) {
       final next = find.byKey(const Key('ritual-next'));
       await t.ensureVisible(next);
       await t.tap(next);
       await t.pumpAndSettle();
     }
-    expect(find.text('Read all 16 names aloud'), findsOneWidget);
-    VoiceGuide.spokenLog!.clear();
-    await t.ensureVisible(find.byKey(const Key('recite-archana')));
-    await t.tap(find.byKey(const Key('recite-archana')));
-    for (var i = 0; i < 16; i++) {
-      await t.pump(const Duration(milliseconds: 2700));
-    }
-    await t.pumpAndSettle();
+    // D-A (founder, 30 Nov 2026): with no recording in this build there is
+    // no "Read aloud" button and nothing is sent to a device voice; the 16
+    // names are shown and the devotee offers a flower for each.
+    expect(find.byKey(const Key('recite-archana')), findsNothing, reason: 'no silent fake reading');
+    expect(find.text("Guruswamy's voice for this is coming. Follow the text on screen."), findsWidgets);
     final names = state.ritualPlan(RitualSlot.morning).archana!.names;
     expect(names.length, 16);
-    for (final n in names) {
-      expect(VoiceGuide.spokenLog, contains(n.script));
+    expect(find.byKey(const Key('ritual-name')), findsOneWidget, reason: 'the names are shown');
+    for (var i = 0; i < names.length + 4 && find.byKey(const Key('offer-flower')).evaluate().isNotEmpty; i++) {
+      await t.ensureVisible(find.byKey(const Key('offer-flower')));
+      await t.tap(find.byKey(const Key('offer-flower')));
+      await t.pump(const Duration(milliseconds: 300));
     }
-    expect(find.byKey(const Key('recite-archana')), findsNothing, reason: 'moved on past the archana');
+    expect(VoiceGuide.spokenLog, isEmpty, reason: 'nothing was sent to a device voice');
+    expect(find.byKey(const Key('offer-flower')), findsNothing, reason: 'moved on past the archana');
     VoiceGuide.spokenLog = null;
   });
 }

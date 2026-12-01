@@ -14,9 +14,9 @@
   2,
   6
  ],
- "source": "Goswami Tulsidas (16th c., public domain), Awadhi in Telugu script. Opening portion; full 40 chaupais pending verification.",
- "verifiedBy": null,
- "complete": false,
+ "source": "Goswami Tulsidas (16th c., public domain), Awadhi in Telugu script. Full text: content/lyrics/hanuman_chalisa.md (Puppy, verified); line timings measured from the recording (hanuman_chalisa.cues.json).",
+ "verifiedBy": "Puppy (content/lyrics, 30 Nov 2026)",
+ "complete": true,
  "audio": {
   "sung": "manifest://audio.cc.hanuman_chalisa",
   "alternates": [],
@@ -32,76 +32,1207 @@
  ],
  "lines": [
   {
-   "id": "l1",
+   "id": "L1",
    "te": "శ్రీగురు చరన సరోజ రజ నిజ మను ముకుర సుధారి",
    "translit": "Shri guru charana saroja raja nija manu mukura sudhari",
+   "tSung": [
+    0,
+    12500
+   ],
    "meaning": {
     "en": "With the dust of the Guru's lotus feet I cleanse the mirror of my mind",
     "te": "గురు పాదధూళితో నా మనస్సు అద్దాన్ని శుభ్రం చేసుకుని"
    }
   },
   {
-   "id": "l2",
+   "id": "L2",
    "te": "బరనఉఁ రఘుబర బిమల జసు జో దాయకు ఫల చారి",
    "translit": "Baranau raghubara bimala jasu jo dayaku phala chari",
+   "tSung": [
+    12500,
+    25000
+   ],
    "meaning": {
     "en": "I sing the pure glory of Rama, giver of the four fruits",
     "te": "నాలుగు ఫలాలనిచ్చే శ్రీరాముని కీర్తిని గానం చేస్తాను"
    }
   },
   {
-   "id": "l3",
+   "id": "L3",
    "te": "బుద్ధిహీన తను జానికే సుమిరౌఁ పవన కుమార",
    "translit": "Buddhihina tanu janike sumirau pavana kumara",
+   "tSung": [
+    25000,
+    37200
+   ],
    "meaning": {
     "en": "Knowing myself unwise, I remember the Son of the Wind",
     "te": "బుద్ధిహీనుడనని తెలిసి పవనకుమారుని స్మరిస్తాను"
    }
   },
   {
-   "id": "l4",
+   "id": "L4",
    "te": "బల బుధి బిద్యా దేహు మోహి హరహు కలేస బికార",
    "translit": "Bala budhi bidya dehu mohi harahu kalesa bikara",
+   "tSung": [
+    37200,
+    49900
+   ],
    "meaning": {
     "en": "Grant me strength, wisdom and learning; remove my sorrows and flaws",
     "te": "బలం, బుద్ధి, విద్య ఇచ్చి నా కష్టాలు తొలగించు"
    }
   },
   {
-   "id": "l5",
+   "id": "L5",
    "te": "జయ హనుమాన జ్ఞాన గుణ సాగర",
    "translit": "Jaya hanumana jnana guna sagara",
+   "tSung": [
+    49900,
+    54700
+   ],
    "meaning": {
     "en": "Victory to Hanuman, ocean of wisdom and virtue",
     "te": "జ్ఞాన గుణ సాగరుడైన హనుమకు జయం"
    }
   },
   {
-   "id": "l6",
+   "id": "L6",
    "te": "జయ కపీస తిహుఁ లోక ఉజాగర",
    "translit": "Jaya kapisa tihun loka ujagara",
+   "tSung": [
+    54700,
+    61500
+   ],
    "meaning": {
     "en": "Victory to the Lord of monkeys, who illumines the three worlds",
     "te": "ముల్లోకాలను ప్రకాశింపజేసే కపీశునికి జయం"
    }
   },
   {
-   "id": "l7",
+   "id": "L7",
    "te": "రామదూత అతులిత బల ధామా",
    "translit": "Ramaduta atulita bala dhama",
+   "tSung": [
+    61500,
+    69300
+   ],
    "meaning": {
     "en": "Messenger of Rama, abode of matchless strength",
     "te": "రామదూత, అసమాన బలధాముడు"
    }
   },
   {
-   "id": "l8",
+   "id": "L8",
    "te": "అంజనిపుత్ర పవనసుత నామా",
    "translit": "Anjaniputra pavanasuta nama",
+   "tSung": [
+    69300,
+    73000
+   ],
    "meaning": {
     "en": "Known as Anjani's son and the Son of the Wind",
     "te": "అంజనీపుత్రుడు, పవనసుతుడు"
    }
+  },
+  {
+   "id": "L9",
+   "te": "మహాబీర బిక్రమ బజరంగీ",
+   "translit": "Mahabira bikrama bajrangi",
+   "tSung": [
+    73000,
+    79000
+   ]
+  },
+  {
+   "id": "L10",
+   "te": "కుమతి నివార సుమతి కే సంగీ",
+   "translit": "Kumati nivara sumati ke sangi",
+   "tSung": [
+    79000,
+    86000
+   ]
+  },
+  {
+   "id": "L11",
+   "te": "కంచన బరన బిరాజ సుబేసా",
+   "translit": "Kanchana barana biraja subesa",
+   "tSung": [
+    86000,
+    92000
+   ]
+  },
+  {
+   "id": "L12",
+   "te": "కానన కుండల కుంచిత కేసా",
+   "translit": "Kanana kundala kunchita kesa",
+   "tSung": [
+    92000,
+    99800
+   ]
+  },
+  {
+   "id": "L13",
+   "te": "హాథ బజ్ర ఔ ధ్వజా బిరాజే",
+   "translit": "Hatha bajra au dhvaja biraje",
+   "tSung": [
+    99800,
+    104900
+   ]
+  },
+  {
+   "id": "L14",
+   "te": "కాంధే మూంజ జనేఉ సాజే",
+   "translit": "Kandhe munja janeu saje",
+   "tSung": [
+    104900,
+    110700
+   ]
+  },
+  {
+   "id": "L15",
+   "te": "శంకర సువన కేసరీ నందన",
+   "translit": "Sankara suvana kesari nandana",
+   "tSung": [
+    110700,
+    117200
+   ]
+  },
+  {
+   "id": "L16",
+   "te": "తేజ ప్రతాప మహా జగ బందన",
+   "translit": "Teja pratapa maha jaga bandana",
+   "tSung": [
+    117200,
+    124700
+   ]
+  },
+  {
+   "id": "L17",
+   "te": "బిద్యావాన గుణీ అతి చాతుర",
+   "translit": "Bidyavana guni ati chatura",
+   "tSung": [
+    124700,
+    127700
+   ]
+  },
+  {
+   "id": "L18",
+   "te": "రామ కాజ కరిబే కో ఆతుర",
+   "translit": "Rama kaja karibe ko atura",
+   "tSung": [
+    127700,
+    132000
+   ]
+  },
+  {
+   "id": "L19",
+   "te": "ప్రభు చరిత్ర సునిబే కో రసియా",
+   "translit": "Prabhu charitra sunibe ko rasiya",
+   "tSung": [
+    132000,
+    133900
+   ]
+  },
+  {
+   "id": "L20",
+   "te": "రామ లఖన సీతా మన బసియా",
+   "translit": "Rama lakhana sita mana basiya",
+   "tSung": [
+    133900,
+    137000
+   ]
+  },
+  {
+   "id": "L21",
+   "te": "సూక్ష్మ రూప ధరి సియహి దిఖావా",
+   "translit": "Sukshma rupa dhari siyahi dikhava",
+   "tSung": [
+    137000,
+    140200
+   ]
+  },
+  {
+   "id": "L22",
+   "te": "బికట రూప ధరి లంక జరావా",
+   "translit": "Bikata rupa dhari lanka jarava",
+   "tSung": [
+    140200,
+    143300
+   ]
+  },
+  {
+   "id": "L23",
+   "te": "భీమ రూప ధరి అసుర సంహారే",
+   "translit": "Bhima rupa dhari asura sanhare",
+   "tSung": [
+    143300,
+    147600
+   ]
+  },
+  {
+   "id": "L24",
+   "te": "రామచంద్ర కే కాజ సంవారే",
+   "translit": "Ramachandra ke kaja sanvare",
+   "tSung": [
+    147600,
+    149500
+   ]
+  },
+  {
+   "id": "L25",
+   "te": "లాయ సజీవన లఖన జియాయే",
+   "translit": "Laya sajivana lakhana jiyaye",
+   "tSung": [
+    149500,
+    152500
+   ]
+  },
+  {
+   "id": "L26",
+   "te": "శ్రీ రఘుబీర హరషి ఉర లాయే",
+   "translit": "Shri raghubira harashi ura laye",
+   "tSung": [
+    152500,
+    156200
+   ]
+  },
+  {
+   "id": "L27",
+   "te": "రఘుపతి కీన్హీ బహుత బడాయీ",
+   "translit": "Raghupati kinhi bahuta badai",
+   "tSung": [
+    156200,
+    158800
+   ]
+  },
+  {
+   "id": "L28",
+   "te": "తుమ మమ ప్రియ భరతహి సమ భాయీ",
+   "translit": "Tuma mama priya bharatahi sama bhai",
+   "tSung": [
+    158800,
+    167700
+   ]
+  },
+  {
+   "id": "L29",
+   "te": "సహస బదన తుమ్హారో జస గావై",
+   "translit": "Sahasa badana tumharo jasa gavai",
+   "tSung": [
+    167700,
+    171300
+   ]
+  },
+  {
+   "id": "L30",
+   "te": "అస కహి శ్రీపతి కంఠ లగావై",
+   "translit": "Asa kahi shripati kantha lagavai",
+   "tSung": [
+    171300,
+    174800
+   ]
+  },
+  {
+   "id": "L31",
+   "te": "సనకాదిక బ్రహ్మాది మునీసా",
+   "translit": "Sanakadika brahmadi munisa",
+   "tSung": [
+    174800,
+    177600
+   ]
+  },
+  {
+   "id": "L32",
+   "te": "నారద సారద సహిత అహీసా",
+   "translit": "Narada sarada sahita ahisa",
+   "tSung": [
+    177600,
+    180600
+   ]
+  },
+  {
+   "id": "L33",
+   "te": "యమ కుబేర దిగపాల జహాం తే",
+   "translit": "Yama kubera digapala jahan te",
+   "tSung": [
+    180600,
+    183700
+   ]
+  },
+  {
+   "id": "L34",
+   "te": "కబి కోబిద కహి సకే కహాం తే",
+   "translit": "Kabi kobida kahi sake kahan te",
+   "tSung": [
+    183700,
+    186900
+   ]
+  },
+  {
+   "id": "L35",
+   "te": "తుమ ఉపకార సుగ్రీవహిం కీన్హా",
+   "translit": "Tuma upakara sugriva hin kinha",
+   "tSung": [
+    186900,
+    190100
+   ]
+  },
+  {
+   "id": "L36",
+   "te": "రామ మిలాయ రాజపద దీన్హా",
+   "translit": "Rama milaya rajapada dinha",
+   "tSung": [
+    190100,
+    193300
+   ]
+  },
+  {
+   "id": "L37",
+   "te": "తుమ్హరో మంత్ర బిభీషణ మానా",
+   "translit": "Tumharo mantra bibhishana mana",
+   "tSung": [
+    193300,
+    197400
+   ]
+  },
+  {
+   "id": "L38",
+   "te": "లంకేశ్వర భయే సబ జగ జానా",
+   "translit": "Lankeshvara bhaye saba jaga jana",
+   "tSung": [
+    197400,
+    199300
+   ]
+  },
+  {
+   "id": "L39",
+   "te": "జుగ సహస్ర యోజన పర భానూ",
+   "translit": "Juga sahasra yojana para bhanu",
+   "tSung": [
+    199300,
+    203200
+   ]
+  },
+  {
+   "id": "L40",
+   "te": "లీల్యో తాహి మధుర ఫల జానూ",
+   "translit": "Lilyo tahi madhura phala janu",
+   "tSung": [
+    203200,
+    205600
+   ]
+  },
+  {
+   "id": "L41",
+   "te": "ప్రభు ముద్రికా మేలి ముఖ మాహీ",
+   "translit": "Prabhu mudrika meli mukha mahi",
+   "tSung": [
+    205600,
+    208700
+   ]
+  },
+  {
+   "id": "L42",
+   "te": "జలధి లాంఘి గయే అచరజ నాహీ",
+   "translit": "Jaladhi langhi gaye acharaja nahi",
+   "tSung": [
+    208700,
+    211900
+   ]
+  },
+  {
+   "id": "L43",
+   "te": "దుర్గమ కాజ జగత కే జేతే",
+   "translit": "Durgama kaja jagata ke jete",
+   "tSung": [
+    211900,
+    214900
+   ]
+  },
+  {
+   "id": "L44",
+   "te": "సుగమ అనుగ్రహ తుమ్హరే తేతే",
+   "translit": "Sugama anugraha tumhare tete",
+   "tSung": [
+    214900,
+    218000
+   ]
+  },
+  {
+   "id": "L45",
+   "te": "రామ దుఆరే తుమ రఖవారే",
+   "translit": "Rama duare tuma rakhavare",
+   "tSung": [
+    218000,
+    220700
+   ]
+  },
+  {
+   "id": "L46",
+   "te": "హోత న ఆజ్ఞా బిను పైసారే",
+   "translit": "Hota na ajna binu paisare",
+   "tSung": [
+    220700,
+    224300
+   ]
+  },
+  {
+   "id": "L47",
+   "te": "సబ సుఖ లహై తుమ్హారీ సరనా",
+   "translit": "Saba sukha lahai tumhari sarna",
+   "tSung": [
+    224300,
+    227400
+   ]
+  },
+  {
+   "id": "L48",
+   "te": "తుమ రక్షక కాహూ కో డరనా",
+   "translit": "Tuma rakshaka kahu ko darna",
+   "tSung": [
+    227400,
+    230500
+   ]
+  },
+  {
+   "id": "L49",
+   "te": "ఆపన తేజ సంహారో ఆపై",
+   "translit": "Apana teja samharo apai",
+   "tSung": [
+    230500,
+    233600
+   ]
+  },
+  {
+   "id": "L50",
+   "te": "తీనోఁ లోక హాంక తేఁ కాంపై",
+   "translit": "Tinon loka hanka ten kanpai",
+   "tSung": [
+    233600,
+    236700
+   ]
+  },
+  {
+   "id": "L51",
+   "te": "భూత పిసాచ నికట నహి ఆవై",
+   "translit": "Bhuta pisacha nikata nahi avai",
+   "tSung": [
+    236700,
+    240400
+   ]
+  },
+  {
+   "id": "L52",
+   "te": "మహాబీర జబ నామ సునావై",
+   "translit": "Mahabira jaba nama sunavai",
+   "tSung": [
+    240400,
+    243200
+   ]
+  },
+  {
+   "id": "L53",
+   "te": "నాసై రోగ హరై సబ పీరా",
+   "translit": "Nasai roga harai saba pira",
+   "tSung": [
+    243200,
+    246400
+   ]
+  },
+  {
+   "id": "L54",
+   "te": "జపత నిరంతర హనుమత బీరా",
+   "translit": "Japata nirantara hanumata bira",
+   "tSung": [
+    246400,
+    249200
+   ]
+  },
+  {
+   "id": "L55",
+   "te": "సంకట తేఁ హనుమాన ఛుడావై",
+   "translit": "Sankata ten hanumana chudavai",
+   "tSung": [
+    249200,
+    252400
+   ]
+  },
+  {
+   "id": "L56",
+   "te": "మన క్రమ బచన ధ్యాన జో లావై",
+   "translit": "Mana krama bachana dhyana jo lavai",
+   "tSung": [
+    252400,
+    255400
+   ]
+  },
+  {
+   "id": "L57",
+   "te": "సబ పర రామ తపస్వీ రాజా",
+   "translit": "Saba para rama tapasvi raja",
+   "tSung": [
+    255400,
+    258200
+   ]
+  },
+  {
+   "id": "L58",
+   "te": "తిన కే కాజ సకల తుమ సాజా",
+   "translit": "Tina ke kaja sakala tuma saja",
+   "tSung": [
+    258200,
+    261800
+   ]
+  },
+  {
+   "id": "L59",
+   "te": "ఔర మనోరథ జో కోఈ లావై",
+   "translit": "Aura manoratha jo koi lavai",
+   "tSung": [
+    261800,
+    270900
+   ]
+  },
+  {
+   "id": "L60",
+   "te": "సోఈ అమిత జీవన ఫల పావై",
+   "translit": "Soi amita jivana phala pavai",
+   "tSung": [
+    270900,
+    274400
+   ]
+  },
+  {
+   "id": "L61",
+   "te": "చారోఁ జుగ పరతాప తుమ్హారా",
+   "translit": "Charon juga paratapa tumhara",
+   "tSung": [
+    274400,
+    278500
+   ]
+  },
+  {
+   "id": "L62",
+   "te": "హై పరసిద్ధ జగత ఉజియారా",
+   "translit": "Hai parasiddha jagata ujiyara",
+   "tSung": [
+    278500,
+    280300
+   ]
+  },
+  {
+   "id": "L63",
+   "te": "సాధు సంత కే తుమ రఖవారే",
+   "translit": "Sadhu santa ke tuma rakhavare",
+   "tSung": [
+    280300,
+    283600
+   ]
+  },
+  {
+   "id": "L64",
+   "te": "అసుర నికందన రామ దులారే",
+   "translit": "Asura nikandana rama dulare",
+   "tSung": [
+    283600,
+    286600
+   ]
+  },
+  {
+   "id": "L65",
+   "te": "అష్ట సిద్ధి నౌ నిధి కే దాతా",
+   "translit": "Ashta siddhi nau nidhi ke data",
+   "tSung": [
+    286600,
+    289800
+   ]
+  },
+  {
+   "id": "L66",
+   "te": "అస బర దీన జానకీ మాతా",
+   "translit": "Asa bara dina janaki mata",
+   "tSung": [
+    289800,
+    292900
+   ]
+  },
+  {
+   "id": "L67",
+   "te": "రామ రసాయన తుమ్హరే పాసా",
+   "translit": "Rama rasayana tumhare pasa",
+   "tSung": [
+    292900,
+    294900
+   ]
+  },
+  {
+   "id": "L68",
+   "te": "సదా రహో రఘుపతి కే దాసా",
+   "translit": "Sada raho raghupati ke dasa",
+   "tSung": [
+    294900,
+    299100
+   ]
+  },
+  {
+   "id": "L69",
+   "te": "తుమ్హరే భజన రామ కో పావై",
+   "translit": "Tumhare bhajana rama ko pavai",
+   "tSung": [
+    299100,
+    302100
+   ]
+  },
+  {
+   "id": "L70",
+   "te": "జన్మ జన్మ కే దుఖ బిసరావై",
+   "translit": "Janma janma ke dukha bisaravai",
+   "tSung": [
+    302100,
+    305300
+   ]
+  },
+  {
+   "id": "L71",
+   "te": "అంత కాల రఘుబర పుర జాయీ",
+   "translit": "Anta kala raghubara pura jai",
+   "tSung": [
+    305300,
+    308400
+   ]
+  },
+  {
+   "id": "L72",
+   "te": "జహాం జన్మ హరి-భక్త కహాయీ",
+   "translit": "Jahan janma hari-bhakta kahai",
+   "tSung": [
+    308400,
+    311500
+   ]
+  },
+  {
+   "id": "L73",
+   "te": "ఔర దేవతా చిత్త న ధరఈ",
+   "translit": "Aura devata chitta na dharai",
+   "tSung": [
+    311500,
+    314800
+   ]
+  },
+  {
+   "id": "L74",
+   "te": "హనుమత సేఈ సర్బ సుఖ కరఈ",
+   "translit": "Hanumata sei sarba sukha karai",
+   "tSung": [
+    314800,
+    321000
+   ]
+  },
+  {
+   "id": "L75",
+   "te": "సంకట కటై మిటై సబ పీరా",
+   "translit": "Sankata katai mitai saba pira",
+   "tSung": [
+    321000,
+    324000
+   ]
+  },
+  {
+   "id": "L76",
+   "te": "జో సుమిరై హనుమత బలబీరా",
+   "translit": "Jo sumirai hanumata balabira",
+   "tSung": [
+    324000,
+    328000
+   ]
+  },
+  {
+   "id": "L77",
+   "te": "జై జై జై హనుమాన గోసాయీ",
+   "translit": "Jai jai jai hanumana gosai",
+   "tSung": [
+    328000,
+    330100
+   ]
+  },
+  {
+   "id": "L78",
+   "te": "కృపా కరహు గురు దేవ కీ నాయీ",
+   "translit": "Kripa karahu guru deva ki nai",
+   "tSung": [
+    330100,
+    333200
+   ]
+  },
+  {
+   "id": "L79",
+   "te": "జో సత బార పాఠ కర కోఈ",
+   "translit": "Jo sata bara patha kara koi",
+   "tSung": [
+    333200,
+    336400
+   ]
+  },
+  {
+   "id": "L80",
+   "te": "ఛూటహి బంది మహా సుఖ హోయీ",
+   "translit": "Chutahi bandi maha sukha hoi",
+   "tSung": [
+    336400,
+    339500
+   ]
+  },
+  {
+   "id": "L81",
+   "te": "జో యహ పఢై హనుమాన చాలీసా",
+   "translit": "Jo yaha padhai hanumana chalisa",
+   "tSung": [
+    339500,
+    342700
+   ]
+  },
+  {
+   "id": "L82",
+   "te": "హోయ సిద్ధి సాఖీ గౌరీసా",
+   "translit": "Hoya siddhi sakhi gaurisa",
+   "tSung": [
+    342700,
+    347100
+   ]
+  },
+  {
+   "id": "L83",
+   "te": "తులసీదాస సదా హరి చేరా",
+   "translit": "Tulasidasa sada hari chera",
+   "tSung": [
+    347100,
+    350100
+   ]
+  },
+  {
+   "id": "L84",
+   "te": "కీజై నాథ హృదయ మహఁ డేరా",
+   "translit": "Kijai natha hridaya mahana dera",
+   "tSung": [
+    350100,
+    362600
+   ]
+  },
+  {
+   "id": "L85",
+   "te": "పవనతనయ సంకట హరన మంగల మూరతి రూప",
+   "translit": "Pavanatanaya sankata harana mangala murati rupa",
+   "tSung": [
+    362600,
+    367000
+   ]
+  },
+  {
+   "id": "L86",
+   "te": "రామ లఖన సీతా సహిత హృదయ బసహు సుర భూప",
+   "translit": "Rama lakhana sita sahita hridaya basahu sura bhupa",
+   "tSung": [
+    367000,
+    377250
+   ]
   }
- ]
+ ],
+ "songLyrics": {
+  "script": "iast",
+  "source": "content/lyrics/hanuman_chalisa.md",
+  "verses": [
+   [
+    "Shri guru charana saroja raja nija manu mukura sudhari",
+    "Baranau raghubara bimala jasu jo dayaku phala chari"
+   ],
+   [
+    "Buddhihina tanu janike sumirau pavana kumara",
+    "Bala budhi bidya dehu mohi harahu kalesa bikara"
+   ],
+   [
+    "Jaya hanumana jnana guna sagara",
+    "Jaya kapisa tihun loka ujagara"
+   ],
+   [
+    "Ramaduta atulita bala dhama",
+    "Anjaniputra pavanasuta nama"
+   ],
+   [
+    "Mahabira bikrama bajrangi",
+    "Kumati nivara sumati ke sangi"
+   ],
+   [
+    "Kanchana barana biraja subesa",
+    "Kanana kundala kunchita kesa"
+   ],
+   [
+    "Hatha bajra au dhvaja biraje",
+    "Kandhe munja janeu saje"
+   ],
+   [
+    "Sankara suvana kesari nandana",
+    "Teja pratapa maha jaga bandana"
+   ],
+   [
+    "Bidyavana guni ati chatura",
+    "Rama kaja karibe ko atura"
+   ],
+   [
+    "Prabhu charitra sunibe ko rasiya",
+    "Rama lakhana sita mana basiya"
+   ],
+   [
+    "Sukshma rupa dhari siyahi dikhava",
+    "Bikata rupa dhari lanka jarava"
+   ],
+   [
+    "Bhima rupa dhari asura sanhare",
+    "Ramachandra ke kaja sanvare"
+   ],
+   [
+    "Laya sajivana lakhana jiyaye",
+    "Shri raghubira harashi ura laye"
+   ],
+   [
+    "Raghupati kinhi bahuta badai",
+    "Tuma mama priya bharatahi sama bhai"
+   ],
+   [
+    "Sahasa badana tumharo jasa gavai",
+    "Asa kahi shripati kantha lagavai"
+   ],
+   [
+    "Sanakadika brahmadi munisa",
+    "Narada sarada sahita ahisa"
+   ],
+   [
+    "Yama kubera digapala jahan te",
+    "Kabi kobida kahi sake kahan te"
+   ],
+   [
+    "Tuma upakara sugriva hin kinha",
+    "Rama milaya rajapada dinha"
+   ],
+   [
+    "Tumharo mantra bibhishana mana",
+    "Lankeshvara bhaye saba jaga jana"
+   ],
+   [
+    "Juga sahasra yojana para bhanu",
+    "Lilyo tahi madhura phala janu"
+   ],
+   [
+    "Prabhu mudrika meli mukha mahi",
+    "Jaladhi langhi gaye acharaja nahi"
+   ],
+   [
+    "Durgama kaja jagata ke jete",
+    "Sugama anugraha tumhare tete"
+   ],
+   [
+    "Rama duare tuma rakhavare",
+    "Hota na ajna binu paisare"
+   ],
+   [
+    "Saba sukha lahai tumhari sarna",
+    "Tuma rakshaka kahu ko darna"
+   ],
+   [
+    "Apana teja samharo apai",
+    "Tinon loka hanka ten kanpai"
+   ],
+   [
+    "Bhuta pisacha nikata nahi avai",
+    "Mahabira jaba nama sunavai"
+   ],
+   [
+    "Nasai roga harai saba pira",
+    "Japata nirantara hanumata bira"
+   ],
+   [
+    "Sankata ten hanumana chudavai",
+    "Mana krama bachana dhyana jo lavai"
+   ],
+   [
+    "Saba para rama tapasvi raja",
+    "Tina ke kaja sakala tuma saja"
+   ],
+   [
+    "Aura manoratha jo koi lavai",
+    "Soi amita jivana phala pavai"
+   ],
+   [
+    "Charon juga paratapa tumhara",
+    "Hai parasiddha jagata ujiyara"
+   ],
+   [
+    "Sadhu santa ke tuma rakhavare",
+    "Asura nikandana rama dulare"
+   ],
+   [
+    "Ashta siddhi nau nidhi ke data",
+    "Asa bara dina janaki mata"
+   ],
+   [
+    "Rama rasayana tumhare pasa",
+    "Sada raho raghupati ke dasa"
+   ],
+   [
+    "Tumhare bhajana rama ko pavai",
+    "Janma janma ke dukha bisaravai"
+   ],
+   [
+    "Anta kala raghubara pura jai",
+    "Jahan janma hari-bhakta kahai"
+   ],
+   [
+    "Aura devata chitta na dharai",
+    "Hanumata sei sarba sukha karai"
+   ],
+   [
+    "Sankata katai mitai saba pira",
+    "Jo sumirai hanumata balabira"
+   ],
+   [
+    "Jai jai jai hanumana gosai",
+    "Kripa karahu guru deva ki nai"
+   ],
+   [
+    "Jo sata bara patha kara koi",
+    "Chutahi bandi maha sukha hoi"
+   ],
+   [
+    "Jo yaha padhai hanumana chalisa",
+    "Hoya siddhi sakhi gaurisa"
+   ],
+   [
+    "Tulasidasa sada hari chera",
+    "Kijai natha hridaya mahana dera"
+   ],
+   [
+    "Pavanatanaya sankata harana mangala murati rupa",
+    "Rama lakhana sita sahita hridaya basahu sura bhupa"
+   ]
+  ],
+  "teVerses": [
+   [
+    "శ్రీగురు చరన సరోజ రజ నిజ మను ముకుర సుధారి",
+    "బరనఉఁ రఘుబర బిమల జసు జో దాయకు ఫల చారి"
+   ],
+   [
+    "బుద్ధిహీన తను జానికే సుమిరౌఁ పవన కుమార",
+    "బల బుధి బిద్యా దేహు మోహి హరహు కలేస బికార"
+   ],
+   [
+    "జయ హనుమాన జ్ఞాన గుణ సాగర",
+    "జయ కపీస తిహుఁ లోక ఉజాగర"
+   ],
+   [
+    "రామదూత అతులిత బల ధామా",
+    "అంజనిపుత్ర పవనసుత నామా"
+   ],
+   [
+    "మహాబీర బిక్రమ బజరంగీ",
+    "కుమతి నివార సుమతి కే సంగీ"
+   ],
+   [
+    "కంచన బరన బిరాజ సుబేసా",
+    "కానన కుండల కుంచిత కేసా"
+   ],
+   [
+    "హాథ బజ్ర ఔ ధ్వజా బిరాజే",
+    "కాంధే మూంజ జనేఉ సాజే"
+   ],
+   [
+    "శంకర సువన కేసరీ నందన",
+    "తేజ ప్రతాప మహా జగ బందన"
+   ],
+   [
+    "బిద్యావాన గుణీ అతి చాతుర",
+    "రామ కాజ కరిబే కో ఆతుర"
+   ],
+   [
+    "ప్రభు చరిత్ర సునిబే కో రసియా",
+    "రామ లఖన సీతా మన బసియా"
+   ],
+   [
+    "సూక్ష్మ రూప ధరి సియహి దిఖావా",
+    "బికట రూప ధరి లంక జరావా"
+   ],
+   [
+    "భీమ రూప ధరి అసుర సంహారే",
+    "రామచంద్ర కే కాజ సంవారే"
+   ],
+   [
+    "లాయ సజీవన లఖన జియాయే",
+    "శ్రీ రఘుబీర హరషి ఉర లాయే"
+   ],
+   [
+    "రఘుపతి కీన్హీ బహుత బడాయీ",
+    "తుమ మమ ప్రియ భరతహి సమ భాయీ"
+   ],
+   [
+    "సహస బదన తుమ్హారో జస గావై",
+    "అస కహి శ్రీపతి కంఠ లగావై"
+   ],
+   [
+    "సనకాదిక బ్రహ్మాది మునీసా",
+    "నారద సారద సహిత అహీసా"
+   ],
+   [
+    "యమ కుబేర దిగపాల జహాం తే",
+    "కబి కోబిద కహి సకే కహాం తే"
+   ],
+   [
+    "తుమ ఉపకార సుగ్రీవహిం కీన్హా",
+    "రామ మిలాయ రాజపద దీన్హా"
+   ],
+   [
+    "తుమ్హరో మంత్ర బిభీషణ మానా",
+    "లంకేశ్వర భయే సబ జగ జానా"
+   ],
+   [
+    "జుగ సహస్ర యోజన పర భానూ",
+    "లీల్యో తాహి మధుర ఫల జానూ"
+   ],
+   [
+    "ప్రభు ముద్రికా మేలి ముఖ మాహీ",
+    "జలధి లాంఘి గయే అచరజ నాహీ"
+   ],
+   [
+    "దుర్గమ కాజ జగత కే జేతే",
+    "సుగమ అనుగ్రహ తుమ్హరే తేతే"
+   ],
+   [
+    "రామ దుఆరే తుమ రఖవారే",
+    "హోత న ఆజ్ఞా బిను పైసారే"
+   ],
+   [
+    "సబ సుఖ లహై తుమ్హారీ సరనా",
+    "తుమ రక్షక కాహూ కో డరనా"
+   ],
+   [
+    "ఆపన తేజ సంహారో ఆపై",
+    "తీనోఁ లోక హాంక తేఁ కాంపై"
+   ],
+   [
+    "భూత పిసాచ నికట నహి ఆవై",
+    "మహాబీర జబ నామ సునావై"
+   ],
+   [
+    "నాసై రోగ హరై సబ పీరా",
+    "జపత నిరంతర హనుమత బీరా"
+   ],
+   [
+    "సంకట తేఁ హనుమాన ఛుడావై",
+    "మన క్రమ బచన ధ్యాన జో లావై"
+   ],
+   [
+    "సబ పర రామ తపస్వీ రాజా",
+    "తిన కే కాజ సకల తుమ సాజా"
+   ],
+   [
+    "ఔర మనోరథ జో కోఈ లావై",
+    "సోఈ అమిత జీవన ఫల పావై"
+   ],
+   [
+    "చారోఁ జుగ పరతాప తుమ్హారా",
+    "హై పరసిద్ధ జగత ఉజియారా"
+   ],
+   [
+    "సాధు సంత కే తుమ రఖవారే",
+    "అసుర నికందన రామ దులారే"
+   ],
+   [
+    "అష్ట సిద్ధి నౌ నిధి కే దాతా",
+    "అస బర దీన జానకీ మాతా"
+   ],
+   [
+    "రామ రసాయన తుమ్హరే పాసా",
+    "సదా రహో రఘుపతి కే దాసా"
+   ],
+   [
+    "తుమ్హరే భజన రామ కో పావై",
+    "జన్మ జన్మ కే దుఖ బిసరావై"
+   ],
+   [
+    "అంత కాల రఘుబర పుర జాయీ",
+    "జహాం జన్మ హరి-భక్త కహాయీ"
+   ],
+   [
+    "ఔర దేవతా చిత్త న ధరఈ",
+    "హనుమత సేఈ సర్బ సుఖ కరఈ"
+   ],
+   [
+    "సంకట కటై మిటై సబ పీరా",
+    "జో సుమిరై హనుమత బలబీరా"
+   ],
+   [
+    "జై జై జై హనుమాన గోసాయీ",
+    "కృపా కరహు గురు దేవ కీ నాయీ"
+   ],
+   [
+    "జో సత బార పాఠ కర కోఈ",
+    "ఛూటహి బంది మహా సుఖ హోయీ"
+   ],
+   [
+    "జో యహ పఢై హనుమాన చాలీసా",
+    "హోయ సిద్ధి సాఖీ గౌరీసా"
+   ],
+   [
+    "తులసీదాస సదా హరి చేరా",
+    "కీజై నాథ హృదయ మహఁ డేరా"
+   ],
+   [
+    "పవనతనయ సంకట హరన మంగల మూరతి రూప",
+    "రామ లఖన సీతా సహిత హృదయ బసహు సుర భూప"
+   ]
+  ],
+  "cues": [
+   0,
+   25000,
+   49900,
+   61500,
+   73000,
+   86000,
+   99800,
+   110700,
+   124700,
+   132000,
+   137000,
+   143300,
+   149500,
+   156200,
+   167700,
+   174800,
+   180600,
+   186900,
+   193300,
+   199300,
+   205600,
+   211900,
+   218000,
+   224300,
+   230500,
+   236700,
+   243200,
+   249200,
+   255400,
+   261800,
+   274400,
+   280300,
+   286600,
+   292900,
+   299100,
+   305300,
+   311500,
+   321000,
+   328000,
+   333200,
+   339500,
+   347100,
+   362600
+  ]
+ }
 }

@@ -2293,6 +2293,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Larger text and voice guidance?'**
   String get elderModeOnboard;
+
+  /// No description provided for @voiceComingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice coming'**
+  String get voiceComingShort;
+
+  /// No description provided for @shortRecordingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Guruswamy recites the Archana names in this recording. The saranam text below has no recording yet.'**
+  String get shortRecordingNote;
+
+  /// No description provided for @sannidhanamWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to the Sannidhanam. Your pooja begins here.'**
+  String get sannidhanamWelcome;
 }
 
 class _AppLocalizationsDelegate

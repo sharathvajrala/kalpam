@@ -89,7 +89,16 @@ void runVoiceCommand(BuildContext context, VoiceCommand? c) {
   final app = AppScope.read(context);
   final l = _l(app);
   final voice = VoiceGuide.instance;
-  void say(String s) => voice.speak(s, lang: app.lang);
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  // D-A (30 Nov 2026): no device-TTS voice. A confirmation that would be
+  // spoken is SHOWN instead, so nothing is ever "said" into silence.
+  void say(String s) {
+    if (VoiceGuide.deviceTts) {
+      voice.speak(s, lang: app.lang);
+    } else {
+      messenger?.showSnackBar(SnackBar(content: Text(s), duration: const Duration(seconds: 5)));
+    }
+  }
   final nav = KalpamApp.navigatorKey.currentState ?? Navigator.of(context);
   void tab(int i, String name) {
     nav.popUntil((r) => r.isFirst);
@@ -136,6 +145,10 @@ void runVoiceCommand(BuildContext context, VoiceCommand? c) {
 class ElderTodayCard extends StatelessWidget {
   const ElderTodayCard({super.key});
 
+  /// The digest is generated text (no recording can exist for it), so it is
+  /// offered only if a device voice were ever allowed again.
+  static bool get canListen => VoiceGuide.deviceTts;
+
   @override
   Widget build(BuildContext context) {
     final app = context.app;
@@ -168,6 +181,9 @@ class ElderTodayCard extends StatelessWidget {
             ),
           ]),
         ),
+        // "Listen to today" exists to be heard: hidden until a voice for it
+        // exists (D-A, 30 Nov 2026: no device-TTS voice).
+        if (ElderTodayCard.canListen) ...[
         const SizedBox(height: 12),
         OutlinedButton.icon(
           key: const ValueKey('elder-listen-today'),
@@ -176,6 +192,7 @@ class ElderTodayCard extends StatelessWidget {
           icon: const Icon(Icons.volume_up, size: 30),
           label: Bi((l) => l.listenToday, style: tt.titleMedium),
         ),
+        ],
       ]),
     );
   }
@@ -199,7 +216,6 @@ class _VoiceMicButtonState extends State<VoiceMicButton> {
     await VoiceGuide.instance.stop();
     if (!await VoiceListener.instance.available()) {
       messenger?.showSnackBar(SnackBar(content: Text(l.micUnavailable)));
-      VoiceGuide.instance.speak(l.micUnavailable, lang: app.lang);
       return;
     }
     setState(() => _listening = true);

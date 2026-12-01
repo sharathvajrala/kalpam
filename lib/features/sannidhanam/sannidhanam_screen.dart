@@ -20,7 +20,11 @@ class SannidhanamScreen extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Bi((l) => l.tabSannidhanam, style: tt.headlineMedium?.copyWith(color: K.maroon)),
             const SizedBox(height: 4),
-            BiL(app.repo.deities[PoojaSetupBodyGate.openFor(app.deity.id)]!.greeting, style: tt.bodyMedium?.copyWith(color: K.inkSoft)),
+            // Build-21 N10: the greeting is never another god's.
+            if (PoojaSetupBodyGate.greetingFor(app.deity) case final g?)
+              BiL(g, key: ValueKey('sannidhanam-greeting-${app.deity.id}'), style: tt.bodyMedium?.copyWith(color: K.inkSoft))
+            else
+              Bi((l) => l.sannidhanamWelcome, key: const ValueKey('sannidhanam-greeting-neutral'), style: tt.bodyMedium?.copyWith(color: K.inkSoft)),
           ]),
         ),
       ),
