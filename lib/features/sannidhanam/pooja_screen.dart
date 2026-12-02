@@ -127,19 +127,6 @@ class _PoojaScreenState extends State<PoojaScreen> {
     super.dispose();
   }
 
-  String Function(AppLocalizations) _hint(PoojaAction a) => switch (a) {
-    PoojaAction.tap => (l) => l.hintTap,
-    PoojaAction.dragCircle => (l) => l.hintCircle,
-    PoojaAction.shower => (l) => l.hintShower,
-    PoojaAction.pour => (l) => l.hintPour,
-    PoojaAction.swipeDown => (l) => l.hintSwipeDown,
-    PoojaAction.shake => (l) => l.hintShake,
-    PoojaAction.blow => (l) => l.hintBlow,
-    PoojaAction.walkAround => (l) => l.hintWalk,
-    PoojaAction.archana => (l) => l.hintArchana,
-    PoojaAction.none => (l) => l.beingPerformed,
-  };
-
   String _liquid(AppLocalizations l, String id) => switch (id) {
     'water' => l.liquidWater,
     'milk' => l.liquidMilk,
@@ -272,152 +259,14 @@ class _PoojaScreenState extends State<PoojaScreen> {
   }
 
   Widget _hud(BuildContext context) {
-    final tt = Theme.of(context).textTheme;
     final s = _session;
     final step = s.step;
-    final watching = s.mode == PoojaMode.watch || step.action == PoojaAction.none;
-    final paused = s.status == PoojaStatus.paused;
     final archana = step.action == PoojaAction.archana && step.names.isNotEmpty;
     final mantra = step.mantra.of(context.app.lang);
-    final onDark = tt.bodyMedium?.copyWith(color: Colors.white);
-    // Hands-on and the Guruswamy Nitya Pooja: the slim strip with the
-    // upachara icon bar on EVERY step, also while a step is only recited
-    // and during the name pause (founder contract, 29 Nov 2026).
-    if (s.showsIconBar) return _iconStrip(context, s, archana, mantra);
-
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Colors.transparent, K.maroonDeep.withValues(alpha: 0.92), K.maroonDeep],
-          stops: const [0, 0.18, 1],
-        ),
-      ),
-      padding: const EdgeInsets.fromLTRB(20, 40, 20, 16),
-      child: SafeArea(
-        top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            BiL(
-              step.title,
-              style: tt.headlineSmall?.copyWith(color: K.goldSoft),
-              secondaryColor: Colors.white70,
-            ),
-            const SizedBox(height: 8),
-            if (archana) ...[
-              Text(context.l.nameOf(s.nameIndex + 1, step.names.length), style: tt.labelMedium?.copyWith(color: K.goldSoft)),
-              const SizedBox(height: 4),
-              Text(
-                step.names[s.nameIndex].script,
-                key: const Key('archana-name'),
-                style: tt.headlineSmall?.copyWith(color: Colors.white, fontFamily: K.teluguSerif),
-              ),
-              Text(step.names[s.nameIndex].translit, style: tt.bodySmall?.copyWith(color: Colors.white70)),
-            ] else if (s.namePause) ...[
-              // Founder decision (28 Nov 2026): Guruswamy pauses here for the
-              // devotee's own gotram and name for 5 seconds, then goes on by
-              // itself (no tap, founder decision 29 Nov 2026).
-              Text(
-                s.sankalpamNameLine,
-                key: const Key('sankalpam-name-line'),
-                style: tt.headlineSmall?.copyWith(color: K.goldSoft, fontFamily: K.teluguSerif, height: 1.4),
-              ),
-              Text(s.sankalpamNameTranslit, style: tt.bodyMedium?.copyWith(color: Colors.white70)),
-            ] else if (step.upachara == 'sankalpam' && widget.sankalpamText.isNotEmpty)
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxHeight: 120),
-                child: SingleChildScrollView(child: Text(widget.sankalpamText, style: onDark?.copyWith(height: 1.5))),
-              )
-            else ...[
-              if (!watching) Text(context.t(step.instruction), style: onDark),
-              if (mantra.isNotEmpty) ...[
-                const SizedBox(height: 6),
-                Text(
-                  mantra,
-                  style: tt.titleMedium?.copyWith(color: K.goldSoft, fontFamily: K.teluguSerif, height: 1.5),
-                ),
-              ],
-            ],
-            if (step.options.isNotEmpty && !watching) ...[
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 8,
-                children: [
-                  for (final o in step.options)
-                    ChoiceChip(
-                      key: Key('option-$o'),
-                      selected: s.chosenOption == o,
-                      onSelected: (_) => s.chooseOption(o),
-                      label: Text(_liquid(context.l, o)),
-                    ),
-                ],
-              ),
-            ],
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Icon(watching ? Icons.visibility_outlined : Icons.touch_app_outlined, color: K.goldBright, size: 20),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    watching ? context.l.beingPerformed : _hint(step.action)(context.l),
-                    key: const Key('gesture-hint'),
-                    style: tt.labelLarge?.copyWith(color: K.goldBright),
-                  ),
-                ),
-                if (!watching && step.target > 1)
-                  Text(context.l.countOf(s.actionsDone, step.target), style: tt.labelLarge?.copyWith(color: Colors.white)),
-              ],
-            ),
-            if (!watching && s.stepProgress > 0) ...[
-              const SizedBox(height: 6),
-              LinearProgressIndicator(
-                value: s.stepProgress,
-                minHeight: 2,
-                backgroundColor: Colors.white12,
-                valueColor: const AlwaysStoppedAnimation(K.saffron),
-              ),
-            ],
-            const SizedBox(height: 14),
-            Row(
-              children: [
-                if (!watching)
-                  Expanded(
-                    child: FilledButton.tonal(
-                      key: const Key('do-for-me'),
-                      onPressed: s.performForMe,
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size.fromHeight(52),
-                        backgroundColor: K.goldSoft,
-                        foregroundColor: K.maroonDeep,
-                      ),
-                      child: Text(context.l.doItForMe),
-                    ),
-                  ),
-                if (!watching) const SizedBox(width: 10),
-                OutlinedButton.icon(
-                  key: const Key('pause'),
-                  onPressed: paused ? s.resume : s.pause,
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, 52),
-                    foregroundColor: Colors.white,
-                    side: const BorderSide(color: K.goldSoft),
-                  ),
-                  icon: Icon(paused ? Icons.play_arrow : Icons.pause),
-                  label: Text(paused ? context.l.resume : context.l.pause),
-                ),
-                if (watching) const Spacer(),
-                const SizedBox(width: 10),
-                _ModeSwitch(session: s),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
+    // The upachara icon bar shows on EVERY step in both modes (founder
+    // contract, 29 Nov 2026); the strip itself says which mode runs and
+    // behaves per mode (build-21 audit R3).
+    return _iconStrip(context, s, archana, mantra);
   }
 
   /// Hands-on: the step's title and text (silent: no voice during actions)
@@ -441,8 +290,9 @@ class _PoojaScreenState extends State<PoojaScreen> {
         : expected == null
         ? context.l.beingPerformed
         : context.l.hintTapIcon;
+    final watch = s.mode == PoojaMode.watch;
     return Container(
-      key: const Key('gesture-strip'),
+      key: Key('gesture-strip-${s.mode.name}'),
       color: K.maroonDeep.withValues(alpha: 0.9),
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
       child: SafeArea(
@@ -451,6 +301,32 @@ class _PoojaScreenState extends State<PoojaScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Which mode is running, always visible: Watch performs every
+            // step for the devotee; Hands-on waits for the glowing icon.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
+              child: Row(
+                key: Key('mode-badge-${s.mode.name}'),
+                children: [
+                  Icon(watch ? Icons.visibility_outlined : Icons.back_hand_outlined, color: K.goldBright, size: 16),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      watch ? '${context.l.modeWatch} · ${context.l.beingPerformed}' : context.l.modeHandsOn,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: tt.labelMedium?.copyWith(color: K.goldBright),
+                    ),
+                  ),
+                  if (s.showsCount)
+                    Text(
+                      context.l.countOf(s.actionsDone, step.target),
+                      key: const Key('action-count'),
+                      style: tt.labelMedium?.copyWith(color: Colors.white),
+                    ),
+                ],
+              ),
+            ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4),
               child: Row(
@@ -572,7 +448,7 @@ class _PoojaScreenState extends State<PoojaScreen> {
                   ),
                 // Narrow phones (402 pt, Telugu): the label wraps instead of
                 // pushing the row past the screen edge (iOS run 6).
-                if (s.mode == PoojaMode.handsOn && !s.guided)
+                if (!watch)
                   Flexible(
                     child: TextButton(
                       key: const Key('do-for-me'),

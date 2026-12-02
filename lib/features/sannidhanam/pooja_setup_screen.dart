@@ -20,6 +20,14 @@ class PoojaSetupBodyGate {
   static const openSanctums = {'ayyappa', 'surya', 'shiva', 'hanuman', 'ganapathy', 'sai_baba', 'lakshmi', 'venkateswara'};
   static String openFor(String deityId) => openSanctums.contains(deityId) ? deityId : 'ayyappa';
 
+  /// Gods whose sanctum waits for its plate and who are greeted neutrally
+  /// meanwhile (build-21 N10). Durga is greeted with her own words.
+  static const neutralGreeting = {'subrahmanya'};
+
+  /// The Sannidhanam greeting for the devotee's god: always that god's own
+  /// (never the stand-in sanctum's god), or null for a neutral welcome.
+  static LocalizedText? greetingFor(DeityPack d) => neutralGreeting.contains(d.id) ? null : d.greeting;
+
   /// Gods whose morning ritual runs inside the sanctum (one-tap Today pooja,
   /// Elder Mode). Only Ayyappa, whose ritual is the Guruswamy sequence; the
   /// other Day Gods keep the guided ritual screen, which plays their day song.

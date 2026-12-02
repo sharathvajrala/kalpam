@@ -45,8 +45,114 @@ def song_lyrics(sid):
     script = "iast" if "IAST" in f.read_text(encoding="utf-8") else "te"
     return {"script": script, "source": f"content/lyrics/{sid}.md", "verses": verses} if verses else None
 
+TE_DIGITS = str.maketrans("౦౧౨౩౪౫౬౭౮౯", "0123456789")
+
+def te_verses(sid):
+    """content/lyrics/<id>-te.md: the Telugu-script variant of a verse-form
+    text (build-21 audit N9). Numbered verse markers ("౧." on its own line,
+    or "1. text"), then the closing section ("## ముగింపు" / "## Closing")
+    as a last verse; "## Notes" ends the text."""
+    f = LYRICS / f"{sid}-te.md"
+    if not f.exists():
+        return None
+    verses, cur, started, closing = [], None, False, False
+    for raw in f.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if line.startswith("## "):
+            name = line[3:].strip().lower()
+            if name.startswith("notes"):
+                break
+            started = True
+            closing = name.startswith(("closing", "ముగింపు"))
+            cur = [] if closing else None
+            if closing:
+                verses.append(cur)
+            continue
+        if not started or not line:
+            continue
+        head = line.translate(TE_DIGITS).split(".", 1)
+        if not closing and head[0].isdigit():
+            cur = []; verses.append(cur)
+            if head[1].strip():
+                cur.append(head[1].strip())
+        elif cur is not None:
+            cur.append(line)
+    return [v for v in verses if v] or None
+
+def numbered_lines(f):
+    """L1..Ln full texts (the Chalisa format): {n: text}."""
+    out = {}
+    if not f.exists():
+        return out
+    for raw in f.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if line.startswith("## notes"):
+            break
+        if line[:1] == "L" and ". " in line:
+            n, text = line[1:].split(". ", 1)
+            if n.isdigit():
+                out[int(n)] = text.strip()
+    return out
+
+def full_text(sid):
+    """A verified full text with its Telugu variant and measured cues
+    (content/lyrics/<id>.md + <id>-te.md + <id>.cues.json, the Chalisa
+    format, supplied by Puppy 30 Nov 2026). Returns (lines, songLyrics)."""
+    roman = numbered_lines(LYRICS / f"{sid}.md")
+    if not roman:
+        return None
+    te = numbered_lines(LYRICS / f"{sid}-te.md")
+    cf = LYRICS / f"{sid}.cues.json"
+    cues = json.loads(cf.read_text(encoding="utf-8")) if cf.exists() else {}
+    starts = {int(k[1:]): v["tSung"] for k, v in cues.get("lines", {}).items()}
+    total = cues.get("duration_s")
+    n = max(roman)
+    assert sorted(roman) == list(range(1, n + 1)), f"{sid}: line numbers must run L1..L{n}"
+    lines = []
+    for i in range(1, n + 1):
+        ln = {"id": f"L{i}", "te": te.get(i, roman[i]), "translit": roman[i]}
+        if i in starts:
+            end = starts.get(i + 1, total)
+            if end is not None:
+                ln["tSung"] = [round(starts[i] * 1000), round(end * 1000)]
+        lines.append(ln)
+    # Units of two half-lines (doha / chaupai) are the song's verses.
+    pairs = [list(range(k, min(k + 2, n + 1))) for k in range(1, n + 1, 2)]
+    song = {"script": "iast", "source": f"content/lyrics/{sid}.md",
+            "verses": [[roman[i] for i in u] for u in pairs],
+            "teVerses": [[te.get(i, roman[i]) for i in u] for u in pairs] if te else None}
+    if starts and all(u[0] in starts for u in pairs):
+        song["cues"] = [round(starts[u[0]] * 1000) for u in pairs]
+    return lines, {k: v for k, v in song.items() if v is not None}
+
 def write(rel, obj):
-    if rel.startswith(("stotras/", "bhajans/")) and isinstance(obj, dict) and (sl := song_lyrics(obj.get("id", ""))):
+    sid = obj.get("id", "") if isinstance(obj, dict) else ""
+    if rel.startswith(("stotras/", "bhajans/")) and (ft := full_text(sid)):
+        lines, sl = ft
+        if rel.startswith("stotras/"):
+            # Build-21 R1: the verified full text REPLACES the sample; the
+            # sample's meanings stay on the lines they were written for.
+            old = {l.get("translit"): l.get("meaning") for l in obj.get("lines", [])}
+            for l in lines:
+                if old.get(l["translit"]):
+                    l["meaning"] = old[l["translit"]]
+            obj = {**obj, "lines": lines, "complete": True, "verifiedBy": "Puppy (content/lyrics, 30 Nov 2026)",
+                   "source": obj.get("source", "").split(" Opening portion")[0] + f" Full text: content/lyrics/{sid}.md (Puppy, verified); line timings measured from the recording ({sid}.cues.json)."}
+        obj = {**obj, "songLyrics": sl}
+    elif rel.startswith(("stotras/", "bhajans/")) and isinstance(obj, dict) and (sl := song_lyrics(sid)):
+        if (tv := te_verses(sid)) and sl.get("script") != "te":
+            sl = {**sl, "teVerses": tv}
+        if rel.startswith("stotras/"):
+            # Build-21 N8: one song, one text. The Grantham player shows the
+            # same verified text as the Bhajans player, never the sample.
+            tv = sl.get("teVerses")
+            lines = []
+            for v, verse in enumerate(sl["verses"]):
+                for k, line in enumerate(verse):
+                    te = tv[v][k] if tv and v < len(tv) and k < len(tv[v]) else line
+                    lines.append({"id": f"v{v + 1}.{k + 1}", "te": te, "translit": line, "verse": v})
+            obj = {**obj, "lines": lines, "complete": True, "verifiedBy": "Puppy (content/lyrics)",
+                   "source": f"Full text: content/lyrics/{sid}.md (Puppy, verified)."}
         obj = {**obj, "songLyrics": sl}
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -365,9 +471,13 @@ RECORDED = {
  # queued as a separate track (founder's sequence contract, 29 Nov 2026);
  # the daily Archana is the 16-name recording below.
  "hanuman_chalisa": ["audio.cc.hanuman_chalisa"],
- "harivarasanam": ["audio.cc.harivarasanam_sailaja", "audio.cc.harivarasanam_alt"],
- "vishnu_sahasranamam": ["audio.cc.vishnu_sahasranamam", "audio.cc.vishnu_sahasranamam_alt"],
- "lalitha_sahasranamam": ["audio.cc.lalitha_sahasranamam", "audio.cc.lalitha_sahasranamam_alt", "audio.cc.lalitha_sahasranamam_peetika"],
+ # Build-21 N6: the alternate renditions (harivarasanam_alt,
+ # vishnu_sahasranamam_alt, lalitha_sahasranamam_alt, the Lalitha peetika)
+ # are not bundled (app size, 29 Nov 2026), so they are gone from the
+ # manifest and from here: no track the build cannot play.
+ "harivarasanam": ["audio.cc.harivarasanam_sailaja"],
+ "vishnu_sahasranamam": ["audio.cc.vishnu_sahasranamam"],
+ "lalitha_sahasranamam": ["audio.cc.lalitha_sahasranamam"],
  "gayatri_mantra": ["audio.free.gayatri_mantra"],
  "maha_mrityunjaya": ["audio.free.maha_mrityunjaya"],
 }

@@ -11,14 +11,12 @@
  ],
  "category": "keertana",
  "parayanamDays": [],
- "source": "Kumbakudi Kulathur Iyer (1920s, public domain lyric). Recording must be commissioned.",
- "verifiedBy": null,
- "complete": false,
+ "source": "Full text: content/lyrics/harivarasanam.md (Puppy, verified).",
+ "verifiedBy": "Puppy (content/lyrics)",
+ "complete": true,
  "audio": {
   "sung": "manifest://audio.cc.harivarasanam_sailaja",
-  "alternates": [
-   "manifest://audio.cc.harivarasanam_alt"
-  ],
+  "alternates": [],
   "learn": "placeholder://audio/stotra/harivarasanam/learn"
  },
  "license": [
@@ -27,59 +25,212 @@
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "source": "https://www.youtube.com/watch?v=AbUKtKzCpk8",
    "track": "audio.cc.harivarasanam_sailaja"
-  },
-  {
-   "holder": "Rhythm and Blues (YouTube)",
-   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
-   "source": "https://www.youtube.com/watch?v=BWYvMr7OnZo",
-   "track": "audio.cc.harivarasanam_alt"
   }
  ],
  "lines": [
   {
-   "id": "l1",
+   "id": "v1.1",
    "te": "హరివరాసనం విశ్వమోహనం",
-   "translit": "Harivarasanam vishwamohanam",
-   "meaning": {
-    "en": "Seated on the lion throne, enchanter of the universe",
-    "te": "సింహాసనాసీనుడు, విశ్వమోహనుడు"
-   }
+   "translit": "harivarāsanaṃ viśvamohanaṃ",
+   "verse": 0
   },
   {
-   "id": "l2",
+   "id": "v1.2",
    "te": "హరిదధీశ్వరం ఆరాధ్యపాదుకం",
-   "translit": "Haridadhiswaram aaradhyapadhukam",
-   "meaning": {
-    "en": "Lord of all directions, whose sandals are worshipped",
-    "te": "దిక్కులకు అధిపతి, పూజనీయ పాదుకలవాడు"
-   }
+   "translit": "haridadhīśvaraṃ ārādhyapādukam",
+   "verse": 0
   },
   {
-   "id": "l3",
+   "id": "v1.3",
    "te": "అరివిమర్దనం నిత్యనర్తనం",
-   "translit": "Arivimardhanam nithyanarthanam",
-   "meaning": {
-    "en": "Destroyer of enemies, ever dancing",
-    "te": "శత్రు సంహారకుడు, నిత్య నర్తకుడు"
-   }
+   "translit": "arivimardanaṃ nityanartanaṃ",
+   "verse": 0
   },
   {
-   "id": "l4",
+   "id": "v1.4",
    "te": "హరిహరాత్మజం దేవమాశ్రయే",
-   "translit": "Hariharathmajam devamashraye",
-   "meaning": {
-    "en": "I take refuge in the son of Hari and Hara",
-    "te": "హరిహరాత్మజుని ఆశ్రయిస్తున్నాను"
-   }
+   "translit": "hariharātmajaṃ devamāśraye",
+   "verse": 0
   },
   {
-   "id": "l5",
-   "te": "శరణం అయ్యప్ప స్వామి శరణం అయ్యప్ప",
-   "translit": "Saranam Ayyappa swami saranam Ayyappa",
-   "meaning": {
-    "en": "Refuge, Ayyappa",
-    "te": "శరణం అయ్యప్ప"
-   }
+   "id": "v2.1",
+   "te": "శరణకీర్తనం భక్తమానసం",
+   "translit": "śaraṇakīrtanaṃ bhaktamānasaṃ",
+   "verse": 1
+  },
+  {
+   "id": "v2.2",
+   "te": "భరణలోలుపం నర్తనాలసం",
+   "translit": "bharaṇalōlupaṃ nartanālasaṃ",
+   "verse": 1
+  },
+  {
+   "id": "v2.3",
+   "te": "అరుణభాసురం భూతనాయకం",
+   "translit": "aruṇabhāsuraṃ bhūtanāyakaṃ",
+   "verse": 1
+  },
+  {
+   "id": "v2.4",
+   "te": "హరిహరాత్మజం దేవమాశ్రయే",
+   "translit": "hariharātmajaṃ devamāśraye",
+   "verse": 1
+  },
+  {
+   "id": "v3.1",
+   "te": "ప్రణయసత్యకం ప్రాణనాయకం",
+   "translit": "praṇayasatyakaṃ prāṇanāyakaṃ",
+   "verse": 2
+  },
+  {
+   "id": "v3.2",
+   "te": "ప్రణతకల్పకం సుప్రభాఞ్చితం",
+   "translit": "praṇatakalpakaṃ suprabhāñcitaṃ",
+   "verse": 2
+  },
+  {
+   "id": "v3.3",
+   "te": "ప్రణవమందిరం కీర్తనప్రియం",
+   "translit": "praṇavamandiraṃ kīrtanapriyaṃ",
+   "verse": 2
+  },
+  {
+   "id": "v3.4",
+   "te": "హరిహరాత్మజం దేవమాశ్రయే",
+   "translit": "hariharātmajaṃ devamāśraye",
+   "verse": 2
+  },
+  {
+   "id": "v4.1",
+   "te": "తురగవాహనం సుందరాననం",
+   "translit": "turagavāhanaṃ sundarānanaṃ",
+   "verse": 3
+  },
+  {
+   "id": "v4.2",
+   "te": "వరగదాయుధం వేదవర్ణితం",
+   "translit": "varagadāyudhaṃ vedavarṇitaṃ",
+   "verse": 3
+  },
+  {
+   "id": "v4.3",
+   "te": "గురుకృపాకరం కీర్తనప్రియం",
+   "translit": "gurukṛpākaraṃ kīrtanapriyaṃ",
+   "verse": 3
+  },
+  {
+   "id": "v4.4",
+   "te": "హరిహరాత్మజం దేవమాశ్రయే",
+   "translit": "hariharātmajaṃ devamāśraye",
+   "verse": 3
+  },
+  {
+   "id": "v5.1",
+   "te": "త్రిభువనార్చితం దేవతాత్మకం",
+   "translit": "tribhuvanārcitaṃ devatātmakaṃ",
+   "verse": 4
+  },
+  {
+   "id": "v5.2",
+   "te": "త్రినయనప్రభుం దివ్యదేశికం",
+   "translit": "trinayanaprabhuṃ divyadeśikaṃ",
+   "verse": 4
+  },
+  {
+   "id": "v5.3",
+   "te": "త్రిదశపూజితం చింతితప్రదం",
+   "translit": "tridaśapūjitaṃ cintitapradaṃ",
+   "verse": 4
+  },
+  {
+   "id": "v5.4",
+   "te": "హరిహరాత్మజం దేవమాశ్రయే",
+   "translit": "hariharātmajaṃ devamāśraye",
+   "verse": 4
+  },
+  {
+   "id": "v6.1",
+   "te": "భవభయాపహం భావుకావహం",
+   "translit": "bhavabhayāpahaṃ bhāvukāvahaṃ",
+   "verse": 5
+  },
+  {
+   "id": "v6.2",
+   "te": "భువనమోహనం భూతిభూషణం",
+   "translit": "bhuvanamōhanaṃ bhūtibhūṣaṇaṃ",
+   "verse": 5
+  },
+  {
+   "id": "v6.3",
+   "te": "ధవళవాహనం దివ్యవారణం",
+   "translit": "dhavalavāhanaṃ divyavāraṇaṃ",
+   "verse": 5
+  },
+  {
+   "id": "v6.4",
+   "te": "హరిహరాత్మజం దేవమాశ్రయే",
+   "translit": "hariharātmajaṃ devamāśraye",
+   "verse": 5
+  },
+  {
+   "id": "v7.1",
+   "te": "కలమృదుస్మితం సుందరాననం",
+   "translit": "kalamṛdusmitaṃ sundarānanaṃ",
+   "verse": 6
+  },
+  {
+   "id": "v7.2",
+   "te": "కలభకోమళం గాత్రమోహనం",
+   "translit": "kalabhakōmalaṃ gātramōhanaṃ",
+   "verse": 6
+  },
+  {
+   "id": "v7.3",
+   "te": "కలభకేశరీ వాజివాహనం",
+   "translit": "kalabhakeśarī vājivāhanaṃ",
+   "verse": 6
+  },
+  {
+   "id": "v7.4",
+   "te": "హరిహరాత్మజం దేవమాశ్రయే",
+   "translit": "hariharātmajaṃ devamāśraye",
+   "verse": 6
+  },
+  {
+   "id": "v8.1",
+   "te": "శ్రితజనప్రియం చింతితప్రదం",
+   "translit": "śritajanapriyaṃ cintitapradaṃ",
+   "verse": 7
+  },
+  {
+   "id": "v8.2",
+   "te": "శ్రుతివిభూషణం సాధుజీవనం",
+   "translit": "śrutivibhūṣaṇaṃ sādhujīvanaṃ",
+   "verse": 7
+  },
+  {
+   "id": "v8.3",
+   "te": "శ్రుతిమనోహరం గీతలాలసం",
+   "translit": "śrutimanōharaṃ gītalālasaṃ",
+   "verse": 7
+  },
+  {
+   "id": "v8.4",
+   "te": "హరిహరాత్మజం దేవమాశ్రయే",
+   "translit": "hariharātmajaṃ devamāśraye",
+   "verse": 7
+  },
+  {
+   "id": "v9.1",
+   "te": "శరణమయ్యప్పా స్వామీ శరణమయ్యప్పా",
+   "translit": "śaraṇaṃ ayyappā svāmi śaraṇaṃ ayyappā",
+   "verse": 8
+  },
+  {
+   "id": "v9.2",
+   "te": "శరణమయ్యప్పా స్వామీ శరణమయ్యప్పా",
+   "translit": "śaraṇaṃ ayyappā svāmi śaraṇaṃ ayyappā",
+   "verse": 8
   }
  ],
  "songLyrics": {
@@ -137,6 +288,60 @@
    [
     "śaraṇaṃ ayyappā svāmi śaraṇaṃ ayyappā",
     "śaraṇaṃ ayyappā svāmi śaraṇaṃ ayyappā"
+   ]
+  ],
+  "teVerses": [
+   [
+    "హరివరాసనం విశ్వమోహనం",
+    "హరిదధీశ్వరం ఆరాధ్యపాదుకం",
+    "అరివిమర్దనం నిత్యనర్తనం",
+    "హరిహరాత్మజం దేవమాశ్రయే"
+   ],
+   [
+    "శరణకీర్తనం భక్తమానసం",
+    "భరణలోలుపం నర్తనాలసం",
+    "అరుణభాసురం భూతనాయకం",
+    "హరిహరాత్మజం దేవమాశ్రయే"
+   ],
+   [
+    "ప్రణయసత్యకం ప్రాణనాయకం",
+    "ప్రణతకల్పకం సుప్రభాఞ్చితం",
+    "ప్రణవమందిరం కీర్తనప్రియం",
+    "హరిహరాత్మజం దేవమాశ్రయే"
+   ],
+   [
+    "తురగవాహనం సుందరాననం",
+    "వరగదాయుధం వేదవర్ణితం",
+    "గురుకృపాకరం కీర్తనప్రియం",
+    "హరిహరాత్మజం దేవమాశ్రయే"
+   ],
+   [
+    "త్రిభువనార్చితం దేవతాత్మకం",
+    "త్రినయనప్రభుం దివ్యదేశికం",
+    "త్రిదశపూజితం చింతితప్రదం",
+    "హరిహరాత్మజం దేవమాశ్రయే"
+   ],
+   [
+    "భవభయాపహం భావుకావహం",
+    "భువనమోహనం భూతిభూషణం",
+    "ధవళవాహనం దివ్యవారణం",
+    "హరిహరాత్మజం దేవమాశ్రయే"
+   ],
+   [
+    "కలమృదుస్మితం సుందరాననం",
+    "కలభకోమళం గాత్రమోహనం",
+    "కలభకేశరీ వాజివాహనం",
+    "హరిహరాత్మజం దేవమాశ్రయే"
+   ],
+   [
+    "శ్రితజనప్రియం చింతితప్రదం",
+    "శ్రుతివిభూషణం సాధుజీవనం",
+    "శ్రుతిమనోహరం గీతలాలసం",
+    "హరిహరాత్మజం దేవమాశ్రయే"
+   ],
+   [
+    "శరణమయ్యప్పా స్వామీ శరణమయ్యప్పా",
+    "శరణమయ్యప్పా స్వామీ శరణమయ్యప్పా"
    ]
   ]
  }

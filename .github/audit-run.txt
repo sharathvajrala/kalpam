@@ -1,0 +1,6 @@
+run 2026-12-01T03:35:27Z build-21 audit per-item proof
+run 2026-12-01T03:45:30Z l10n keys in build_arb.py source
+run 2026-12-01T04:12:58Z android: device recording only
+run 2026-12-01T04:24:53Z join last + logcat
+run 2026-12-01T06:59:43Z android logcat stream + drive timeout; publish shrink
+run 2026-12-01T09:34:47Z android: item 5 on iOS only (emulator dies); publish ffmpeg

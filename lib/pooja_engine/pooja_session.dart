@@ -159,7 +159,16 @@ class PoojaSession extends ChangeNotifier {
   /// 36 recorded steps play in order, each once, and the pooja runs to the
   /// end by itself. The icon bar stays live but never holds a step, every
   /// step keeps its voice, and nothing plays underneath the steps.
-  bool get guided => vidhanam.id == guidedPoojaId || sequenced;
+  ///
+  /// Build-21 audit R3: that guided run is WATCH MODE. The mode decides the
+  /// behaviour, never the pooja's id: in Hands-on the Nitya and Daily
+  /// Poojas wait for the devotee at every action step exactly like every
+  /// other pooja (action steps silent, advanced only by the glowing icon;
+  /// recited steps play their recording and end on it).
+  bool get guided => mode == PoojaMode.watch && hasGuidedQueue;
+
+  /// The Nitya and Daily Poojas own a recorded queue (their Watch Mode).
+  bool get hasGuidedQueue => vidhanam.id == guidedPoojaId || vidhanam.id == dailyPoojaId;
   static const guidedPoojaId = 'guruswamy_nitya';
 
   /// Daily Pooja (founder brief, 29 Nov 2026): the full vidhanam with
@@ -172,7 +181,7 @@ class PoojaSession extends ChangeNotifier {
   /// defect: a stall or interruption restarted the whole step, so the
   /// founder heard steps repeat). In the queue a pause, a call or a stall
   /// resumes inside the step; nothing restarts a step from its beginning.
-  bool get sequenced => (vidhanam.id == dailyPoojaId || vidhanam.id == guidedPoojaId) && sequencePlayer != null && !_noQueue;
+  bool get sequenced => guided && sequencePlayer != null && !_noQueue;
 
   /// No recording resolved (the manifest is missing): the pooja runs step
   /// by step instead of starting an empty queue.
@@ -191,7 +200,7 @@ class PoojaSession extends ChangeNotifier {
 
   /// The recordings step [st] would queue in this mode.
   List<String> _filesOf(PoojaStep st) {
-    if (!guided && mode == PoojaMode.handsOn && st.action != PoojaAction.none && st.upachara != 'sankalpam' && !_archanaVoiced(st)) {
+    if (!guided && mode == PoojaMode.handsOn && !_recited(st) && !_archanaVoiced(st)) {
       return const [];
     }
     if (st.upachara == 'sankalpam' && !st.voiceBeforeName.isPlaceholder) {
@@ -264,7 +273,7 @@ class PoojaSession extends ChangeNotifier {
         extra: {
           ...sanctumStateFor(deity, vidhanam, devoteeName: devoteeName, gotram: gotra),
           ...sanctumExtra,
-          if (guided) 'guided': true,
+          if (hasGuidedQueue) 'guided': true,
         },
       ),
     );
@@ -326,10 +335,25 @@ class PoojaSession extends ChangeNotifier {
     return out;
   }
 
-  Future<void> _startSequence() async {
+  Future<void> _startSequence({int from = 0}) async {
+    var segs = _segments();
+    var map = _segStep;
+    if (from > 0) {
+      final first = map.indexWhere((s) => s >= from);
+      if (first > 0) {
+        segs = segs.sublist(first);
+        map = map.sublist(first);
+        _segStep = map;
+      }
+    }
+    _cancelTimers();
+    _cancelRun();
+    _pendingComplete = false;
+    _voiceDone = null;
+    voice.stop();
     final p = program = SequenceProgram(
       id: 'pooja:${vidhanam.id}',
-      segments: _segments(),
+      segments: segs,
       title: vidhanam.name.of(lang),
       artist: deity.name.of(lang),
       player: sequencePlayer!,
@@ -342,7 +366,7 @@ class PoojaSession extends ChangeNotifier {
       _complete();
     };
     p.addListener(notifyListeners);
-    _enterSequencedStep(0);
+    _enterSequencedStep(map.isEmpty ? from : map.first);
     await KalpamAudio.instance.attach(p);
     await KalpamAudio.instance.play();
   }
@@ -426,8 +450,9 @@ class PoojaSession extends ChangeNotifier {
       return;
     }
     // A Hands-on action step with no icon (the abhishekam, Addendum 3:
-    // no pour icon) performs itself, like Watch Mode.
-    if (mode == PoojaMode.watch || step.action == PoojaAction.none || iconFor(step) == null) {
+    // no pour icon) performs itself, like Watch Mode. A recited step (no
+    // action, or the Sankalpam with its recording) is heard, not performed.
+    if (mode == PoojaMode.watch || step.action == PoojaAction.none || iconFor(step) == null || recitedNow) {
       recognizer = NoopRecognizer(GestureSink(onAction: () {}));
       _playTimeline();
     } else if (archanaHeard) {
@@ -519,8 +544,18 @@ class PoojaSession extends ChangeNotifier {
   /// only the action's own sound, the step text stays on screen. The
   /// Sankalpam and the recited steps (no action) keep Guruswamy's voice;
   /// Watch Mode keeps its guided voice throughout.
-  bool get silentStep =>
-      !guided && mode == PoojaMode.handsOn && step.action != PoojaAction.none && step.upachara != 'sankalpam' && !_archanaVoiced(step);
+  bool get silentStep => !guided && mode == PoojaMode.handsOn && !_recited(step) && !_archanaVoiced(step);
+
+  /// A recitation step: nothing to perform, the recording is the step.
+  /// The Sankalpam is recited too (founder, 29 Nov 2026: no tap anywhere in
+  /// it), the Archana/Pushpam keep their own rule below.
+  static bool _recited(PoojaStep st) => st.action == PoojaAction.none || st.upachara == 'sankalpam';
+
+  /// Hands-on: this recited step's recording is playing, so the step ends
+  /// on the recording's end (build-21 R3: recited steps complete on their
+  /// recording; action steps wait for the devotee).
+  bool get recitedNow => mode == PoojaMode.handsOn && _recited(step) && voicePlaying;
+  bool _endsOnVoice = false;
 
   /// The Archana and the Pushpam (step 31, Mantrapushpam, founder 29 Nov
   /// 2026) keep their recordings in Hands-on: the recording is the step.
@@ -531,6 +566,7 @@ class PoojaSession extends ChangeNotifier {
 
   void _startVoice() {
     _pendingComplete = false;
+    _endsOnVoice = false;
     _voiceDone = null;
     namePause = false;
     _releaseNamePause();
@@ -545,11 +581,12 @@ class PoojaSession extends ChangeNotifier {
       return;
     }
     _voiceDone = f;
+    _endsOnVoice = guided || (mode == PoojaMode.handsOn && _recited(step));
     final at = stepIndex;
     f.whenComplete(() {
       if (!identical(_voiceDone, f)) return;
       _voiceDone = null;
-      if (guided && at == stepIndex && isActive) {
+      if (_endsOnVoice && at == stepIndex && isActive) {
         // The next step starts the moment this one's recording ends.
         _logPlay('end step ${at + 1} ${vidhanam.steps[at].upachara}');
         _complete();
@@ -579,7 +616,7 @@ class PoojaSession extends ChangeNotifier {
     final tl = choreography.forStep(step, closingType: deity.closingType, option: chosenOption);
     for (final c in tl.cues) {
       // Guided: nothing plays underneath the steps (no closing chant layer).
-      if (guided && c.type == CueType.playClosingAudio) continue;
+      if (hasGuidedQueue && c.type == CueType.playClosingAudio) continue;
       _after(c.at, () {
         bridge.send(SanctumCommand('cue', {'upachara': step.upachara, 'cue': c.type.name, 'arg': c.arg}));
         if (c.type == CueType.highlightName) {
@@ -588,9 +625,10 @@ class PoojaSession extends ChangeNotifier {
         }
       });
     }
-    // Guided: the step ends when its recording ends; a step with no
-    // recording shows its instruction and moves on by itself.
-    if (guided && _voiceDone != null) return;
+    // Guided (and a Hands-on recited step): the step ends when its
+    // recording ends; a step with no recording shows its instruction and
+    // moves on by itself.
+    if (_endsOnVoice && _voiceDone != null) return;
     _after(tl.duration, () {
       _iconBusy = false;
       _completeWhenHeard();
@@ -650,9 +688,15 @@ class PoojaSession extends ChangeNotifier {
 
   /// The icon the current step waits for (Hands-on only).
   String? get expectedIcon =>
-      mode == PoojaMode.handsOn && !guided && isActive && !_iconBusy && runningAction == null && !namePause ? iconFor(step) : null;
+      mode == PoojaMode.handsOn && !guided && !_endsOnVoice && isActive && !_iconBusy && runningAction == null && !namePause ? iconFor(step) : null;
 
+  /// The icon bar shows in both modes (founder, 29 Nov 2026); what differs
+  /// is what it does: in Hands-on the step's icon glows and the step waits
+  /// for it, in Watch Mode nothing glows and icons only add effects.
   bool get showsIconBar => true;
+
+  /// Hands-on: how many of the step's actions are done (k / N on screen).
+  bool get showsCount => mode == PoojaMode.handsOn && !guided && expectedIcon != null && step.target > 1;
 
   /// Kept for the scene's touch routing; the aarti now circles by itself.
   bool aartiArmed = false;
@@ -897,12 +941,34 @@ class PoojaSession extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The mode changes the rules at once: the current step is re-entered
+  /// under the new mode (build-21 R3). Leaving Watch Mode on the Nitya or
+  /// Daily Pooja ends its queue and Hands-on picks up at the same step;
+  /// entering Watch Mode starts the queue from the current step.
   void switchMode(PoojaMode m) {
     if (m == mode) return;
+    final wasActive = isActive;
+    _teardownProgram();
     mode = m;
-    // The Daily Pooja's queue plays on; only the controls change.
-    if (isActive && program == null) _enterStep();
+    _logPlay('mode ${m.name} at step ${stepIndex + 1}');
+    if (wasActive) {
+      if (sequenced && _segments().isNotEmpty) {
+        unawaited(_startSequence(from: stepIndex));
+      } else {
+        _enterStep();
+      }
+    }
     notifyListeners();
+  }
+
+  void _teardownProgram() {
+    final p = program;
+    if (p == null) return;
+    program = null;
+    p.onSegment = null;
+    p.onFinished = null;
+    p.removeListener(notifyListeners);
+    unawaited(KalpamAudio.instance.detach(p).whenComplete(p.dispose));
   }
 
   void pause() {
@@ -991,14 +1057,7 @@ class PoojaSession extends ChangeNotifier {
   /// Leaving the sanctum: everything stops. Leaving early is a stop, not
   /// a completion.
   void end() {
-    final p = program;
-    if (p != null) {
-      program = null;
-      p.onSegment = null;
-      p.onFinished = null;
-      p.removeListener(notifyListeners);
-      unawaited(KalpamAudio.instance.detach(p).whenComplete(p.dispose));
-    }
+    _teardownProgram();
     _releaseNamePause();
     _cancelTimers();
     _cancelRun();

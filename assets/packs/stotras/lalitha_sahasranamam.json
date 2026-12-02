@@ -19,10 +19,7 @@
  "complete": false,
  "audio": {
   "sung": "manifest://audio.cc.lalitha_sahasranamam",
-  "alternates": [
-   "manifest://audio.cc.lalitha_sahasranamam_alt",
-   "manifest://audio.cc.lalitha_sahasranamam_peetika"
-  ],
+  "alternates": [],
   "learn": "placeholder://audio/stotra/lalitha_sahasranamam/learn"
  },
  "license": [
@@ -31,18 +28,6 @@
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "source": "https://www.youtube.com/watch?v=ZF-VZTR3Ds8",
    "track": "audio.cc.lalitha_sahasranamam"
-  },
-  {
-   "holder": "E - Bhakthi (YouTube)",
-   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
-   "source": "https://www.youtube.com/watch?v=bEnI2qJB3sA",
-   "track": "audio.cc.lalitha_sahasranamam_alt"
-  },
-  {
-   "holder": "Prasanna Rambhatla (YouTube)",
-   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
-   "source": "https://www.youtube.com/watch?v=k_j2US37fdM",
-   "track": "audio.cc.lalitha_sahasranamam_peetika"
   }
  ],
  "lines": [

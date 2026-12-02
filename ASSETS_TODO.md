@@ -77,9 +77,9 @@ no device voice, and never another god's recording.
 | id | item | status |
 |---|---|---|
 | text.ayyappa.saranam108 | Telugu + translit + meaning | **Partial sample in pack; full verified text needed** |
-| text.harivarasanam | full 8 verses | **Sample in pack; verify** |
+| text.harivarasanam | full 8 verses | DONE 1 Dec 2026: Puppy's verified IAST + Telugu (content/lyrics) shown in Grantham AND Bhajans; no measured cues yet (paced by verse) |
 | text.vishnu_sahasranamam / lalitha_sahasranamam | full 1000 names + dhyanam + phalasruti | **Opening lines only in pack; full verified text needed** |
-| text.hanuman_chalisa | Telugu script of Awadhi original + translit + meaning | **Sample; verify** |
+| text.hanuman_chalisa | Telugu script of Awadhi original + translit + meaning | DONE 1 Dec 2026: full 86 lines (roman + Telugu) with Puppy's measured cues; meanings only for L1–L8 (rest owed) |
 | text.ayyappa.katha | Ayyappa katha chapters mapped to 41 days | Needed (we have chapter structure + 3 sample chapters) |
 | text.sankalpam.template | Telugu Sankalpam template (samvatsara/ayana/ritu/masa/paksha/tithi/vasara) | Built; needs pandit review |
 
@@ -103,11 +103,11 @@ Every item below shows a "Sample" flag in the library and a "Sample text" chip i
 | Slot | Bundled now | Needed |
 |---|---|---|
 | text.ayyappa_saranam_108 | 12 saranams | full 108, pandit-verified (Telugu + translit + meaning) |
-| text.harivarasanam | 5 lines | full 8 stanzas, verified |
+| text.harivarasanam | ~~5 lines~~ full 8 verses + closing (verified) | cues (verse starts) from the recording, optional |
 | text.maladharana_mantram | 6 lines | verified |
 | text.vishnu_sahasranamam | opening 6 lines | full text (dhyanam + 107 shlokas + phalashruti), verified |
 | text.lalitha_sahasranamam | opening 4 lines | full text, verified |
-| text.hanuman_chalisa | doha + 3 chaupais | full 40 chaupais + dohas, verified Telugu-script Awadhi |
+| text.hanuman_chalisa | ~~doha + 3 chaupais~~ full 86 lines (verified) | meanings for L9–L86 |
 | text.{god}_ashtottaram | first 16 names each | full 108 per god, verified |
 | text.{god}_suprabhatam | Venkatesa opening only | others pending verification + licence check |
 | audio.stotra.*.sung / learn | none (placeholder) | commissioned recordings with per-line cue points (tSung / tLearn); the player already reads cue points |
@@ -206,3 +206,18 @@ captures/audio-wiring.md (regenerate: `python3 tool/audio_wiring_report.py`).
 
 ## Sankalpam generic wording (28 Nov 2026)
 | text.sankalpam.generic | Wording when name and/or gotram are not given: te "భక్తుడనైన నేను," / "{gotra} గోత్రోద్భవుడనైన భక్తుడనైన నేను,"; en "I, your devotee," / "I, your devotee of {gotra} gotra,". Needs pandit review with text.sankalpam.template. | A |
+
+## Build-21 audit (1 Dec 2026)
+- Founder decision D-A: no device-TTS voice anywhere. A stotra with no recording shows its text with the
+  "voice coming" chip and no play control; Elder "Listen to today" is hidden. 13 Grantham stotras are text-only:
+  aditya_hridayam, maladharana_mantram, sai_baba_namajapam, surya_dwadasa_namavali, venkateswara_suprabhatam
+  and the 8 ashtottarams. Each needs a Guruswamy render (Puppy) before it gets a play button.
+- Removed from the manifest (not bundled since the 29 Nov size fix): audio.cc.harivarasanam_alt,
+  audio.cc.vishnu_sahasranamam_alt, audio.cc.lalitha_sahasranamam_alt, audio.cc.lalitha_sahasranamam_peetika.
+  Re-add the track AND bundle the MP3 together if an alternate rendition is wanted again.
+- 108 Saranams: its play is Guruswamy's 16-name Archana (audio.short). That recording recites the first 16
+  Ayyappa Ashtottaram names (transcript: captures branch transcripts-2), NOT the saranam lines on screen.
+  OWED: the exact 16-name text sent for that render, so the Archana screens can show the words being heard.
+- No Learn recordings exist for any stotra; the Sung/Learn toggle is hidden until one lands.
+- Durga sanctum plate: not found in the repo or project files (assets/plates has no durga.jpg); her sanctum
+  stays closed, her Sannidhanam greeting is her own. Subrahmanya greeting is neutral until his plate lands.

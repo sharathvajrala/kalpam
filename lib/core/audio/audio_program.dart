@@ -216,7 +216,49 @@ class ChantProgram extends AudioProgram {
 
   // ------------------------------------------------------------ timeline
 
+  /// Real line starts (seconds) in the recording, or null (estimate):
+  /// 1. every line carries a measured cue (`tSung`, e.g. the Chalisa);
+  /// 2. a verified verse-form text (every line knows its verse, e.g.
+  ///    Harivarasanam): the verses share the recording evenly and the lines
+  ///    of a verse share its span evenly (Puppy's rule: pace by verse,
+  ///    never guess per line).
+  /// Build-21 R1: real cues win over the syllable estimate.
+  List<double>? get cueStarts {
+    if (!usesRecording || engine.lines.isEmpty) return null;
+    if (_cueStarts != null) return _cueStarts;
+    final ls = engine.lines;
+    if (ls.every((l) => l.tSung != null)) return _cueStarts = [for (final l in ls) l.tSung!.$1 / 1000];
+    final total = _trackDuration;
+    if (total == null || !ls.every((l) => l.verse != null)) return null;
+    final verses = ls.map((l) => l.verse!).toSet().toList()..sort();
+    final span = total.inMilliseconds / 1000 / verses.length;
+    final out = <double>[];
+    for (final (vi, v) in verses.indexed) {
+      final inVerse = ls.where((l) => l.verse == v).length;
+      for (var k = 0; k < inVerse; k++) {
+        out.add(vi * span + k * span / inVerse);
+      }
+    }
+    return _cueStarts = out;
+  }
+
+  List<double>? _cueStarts;
+
+  double _cueEnd(int i) {
+    final c = _cueStarts!;
+    if (i + 1 < c.length) return c[i + 1];
+    final total = _trackDuration;
+    final cueEnd = engine.lines[i].tSung?.$2;
+    return total != null ? total.inMilliseconds / 1000 : (cueEnd != null ? cueEnd / 1000 : c[i] + engine.lineDuration(i));
+  }
+
+  void _applyCueTiming() {
+    final c = cueStarts;
+    engine.timing = c == null ? null : [for (var i = 0; i < c.length; i++) (_cueEnd(i) - c[i]).clamp(0.2, 600.0)];
+  }
+
   double _lineSeconds(int i) {
+    if (cueStarts != null) return _cueEnd(i) - _cueStarts![i];
     final d = engine.lineDuration(i);
     if (!usesRecording || _trackDuration == null) return d;
     final total = [for (var k = 0; k < engine.lines.length; k++) engine.lineDuration(k)].fold<double>(0, (a, b) => a + b);
@@ -224,6 +266,8 @@ class ChantProgram extends AudioProgram {
   }
 
   double _startOf(int line) {
+    final c = cueStarts;
+    if (c != null) return line < c.length ? c[line] : _cueEnd(c.length - 1);
     var s = 0.0;
     for (var k = 0; k < line; k++) {
       s += _lineSeconds(k) * (usesRecording ? 1 : engine.repeat);
@@ -320,11 +364,12 @@ class ChantProgram extends AudioProgram {
     }
     final s = p.position.inMilliseconds / 1000;
     final i = _lineAt(s);
-    engine.syncTo(i, s - _startOf(i));
+    engine.syncTo(i, (s - _startOf(i)).clamp(0, double.infinity));
   }
 
-  /// Plays of the recording asked for (the Bhajans ×11 / ×21 / ×108
-  /// selector); null loops per [repeat]. [pass] is the one sounding now.
+  /// Plays of the recording asked for (the ×11 / ×21 / ×108 selector, in
+  /// Bhajans and in the Grantham chant player alike); null plays once or
+  /// loops per [repeat]. [pass] is the one sounding now.
   int? maxPasses;
   int pass = 1;
   bool _looping = false;
@@ -372,6 +417,8 @@ class ChantProgram extends AudioProgram {
     if (f == null) return null;
     final p = f();
     _trackDuration = await p.load(recordingAsset!);
+    _cueStarts = null;
+    _applyCueTiming();
     return _player = p;
   }
 
@@ -385,6 +432,7 @@ class ChantProgram extends AudioProgram {
       final p = await _ensurePlayer();
       if (engine.finished) {
         engine.restart();
+        pass = 1; // a new run of the ×N count starts from 1
         await p?.seek(Duration.zero);
       }
       engine.play();

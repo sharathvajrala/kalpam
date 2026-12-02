@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/app_scope.dart';
 import '../../app/theme.dart';
 import '../../core/content/models.dart';
+import '../../core/voice/recitation.dart';
 import '../../l10n/gen/app_localizations.dart';
 import 'chant_player_screen.dart';
 
@@ -41,18 +42,40 @@ class StotraTile extends StatelessWidget {
               const SizedBox(height: 2),
               Text('${categoryLabel(context.l, stotra.category)} · ${context.l.linesCount(stotra.lines.length)}',
                   style: tt.bodySmall?.copyWith(color: K.inkSoft)),
+              // Flags wrap under the title (large text on small phones).
+              if (!stotra.complete || !Recitation.hasAnyRecording(stotra))
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Wrap(spacing: 6, runSpacing: 4, children: [
+                    if (!stotra.complete)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        decoration: BoxDecoration(border: Border.all(color: K.saffron), borderRadius: BorderRadius.circular(10)),
+                        child: Text(context.l.sampleShort, style: tt.labelSmall?.copyWith(color: K.saffron)),
+                      ),
+                    // D-A: no recording, so the honest mark and no play icon.
+                    if (!Recitation.hasAnyRecording(stotra)) VoiceComingMark(key: ValueKey('stotra-voice-coming-${stotra.id}')),
+                  ]),
+                ),
             ]),
           ),
-          if (!stotra.complete)
-            Container(
-              margin: const EdgeInsets.only(right: 8),
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-              decoration: BoxDecoration(border: Border.all(color: K.saffron), borderRadius: BorderRadius.circular(10)),
-              child: Text(context.l.sampleShort, style: tt.labelSmall?.copyWith(color: K.saffron)),
-            ),
-          const Icon(Icons.play_circle_outline, color: K.maroon),
+          if (Recitation.hasAnyRecording(stotra)) Icon(Icons.play_circle_outline, key: ValueKey('stotra-play-${stotra.id}'), color: K.maroon),
         ]),
       ),
+    );
+  }
+}
+
+/// Small "voice coming" mark for a list row with no recording (D-A).
+class VoiceComingMark extends StatelessWidget {
+  const VoiceComingMark({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(border: Border.all(color: K.inkSoft), borderRadius: BorderRadius.circular(10)),
+      child: Text(context.l.voiceComingShort, style: tt.labelSmall?.copyWith(color: K.inkSoft)),
     );
   }
 }

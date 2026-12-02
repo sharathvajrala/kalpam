@@ -12,6 +12,7 @@ import 'package:kalpam/features/rituals/ritual_screen.dart';
 import 'package:kalpam/features/sannidhanam/pooja_setup_screen.dart';
 import 'package:kalpam/features/settings/settings_screen.dart';
 import 'package:kalpam/features/today/panchangam_screen.dart';
+import 'package:kalpam/features/vratam/vratam_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -81,7 +82,7 @@ void main() {
         }
       }
 
-      for (var tab = 0; tab < 5; tab++) {
+      for (var tab = 0; tab < 4; tab++) {
         where = 'tab $tab';
         debugPrint('AUDIT $where');
         KalpamShell.tabIndex.value = tab;
@@ -109,6 +110,10 @@ void main() {
           stotraId: 'vishnu_sahasranamam',
         ),
         'bhajan player': BhajanPlayerScreen(bhajanId: repo.bhajans.keys.first),
+        'vratam tracker': const VratamScreen(vratamId: 'ayyappa_mandala'),
+        'vratam samagri': const VratamScreen(vratamId: 'ayyappa_mandala', initialTab: VratamTab.samagri),
+        'vratam udyapanam': const VratamScreen(vratamId: 'ayyappa_mandala', initialTab: VratamTab.udyapanam),
+        'chant player chalisa': const ChantPlayerScreen(stotraId: 'hanuman_chalisa'),
       };
       for (final e in screens.entries) {
         where = e.key;

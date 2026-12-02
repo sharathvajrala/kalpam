@@ -1,15 +1,427 @@
+/// The vratam screens (Phase A flagship, build-21 audit N1): Tracker, Katha,
+/// Samagri and Udyapanam, built on the vratam pack (e.g.
+/// assets/packs/vratams/ayyappa_mandala.json) and the deeksha record in
+/// AppState. Reached from the Today hero (Join / Continue, Today's Katha,
+/// Samagri checklist, Begin Udyapanam) and from vratam notifications.
+///
+/// Streaks live only here (reverence rule: never inside the sanctum).
+/// Katha has no recordings yet, so it is text only with the honest chip
+/// (founder decision D-A: no device-TTS voice).
+library;
+
 import 'package:material_ui/material_ui.dart';
 
-import '../common/pending_screen.dart';
+import '../../app/app_scope.dart';
+import '../../app/app_state.dart';
+import '../../app/theme.dart';
+import '../../core/content/localized.dart';
+import '../../core/content/models.dart';
+import '../../core/voice/recitation.dart';
+import '../../pooja_engine/pooja_session.dart';
+import '../sannidhanam/pooja_screen.dart';
+import '../sannidhanam/pooja_setup_screen.dart';
+import '../today/today_screen.dart' show DayRing;
+import 'join_sheet.dart';
 
 enum VratamTab { katha, samagri, sankalpam, vidhanam, tracker, udyapanam }
 
-/// Scheduled for Phase A screen group 3 (Ayyappa vratam, sample 3).
-class VratamScreen extends StatelessWidget {
+class VratamScreen extends StatefulWidget {
   const VratamScreen({super.key, required this.vratamId, this.initialTab = VratamTab.tracker});
   final String vratamId;
   final VratamTab initialTab;
 
+  /// The four tabs, in order. Sankalpam and Vidhanam open the Tracker,
+  /// which carries the Sankalpam and the day's pooja.
+  static const tabs = [VratamTab.tracker, VratamTab.katha, VratamTab.samagri, VratamTab.udyapanam];
+  static int indexOf(VratamTab t) => switch (t) {
+    VratamTab.katha => 1,
+    VratamTab.samagri => 2,
+    VratamTab.udyapanam => 3,
+    _ => 0,
+  };
+
   @override
-  Widget build(BuildContext context) => PendingScreen(title: (l) => l.tracker, group: 3, asTab: false);
+  State<VratamScreen> createState() => _VratamScreenState();
+}
+
+class _VratamScreenState extends State<VratamScreen> with SingleTickerProviderStateMixin {
+  late final TabController _tabs = TabController(length: VratamScreen.tabs.length, vsync: this, initialIndex: VratamScreen.indexOf(widget.initialTab));
+
+  @override
+  void dispose() {
+    _tabs.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final tt = Theme.of(context).textTheme;
+    final v = app.repo.vratams[widget.vratamId];
+    if (v == null) {
+      return Scaffold(appBar: AppBar(), body: Center(child: Text(widget.vratamId)));
+    }
+    return Scaffold(
+      appBar: AppBar(
+        title: BiL(v.name, style: tt.titleLarge),
+        bottom: TabBar(
+          controller: _tabs,
+          isScrollable: true,
+          tabAlignment: TabAlignment.start,
+          labelColor: K.maroon,
+          indicatorColor: K.gold,
+          tabs: [
+            Tab(key: const ValueKey('vratam-tab-tracker'), text: context.l.tracker),
+            Tab(key: const ValueKey('vratam-tab-katha'), text: context.l.katha),
+            Tab(key: const ValueKey('vratam-tab-samagri'), text: context.l.samagri),
+            Tab(key: const ValueKey('vratam-tab-udyapanam'), text: context.l.udyapanam),
+          ],
+        ),
+      ),
+      body: TabBarView(
+        controller: _tabs,
+        children: [
+          _TrackerTab(vratam: v, onUdyapanam: () => _tabs.animateTo(3)),
+          _KathaTab(vratam: v),
+          _SamagriTab(vratam: v),
+          _UdyapanamTab(vratam: v),
+        ],
+      ),
+    );
+  }
+}
+
+// ------------------------------------------------------------------ Tracker
+
+class _TrackerTab extends StatelessWidget {
+  const _TrackerTab({required this.vratam, required this.onUdyapanam});
+  final VratamPack vratam;
+  final VoidCallback onUdyapanam;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final tt = Theme.of(context).textTheme;
+    final r = app.deekshas[vratam.id];
+    final deity = app.repo.deities[vratam.deityId];
+    final children = <Widget>[];
+    if (r == null) {
+      // Not joined yet: what it is, and the one button to begin.
+      children.addAll([
+        GoldCard(
+          key: const ValueKey('vratam-not-joined'),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Text(context.t(vratam.summary), style: tt.bodyLarge),
+            const SizedBox(height: 8),
+            Text(context.l.joinDaysStandard(vratam.defaultDays), style: tt.bodySmall?.copyWith(color: K.inkSoft)),
+            const SizedBox(height: 14),
+            FilledButton.icon(
+              key: const ValueKey('vratam-start'),
+              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+              onPressed: () => showJoinVratamSheet(context, vratam),
+              icon: const Icon(Icons.self_improvement),
+              label: Text(context.l.startDeeksha),
+            ),
+          ]),
+        ),
+      ]);
+    } else {
+      final today = app.today;
+      final day = r.dayNumber(today);
+      final started = day >= 1;
+      final finished = r.isFinished(today);
+      final req = app.requiredChecks(vratam);
+      final checks = r.checksOn(today);
+      children.addAll([
+        GoldCard(
+          key: const ValueKey('vratam-tracker'),
+          child: Row(children: [
+            DayRing(day: day.clamp(0, r.totalDays), total: r.totalDays, size: 104),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(
+                  started ? context.l.dayOf(day.clamp(1, r.totalDays), r.totalDays) : context.l.startsIn(1 - day),
+                  key: const ValueKey('vratam-day'),
+                  style: tt.titleLarge?.copyWith(color: K.maroon),
+                ),
+                const SizedBox(height: 4),
+                if (started && !finished) Text(context.l.daysLeft(r.daysLeft(today)), style: tt.bodyMedium),
+                if (started) Text(context.l.streak(r.streak(today, req)), key: const ValueKey('vratam-streak'), style: tt.bodySmall?.copyWith(color: K.inkSoft)),
+              ]),
+            ),
+          ]),
+        ),
+        const SizedBox(height: 12),
+        if (finished || (started && day >= r.totalDays))
+          FilledButton.icon(
+            key: const ValueKey('vratam-go-udyapanam'),
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52), backgroundColor: K.gold),
+            onPressed: onUdyapanam,
+            icon: const Icon(Icons.flag_outlined),
+            label: Text(context.l.beginUdyapanam),
+          ),
+        if (deity != null) ...[
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            key: const ValueKey('vratam-today-pooja'),
+            style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => PoojaSetupScreen(deityId: deity.id))),
+            icon: const Icon(Icons.temple_hindu_outlined),
+            label: BiL(deity.name, style: tt.titleSmall),
+          ),
+        ],
+        if (started && !finished) ...[
+          _checkSection(context, context.l.morning, 'm', vratam.morningChecklist, checks),
+          _checkSection(context, context.l.evening, 'e', vratam.eveningChecklist, checks),
+        ],
+        if (deity != null) ...[
+          _heading(context, context.l.joinSankalpam),
+          GoldCard(
+            key: const ValueKey('vratam-sankalpam'),
+            child: Text(app.sankalpam(deity: deity, vratam: vratam).full, style: tt.bodyMedium?.copyWith(height: 1.6)),
+          ),
+        ],
+      ]);
+    }
+    if (vratam.rules.isNotEmpty) {
+      children.addAll([_heading(context, context.l.rules), _bullets(context, vratam.rules)]);
+    }
+    if (vratam.fasting.isNotEmpty) {
+      children.addAll([_heading(context, context.l.fasting), _bullets(context, vratam.fasting)]);
+    }
+    if (r != null) {
+      children.add(
+        Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: TextButton(
+            key: const ValueKey('vratam-cancel'),
+            onPressed: () => _confirmCancel(context, app),
+            child: Text(context.l.stopDeeksha, style: const TextStyle(color: K.inkSoft)),
+          ),
+        ),
+      );
+    }
+    return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 32), children: children);
+  }
+
+  Future<void> _confirmCancel(BuildContext context, AppState app) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        content: Text(c.l.stopDeekshaConfirm),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(MaterialLocalizations.of(c).cancelButtonLabel)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(MaterialLocalizations.of(c).okButtonLabel)),
+        ],
+      ),
+    );
+    if (ok == true) await app.cancelDeeksha(vratam.id);
+  }
+
+  Widget _checkSection(BuildContext context, String title, String prefix, List<ChecklistItem> items, Set<String> done) {
+    if (items.isEmpty) return const SizedBox.shrink();
+    final app = context.app;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      _heading(context, title),
+      GoldCard(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Column(children: [
+          for (final c in items)
+            CheckboxListTile(
+              key: ValueKey('check-$prefix:${c.id}'),
+              value: done.contains('$prefix:${c.id}'),
+              onChanged: (_) => app.toggleCheck(vratam.id, '$prefix:${c.id}'),
+              title: Text(context.t(c.text)),
+              subtitle: c.detail == null ? null : Text(context.t(c.detail!)),
+              activeColor: K.maroon,
+              controlAffinity: ListTileControlAffinity.leading,
+            ),
+        ]),
+      ),
+    ]);
+  }
+}
+
+Widget _heading(BuildContext context, String text) => Padding(
+  padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
+  child: Text(text, style: Theme.of(context).textTheme.titleMedium?.copyWith(color: K.maroon)),
+);
+
+Widget _bullets(BuildContext context, List<LocalizedText> items) => GoldCard(
+  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    for (final t in items)
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Padding(padding: EdgeInsets.only(top: 7, right: 10), child: Icon(Icons.circle, size: 6, color: K.gold)),
+          Expanded(child: Text(context.t(t), style: Theme.of(context).textTheme.bodyMedium)),
+        ]),
+      ),
+  ]),
+);
+
+// ------------------------------------------------------------------ Katha
+
+class _KathaTab extends StatelessWidget {
+  const _KathaTab({required this.vratam});
+  final VratamPack vratam;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final tt = Theme.of(context).textTheme;
+    final r = app.deekshas[vratam.id];
+    final day = r == null ? 1 : r.dayNumber(app.today).clamp(1, r.totalDays);
+    final today = vratam.kathaForDay(day);
+    if (vratam.katha.isEmpty) return const SizedBox.shrink();
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+      children: [
+        for (final k in vratam.katha)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: GoldCard(
+              key: ValueKey('katha-${k.chapter}'),
+              color: identical(k, today) ? K.goldSoft.withValues(alpha: 0.45) : null,
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(children: [
+                  Expanded(child: BiL(k.title, style: tt.titleMedium?.copyWith(color: K.maroon))),
+                  if (identical(k, today)) Text(context.l.todayKatha, key: const ValueKey('katha-today'), style: tt.labelMedium?.copyWith(color: K.gold)),
+                ]),
+                const SizedBox(height: 8),
+                Text(context.t(k.text), style: tt.bodyMedium?.copyWith(height: 1.6)),
+                // D-A: no recording yet, so no play button, only the chip.
+                if (Recitation.usesPlaceholder(k.audio)) ...[
+                  const SizedBox(height: 8),
+                  PlaceholderChip(context.l.placeholderVoice),
+                ],
+              ]),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+// ------------------------------------------------------------------ Samagri
+
+class _SamagriTab extends StatelessWidget {
+  const _SamagriTab({required this.vratam});
+  final VratamPack vratam;
+
+  @override
+  Widget build(BuildContext context) {
+    final front = vratam.extraChecklist('irumudiFront');
+    final back = vratam.extraChecklist('irumudiBack');
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+      children: [
+        _list(context, context.l.samagriChecklist, 'samagri', vratam.samagri),
+        if (front.isNotEmpty) _list(context, context.l.irumudiFront, 'irumudiFront', front),
+        if (back.isNotEmpty) _list(context, context.l.irumudiBack, 'irumudiBack', back),
+      ],
+    );
+  }
+
+  /// A checklist that works before and during the vratam (kept per vratam,
+  /// not per day: what is packed stays packed).
+  Widget _list(BuildContext context, String title, String key, List<ChecklistItem> items) {
+    final app = context.app;
+    final k = '${vratam.id}:$key';
+    final done = app.checklist(k);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      _heading(context, '$title · ${done.length}/${items.length}'),
+      GoldCard(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Column(children: [
+          for (final c in items)
+            CheckboxListTile(
+              key: ValueKey('samagri-$key-${c.id}'),
+              value: done.contains(c.id),
+              onChanged: (_) => app.toggleChecklist(k, c.id),
+              title: Text(context.t(c.text)),
+              subtitle: c.detail == null ? null : Text(context.t(c.detail!)),
+              activeColor: K.maroon,
+              controlAffinity: ListTileControlAffinity.leading,
+            ),
+        ]),
+      ),
+    ]);
+  }
+}
+
+// ------------------------------------------------------------------ Udyapanam
+
+class _UdyapanamTab extends StatelessWidget {
+  const _UdyapanamTab({required this.vratam});
+  final VratamPack vratam;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final tt = Theme.of(context).textTheme;
+    final r = app.deekshas[vratam.id];
+    final deity = app.repo.deities[vratam.deityId];
+    final done = r?.completedAt != null;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+      children: [
+        GoldCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            for (final (i, s) in vratam.udyapanam.indexed)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  CircleAvatar(radius: 13, backgroundColor: K.goldSoft, child: Text('${i + 1}', style: tt.labelMedium?.copyWith(color: K.maroon))),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      BiL(s.title, style: tt.titleSmall?.copyWith(color: K.maroon)),
+                      Text(context.t(s.instruction), style: tt.bodySmall),
+                    ]),
+                  ),
+                ]),
+              ),
+          ]),
+        ),
+        const SizedBox(height: 16),
+        if (done)
+          GoldCard(
+            key: const ValueKey('udyapanam-done'),
+            child: Row(children: [
+              const Icon(Icons.check_circle, color: K.success),
+              const SizedBox(width: 10),
+              Expanded(child: Text(context.l.poojaComplete, style: tt.titleMedium)),
+            ]),
+          )
+        else if (r != null && deity != null)
+          FilledButton.icon(
+            key: const ValueKey('udyapanam-begin'),
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                fullscreenDialog: true,
+                builder: (_) => PoojaScreen(
+                  deity: deity,
+                  vidhanam: PoojaVidhanam(id: '${vratam.id}:udyapanam', name: LocalizedText({'en': context.l.udyapanam, 'te': context.l2.udyapanam}), lengthMin: 5, steps: vratam.udyapanam),
+                  mode: app.elderMode ? PoojaMode.watch : PoojaMode.handsOn,
+                  sankalpamText: app.sankalpam(deity: deity, vratam: vratam).full,
+                  onCompleted: () => app.completeDeeksha(vratam.id),
+                ),
+              ),
+            ),
+            icon: const Icon(Icons.flag),
+            label: Text(context.l.beginUdyapanam),
+          )
+        else
+          FilledButton.icon(
+            key: const ValueKey('udyapanam-join-first'),
+            onPressed: () => showJoinVratamSheet(context, vratam),
+            icon: const Icon(Icons.self_improvement),
+            label: Text(context.l.startDeeksha),
+          ),
+      ],
+    );
+  }
 }

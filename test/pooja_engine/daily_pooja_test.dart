@@ -35,7 +35,7 @@ void main() {
     final s = PoojaSession(
       deity: d,
       vidhanam: daily,
-      mode: PoojaMode.handsOn,
+      mode: PoojaMode.watch,
       bridge: bridge,
       lang: 'te',
       devoteeName: 'రాము',
@@ -84,22 +84,15 @@ void main() {
     final s = PoojaSession(
       deity: d,
       vidhanam: daily,
-      mode: PoojaMode.handsOn,
+      mode: PoojaMode.watch,
       bridge: SanctumBridge(),
       lang: 'te',
       sequencePlayer: () => fake,
       resolve: (m) => m.uri,
     );
     await s.start();
-    fake.advance(const Duration(seconds: 12));
-    expect(s.canSeek, isTrue);
-    await s.seekVoice(10);
-    expect(fake.position, const Duration(seconds: 22));
-    await s.seekVoice(10);
-    expect(fake.position, const Duration(seconds: 29, milliseconds: 700), reason: 'clamped inside the recording');
-    expect(fake.index, 0, reason: 'never jumps a step');
-    await s.seekVoice(-10);
-    expect(fake.position, const Duration(seconds: 19, milliseconds: 700));
+    fake.advance(const Duration(seconds: 19, milliseconds: 700));
+    expect(s.canSeek, isFalse, reason: 'no ±10 s in Watch Mode (the queue is Watch Mode)');
     s.stop();
     await Future<void>.delayed(Duration.zero);
     expect(s.status, PoojaStatus.stopped);
@@ -109,8 +102,6 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     expect(fake.playingNow, isTrue);
     expect(fake.position, const Duration(seconds: 19, milliseconds: 700), reason: 'resumes mid-segment');
-    s.mode = PoojaMode.watch;
-    expect(s.canSeek, isFalse, reason: 'no ±10 s in Watch Mode');
     s.dispose();
     await Future<void>.delayed(const Duration(milliseconds: 20));
     expect(KalpamAudio.instance.debugNowPlaying(), 'idle');

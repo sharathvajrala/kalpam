@@ -413,6 +413,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'Deeksha day counts, announcements, yatra poll, Virtual Queue list and expense split.';
 
   @override
+  String get voiceComingShort => 'Voice coming';
+
+  @override
+  String get shortRecordingNote =>
+      'Guruswamy recites the Archana names in this recording. The saranam text below has no recording yet.';
+
+  @override
+  String get sannidhanamWelcome =>
+      'Welcome to the Sannidhanam. Your pooja begins here.';
+
+  @override
+  String get stopDeeksha => 'Stop this deeksha';
+
+  @override
+  String get stopDeekshaConfirm =>
+      'Stop this deeksha? The days and checks kept so far are cleared.';
+
+  @override
   String get groupsOpening =>
       'Groups open with Makaravilakku, 14 Jan. Pooja, chanting and trackers never need an account.';
 

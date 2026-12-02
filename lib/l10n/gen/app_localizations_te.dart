@@ -413,6 +413,24 @@ class AppLocalizationsTe extends AppLocalizations {
       'దీక్ష రోజులు, ప్రకటనలు, యాత్ర తేదీ, వర్చువల్ క్యూ జాబితా, ఖర్చుల పంపకం.';
 
   @override
+  String get voiceComingShort => 'స్వరం త్వరలో';
+
+  @override
+  String get shortRecordingNote =>
+      'ఈ రికార్డింగ్‌లో గురుస్వామి అర్చన నామాలు చదువుతారు. కింది శరణాల పాఠానికి ఇంకా రికార్డింగ్ లేదు.';
+
+  @override
+  String get sannidhanamWelcome =>
+      'సన్నిధానానికి స్వాగతం. మీ పూజ ఇక్కడ ప్రారంభం.';
+
+  @override
+  String get stopDeeksha => 'ఈ దీక్షను ఆపండి';
+
+  @override
+  String get stopDeekshaConfirm =>
+      'ఈ దీక్షను ఆపాలా? ఇప్పటివరకు నమోదైన రోజులు, గుర్తులు తొలగిపోతాయి.';
+
+  @override
   String get groupsOpening =>
       'బృందాలు మకరవిళక్కు (జనవరి 14) నుండి. పూజ, జపం, ట్రాకర్లకు ఖాతా అవసరం లేదు.';
 
