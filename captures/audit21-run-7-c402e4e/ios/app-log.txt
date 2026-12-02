@@ -1,0 +1,57 @@
+KALPAM_PROOF platform=ios deviceTts=false
+KALPAM_PROOF item=8 PASS Durga's greeting shown: 'ఓం శ్రీ దుర్గాయై నమః'; Ayyappa's absent
+KALPAM_SHOT a01-item8-durga-greeting
+KALPAM_PROOF item=3 PASS 108 Saranams: text + voice-coming chip, chant-play present=false
+KALPAM_SHOT a02-item3-saranams-text-chip
+KALPAM_INPUT tap short recording (Guruswamy Archana, 16 names)
+KALPAM_PROOF item=3 PASS short recording playing: గురుస్వామి అర్చన (16 నామాలు) | స్వామి అయ్యప్ప | గురుస్వామి అర్చన (16 నామాలు) | 1/1 | playing | 10s/36s
+KALPAM_SHOT a03-item3-short-recording-playing
+KALPAM_PROOF item=2 program=ChantProgram maxPasses=11
+KALPAM_SHOT a04-item2-moola-1-of-11
+KALPAM_PROOF item=2 pass 1 / 11 at +0s
+KALPAM_PROOF item=2 pass 2 / 11 at +4s
+KALPAM_PROOF item=2 pass 3 / 11 at +12s
+KALPAM_PROOF item=2 pass 4 / 11 at +19s
+KALPAM_PROOF item=2 pass 5 / 11 at +26s
+KALPAM_PROOF item=2 pass 6 / 11 at +34s
+KALPAM_SHOT a05-item2-moola-6-of-11
+KALPAM_PROOF item=2 pass 7 / 11 at +40s
+KALPAM_PROOF item=2 pass 8 / 11 at +48s
+KALPAM_PROOF item=2 pass 9 / 11 at +55s
+KALPAM_PROOF item=2 pass 10 / 11 at +62s
+KALPAM_PROOF item=2 pass 11 / 11 at +69s
+KALPAM_PROOF item=2 PASS moola x11: passes=11, counter shows 11 / 11 = true
+KALPAM_SHOT a06-item2-moola-11-of-11
+KALPAM_PROOF item=7 PASS Hanuman plate at the top of the chant player
+KALPAM_SHOT a07-item7-plate-top
+KALPAM_PROOF item=4 PASS Chalisa at 60s: audio=61.9s singer L7 highlight L7 "Ramaduta atulita bala dhama"
+KALPAM_SHOT a08-item4-chalisa-60s
+KALPAM_PROOF item=4 PASS Chalisa at 180s: audio=181.9s singer L33 highlight L33 "Yama kubera digapala jahan te"
+KALPAM_SHOT a09-item4-chalisa-180s
+KALPAM_PROOF item=4 PASS Chalisa at 300s: audio=301.5s singer L69 highlight L69 "Tumhare bhajana rama ko pavai"
+KALPAM_SHOT a10-item4-chalisa-300s
+KALPAM_PROOF item=6 PASS Vishnu Sahasranamam: rendition switcher shown=false (alternates removed), Learn toggle hidden
+KALPAM_SHOT a11-item6-vishnu-no-switcher
+KALPAM_INPUT tap Begin (Hands-on)
+KALPAM_PROOF item=1 mode=handsOn guided=false
+KALPAM_PROOF item=1 first action step 3 deepam waits for icon deepam
+KALPAM_SHOT a12-item1-handson-waiting-start
+KALPAM_PROOF item=1 PASS Hands-on: after 60 s still on step 3 (deepam), waiting for deepam
+KALPAM_SHOT a13-item1-handson-after-60s
+KALPAM_INPUT tap switch-mode (to Watch)
+KALPAM_SHOT a14-item1-watch-playing-step
+KALPAM_PROOF item=1 PASS Watch: step 3 played by itself, moved to step 4 after 22s with no tap
+KALPAM_SHOT a15-item1-watch-next-step
+KALPAM_PROOF trace pooja closed
+KALPAM_PROOF trace item 5 start (Today tab)
+KALPAM_PROOF trace tap hero Join
+KALPAM_SHOT a16-item5-join-sheet
+KALPAM_PROOF trace tap Begin the Sankalpam
+KALPAM_PROOF item=5 PASS hero Join -> VratamScreen tracker (deekshas: ayyappa_mandala)
+KALPAM_SHOT a17-item5-tracker
+KALPAM_SHOT a18-item5-katha
+KALPAM_SHOT a19-item5-samagri
+KALPAM_SHOT a20-item5-udyapanam
+KALPAM_PROOF item=3 PASS D-A: nothing sent to a device voice in the whole run
+KALPAM_PROOF summary fails=0 
+KALPAM_REPORT done
