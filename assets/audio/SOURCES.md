@@ -56,8 +56,9 @@ in this folder.
   https://www.youtube.com/watch?v=MfxsA460LiE — CC-BY
 - Sai Baba Chalisa (Telugu) — my Devotional Life —
   https://www.youtube.com/watch?v=uMMYWHcMalQ — CC-BY
-- Lord Sai Baba Telugu Devotional Songs — Swansea Creations —
-  https://www.youtube.com/watch?v=ge3-d9DHfug — CC-BY
+- Sai Baba Ashtottara Shatanamavali (one 108-name cycle, 0:00–12:47 of
+  "Lord Sai Baba Telugu Devotional Songs") — Swansea Creations —
+  https://www.youtube.com/watch?v=ge3-d9DHfug — CC-BY (excerpt)
 
 ## Guruswamy voice (Kalpam's own)
 

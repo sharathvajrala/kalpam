@@ -15,10 +15,18 @@
  "verifiedBy": null,
  "complete": false,
  "audio": {
-  "sung": "placeholder://audio/stotra/sai_baba_ashtottaram/sung",
+  "sung": "manifest://audio.cc.sai_ashtottaram",
   "alternates": [],
   "learn": "placeholder://audio/stotra/sai_baba_ashtottaram/learn"
  },
+ "license": [
+  {
+   "holder": "Swansea Creations (YouTube)",
+   "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
+   "source": "https://www.youtube.com/watch?v=ge3-d9DHfug",
+   "track": "audio.cc.sai_ashtottaram"
+  }
+ ],
  "lines": [
   {
    "id": "l1",
@@ -26,7 +34,11 @@
    "translit": "Om Sainathaya Namaha",
    "meaning": {
     "en": "To Sainath"
-   }
+   },
+   "tSung": [
+    0,
+    8160
+   ]
   },
   {
    "id": "l2",
@@ -34,7 +46,11 @@
    "translit": "Om Lakshminarayanaya Namaha",
    "meaning": {
     "en": "To the one who is Lakshmi Narayana"
-   }
+   },
+   "tSung": [
+    8160,
+    14760
+   ]
   },
   {
    "id": "l3",
@@ -42,7 +58,11 @@
    "translit": "Om Krishnarama shiva marutyadi rupaya Namaha",
    "meaning": {
     "en": "To the one seen as Krishna, Rama, Shiva and Hanuman"
-   }
+   },
+   "tSung": [
+    14760,
+    23400
+   ]
   },
   {
    "id": "l4",
@@ -50,7 +70,11 @@
    "translit": "Om Sheshashayine Namaha",
    "meaning": {
     "en": "To the one who rests on Shesha"
-   }
+   },
+   "tSung": [
+    23400,
+    30600
+   ]
   },
   {
    "id": "l5",
@@ -58,7 +82,11 @@
    "translit": "Om Godavaritata shiradivasine Namaha",
    "meaning": {
     "en": "To the dweller of Shirdi near the Godavari"
-   }
+   },
+   "tSung": [
+    30600,
+    39140
+   ]
   },
   {
    "id": "l6",
@@ -66,7 +94,11 @@
    "translit": "Om Bhaktahrudalayaya Namaha",
    "meaning": {
     "en": "To the one who lives in devotees' hearts"
-   }
+   },
+   "tSung": [
+    39140,
+    46040
+   ]
   },
   {
    "id": "l7",
@@ -74,7 +106,11 @@
    "translit": "Om Sarvahrunnilayaya Namaha",
    "meaning": {
     "en": "To the one who dwells in every heart"
-   }
+   },
+   "tSung": [
+    46040,
+    52700
+   ]
   },
   {
    "id": "l8",
@@ -82,7 +118,11 @@
    "translit": "Om Bhutavasaya Namaha",
    "meaning": {
     "en": "To the abode of all beings"
-   }
+   },
+   "tSung": [
+    52700,
+    58980
+   ]
   },
   {
    "id": "l9",
@@ -90,7 +130,11 @@
    "translit": "Om Bhutabhavishyadbhavavarjitaya Namaha",
    "meaning": {
     "en": "To the one beyond past and future"
-   }
+   },
+   "tSung": [
+    58980,
+    67200
+   ]
   },
   {
    "id": "l10",
@@ -98,7 +142,11 @@
    "translit": "Om Kalatitaya Namaha",
    "meaning": {
     "en": "To the one beyond time"
-   }
+   },
+   "tSung": [
+    67200,
+    73300
+   ]
   },
   {
    "id": "l11",
@@ -106,7 +154,11 @@
    "translit": "Om Kalaya Namaha",
    "meaning": {
     "en": "To Time itself"
-   }
+   },
+   "tSung": [
+    73300,
+    78960
+   ]
   },
   {
    "id": "l12",
@@ -114,7 +166,11 @@
    "translit": "Om Kalakalaya Namaha",
    "meaning": {
     "en": "To the Lord of time"
-   }
+   },
+   "tSung": [
+    78960,
+    84460
+   ]
   },
   {
    "id": "l13",
@@ -122,7 +178,11 @@
    "translit": "Om Kaladarpadamanaya Namaha",
    "meaning": {
     "en": "To the one who humbles death"
-   }
+   },
+   "tSung": [
+    84460,
+    91620
+   ]
   },
   {
    "id": "l14",
@@ -130,7 +190,11 @@
    "translit": "Om Mrutyunjayaya Namaha",
    "meaning": {
     "en": "To the conqueror of death"
-   }
+   },
+   "tSung": [
+    91620,
+    97820
+   ]
   },
   {
    "id": "l15",
@@ -138,7 +202,11 @@
    "translit": "Om Amartyaya Namaha",
    "meaning": {
     "en": "To the immortal one"
-   }
+   },
+   "tSung": [
+    97820,
+    104980
+   ]
   },
   {
    "id": "l16",
@@ -146,7 +214,11 @@
    "translit": "Om Martyabhayapradaya Namaha",
    "meaning": {
     "en": "To the one who frees mortals from fear"
-   }
+   },
+   "tSung": [
+    104980,
+    111980
+   ]
   }
  ]
 }

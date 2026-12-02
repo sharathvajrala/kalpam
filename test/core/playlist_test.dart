@@ -2,7 +2,23 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kalpam/core/chant/playlist.dart';
+import 'package:kalpam/core/content/models.dart';
 import 'package:kalpam/core/content/pack_repository.dart';
+
+/// The controller's own fixture: a two-line item (no shipped bhajan carries
+/// the old `lyrics` lines any more; the app shows songLyrics instead).
+BhajanItem _two(String id) => BhajanItem.fromJson({
+      'schema': 'kalpam.bhajan/1',
+      'id': id,
+      'version': 1,
+      'title': {'en': id},
+      'deityIds': ['shiva'],
+      'audio': 'placeholder://audio/bhajan/$id',
+      'lyrics': [
+        {'te': 'ఓం నమః శివాయ', 'translit': 'Om Namah Shivaya'},
+        {'te': 'హర హర మహాదేవ', 'translit': 'Hara Hara Mahadeva'},
+      ],
+    });
 
 void main() {
   late PackRepository repo;
@@ -10,7 +26,9 @@ void main() {
 
   test('bhajans reset: every shipped bhajan is a licensed recording', () {
     expect(repo.bhajans, isNotEmpty);
-    for (final id in ['shiva', 'sai_baba', 'subrahmanya']) {
+    // Shiva's only bhajan (a 5 s mantra clip) left Bhajans (verification, 30 Nov 2026).
+    expect(repo.deities['shiva']!.bhajans.where(repo.bhajans.containsKey), isEmpty);
+    for (final id in ['sai_baba', 'subrahmanya']) {
       expect(repo.deities[id]!.bhajans.where(repo.bhajans.containsKey), isNotEmpty, reason: id);
     }
     for (final b in repo.bhajans.values) {
@@ -21,7 +39,7 @@ void main() {
   });
 
   test('playlist auto-advances through the set and stops at the end', () {
-    final items = ['shiva_panchakshari', 'shiva_panchakshari'].map((id) => repo.bhajans[id]!).toList();
+    final items = [_two('a'), _two('b')];
     final p = BhajanPlaylist(items);
     p.play();
     var guard = 0;
@@ -36,7 +54,7 @@ void main() {
   });
 
   test('loop returns to the first bhajan; next and previous wrap', () {
-    final items = ['shiva_panchakshari', 'shiva_panchakshari'].map((id) => repo.bhajans[id]!).toList();
+    final items = [_two('a'), _two('b')];
     final p = BhajanPlaylist(items, loop: true)..play();
     var guard = 0;
     while (p.index == 0 && guard++ < 10000) {

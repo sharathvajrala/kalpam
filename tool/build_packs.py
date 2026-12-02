@@ -94,10 +94,13 @@ def numbered_lines(f):
                 out[int(n)] = text.strip()
     return out
 
-def full_text(sid):
+def full_text(sid, per_line=False):
     """A verified full text with its Telugu variant and measured cues
     (content/lyrics/<id>.md + <id>-te.md + <id>.cues.json, the Chalisa
-    format, supplied by Puppy 30 Nov 2026). Returns (lines, songLyrics)."""
+    format, supplied by Puppy 30 Nov 2026). Returns (lines, songLyrics).
+    per_line (bhajans, bhajan verification 30 Nov 2026): every line is its
+    own unit with its own measured cue, so the highlight follows the
+    singing line by line (cue count == line count)."""
     roman = numbered_lines(LYRICS / f"{sid}.md")
     if not roman:
         return None
@@ -117,7 +120,8 @@ def full_text(sid):
                 ln["tSung"] = [round(starts[i] * 1000), round(end * 1000)]
         lines.append(ln)
     # Units of two half-lines (doha / chaupai) are the song's verses.
-    pairs = [list(range(k, min(k + 2, n + 1))) for k in range(1, n + 1, 2)]
+    step = 1 if per_line else 2
+    pairs = [list(range(k, min(k + step, n + 1))) for k in range(1, n + 1, step)]
     song = {"script": "iast", "source": f"content/lyrics/{sid}.md",
             "verses": [[roman[i] for i in u] for u in pairs],
             "teVerses": [[te.get(i, roman[i]) for i in u] for u in pairs] if te else None}
@@ -127,7 +131,7 @@ def full_text(sid):
 
 def write(rel, obj):
     sid = obj.get("id", "") if isinstance(obj, dict) else ""
-    if rel.startswith(("stotras/", "bhajans/")) and (ft := full_text(sid)):
+    if rel.startswith(("stotras/", "bhajans/")) and (ft := full_text(sid, per_line=rel.startswith("bhajans/"))):
         lines, sl = ft
         if rel.startswith("stotras/"):
             # Build-21 R1: the verified full text REPLACES the sample; the
@@ -138,6 +142,11 @@ def write(rel, obj):
                     l["meaning"] = old[l["translit"]]
             obj = {**obj, "lines": lines, "complete": True, "verifiedBy": "Puppy (content/lyrics, 30 Nov 2026)",
                    "source": obj.get("source", "").split(" Opening portion")[0] + f" Full text: content/lyrics/{sid}.md (Puppy, verified); line timings measured from the recording ({sid}.cues.json)."}
+        else:
+            # Bhajan verification (30 Nov 2026) fix 1: the supplied text,
+            # Telugu script and measured cues make the script verified.
+            obj = {**obj, "lyricsVerified": True, "lines": lines,
+                   "source": f"Full text: content/lyrics/{sid}.md (Puppy, verified against this recording, audits/BHAJAN-VERIFICATION-2026-11-30.md); line timings measured from the recording ({sid}.cues.json)."}
         obj = {**obj, "songLyrics": sl}
     elif rel.startswith(("stotras/", "bhajans/")) and isinstance(obj, dict) and (sl := song_lyrics(sid)):
         if (tv := te_verses(sid)) and sl.get("script") != "te":
@@ -423,7 +432,7 @@ RITUALS = {
  "subrahmanya": {"purpose": L("for good health and victory over difficulties", "ఆరోగ్య సిద్ధ్యర్థం, సర్వ కష్ట నివారణార్థం"),
                  "suprabhatam": None, "archana": "subrahmanya_ashtottaram", "shortCount": 16, "eveningChant": None},
  "sai_baba": {"purpose": L("for faith and patience (shraddha and saburi)", "శ్రద్ధా సబూరీ సిద్ధ్యర్థం"),
-              "suprabhatam": None, "archana": "sai_baba_ashtottaram", "shortCount": 16, "eveningChant": "sai_baba_namajapam", "afterArchana": ["guru_stotram", "sai_telugu_songs"]},
+              "suprabhatam": None, "archana": "sai_baba_ashtottaram", "shortCount": 16, "eveningChant": "sai_baba_namajapam", "afterArchana": ["guru_stotram", "sai_saranam"]},
  "surya": {"purpose": L("for long life, good health and a bright mind", "ఆయురారోగ్య తేజస్సిద్ధ్యర్థం"),
            "suprabhatam": None, "morningChant": "aditya_hridayam", "morningOffering": "arghyam",
            "archana": "surya_dwadasa_namavali", "shortCount": 12, "eveningChant": "surya_dwadasa_namavali"},
@@ -480,6 +489,10 @@ RECORDED = {
  "lalitha_sahasranamam": ["audio.cc.lalitha_sahasranamam"],
  "gayatri_mantra": ["audio.free.gayatri_mantra"],
  "maha_mrityunjaya": ["audio.free.maha_mrityunjaya"],
+ # Founder, 1 Dec 2026: one 108-name cycle cut from the Sai Ashtottara loop
+ # plays EVERYWHERE the Sai Ashtottaram appears (Grantham, Thursday ritual
+ # Archana, sanctum Archana, My God -> Chanting, Bhajans). One file, no variants.
+ "sai_baba_ashtottaram": ["audio.cc.sai_ashtottaram"],
 }
 
 # Short-form archana recordings (the ritual's Short 16), Guruswamy: each
@@ -522,8 +535,10 @@ EXTRA_BHAJANS = {"venkateswara": ["govinda_namalu", "hare_rama_maha_mantra"], "s
 # Founder decision, 29 Nov 2026 (bhajans reset): the Bhajans tab holds only
 # the recordings delivered in PR 1. A bhajan without a bundled recording is
 # not shipped (no TTS-read bhajans, no placeholder tracks).
-SHIPPED_BHAJANS = {"shiva_panchakshari", "guru_stotram", "sai_saranam", "sai_baba_chalisa", "sai_telugu_songs",
-                   "lakshmi_aarti", "subrahmanya_ahvanam"}
+# Bhajan verification (30 Nov 2026, audits/BHAJAN-VERIFICATION-2026-11-30.md):
+# shiva_panchakshari (one 5 s "Om Namah Shivaya" clip) and sai_telugu_songs
+# (a 64-min Sai Ashtottara Namavali loop, not songs) are out of Bhajans.
+SHIPPED_BHAJANS = {"guru_stotram", "sai_saranam", "sai_baba_chalisa", "lakshmi_aarti", "subrahmanya_ahvanam"}
 
 def keep_bhajans(ids):
     return [b for b in ids if b in SHIPPED_BHAJANS]
@@ -546,15 +561,36 @@ for d in DEITIES:
 
 # --------------------------------------------------------------- stotras
 
+# Recordings played ONLY by the Grantham chant player (audio.grantham), never
+# by a ritual, the sanctum Archana or the Bhajans tab. Empty: the Sai
+# Ashtottaram cycle was Grantham-only for an hour, then the founder put it on
+# every surface (RECORDED above, 1 Dec 2026).
+GRANTHAM_ONLY = {}
+# Measured starts (s) of the pack's lines in that recording (speech
+# recognition word timings, captures/bhajan-verification/SAI-ASHTOTTARAM-CYCLE.md).
+GRANTHAM_CUES = {"sai_baba_ashtottaram": [0.0, 8.16, 14.76, 23.40, 30.60, 39.14, 46.04, 52.70, 58.98,
+                                          67.20, 73.30, 78.96,  # names 10-12: estimated (glued recognition words)
+                                          84.46, 91.62, 97.82, 104.98,
+                                          111.98]}  # end of name 16 = name 17 starts
+
 def stotra(sid, title, deities, cat, days, source, lines, complete=False):
+    recs = RECORDED.get(sid, []) + ([GRANTHAM_ONLY[sid]] if sid in GRANTHAM_ONLY else [])
+    cues = GRANTHAM_CUES.get(sid)
+    rows = []
+    for i, (te, tr, m) in enumerate(lines):
+        row = {"id": f"l{i+1}", "te": te, "translit": tr, "meaning": m}
+        if cues and i + 1 < len(cues):
+            row["tSung"] = [round(cues[i] * 1000), round(cues[i + 1] * 1000)]
+        rows.append(row)
     write(f"stotras/{sid}.json", {"schema": "kalpam.stotra/1", "id": sid, "version": 1, "title": title,
         "deityIds": deities, "category": cat, "parayanamDays": days, "source": source, "verifiedBy": None,
         "complete": complete,
         "audio": {"sung": rec(RECORDED[sid][0]) if sid in RECORDED else f"placeholder://audio/stotra/{sid}/sung",
                   **({"short": rec(SHORT_RECORDING[sid])} if sid in SHORT_RECORDING else {}),
+                  **({"grantham": rec(GRANTHAM_ONLY[sid])} if sid in GRANTHAM_ONLY else {}),
                   "alternates": [rec(x) for x in RECORDED.get(sid, [])[1:]], "learn": f"placeholder://audio/stotra/{sid}/learn"},
-        **({"license": [lic(x) for x in RECORDED[sid]]} if sid in RECORDED else ({"license": [lic(SHORT_RECORDING[sid])]} if sid in SHORT_RECORDING else {})),
-        "lines": [{"id": f"l{i+1}", "te": te, "translit": tr, "meaning": m} for i, (te, tr, m) in enumerate(lines)]})
+        **({"license": [lic(x) for x in recs]} if recs else ({"license": [lic(SHORT_RECORDING[sid])]} if sid in SHORT_RECORDING else {})),
+        "lines": rows})
 
 SAR = [
  ("స్వామియే శరణం అయ్యప్ప", "Swamiye saranam Ayyappa", L("Lord, you are my refuge, Ayyappa", "స్వామీ, నీవే నాకు శరణు")),
@@ -618,15 +654,26 @@ stotra("hanuman_chalisa", L("Hanuman Chalisa", "హనుమాన్ చాల�
 ])
 
 # --------------------------------------------------------------- bhajans (traditional chants; audio to be commissioned)
-def bhajan(bid, title, deities, lines, seasons, dur, source="Traditional chant (public domain). Lyrics pending verification; recording to be commissioned.", verified=False, track=None):
+def bhajan(bid, title, deities, lines, seasons, dur, source="Traditional chant (public domain). Lyrics pending verification; recording to be commissioned.", verified=False, track=None,
+           language="te", kind="song", chant=None):
     if bid not in SHIPPED_BHAJANS or not track:
         return
     t = MANIFEST[track] if track else None
-    write(f"bhajans/{bid}.json", {"schema": "kalpam.bhajan/1", "id": bid, "version": 1, "title": title, "deityIds": deities,
-        "language": "te", "artist": t["artist"] if t else "commissioned", "audio": rec(track) if track else f"placeholder://audio/bhajan/{bid}",
+    obj = {"schema": "kalpam.bhajan/1", "id": bid, "version": 1, "title": title, "deityIds": deities,
+        "language": language, "kind": kind, "artist": t["artist"] if t else "commissioned", "audio": rec(track) if track else f"placeholder://audio/bhajan/{bid}",
         "license": lic(track) if track else None,
         "durationSec": (t.get("duration_sec") or dur) if t else dur, "seasons": seasons, "source": source, "lyricsVerified": verified,
-        "lyrics": [{"te": te, "translit": tr} for te, tr in lines]})
+        "lyrics": [{"te": te, "translit": tr} for te, tr in lines]}
+    if chant:
+        # A nama-japa chant (bhajan verification 30 Nov 2026, fix 6): the
+        # script is the one name, shown once per sung block, highlighted
+        # from the block's measured start. No multi-line lyrics.
+        (en, te), blocks = chant
+        obj["songLyrics"] = {"script": "iast", "source": "audits/BHAJAN-VERIFICATION-2026-11-30.md (item 5)",
+                             "verses": [[en] for _ in blocks], "teVerses": [[te] for _ in blocks],
+                             "cues": [round(a * 1000) for a, _ in blocks]}
+        obj["chantBlocks"] = [[round(a * 1000), round(b * 1000)] for a, b in blocks]
+    write(f"bhajans/{bid}.json", obj)
 
 bhajan("ayyappa_saranaghosham", L("Saranaghosham (call and response)", "శరణఘోష"), ["ayyappa"], [
  ("స్వామియే — శరణం అయ్యప్ప", "Swamiye — Saranam Ayyappa"),
@@ -929,12 +976,18 @@ stotra("sai_baba_namajapam", L("Om Sai Ram Namajapam", "ఓం సాయి ర�
 
 # Recording-only songs (no lyrics bundled yet; the recording carries them).
 REC_ONLY = "Recording only: lyrics to follow after verification. See Audio credits for the recording's licence."
-bhajan("guru_stotram", L("Guru Stotram", "గురు స్తోత్రం"), ["sai_baba"], [], [], 240, source=REC_ONLY, track="audio.free.guru_stotram")
+bhajan("guru_stotram", L("Guru Stotram", "గురు స్తోత్రం"), ["sai_baba"], [], [], 240, source=REC_ONLY, track="audio.free.guru_stotram", language="sa")
 bhajan("sai_saranam", L("Sai Saranam", "సాయి శరణం"), ["sai_baba"], [], [], 300, source=REC_ONLY, track="audio.cc.sai_saranam")
 bhajan("sai_baba_chalisa", L("Sai Baba Chalisa (Telugu)", "సాయిబాబా చాలీసా"), ["sai_baba"], [], [], 600, source=REC_ONLY, track="audio.cc.sai_baba_chalisa_telugu")
-bhajan("sai_telugu_songs", L("Sai Baba Telugu devotional songs", "సాయిబాబా తెలుగు భక్తి గీతాలు"), ["sai_baba"], [], [], 1800, source=REC_ONLY, track="audio.cc.sai_telugu_songs")
-bhajan("lakshmi_aarti", L("Lakshmi Aarti", "లక్ష్మీ హారతి"), ["lakshmi", "durga"], [], [], 240, source=REC_ONLY, track="audio.free.lakshmi_aarti")
-bhajan("subrahmanya_ahvanam", L("Subrahmanya Ahvanam", "సుబ్రహ్మణ్య ఆవాహనం"), ["subrahmanya"], [], [], 120, source=REC_ONLY, track="audio.free.subrahmanya_chant")
+# sai_telugu_songs: pulled from Bhajans (a mislabelled Ashtottara loop). Its
+# full 64-min track is no longer bundled; one 108-name cycle cut from it is the
+# Grantham Sai Ashtottaram (GRANTHAM_ONLY below, founder 1 Dec 2026).
+bhajan("lakshmi_aarti", L("Lakshmi Aarti", "లక్ష్మీ హారతి"), ["lakshmi", "durga"], [], [], 240, source=REC_ONLY, track="audio.free.lakshmi_aarti",
+       language="hi")  # Hindi aarti, title unchanged; script only after the Appendix B proof-listen
+bhajan("subrahmanya_ahvanam", L("Subrahmanya Ahvanam", "సుబ్రహ్మణ్య ఆవాహనం"), ["subrahmanya"], [], [], 120,
+       source="Nama-japa chant: the name \"Subrahmanyam\" sung in three blocks (0-28 s, 43-58 s, 76-97 s), verified against the recording (audits/BHAJAN-VERIFICATION-2026-11-30.md).",
+       verified=True, track="audio.free.subrahmanya_chant", kind="chant",
+       chant=(("Subrahmanyam", "సుబ్రహ్మణ్యం"), [(0, 28), (43, 58), (76, 97)]))
 
 stotra("gayatri_mantra", L("Gayatri Mantram", "గాయత్రీ మంత్రం"), ["surya"], "mantram", [7],
        "Rig Veda 3.62.10 (public domain). Full mantra; pending pandit verification.", [
@@ -985,7 +1038,7 @@ for d in [
         # 8-icon flow, so the light packs carry the 5-minute nitya pooja too
         # (mantra = the pack's own greeting; voice slots stay silent until
         # Guruswamy files exist).
-        "poojas": [pooja({**d, "mantra": d["greeting"]}, "nitya5")], "chantings": d["chantings"], "stotras": d["stotras"], "bhajans": keep_bhajans(["sai_namo_namah", "sai_saranam", "sai_baba_chalisa", "sai_telugu_songs", "guru_stotram"]) if d["id"] == "sai_baba" else [],
+        "poojas": [pooja({**d, "mantra": d["greeting"]}, "nitya5")], "chantings": d["chantings"], "stotras": d["stotras"], "bhajans": keep_bhajans(["sai_namo_namah", "sai_saranam", "sai_baba_chalisa", "guru_stotram"]) if d["id"] == "sai_baba" else [],
         "rituals": RITUALS[d["id"]], "status": "light",
     })
 

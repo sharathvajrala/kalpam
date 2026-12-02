@@ -33,7 +33,8 @@ class Recitation {
   /// Founder decision D-A (30 Nov 2026): no device-TTS voice. A stotra is
   /// "heard" only when one of its own recordings is bundled; otherwise its
   /// text is shown with the "voice coming" chip and NO play affordance.
-  static bool hasRecording(StotraItem s) => recordingFor(s.sung) != null || s.alternates.any((a) => recordingFor(a) != null);
+  static bool hasRecording(StotraItem s) =>
+      recordingFor(s.granthamSung) != null || recordingFor(s.sung) != null || s.alternates.any((a) => recordingFor(a) != null);
 
   /// Its own recording, or its short-form Archana recording (108 Saranams:
   /// Guruswamy's 16-name Archana).
@@ -44,7 +45,8 @@ class Recitation {
   static StotraItem? firstHeard(Iterable<String> ids, Map<String, StotraItem> stotras) {
     for (final id in ids) {
       final s = stotras[id];
-      if (s != null && hasRecording(s)) return s;
+      // Its own recording, not a Grantham-only one (founder, 1 Dec 2026).
+      if (s != null && (recordingFor(s.sung) != null || s.alternates.any((a) => recordingFor(a) != null))) return s;
     }
     return null;
   }

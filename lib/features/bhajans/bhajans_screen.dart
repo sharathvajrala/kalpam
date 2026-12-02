@@ -113,7 +113,11 @@ class _BhajanTile extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               BiL(bhajan.title, style: tt.titleSmall),
-              Text(context.l.aboutMin((bhajan.durationSec / 60).round()), style: tt.bodySmall?.copyWith(color: K.inkSoft)),
+              Text(
+                  bhajan.isChant
+                      ? '${AppScope.of(context).lang == 'te' ? 'నామ జపం' : 'Chant'} · ${context.l.aboutMin((bhajan.durationSec / 60).round())}'
+                      : context.l.aboutMin((bhajan.durationSec / 60).round()),
+                  style: tt.bodySmall?.copyWith(color: K.inkSoft)),
             ]),
           ),
           const Icon(Icons.play_circle_outline, color: K.maroon),

@@ -10,6 +10,7 @@
   "subrahmanya"
  ],
  "language": "te",
+ "kind": "chant",
  "artist": "Wikimedia Commons contributor (see source page)",
  "audio": "manifest://audio.free.subrahmanya_chant",
  "license": {
@@ -20,7 +21,52 @@
  },
  "durationSec": 97,
  "seasons": [],
- "source": "Recording only: lyrics to follow after verification. See Audio credits for the recording's licence.",
- "lyricsVerified": false,
- "lyrics": []
+ "source": "Nama-japa chant: the name \"Subrahmanyam\" sung in three blocks (0-28 s, 43-58 s, 76-97 s), verified against the recording (audits/BHAJAN-VERIFICATION-2026-11-30.md).",
+ "lyricsVerified": true,
+ "lyrics": [],
+ "songLyrics": {
+  "script": "iast",
+  "source": "audits/BHAJAN-VERIFICATION-2026-11-30.md (item 5)",
+  "verses": [
+   [
+    "Subrahmanyam"
+   ],
+   [
+    "Subrahmanyam"
+   ],
+   [
+    "Subrahmanyam"
+   ]
+  ],
+  "teVerses": [
+   [
+    "సుబ్రహ్మణ్యం"
+   ],
+   [
+    "సుబ్రహ్మణ్యం"
+   ],
+   [
+    "సుబ్రహ్మణ్యం"
+   ]
+  ],
+  "cues": [
+   0,
+   43000,
+   76000
+  ]
+ },
+ "chantBlocks": [
+  [
+   0,
+   28000
+  ],
+  [
+   43000,
+   58000
+  ],
+  [
+   76000,
+   97000
+  ]
+ ]
 }

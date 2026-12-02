@@ -1,0 +1,37 @@
+name: Sai Ashtottaram cycle finder
+
+# Founder decision (1 Dec 2026): locate one complete 108-name cycle in the
+# Sai Ashtottara Namavali track (speech recognition with word timings).
+# Trigger: push a change to .github/sai-cycle-run.txt (lines: "range START END LANG").
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/sai-cycle-run.txt
+
+permissions:
+  contents: read
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Transcribe
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q faster-whisper
+          mkdir -p out
+          line=$(grep '^range ' .github/sai-cycle-run.txt | sed -n "$(( ${{ matrix.part }} + 1 ))p")
+          [ -z "$line" ] && exit 0
+          set -- $line
+          python3 tool/sai_cycle_transcribe.py out assets/audio/sai-ashtottaram.mp3 $2 $3 $4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sai-cycle-${{ matrix.part }}
+          path: out/

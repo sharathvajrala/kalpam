@@ -222,17 +222,18 @@
    "encoding": "64 kbps mono (long track; re-encoded from the 128 kbps conversion to fit the Play download limit, 28 Nov 2026)"
   },
   {
-   "id": "audio.cc.sai_telugu_songs",
-   "title": "Lord Sai Baba Telugu Devotional Songs (compilation)",
-   "file": "assets/audio/sai-telugu-songs.mp3",
-   "duration_sec": 3840,
-   "usage": "Sai Baba pack Thursday playlist source; compilation - builder may split into individual songs.",
+   "id": "audio.cc.sai_ashtottaram",
+   "title": "Sai Baba Ashtottara Shatanamavali (one 108-name cycle)",
+   "file": "assets/audio/sai-ashtottaram.mp3",
+   "duration_sec": 767,
+   "usage": "Sai Baba Ashtottaram on every surface (founder, 1 Dec 2026): Grantham, Thursday ritual Archana, sanctum Archana, My God chanting, Bhajans. One file.",
    "source_url": "https://www.youtube.com/watch?v=ge3-d9DHfug",
    "source_page": "https://www.youtube.com/watch?v=ge3-d9DHfug",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Swansea Creations (YouTube)",
-   "sha256_mp3_prefix": "f8da3cf1d2680fc6",
-   "encoding": "64 kbps mono (long track; re-encoded from the 128 kbps conversion to fit the Play download limit, 28 Nov 2026)"
+   "derived_from": "Cut from the 3840 s Sai Ashtottara Namavali loop at this source (published as 'Lord Sai Baba Telugu Devotional Songs'): 0.00 s to 767.25 s, the first of five identical 767.08 s cycles, name 1 'Om Sri Sainathaya namah' at 0 s through name 108 'Om Sri Samartha Sadguru Sainathaya namah' (~751 s) and its closing 'Sri Sachchidananda Sadguru Sainath Maharaj ki jai', ending in the gap before the next cycle's first name (~767.35 s); 100 ms fade-out. See captures/bhajan-verification/SAI-ASHTOTTARAM-CYCLE.md.",
+   "sha256_mp3_prefix": "c70c2636cd306d11",
+   "encoding": "64 kbps mono"
   },
   {
    "id": "audio.gs.ayyappa.step_01",

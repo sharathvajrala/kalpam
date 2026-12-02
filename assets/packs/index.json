@@ -28,18 +28,6 @@
    "schema": "kalpam.bhajan/1"
   },
   {
-   "path": "bhajans/sai_telugu_songs.json",
-   "id": "sai_telugu_songs",
-   "version": 1,
-   "schema": "kalpam.bhajan/1"
-  },
-  {
-   "path": "bhajans/shiva_panchakshari.json",
-   "id": "shiva_panchakshari",
-   "version": 1,
-   "schema": "kalpam.bhajan/1"
-  },
-  {
    "path": "bhajans/subrahmanya_ahvanam.json",
    "id": "subrahmanya_ahvanam",
    "version": 1,

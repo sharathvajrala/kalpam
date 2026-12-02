@@ -12,7 +12,7 @@ import '../../core/voice/recitation.dart';
 
 /// One song in the Bhajans tab: a bhajan or a recorded stotra / keertana.
 class _Song {
-  _Song({required this.id, required this.title, required this.deityIds, required this.audio, this.lyrics});
+  _Song({required this.id, required this.title, required this.deityIds, required this.audio, this.lyrics, this.isChant = false});
   final String id;
   final LocalizedText title;
   final List<String> deityIds;
@@ -20,6 +20,9 @@ class _Song {
 
   /// Only text supplied in `content/lyrics/<id>.md`; never sample lyrics.
   final SongLyrics? lyrics;
+
+  /// A nama-japa chant: the one name, shown once per sung block.
+  final bool isChant;
 }
 
 /// Bhajan player (founder's brief, 29 Nov 2026): the recording plays from
@@ -70,7 +73,7 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> {
       if (!ids.contains(first)) ids.insert(0, first);
       _items = [
         for (final id in ids)
-          if (repo.bhajans[id] case final b?) _Song(id: b.id, title: b.title, deityIds: b.deityIds, audio: b.audio, lyrics: b.songLyrics),
+          if (repo.bhajans[id] case final b?) _Song(id: b.id, title: b.title, deityIds: b.deityIds, audio: b.audio, lyrics: b.songLyrics, isChant: b.isChant),
       ];
       start = ids.indexOf(first);
     }
@@ -194,6 +197,17 @@ class _BhajanPlayerScreenState extends State<BhajanPlayerScreen> {
         textAlign: TextAlign.center,
         style: tt.titleMedium?.copyWith(color: K.inkSoft),
       ),
+      if (s.isChant) ...[
+        const SizedBox(height: 6),
+        Text(
+          app.lang == 'te'
+              ? 'నామ జపం: ఒకే నామం, ${s.lyrics?.verses.length ?? 1} భాగాలుగా'
+              : 'Chant: one name, sung in ${s.lyrics?.verses.length ?? 1} blocks',
+          key: const ValueKey('bhajan-chant'),
+          textAlign: TextAlign.center,
+          style: tt.bodyMedium?.copyWith(color: K.inkSoft),
+        ),
+      ],
     ];
     final lyrics = s.lyrics;
     return Scaffold(

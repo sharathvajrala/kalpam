@@ -501,6 +501,7 @@ class StotraItem {
     required this.complete,
     this.alternates = const [],
     this.shortSung = MediaRef.none,
+    this.granthamSung = MediaRef.none,
     this.songLyrics,
   });
   final String id;
@@ -518,6 +519,11 @@ class StotraItem {
 
   /// The short-form archana recording (the ritual's Short 16), if any.
   final MediaRef shortSung;
+
+  /// A recording played ONLY by the Grantham chant player (founder, 1 Dec
+  /// 2026: the Sai Ashtottaram's one 108-name cycle). The rituals, the
+  /// sanctum Archana and the Bhajans tab never pick it up.
+  final MediaRef granthamSung;
   final List<TextLine> lines;
 
   /// false while only a verified sample is bundled (ASSETS_TODO.md).
@@ -542,6 +548,7 @@ class StotraItem {
       learn: _media(audio['learn']),
       alternates: [for (final a in (audio['alternates'] as List? ?? const [])) MediaRef(a.toString())],
       shortSung: _media(audio['short']),
+      granthamSung: _media(audio['grantham']),
       lines: _list(j['lines'], TextLine.fromJson),
       complete: j['complete'] as bool? ?? false,
       songLyrics: SongLyrics.fromJson(j['songLyrics']),
@@ -564,12 +571,20 @@ class BhajanItem {
     this.source = '',
     this.lyricsVerified = false,
     this.songLyrics,
+    this.isChant = false,
   });
   final String id;
   final int version;
   final LocalizedText title;
   final List<String> deityIds;
+
+  /// The language that is sung: 'te', 'sa' (Guru Stotram), 'hi' (Lakshmi
+  /// Aarti), per the bhajan verification of 30 Nov 2026.
   final String language;
+
+  /// A nama-japa chant (one name sung in blocks), not a song with lyrics
+  /// (`"kind": "chant"`, e.g. Subrahmanya Ahvanam).
+  final bool isChant;
   final String source;
 
   /// false until the lyrics are verified (the UI shows a "Sample" flag).
@@ -604,6 +619,7 @@ class BhajanItem {
       source: j['source'] as String? ?? '',
       lyricsVerified: j['lyricsVerified'] as bool? ?? false,
       songLyrics: SongLyrics.fromJson(j['songLyrics']),
+      isChant: j['kind'] == 'chant',
     );
   }
 }

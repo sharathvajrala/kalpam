@@ -60,7 +60,7 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> {
       japa: JapaCounter(target: app.japaTarget(_stotra.id), initial: app.japaCount(_stotra.id)),
     );
     _recordings = [
-      for (final r in [_stotra.sung, ..._stotra.alternates]) ?Recitation.recordingFor(r),
+      for (final r in [_stotra.granthamSung, _stotra.sung, ..._stotra.alternates]) ?Recitation.recordingFor(r),
     ];
     // The bundled recording when there is one; otherwise the placeholder
     // voice reads each line (flagged on screen).
@@ -110,6 +110,14 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> {
   DeityPack? get _deity => _stotra.deityIds.isEmpty ? null : _app.repo.deities[_stotra.deityIds.first];
 
   bool get _hasLearn => Recitation.recordingFor(_stotra.learn) != null;
+
+  /// Past the last measured line of an incomplete text (the recording
+  /// carries more than the screen shows).
+  bool get _beyondText {
+    if (_stotra.complete || !_program.usesRecording || _stotra.lines.isEmpty) return false;
+    final end = _stotra.lines.last.tSung?.$2;
+    return end != null && _program.position.inMilliseconds >= end;
+  }
 
   ChantProgram _make() => ChantProgram(
     id: 'stotra:${_stotra.id}#$_rendition',
@@ -272,6 +280,18 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> {
               if (!_program.usesRecording) PlaceholderChip(context.l.placeholderVoice, key: const ValueKey('voice-coming-chip')),
             ],
           ),
+          // The recording goes on past the names on screen (Sai Ashtottaram:
+          // 16 shown, 108 sung): say so instead of leaving a line lit.
+          if (_beyondText) ...[
+            const SizedBox(height: 10),
+            Text(
+              _app.lang == 'te'
+                  ? 'ఇప్పుడు మిగిలిన నామాలు పఠిస్తున్నారు; వాటి పాఠం త్వరలో.'
+                  : 'The remaining names are being chanted now; their text is coming.',
+              key: const ValueKey('chant-beyond-text'),
+              style: tt.bodyMedium?.copyWith(color: K.inkSoft, fontStyle: FontStyle.italic),
+            ),
+          ],
           if (_short != null) ...[const SizedBox(height: 12), _shortCard(context)],
           if (_recordings.length > 1) ...[
             const SizedBox(height: 10),
@@ -339,7 +359,7 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> {
   Widget _line(BuildContext context, int i, TextLine line) {
     final tt = Theme.of(context).textTheme;
     final e = _engine;
-    final current = i == e.lineIndex;
+    final current = i == e.lineIndex && !_beyondText;
     final done = i < e.lineIndex || (e.finished);
     final base = tt.titleLarge?.copyWith(fontFamily: K.teluguSerif, height: 1.5, fontSize: 21);
     Widget script = Text(line.script, style: base?.copyWith(color: done ? K.maroon.withValues(alpha: 0.55) : K.ink));

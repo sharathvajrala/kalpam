@@ -186,9 +186,8 @@ captures/audio-wiring.md (regenerate: `python3 tool/audio_wiring_report.py`).
 - Stotra texts for Hanuman Chalisa, Vishnu / Lalitha Sahasranamam, Lingashtakam, Harivarasanam are still
   samples (opening portion). With a full recording the line highlight is spread over the sample lines by
   syllable count: needs the full verified text + per-line cue points.
-- Recording-only songs (lyrics to follow, verification pending): Guru Stotram, Sai Saranam, Sai Baba
-  Chalisa (Telugu), Sai Telugu songs compilation (one long track; split later), Lakshmi Aarti,
-  Subrahmanya Ahvanam.
+- Recording-only songs: see "Bhajan verification" below (1 Dec 2026). Guru Stotram and Sai Baba
+  Chalisa now carry verified scripts; Sai Saranam and Lakshmi Aarti still play text-free.
 - Gayatri and Maha Mrityunjaya mantra texts added (full mantra, pending pandit verification).
 - The Sanskrit female aarti is a Govinda aarti: used as Venkateswara's closing only.
 - Om (single) and shankh play in the Sannidhanam (sanctum_sounds.dart, 3D Sannidhanam branch).
@@ -221,3 +220,20 @@ captures/audio-wiring.md (regenerate: `python3 tool/audio_wiring_report.py`).
 - No Learn recordings exist for any stotra; the Sung/Learn toggle is hidden until one lands.
 - Durga sanctum plate: not found in the repo or project files (assets/plates has no durga.jpg); her sanctum
   stays closed, her Sannidhanam greeting is her own. Subrahmanya greeting is neutral until his plate lands.
+
+## Bhajan verification (audits/BHAJAN-VERIFICATION-2026-11-30.md, applied 1 Dec 2026)
+- DONE: guru_stotram (Sanskrit, 28 lines, 28 cues) and sai_baba_chalisa (Telugu, 87 lines, 87 cues) built from
+  Puppy's content/lyrics packages; lyricsVerified true; the player highlights line by line. Sai Chalisa cues are
+  mostly "estimated" (54 s verse cycle), six blocks anchored; Guru Stotram L2/L4 interpolated.
+- DONE: subrahmanya_ahvanam shown as a chant: "Subrahmanyam" once per sung block (0-28, 43-58, 76-97 s).
+- DONE: Grantham Harivarasanam shows the full verified text. OWED: the 3-question listening check (all 8 verses
+  in order? any repeated? how many closing "Saranam Ayyappa"?) before as-sung script + cues; no timings until then.
+- FLAGGED, no script: lakshmi_aarti (language now Hindi; Appendix B draft blocked on one listen at 0:26-0:35).
+- FLAGGED, no script: sai_saranam (Appendix A as-sung draft needs a Telugu speaker's proof-listen).
+- REMOVED from Bhajans: shiva_panchakshari (a 5 s "Om Namah Shivaya" clip) and sai_telugu_songs (64-min Sai
+  Ashtottara Namavali loop, not songs). Thursday after the Archana = Guru Stotram, then Sai Saranam (audio only,
+  founder 1 Dec 2026).
+- DONE (founder 1 Dec 2026): one 108-name cycle (0.00-767.25 s) cut from that loop is the Grantham Sai Ashtottaram
+  audio (audio.cc.sai_ashtottaram, audio.sung: every surface since 1 Dec 22:15 UTC); the full 30 MB track is no longer bundled. OWED: the full 108-name
+  text (the pack shows 16; names 10-12 timings are estimates).
+- Lyrics never shown: the dead pack `lyrics[]` lines of every other bhajan stay unused.

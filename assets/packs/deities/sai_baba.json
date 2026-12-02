@@ -217,7 +217,6 @@
  "bhajans": [
   "sai_saranam",
   "sai_baba_chalisa",
-  "sai_telugu_songs",
   "guru_stotram"
  ],
  "rituals": {
@@ -231,7 +230,7 @@
   "eveningChant": "sai_baba_namajapam",
   "afterArchana": [
    "guru_stotram",
-   "sai_telugu_songs"
+   "sai_saranam"
   ],
   "moolaMantram": "moola_mantram_sai_baba"
  },

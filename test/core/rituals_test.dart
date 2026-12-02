@@ -64,6 +64,11 @@ void main() {
           expect(s.voice.uri, 'manifest://audio.gs.$id.moola_mantram', reason: id);
           continue;
         }
+        // Founder, 1 Dec 2026: the Sai Ashtottaram cycle plays on every surface.
+        if (id == 'sai_baba' && s.upachara == 'archana') {
+          expect(s.voice.uri, 'manifest://audio.cc.sai_ashtottaram');
+          continue;
+        }
         expect(s.voice.isPlaceholder || s.voice.uri.startsWith('manifest://audio.gs.'), isTrue, reason: '$id ${s.upachara}');
       }
       // The Archana opens with the god's moola mantram.
@@ -180,8 +185,9 @@ void main() {
       'shiva': ['manifest://audio.free.lingashtakam'],
       'hanuman': ['manifest://audio.cc.hanuman_chalisa'],
       'ayyappa': ['manifest://audio.cc.harivarasanam_sailaja'],
-      // Founder's map (28 Nov): Guru Stotram, then the Sai Baba Telugu songs.
-      'sai_baba': ['manifest://audio.free.guru_stotram', 'manifest://audio.cc.sai_telugu_songs'],
+      // Founder (1 Dec 2026): Guru Stotram, then Sai Saranam (audio only); the
+      // "Telugu songs" track was a mislabelled Ashtottara loop and is gone.
+      'sai_baba': ['manifest://audio.free.guru_stotram', 'manifest://audio.cc.sai_saranam'],
       'lakshmi': ['manifest://audio.free.lakshmi_aarti', 'manifest://audio.cc.lalitha_sahasranamam'],
       'durga': ['manifest://audio.free.lakshmi_aarti', 'manifest://audio.cc.lalitha_sahasranamam'],
       'venkateswara': ['manifest://audio.cc.vishnu_sahasranamam'],

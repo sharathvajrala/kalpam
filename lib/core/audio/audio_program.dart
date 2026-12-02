@@ -249,7 +249,10 @@ class ChantProgram extends AudioProgram {
     if (i + 1 < c.length) return c[i + 1];
     final total = _trackDuration;
     final cueEnd = engine.lines[i].tSung?.$2;
-    return total != null ? total.inMilliseconds / 1000 : (cueEnd != null ? cueEnd / 1000 : c[i] + engine.lineDuration(i));
+    // A measured end wins: a recording can go on past the text on screen
+    // (the Sai Ashtottaram's 16 shown names inside its 108-name cycle).
+    if (cueEnd != null) return cueEnd / 1000;
+    return total != null ? total.inMilliseconds / 1000 : c[i] + engine.lineDuration(i);
   }
 
   void _applyCueTiming() {

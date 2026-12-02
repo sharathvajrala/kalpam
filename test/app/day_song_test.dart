@@ -13,9 +13,11 @@ import 'package:kalpam/core/content/pack_repository.dart';
 import 'package:kalpam/features/bhajans/bhajan_player_screen.dart';
 import 'package:kalpam/features/grantham/chant_player_screen.dart';
 import 'package:kalpam/features/settings/audio_credits_screen.dart';
+import 'package:kalpam/core/voice/recitation.dart';
 import 'package:kalpam/core/voice/voice_guide.dart';
 import 'package:kalpam/core/rituals/daily_rituals.dart';
 import 'package:kalpam/features/rituals/ritual_screen.dart';
+import 'package:kalpam/features/sannidhanam/pooja_setup_screen.dart';
 import 'package:kalpam/l10n/gen/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -127,6 +129,84 @@ void main() {
     expect(RitualScreen.morningQueue(state.ritualPlan(RitualSlot.evening), lookupAppLocalizations(const Locale('en'))), isNull);
   });
 
+  testWidgets('Thursday: after the Archana, Guru Stotram then Sai Saranam (audio only, no lyrics view)', (t) async {
+    final state = await boot(t, '2026-12-03T06:30:00+05:30'); // Thursday, Sai Baba
+    expect(state.deity.id, 'sai_baba');
+    // Sai's Archana is the devotee's own (names on screen, no recording), so
+    // the songs play as the step right after it, in this order.
+    final steps = state.ritualPlan(RitualSlot.morning).steps;
+    final kinds = steps.map((s) => s.kind).toList();
+    expect(kinds.indexOf(RitualStepKind.song), kinds.indexOf(RitualStepKind.archana) + 1);
+    final songs = steps.firstWhere((s) => s.kind == RitualStepKind.song).songs;
+    expect([for (final s in songs) s.id], ['guru_stotram', 'sai_saranam']);
+    expect([for (final s in songs) Recitation.recordingFor(s.audio)], ['assets/audio/guru-stotram.mp3', 'assets/audio/sai-saranam.mp3']);
+    debugPrint('KALPAM_PROOF thursday after-archana: ${[for (final s in songs) '${s.id} ${Recitation.recordingFor(s.audio)}'].join(' | ')}');
+    expect(state.repo.bhajans['sai_saranam']!.songLyrics, isNull, reason: 'no Appendix A draft shipped');
+    KalpamApp.navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const BhajanPlayerScreen(bhajanId: 'sai_saranam')));
+    await t.pump(const Duration(milliseconds: 500));
+    await t.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const ValueKey('bhajan-title')), findsOneWidget);
+    expect(find.byKey(const Key('bhajan-lyrics')), findsNothing, reason: 'audio only');
+    KalpamApp.navigatorKey.currentState!.pop();
+    await t.pumpAndSettle();
+  });
+
+  testWidgets('Sai Ashtottaram: one 108-name cycle on every surface (Grantham, ritual, sanctum, My God, Bhajans)', (t) async {
+    const cycle = 'assets/audio/sai-ashtottaram.mp3';
+    final state = await boot(t, '2026-12-03T06:30:00+05:30'); // Thursday, Sai Baba
+    expect(state.deity.id, 'sai_baba');
+    final st = state.repo.stotras['sai_baba_ashtottaram']!;
+    expect(st.sung.uri, 'manifest://audio.cc.sai_ashtottaram');
+    expect(Recitation.recordingFor(st.sung), cycle);
+    // My God -> Chanting: the first chant that can be heard is this one, and it plays the cycle.
+    expect(Recitation.firstHeard([...state.deity.chantings, ...state.deity.stotras], state.repo.stotras)!.id, 'sai_baba_ashtottaram');
+    final chant = find.byKey(const ValueKey('my-god-chant'));
+    await t.scrollUntilVisible(chant, 300);
+    await t.ensureVisible(chant);
+    await t.pumpAndSettle();
+    await t.tap(chant);
+    await t.pump(const Duration(milliseconds: 500));
+    await t.pump(const Duration(milliseconds: 500));
+    final p = KalpamAudio.instance.program! as ChantProgram;
+    expect(p.id, 'stotra:sai_baba_ashtottaram#0');
+    expect(p.recordingAsset, cycle);
+    expect(p.playing, isTrue, reason: 'one tap: it opens playing');
+    debugPrint('KALPAM_PROOF my-god chanting plays ${p.recordingAsset} (${p.title})');
+    // The 16 names on screen keep their measured timings; nothing lit beyond name 16.
+    expect(st.lines.first.tSung, (0, 8160));
+    expect(st.lines.last.tSung, (104980, 111980), reason: 'name 16 ends where name 17 begins');
+    expect(find.byKey(const ValueKey('chant-beyond-text')), findsNothing);
+    KalpamApp.navigatorKey.currentState!.pop();
+    await t.pumpAndSettle();
+    // Thursday ritual: the Archana plays the cycle, then Guru Stotram and Sai Saranam.
+    final q = RitualScreen.morningQueue(state.ritualPlan(RitualSlot.morning), lookupAppLocalizations(const Locale('en')))!;
+    final archana = q.firstWhere((s) => s.id == 'archana-16');
+    expect(archana.asset, cycle);
+    expect([for (final s in q) if (s.id.startsWith('song:')) s.id], ['song:guru_stotram', 'song:sai_saranam']);
+    // Sanctum 5-minute Archana: the same file as its voice.
+    final step = PoojaChoices.archanaStep(state.repo, state.repo.deities['sai_baba']!)!;
+    expect(Recitation.recordingFor(step.voice), cycle);
+    // Founder, 1 Dec 2026: no "5-minute" promise on Sai's Archana; other gods keep it.
+    final sai = PoojaChoices.of(state.repo, state.repo.deities['sai_baba']!).first.vidhanam;
+    expect(sai.name.of('en'), 'Sai Baba Archana — with full Ashtottaram');
+    expect(sai.name.of('te'), 'సాయిబాబా అర్చన — సంపూర్ణ అష్టోత్తరంతో');
+    expect(sai.name.of('en'), isNot(contains('5')));
+    for (final id in ['shiva', 'hanuman', 'ganapathy', 'lakshmi', 'venkateswara', 'surya', 'ayyappa']) {
+      expect(PoojaChoices.of(state.repo, state.repo.deities[id]!).first.vidhanam.name.of('en'), '5-minute Archana', reason: id);
+    }
+    // Bhajans tab: the stotra's recording is the cycle (listed as a recorded song).
+    expect(Recitation.hasRecording(st), isTrue);
+  });
+
+  testWidgets('the full 64-min Sai track is gone from the manifest and the bundle', (t) async {
+    final j = jsonDecode(File('assets/audio/manifest.json').readAsStringSync()) as Map<String, dynamic>;
+    final files = [for (final x in j['tracks'] as List) (x as Map)['file'] as String];
+    expect(files, isNot(contains('assets/audio/sai-telugu-songs.mp3')));
+    expect(File('assets/audio/sai-telugu-songs.mp3').existsSync(), isFalse);
+    expect(files, contains('assets/audio/sai-ashtottaram.mp3'));
+    expect(File('assets/audio/sai-ashtottaram.mp3').lengthSync(), lessThan(7 * 1024 * 1024));
+  });
+
   testWidgets('Morning ritual plays as one queue: 05a, prompt, 5.0 s pause, 05b, Archana 16, closing slot, day song; no taps after Play', (
     t,
   ) async {
@@ -232,7 +312,8 @@ void main() {
 
   testWidgets('bhajan player: title and god only, no lyrics, loops by itself, Stop', (t) async {
     await boot(t, '2026-11-26T06:30:00+05:30');
-    KalpamApp.navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const BhajanPlayerScreen(bhajanId: 'sai_baba_chalisa')));
+    // Sai Saranam has no verified script yet (bhajan verification, Appendix A).
+    KalpamApp.navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const BhajanPlayerScreen(bhajanId: 'sai_saranam')));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('bhajan-title')), findsOneWidget);
     expect(find.byKey(const ValueKey('bhajan-god')), findsOneWidget);
@@ -245,6 +326,27 @@ void main() {
     await t.tap(find.byKey(const ValueKey('bhajan-stop')));
     await t.pump(const Duration(milliseconds: 100));
     expect(KalpamAudio.instance.program!.playing, isFalse, reason: 'Stop ends the sound');
+    KalpamApp.navigatorKey.currentState!.pop();
+    await t.pumpAndSettle();
+  });
+
+  testWidgets('bhajan verification: Guru Stotram shows its verified text line by line; Subrahmanya Ahvanam is a chant', (t) async {
+    await boot(t, '2026-11-26T06:30:00+05:30');
+    KalpamApp.navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const BhajanPlayerScreen(bhajanId: 'guru_stotram')));
+    await t.pump(const Duration(milliseconds: 500));
+    await t.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const Key('bhajan-lyrics')), findsOneWidget);
+    expect(find.text('akhaṇḍamaṇḍalākāraṃ vyāptaṃ yena carācaram'), findsOneWidget);
+    expect(find.byKey(const ValueKey('bhajan-current-verse')), findsOneWidget);
+    expect(find.byKey(const ValueKey('bhajan-chant')), findsNothing);
+    KalpamApp.navigatorKey.currentState!.pop();
+    await t.pumpAndSettle();
+    KalpamApp.navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const BhajanPlayerScreen(bhajanId: 'subrahmanya_ahvanam')));
+    await t.pump(const Duration(milliseconds: 500));
+    await t.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const ValueKey('bhajan-chant')), findsOneWidget);
+    expect(find.text('Chant: one name, sung in 3 blocks'), findsOneWidget);
+    expect(find.text('Subrahmanyam'), findsNWidgets(3));
     KalpamApp.navigatorKey.currentState!.pop();
     await t.pumpAndSettle();
   });
