@@ -62,28 +62,34 @@ void main() {
     VoiceGuide.spokenLog = null;
   });
 
-  testWidgets('108 Saranams: text + "voice coming" chip, NO dead play; its real short recording (Archana 16) plays', (t) async {
+  testWidgets('108 Saranams: full verified text — Guruswamy chant plays, no Sample flag, no stand-in card', (t) async {
+    // WS4 (founder amendment, 2 Dec 2026): the pack is complete — all 108
+    // calls verified, sung by Guruswamy's own render with measured cues.
+    // This test previously asserted the 12-line sample state (Sample
+    // flag, voice-coming chip, no chant play); that state is gone.
     final state = await _app(t);
     KalpamShell.tabIndex.value = 2;
     await t.pumpWidget(KalpamApp(state: state));
     await t.pumpAndSettle();
-    expect(find.text('Sample'), findsWidgets, reason: 'unverified texts are flagged');
-    // The tile offers play only because the short recording is real.
+    // The tile offers play because the full chant recording is real.
     expect(find.byKey(const ValueKey('stotra-play-ayyappa_saranam_108')), findsWidgets);
     await t.tap(find.byKey(const ValueKey('stotra-ayyappa_saranam_108')).last);
     await t.pumpAndSettle();
     expect(find.text('Swamiye saranam Ayyappa'), findsOneWidget, reason: 'the text is shown');
-    expect(find.byKey(const ValueKey('voice-coming-chip')), findsOneWidget, reason: 'the honest chip');
-    expect(find.byKey(const ValueKey('chant-play')), findsNothing, reason: 'no play button for a text with no recording');
-    expect(find.byKey(const ValueKey('repeat-11')), findsNothing);
-    expect(find.byKey(const ValueKey('short-recording')), findsOneWidget);
-    await t.tap(find.byKey(const ValueKey('short-recording-play')));
+    expect(find.text('Sample'), findsNothing, reason: 'the full verified 108 — no Sample flag');
+    expect(find.byKey(const ValueKey('voice-coming-chip')), findsNothing, reason: 'the recording is here — no placeholder chip');
+    expect(find.byKey(const ValueKey('chant-play')), findsOneWidget, reason: 'the chant has its play control');
+    // The Archana-16 stand-in card is gone: it existed only while the
+    // pack had no recording of its own text (the player builds it only
+    // when the stotra itself has no recording).
+    expect(find.byKey(const ValueKey('short-recording')), findsNothing);
+    // Opening a recorded chant starts it (founder decision, 29 Nov 2026).
     await t.pump(const Duration(milliseconds: 300));
     expect(tracks, isNotEmpty, reason: 'a real recording was loaded');
-    expect(tracks.last.playingNow, isTrue, reason: 'the Archana 16 recording plays');
-    expect(KalpamAudio.instance.debugNowPlaying(), contains('Archana (16 names)'));
+    expect(tracks.last.playingNow, isTrue, reason: 'the 108 Saranam chant plays');
+    expect(KalpamAudio.instance.debugNowPlaying(), contains('108 Saranams'));
     expect(VoiceGuide.spokenLog, isEmpty, reason: 'nothing is sent to a device voice');
-    await t.tap(find.byKey(const ValueKey('short-recording-play'))); // pause
+    await t.tap(find.byKey(const ValueKey('chant-play'))); // pause
     await t.pump();
     expect(tracks.last.playingNow, isFalse);
     await t.pageBack();
@@ -140,8 +146,14 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('stotra-ayyappa_saranam_108')).last);
     await t.pumpAndSettle();
-    await t.scrollUntilVisible(find.byKey(const ValueKey('japa-tap')), 300);
-    await t.drag(find.byType(Scrollable).last, const Offset(0, -400));
+    // The full 108 lines (was a 12-line sample): the japa card sits at
+    // the end of the list — scroll until it is built, as a devotee would.
+    for (var i = 0; i < 60 && find.byKey(const ValueKey('japa-tap')).evaluate().isEmpty; i++) {
+      await t.drag(find.byType(ListView).last, const Offset(0, -800));
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.byKey(const ValueKey('japa-tap')), findsOneWidget, reason: 'the japa counter is at the end of the lines');
+    await t.ensureVisible(find.byKey(const ValueKey('japa-tap')));
     await t.pumpAndSettle();
     for (var i = 0; i < 5; i++) {
       await t.tap(find.byKey(const ValueKey('japa-tap')));
