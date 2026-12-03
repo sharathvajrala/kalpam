@@ -112,6 +112,12 @@
    "schema": "kalpam.stotra/1"
   },
   {
+   "path": "stotras/ayyappa_namavali_16.json",
+   "id": "ayyappa_namavali_16",
+   "version": 1,
+   "schema": "kalpam.stotra/1"
+  },
+  {
    "path": "stotras/durga_ashtottaram.json",
    "id": "durga_ashtottaram",
    "version": 1,
