@@ -25,7 +25,7 @@ void main() {
     expect(order.last, 'closing');
   });
 
-  test('hands-on through the upachara icons only: silent actions, Sankalpam spoken first', () async {
+  test('hands-on through the upachara icons only: every step speaks first, Sankalpam spoken first', () async {
     final d = repo.deities['ayyappa']!;
     final voice = SilentVoice();
     final bridge = SanctumBridge();
@@ -84,10 +84,19 @@ void main() {
     expect(s.sceneRecognizer, isNull, reason: 'no drag needed');
     await settle();
     expect(bridge.sentLog.where((m) => m.contains('aartiCircle')).length, 3);
-    // Only the Pushpam step keeps a recording (step 31, Mantrapushpam,
-    // founder 29 Nov 2026); every other action step is silent.
-    expect(voice.played.skip(played).toList(), ['manifest://audio.gs.ayyappa.step_31']);
-    expect(voice.log.length, spoken + 1, reason: 'no recording bundled in this test: shown, not spoken');
+    // Founder rule, 2 Dec 2026 (supersedes the silent actions of 29 Nov
+    // 2026): Guruswamy's recording is attempted at EVERY step, in the
+    // vidhanam's order — deepam, pushpam (step 31), naivedyam, the
+    // archana's empty slot, aarti, namaskaram.
+    expect(voice.played.skip(played).toList(), [
+      'manifest://audio.gs.ayyappa.step_03',
+      'manifest://audio.gs.ayyappa.step_31',
+      'manifest://audio.gs.ayyappa.step_27',
+      'placeholder://none',
+      'manifest://audio.gs.ayyappa.step_29',
+      'manifest://audio.gs.ayyappa.step_23',
+    ]);
+    expect(voice.log.length, spoken + 6, reason: 'no recording bundled in this test: every step falls to its spoken line');
     expect(s.step.upachara, 'namaskaram');
     s.dispose();
   });

@@ -69,18 +69,26 @@ void main() {
     expect(s.stepIndex, 2);
     expect(s.step.upachara, 'deepam');
     expect(s.expectedIcon, 'deepam', reason: 'the step waits for its glowing icon');
-    expect(s.silentStep, isTrue, reason: 'Hands-on action steps are silent');
+    // Founder rule, 2 Dec 2026 (supersedes the silent actions of 29 Nov
+    // 2026): Guruswamy speaks the step's instruction in Hands-on too,
+    // then the step waits for the icon.
+    expect(s.silentStep, isFalse, reason: 'the deepam instruction speaks in Hands-on');
+    expect(v.played.last, endsWith('.step_03'), reason: 'Guruswamy speaks the deepam instruction first');
     final playedBefore = v.played.length;
     await t.pump(const Duration(seconds: 60));
     expect(s.stepIndex, 2, reason: 'NO auto-advance in 60 s');
-    expect(v.played.length, playedBefore, reason: 'no step voice under an action step');
+    expect(v.played.length, playedBefore, reason: 'the instruction plays once, never repeats');
     // A wrong icon only adds its effect.
     expect(s.offer('bell'), isFalse);
     await t.pump(const Duration(seconds: 3));
     expect(s.stepIndex, 2);
-    // The expected icon performs the step.
+    // The expected icon performs the step; a tap during the instruction
+    // lands when the instruction ends.
     expect(s.offer('deepam'), isTrue);
     await t.pump(const Duration(seconds: 3));
+    expect(s.stepIndex, 2, reason: 'the action is done but the instruction is still playing');
+    v.finish();
+    await t.pump(const Duration(milliseconds: 50));
     expect(s.stepIndex, 3, reason: 'deepam performed by the devotee');
     expect(s.step.upachara, 'pranayamam');
     expect(v.played.last, endsWith('.step_04'), reason: 'the next recited step plays its recording');
