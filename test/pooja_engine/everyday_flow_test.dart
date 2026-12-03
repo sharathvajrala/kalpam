@@ -1,6 +1,9 @@
-// Founder spec, 2 Dec 2026: the everyday Archana is ONE fixed order for
-// every god (Ayyappa's template), and Guruswamy speaks the instruction at
-// every step — no silent pointing in Hands-on or Watch Mode.
+// Founder spec, 2 Dec 2026 (evening revision, after his build-24 phone
+// check — supersedes the same morning's order): the everyday Archana is
+// ONE fixed order for every god (Ayyappa's template), and Guruswamy
+// speaks the instruction at every step — no silent pointing in Hands-on
+// or Watch Mode. The offerings come first, then Sankalpam and the names;
+// there is no standalone Ganta step.
 import 'dart:convert';
 import 'dart:io';
 
@@ -30,12 +33,11 @@ void main() {
   tearDownAll(() => AudioManifest.instance = AudioManifest(const {}, const {}));
 
   const expectedOrder = [
-    'sankalpam',
     'moolamantram',
     'deepam',
     'dhoopam',
     'pushpam',
-    'bell',
+    'sankalpam',
     'archana',
     'naivedyam',
     'coconut',
@@ -45,7 +47,7 @@ void main() {
     'closing',
   ];
 
-  test('every god\'s everyday Archana follows the fixed 13-step order', () {
+  test('every god\'s everyday Archana follows the fixed 12-step order', () {
     for (final d in repo.deities.values) {
       final choice = PoojaChoices.of(repo, d).first;
       expect(choice.id, PoojaChoices.archanaId, reason: d.id);
@@ -93,6 +95,10 @@ void main() {
     expect(archana.names.last.script, 'ఓం జగదీశ్వరాయ నమః');
     expect(archana.target, 16, reason: 'one flower per name actually chanted');
     // Swamiye Saranam Ayyappa x3 still opens his Sankalpam, his alone.
-    expect(steps.first.voiceOpening.uri, 'manifest://audio.gs.ayyappa.opening');
+    // (The Sankalpam step itself carries the opening; since the founder's
+    // 2 Dec 2026 evening order it is no longer the first step — the moola
+    // mantram is.)
+    final sankalpam = steps.firstWhere((s) => s.upachara == 'sankalpam');
+    expect(sankalpam.voiceOpening.uri, 'manifest://audio.gs.ayyappa.opening');
   });
 }
