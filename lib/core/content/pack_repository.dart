@@ -89,6 +89,20 @@ class PackRepository {
   List<StotraItem> parayanamFor(int weekday) =>
       stotras.values.where((s) => s.parayanamDays.contains(weekday)).toList();
 
+  /// The pack whose own sung recording IS [ref] — the text that recording
+  /// actually chants. A pack may borrow another text's recording as its
+  /// short form (Ayyappa's 108 Saranams borrow the Archana-16 track, which
+  /// chants the 16-name Shodasha Namavali); wherever that recording plays,
+  /// THIS pack's lines are the words being sung, so they are what the
+  /// screen must show (founder rule, 2 Dec 2026).
+  StotraItem? stotraForSung(MediaRef ref) {
+    if (ref.isPlaceholder) return null;
+    for (final s in stotras.values) {
+      if (s.sung.uri == ref.uri) return s;
+    }
+    return null;
+  }
+
   /// Recurring vratams that fall on a day touching these tithis.
   List<RecurringVratam> recurringOn(List<int> tithis) =>
       recurring.where((r) => r.tithis.any(tithis.contains)).toList();
