@@ -53,8 +53,9 @@ jobs:
       - name: Packages and content packs
         run: |
           flutter pub get
-          python3 tool/build_packs.py
-          python3 tool/build_arb.py
+          # tool/build_packs.py and tool/build_arb.py are NOT run in CI:
+          # their sources drifted from the committed packs/ARBs (Dec 2, 2026).
+          # CI builds the committed content exactly as tested. Regenerate offline only.
           flutter gen-l10n
 
       - name: Unity export (arm64 + armv7)
