@@ -57,6 +57,7 @@
   },
   {
    "id": "audio.free.om_chanting",
+   "bundle": false,
    "title": "Om Chanting (meditation, 9.5 min)",
    "file": "assets/audio/om-chanting.mp3",
    "duration_sec": 571,
