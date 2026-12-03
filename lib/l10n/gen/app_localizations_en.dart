@@ -693,8 +693,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backToToday => 'Back to Today';
 
   @override
-  String sanctumAfterReview(String god) {
-    return '$god\'s sanctum opens after the Ayyappa sanctum is reviewed. Ayyappa\'s sanctum is open now.';
+  String sanctumPlateComing(String god) {
+    return '$god\'s painted sanctum is still being prepared. Until it arrives, $god\'s pooja runs in the simple sanctum — with $god\'s own mantrams and steps.';
   }
 
   @override

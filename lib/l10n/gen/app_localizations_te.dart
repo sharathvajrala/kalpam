@@ -691,8 +691,8 @@ class AppLocalizationsTe extends AppLocalizations {
   String get backToToday => 'నేటికి తిరిగి';
 
   @override
-  String sanctumAfterReview(String god) {
-    return 'అయ్యప్ప సన్నిధానం సమీక్ష తర్వాత $god సన్నిధానం తెరుచుకుంటుంది. అయ్యప్ప సన్నిధానం ఇప్పుడే తెరిచి ఉంది.';
+  String sanctumPlateComing(String god) {
+    return '$god చిత్ర సన్నిధానం ఇంకా సిద్ధమవుతోంది. అది వచ్చే వరకు $god పూజ సాధారణ సన్నిధానంలో, $god స్వంత మంత్రాలు, అడుగులతోనే జరుగుతుంది.';
   }
 
   @override
