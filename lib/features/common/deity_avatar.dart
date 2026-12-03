@@ -6,7 +6,7 @@ import '../../core/content/models.dart';
 /// Deity display pic. Pack art when bundled; otherwise the god's face cut
 /// from their own sanctum plate (`assets/plates/<god>_face.jpg`, founder
 /// report 29 Nov 2026: every god shows theirs, as Ayyappa does). A god whose
-/// plate has not landed yet (Subrahmanya) shows a gold medallion with the
+/// plate has not landed yet (Murugan) shows a gold medallion with the
 /// Telugu initial until the file is added; no code change is needed then.
 class DeityAvatar extends StatelessWidget {
   const DeityAvatar({super.key, required this.deity, this.size = 56});
