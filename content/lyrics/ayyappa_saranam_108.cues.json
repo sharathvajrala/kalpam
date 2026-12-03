@@ -1,0 +1,548 @@
+{
+ "track": "audio.gs.ayyappa.saranam_108",
+ "duration_s": 208.95,
+ "text_file": "ayyappa_saranam_108.md",
+ "method": "Measured by Puppy 2026-12-02 from the actual render: the Guruswamy voice pauses between lines, and those pauses are near-digital silences in the recording. Per render chunk (18 lines, known exactly), the 17 line boundaries were measured as silences (RMS < 0.05, >= 0.08 s) and selected under the chant's line structure (every line 0.8-4.2 s, longer pauses preferred). The shipped MP3 is the joined voice at +0.8 s over the tanpura bed (VOICE-SPEC mix); chunk offsets are the render's exact chunk durations + 0.3 s joins. Confidence: 107 lines aligned (boundary pause >= 0.2 s), 1 interpolated (boundary placed on a shorter dip < 0.2 s by the selection). A whisper (small, Telugu) cross-check was attempted and rejected as a measurement source: its word timestamps drift linearly on this chant (the chunk-1 line-10 refrain is stamped 27.9 s where the recording's silences put it at ~18.5 s; the chunk holds 18 lines in 34.9 s, which only the silence measurement matches) and two chunks decoded to no text at all. tSung = start of the line in the shipped MP3. If cues and text ever disagree, the text file wins and Puppy corrects the cues.",
+ "lines": {
+  "l1": {
+   "tSung": 0.99,
+   "tEnd": 2.14,
+   "confidence": "aligned"
+  },
+  "l2": {
+   "tSung": 2.43,
+   "tEnd": 3.83,
+   "confidence": "aligned"
+  },
+  "l3": {
+   "tSung": 4.22,
+   "tEnd": 5.58,
+   "confidence": "aligned"
+  },
+  "l4": {
+   "tSung": 6.0,
+   "tEnd": 7.4,
+   "confidence": "aligned"
+  },
+  "l5": {
+   "tSung": 7.89,
+   "tEnd": 9.95,
+   "confidence": "aligned"
+  },
+  "l6": {
+   "tSung": 10.38,
+   "tEnd": 11.77,
+   "confidence": "aligned"
+  },
+  "l7": {
+   "tSung": 12.23,
+   "tEnd": 13.33,
+   "confidence": "aligned"
+  },
+  "l8": {
+   "tSung": 13.75,
+   "tEnd": 15.38,
+   "confidence": "aligned"
+  },
+  "l9": {
+   "tSung": 15.89,
+   "tEnd": 17.41,
+   "confidence": "aligned"
+  },
+  "l10": {
+   "tSung": 17.78,
+   "tEnd": 19.33,
+   "confidence": "aligned"
+  },
+  "l11": {
+   "tSung": 19.7,
+   "tEnd": 21.27,
+   "confidence": "aligned"
+  },
+  "l12": {
+   "tSung": 21.66,
+   "tEnd": 22.96,
+   "confidence": "aligned"
+  },
+  "l13": {
+   "tSung": 23.37,
+   "tEnd": 25.08,
+   "confidence": "aligned"
+  },
+  "l14": {
+   "tSung": 25.58,
+   "tEnd": 26.87,
+   "confidence": "aligned"
+  },
+  "l15": {
+   "tSung": 27.21,
+   "tEnd": 29.33,
+   "confidence": "aligned"
+  },
+  "l16": {
+   "tSung": 29.75,
+   "tEnd": 30.98,
+   "confidence": "aligned"
+  },
+  "l17": {
+   "tSung": 31.54,
+   "tEnd": 33.55,
+   "confidence": "aligned"
+  },
+  "l18": {
+   "tSung": 34.02,
+   "tEnd": 35.36,
+   "confidence": "aligned"
+  },
+  "l19": {
+   "tSung": 36.15,
+   "tEnd": 37.71,
+   "confidence": "aligned"
+  },
+  "l20": {
+   "tSung": 38.09,
+   "tEnd": 39.67,
+   "confidence": "aligned"
+  },
+  "l21": {
+   "tSung": 40.11,
+   "tEnd": 41.39,
+   "confidence": "aligned"
+  },
+  "l22": {
+   "tSung": 41.85,
+   "tEnd": 43.6,
+   "confidence": "aligned"
+  },
+  "l23": {
+   "tSung": 44.08,
+   "tEnd": 45.45,
+   "confidence": "aligned"
+  },
+  "l24": {
+   "tSung": 45.87,
+   "tEnd": 47.24,
+   "confidence": "aligned"
+  },
+  "l25": {
+   "tSung": 47.66,
+   "tEnd": 49.05,
+   "confidence": "aligned"
+  },
+  "l26": {
+   "tSung": 49.47,
+   "tEnd": 50.73,
+   "confidence": "aligned"
+  },
+  "l27": {
+   "tSung": 51.15,
+   "tEnd": 52.62,
+   "confidence": "aligned"
+  },
+  "l28": {
+   "tSung": 53.06,
+   "tEnd": 54.53,
+   "confidence": "aligned"
+  },
+  "l29": {
+   "tSung": 54.9,
+   "tEnd": 56.13,
+   "confidence": "aligned"
+  },
+  "l30": {
+   "tSung": 56.67,
+   "tEnd": 57.91,
+   "confidence": "aligned"
+  },
+  "l31": {
+   "tSung": 58.28,
+   "tEnd": 59.69,
+   "confidence": "aligned"
+  },
+  "l32": {
+   "tSung": 60.26,
+   "tEnd": 61.5,
+   "confidence": "aligned"
+  },
+  "l33": {
+   "tSung": 61.97,
+   "tEnd": 63.31,
+   "confidence": "aligned"
+  },
+  "l34": {
+   "tSung": 63.7,
+   "tEnd": 65.08,
+   "confidence": "aligned"
+  },
+  "l35": {
+   "tSung": 65.44,
+   "tEnd": 66.75,
+   "confidence": "aligned"
+  },
+  "l36": {
+   "tSung": 67.16,
+   "tEnd": 69.28,
+   "confidence": "aligned"
+  },
+  "l37": {
+   "tSung": 70.28,
+   "tEnd": 71.9,
+   "confidence": "aligned"
+  },
+  "l38": {
+   "tSung": 72.28,
+   "tEnd": 73.88,
+   "confidence": "aligned"
+  },
+  "l39": {
+   "tSung": 74.4,
+   "tEnd": 75.92,
+   "confidence": "aligned"
+  },
+  "l40": {
+   "tSung": 76.41,
+   "tEnd": 77.79,
+   "confidence": "aligned"
+  },
+  "l41": {
+   "tSung": 78.29,
+   "tEnd": 79.68,
+   "confidence": "aligned"
+  },
+  "l42": {
+   "tSung": 80.2,
+   "tEnd": 81.7,
+   "confidence": "aligned"
+  },
+  "l43": {
+   "tSung": 82.18,
+   "tEnd": 83.61,
+   "confidence": "aligned"
+  },
+  "l44": {
+   "tSung": 84.11,
+   "tEnd": 85.43,
+   "confidence": "aligned"
+  },
+  "l45": {
+   "tSung": 85.97,
+   "tEnd": 87.17,
+   "confidence": "aligned"
+  },
+  "l46": {
+   "tSung": 87.82,
+   "tEnd": 89.15,
+   "confidence": "aligned"
+  },
+  "l47": {
+   "tSung": 89.58,
+   "tEnd": 91.13,
+   "confidence": "aligned"
+  },
+  "l48": {
+   "tSung": 91.63,
+   "tEnd": 93.22,
+   "confidence": "aligned"
+  },
+  "l49": {
+   "tSung": 93.75,
+   "tEnd": 95.13,
+   "confidence": "aligned"
+  },
+  "l50": {
+   "tSung": 95.53,
+   "tEnd": 96.9,
+   "confidence": "aligned"
+  },
+  "l51": {
+   "tSung": 97.39,
+   "tEnd": 98.67,
+   "confidence": "aligned"
+  },
+  "l52": {
+   "tSung": 99.14,
+   "tEnd": 100.76,
+   "confidence": "aligned"
+  },
+  "l53": {
+   "tSung": 101.24,
+   "tEnd": 102.67,
+   "confidence": "aligned"
+  },
+  "l54": {
+   "tSung": 103.16,
+   "tEnd": 104.53,
+   "confidence": "aligned"
+  },
+  "l55": {
+   "tSung": 105.56,
+   "tEnd": 106.99,
+   "confidence": "aligned"
+  },
+  "l56": {
+   "tSung": 107.49,
+   "tEnd": 108.9,
+   "confidence": "aligned"
+  },
+  "l57": {
+   "tSung": 109.38,
+   "tEnd": 111.49,
+   "confidence": "aligned"
+  },
+  "l58": {
+   "tSung": 111.94,
+   "tEnd": 113.38,
+   "confidence": "aligned"
+  },
+  "l59": {
+   "tSung": 113.81,
+   "tEnd": 115.32,
+   "confidence": "aligned"
+  },
+  "l60": {
+   "tSung": 115.79,
+   "tEnd": 117.08,
+   "confidence": "aligned"
+  },
+  "l61": {
+   "tSung": 117.53,
+   "tEnd": 119.71,
+   "confidence": "aligned"
+  },
+  "l62": {
+   "tSung": 120.12,
+   "tEnd": 121.37,
+   "confidence": "aligned"
+  },
+  "l63": {
+   "tSung": 121.85,
+   "tEnd": 123.52,
+   "confidence": "aligned"
+  },
+  "l64": {
+   "tSung": 123.99,
+   "tEnd": 125.42,
+   "confidence": "aligned"
+  },
+  "l65": {
+   "tSung": 125.88,
+   "tEnd": 127.31,
+   "confidence": "aligned"
+  },
+  "l66": {
+   "tSung": 127.72,
+   "tEnd": 129.18,
+   "confidence": "aligned"
+  },
+  "l67": {
+   "tSung": 129.59,
+   "tEnd": 131.02,
+   "confidence": "aligned"
+  },
+  "l68": {
+   "tSung": 131.45,
+   "tEnd": 132.92,
+   "confidence": "aligned"
+  },
+  "l69": {
+   "tSung": 133.4,
+   "tEnd": 134.92,
+   "confidence": "aligned"
+  },
+  "l70": {
+   "tSung": 135.38,
+   "tEnd": 136.86,
+   "confidence": "aligned"
+  },
+  "l71": {
+   "tSung": 137.3,
+   "tEnd": 138.68,
+   "confidence": "aligned"
+  },
+  "l72": {
+   "tSung": 139.09,
+   "tEnd": 140.3,
+   "confidence": "aligned"
+  },
+  "l73": {
+   "tSung": 141.4,
+   "tEnd": 142.9,
+   "confidence": "aligned"
+  },
+  "l74": {
+   "tSung": 143.27,
+   "tEnd": 144.54,
+   "confidence": "aligned"
+  },
+  "l75": {
+   "tSung": 144.92,
+   "tEnd": 146.03,
+   "confidence": "aligned"
+  },
+  "l76": {
+   "tSung": 146.43,
+   "tEnd": 147.65,
+   "confidence": "aligned"
+  },
+  "l77": {
+   "tSung": 147.83,
+   "tEnd": 148.95,
+   "confidence": "interpolated"
+  },
+  "l78": {
+   "tSung": 149.41,
+   "tEnd": 150.75,
+   "confidence": "aligned"
+  },
+  "l79": {
+   "tSung": 151.14,
+   "tEnd": 152.43,
+   "confidence": "aligned"
+  },
+  "l80": {
+   "tSung": 152.84,
+   "tEnd": 153.88,
+   "confidence": "aligned"
+  },
+  "l81": {
+   "tSung": 154.48,
+   "tEnd": 155.86,
+   "confidence": "aligned"
+  },
+  "l82": {
+   "tSung": 156.27,
+   "tEnd": 157.39,
+   "confidence": "aligned"
+  },
+  "l83": {
+   "tSung": 157.96,
+   "tEnd": 159.18,
+   "confidence": "aligned"
+  },
+  "l84": {
+   "tSung": 159.76,
+   "tEnd": 160.92,
+   "confidence": "aligned"
+  },
+  "l85": {
+   "tSung": 161.48,
+   "tEnd": 162.9,
+   "confidence": "aligned"
+  },
+  "l86": {
+   "tSung": 163.45,
+   "tEnd": 164.7,
+   "confidence": "aligned"
+  },
+  "l87": {
+   "tSung": 165.2,
+   "tEnd": 166.83,
+   "confidence": "aligned"
+  },
+  "l88": {
+   "tSung": 167.33,
+   "tEnd": 168.86,
+   "confidence": "aligned"
+  },
+  "l89": {
+   "tSung": 169.28,
+   "tEnd": 170.46,
+   "confidence": "aligned"
+  },
+  "l90": {
+   "tSung": 170.74,
+   "tEnd": 171.55,
+   "confidence": "aligned"
+  },
+  "l91": {
+   "tSung": 172.5,
+   "tEnd": 173.96,
+   "confidence": "aligned"
+  },
+  "l92": {
+   "tSung": 174.39,
+   "tEnd": 175.72,
+   "confidence": "aligned"
+  },
+  "l93": {
+   "tSung": 176.35,
+   "tEnd": 177.89,
+   "confidence": "aligned"
+  },
+  "l94": {
+   "tSung": 178.43,
+   "tEnd": 179.71,
+   "confidence": "aligned"
+  },
+  "l95": {
+   "tSung": 180.39,
+   "tEnd": 181.83,
+   "confidence": "aligned"
+  },
+  "l96": {
+   "tSung": 182.32,
+   "tEnd": 183.4,
+   "confidence": "aligned"
+  },
+  "l97": {
+   "tSung": 184.01,
+   "tEnd": 185.18,
+   "confidence": "aligned"
+  },
+  "l98": {
+   "tSung": 185.93,
+   "tEnd": 187.38,
+   "confidence": "aligned"
+  },
+  "l99": {
+   "tSung": 188.14,
+   "tEnd": 189.08,
+   "confidence": "aligned"
+  },
+  "l100": {
+   "tSung": 189.79,
+   "tEnd": 190.81,
+   "confidence": "aligned"
+  },
+  "l101": {
+   "tSung": 191.59,
+   "tEnd": 192.77,
+   "confidence": "aligned"
+  },
+  "l102": {
+   "tSung": 193.46,
+   "tEnd": 194.51,
+   "confidence": "aligned"
+  },
+  "l103": {
+   "tSung": 195.16,
+   "tEnd": 196.28,
+   "confidence": "aligned"
+  },
+  "l104": {
+   "tSung": 196.99,
+   "tEnd": 198.36,
+   "confidence": "aligned"
+  },
+  "l105": {
+   "tSung": 199.14,
+   "tEnd": 200.28,
+   "confidence": "aligned"
+  },
+  "l106": {
+   "tSung": 201.05,
+   "tEnd": 202.26,
+   "confidence": "aligned"
+  },
+  "l107": {
+   "tSung": 203.02,
+   "tEnd": 203.88,
+   "confidence": "aligned"
+  },
+  "l108": {
+   "tSung": 204.66,
+   "tEnd": 208.9,
+   "confidence": "aligned"
+  }
+ }
+}
