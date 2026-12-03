@@ -87,7 +87,10 @@ void main() {
       // the same icons as Ayyappa's Archana pooja, every step voiced only by
       // Guruswamy files (silent until they exist)
       final icons = {for (final s in steps) PoojaSession.iconFor(s)}..remove(null);
-      expect(icons, containsAll(['deepam', 'pushpam', 'naivedyam', 'aarti', 'bell']), reason: id);
+      // No 'bell' since the founder's 2 Dec 2026 evening order removed the
+      // standalone Ganta step from the everyday Archana (the bell icon
+      // itself stays in the session's fixed 8-icon bar).
+      expect(icons, containsAll(['deepam', 'pushpam', 'naivedyam', 'aarti']), reason: id);
       for (final s in steps) {
         // The moola mantram is the god's own Guruswamy render (Puppy, 29 Nov).
         if (s.upachara == 'moolamantram') {
@@ -101,12 +104,13 @@ void main() {
         }
         expect(s.voice.isPlaceholder || s.voice.uri.startsWith('manifest://audio.gs.'), isTrue, reason: '$id ${s.upachara}');
       }
-      // Founder spec, 2 Dec 2026: the everyday Archana opens Sankalpam ->
-      // moola mantram, and the Ganta (bell) rings immediately before the
-      // Archana names.
+      // Founder spec, 2 Dec 2026 (evening, supersedes the morning order):
+      // the everyday Archana opens with the moola mantram, the offerings
+      // follow, and the Sankalpam stands immediately before the Archana
+      // names. There is no standalone Ganta step.
       final at = steps.indexWhere((s) => s.upachara == 'archana');
-      expect(steps[1].upachara, 'moolamantram', reason: id);
-      expect(steps[at - 1].upachara, 'bell', reason: id);
+      expect(steps[0].upachara, 'moolamantram', reason: id);
+      expect(steps[at - 1].upachara, 'sankalpam', reason: id);
     }
     // Rituals stay on the guided screen for every god but Ayyappa.
     expect(PoojaSetupBodyGate.ritualSanctums, {'ayyappa'});
