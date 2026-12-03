@@ -283,11 +283,15 @@ class PoojaChoices {
     };
   }
 
-  /// THE EVERYDAY ARCHANA (founder spec, 2 Dec 2026) — one fixed order for
-  /// every god, Ayyappa's template, only the god's own content changes:
-  /// Sankalpam → moola mantram → Deepam → Dhoopam → Pushpam → Ganta →
+  /// THE EVERYDAY ARCHANA (founder spec, 2 Dec 2026, evening — supersedes
+  /// the same morning's order after his build-24 phone check) — one fixed
+  /// order for every god, Ayyappa's template, only the god's own content
+  /// changes: moola mantram → Deepam → Dhoopam → Pushpam → Sankalpam →
   /// Archana → Naivedyam → Kobbari → Aarthi → Mantrapushpam → Namaskaram →
-  /// closing. Every step carries the god's own Guruswamy recording, so
+  /// closing. The offerings come first; the Sankalpam and the names come
+  /// after them; there is no standalone Ganta step (the bell still rings
+  /// inside the Dhoopam and Aarthi actions). Every step carries the god's
+  /// own Guruswamy recording, so
   /// Guruswamy speaks the instruction at every step in both modes: the
   /// pack steps point at placeholder voices, so the step voices are wired
   /// here to the per-god tracks (step_03/23/25/27/29/31/36, the Archana-16
@@ -312,12 +316,11 @@ class PoojaChoices {
     }
 
     return [
-      ?_borrow(d, 'sankalpam'),
       ?opening,
       voiced('deepam', 'step_03'),
       voiced('dhoopam', 'step_25'),
       voiced('pushpam', 'pushpam'),
-      voiced('bell', 'bell'),
+      ?_borrow(d, 'sankalpam'),
       ?archana,
       voiced('naivedyam', 'step_27'),
       voiced('coconut', 'coconut'),
@@ -366,8 +369,8 @@ class PoojaChoices {
             })
           : const LocalizedText({'en': '5-minute Archana', 'te': '5 నిమిషాల అర్చన'}),
       lengthMin: full ? 16 : 5,
-      // Founder spec, 2 Dec 2026: the everyday Archana is the fixed
-      // 13-step order (see everydaySteps), not the raw nitya5 list.
+      // Founder spec, 2 Dec 2026 (evening): the everyday Archana is the
+      // fixed 12-step order (see everydaySteps), not the raw nitya5 list.
       steps: archana == null ? base.steps : everydaySteps(repo, d),
     );
     final gs = d.pooja(guruswamyId);
