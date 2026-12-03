@@ -21,6 +21,34 @@ void main() {
     return s;
   }
 
+  test('Murugan: the subrahmanya god displays as Murugan everywhere (founder, 2 Dec 2026)', () {
+    // Internal id stays 'subrahmanya'; every user-facing name reads Murugan.
+    final d = repo.deities['subrahmanya']!;
+    expect(d.name.of('en'), 'Sri Murugan');
+    expect(d.name.of('te'), 'శ్రీ మురుగన్');
+    expect(d.idolGlyph, 'ము');
+    expect(repo.bhajans['subrahmanya_ahvanam']!.title.of('en'), 'Murugan Ahvanam');
+    expect(repo.bhajans['subrahmanya_ahvanam']!.title.of('te'), 'మురుగన్ ఆవాహనం');
+    expect(repo.stotras['subrahmanya_ashtottaram']!.title.of('en'), 'Murugan Ashtottaram');
+    expect(repo.stotras['subrahmanya_ashtottaram']!.title.of('te'), 'మురుగన్ అష్టోత్తర శతనామావళి');
+    // His moola mantram is unchanged.
+    expect(repo.stotras['moola_mantram_subrahmanya']!.title.of('en'), 'Moola mantram: Om Saravanabhavaya Namah');
+    expect(d.greeting.of('en'), 'Om Saravanabhava');
+    // No pack for this god may surface the old display name in a title.
+    for (final p in repo.bhajans.values) {
+      if (p.deityIds.contains('subrahmanya')) {
+        expect(p.title.of('en'), isNot(contains('Subrahmanya')), reason: p.id);
+        expect(p.title.of('te'), isNot(contains('సుబ్రహ్మణ్య')), reason: p.id);
+      }
+    }
+    for (final p in repo.stotras.values) {
+      if (p.deityIds.contains('subrahmanya')) {
+        expect(p.title.of('en'), isNot(contains('Subrahmanya')), reason: p.id);
+        expect(p.title.of('te'), isNot(contains('సుబ్రహ్మణ్య')), reason: p.id);
+      }
+    }
+  });
+
   test('founder weekday map drives Day God mode', () async {
     const expected = {23: 'shiva', 24: 'hanuman', 25: 'ganapathy', 26: 'sai_baba', 27: 'lakshmi', 28: 'venkateswara', 29: 'surya'};
     for (final e in expected.entries) {
@@ -45,8 +73,10 @@ void main() {
   });
 
   test('every Day God opens its own plate sanctum with the 5-minute Archana and the icon bar', () {
-    for (final id in ['surya', 'shiva', 'hanuman', 'ganapathy', 'sai_baba', 'lakshmi', 'venkateswara']) {
-      expect(PoojaSetupBodyGate.openFor(id), id);
+    // Durga and Murugan joined the Day Gods in this check on 2 Dec 2026:
+    // same everyday flow (WS2), their own plates, their own Guruswamy files.
+    for (final id in ['surya', 'shiva', 'hanuman', 'ganapathy', 'sai_baba', 'lakshmi', 'venkateswara', 'durga', 'subrahmanya']) {
+      expect(PoojaSetupBodyGate.plateFor(id), id);
       expect(DeityPlate.assetFor(id), 'assets/plates/$id.jpg');
       expect(File(DeityPlate.assetFor(id)!).existsSync(), isTrue, reason: id);
       expect(File('unity/kalpam-unity/Assets/Kalpam/Resources/Plates/$id/layout.json').existsSync(), isTrue, reason: id);
@@ -71,9 +101,12 @@ void main() {
         }
         expect(s.voice.isPlaceholder || s.voice.uri.startsWith('manifest://audio.gs.'), isTrue, reason: '$id ${s.upachara}');
       }
-      // The Archana opens with the god's moola mantram.
+      // Founder spec, 2 Dec 2026: the everyday Archana opens Sankalpam ->
+      // moola mantram, and the Ganta (bell) rings immediately before the
+      // Archana names.
       final at = steps.indexWhere((s) => s.upachara == 'archana');
-      expect(steps[at - 1].upachara, 'moolamantram', reason: id);
+      expect(steps[1].upachara, 'moolamantram', reason: id);
+      expect(steps[at - 1].upachara, 'bell', reason: id);
     }
     // Rituals stay on the guided screen for every god but Ayyappa.
     expect(PoojaSetupBodyGate.ritualSanctums, {'ayyappa'});
@@ -98,6 +131,12 @@ void main() {
           d.rituals.shortCount < names.lines.length ? d.rituals.shortCount : names.lines.length);
     }
     expect(planner.archanaNames(repo.deities['surya']!, ArchanaForm.short).length, 12);
+    // Founder rule (2 Dec 2026): the short form shows the words its short
+    // recording chants — for Ayyappa the Shodasha Namavali pack's names,
+    // not the first 16 of his 108 Saranams.
+    final ayyappaShort = planner.archanaNames(repo.deities['ayyappa']!, ArchanaForm.short);
+    expect(ayyappaShort.map((l) => l.script).toList(),
+        repo.stotras['ayyappa_namavali_16']!.lines.map((l) => l.script).toList());
   });
 
   test('Wednesday Day God is Ganesha in the calendar; Ayyappa pack no longer claims Wednesday', () async {
@@ -127,6 +166,34 @@ void main() {
       expect(File(DeityAvatar.faceAsset(id)).existsSync(), isTrue, reason: id);
     }
     expect(DeityAvatar.faceAsset('subrahmanya'), 'assets/plates/subrahmanya_face.jpg', reason: 'lands with his plate, no code change');
+  });
+
+  test('every god resolves to its own plate, never another god (founder bug, 2 Dec 2026; plates complete 2 Dec 2026)', () {
+    for (final id in repo.deities.keys) {
+      final plate = PoojaSetupBodyGate.plateFor(id);
+      expect(plate, id, reason: '$id resolved to $plate');
+      // The plate shown for the god is its own file — never a neighbour's,
+      // and never the neutral stand-in now that every plate has landed.
+      expect(DeityPlate.assetFor(id), 'assets/plates/$id.jpg', reason: id);
+      expect(File('assets/plates/$id.jpg').existsSync(), isTrue, reason: id);
+      expect(File('unity/kalpam-unity/Assets/Kalpam/Resources/Plates/$id/layout.json').existsSync(), isTrue, reason: id);
+      // Every god is greeted with its own words (neutralGreeting is empty).
+      expect(PoojaSetupBodyGate.greetingFor(repo.deities[id]!), isNotNull, reason: id);
+      // The god's own pooja choices never borrow another god's recordings.
+      for (final c in PoojaChoices.of(repo, repo.deities[id]!)) {
+        for (final s in c.vidhanam.steps) {
+          for (final ref in [s.voice, s.voiceBeforeName, s.voiceAfterName, s.voiceNamePrompt, s.voiceOpening]) {
+            if (ref.uri.contains('audio.gs.')) {
+              expect(ref.uri, contains('audio.gs.$id.'), reason: '$id step ${s.upachara} borrows $ref');
+            }
+          }
+        }
+      }
+    }
+    // The two gods from the founder's report, explicitly: their own plates
+    // landed 2 Dec 2026, so they resolve to themselves now.
+    expect(PoojaSetupBodyGate.plateFor('durga'), 'durga');
+    expect(PoojaSetupBodyGate.plateFor('subrahmanya'), 'subrahmanya');
   });
 
   test('every everyday Archana opens with the god\'s moola mantram (founder texts)', () {
