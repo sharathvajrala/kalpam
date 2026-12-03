@@ -198,11 +198,11 @@ class PoojaSession extends ChangeNotifier {
   /// own recording; any other second attempt is refused and logged.
   late final QueueGuard _guard = QueueGuard('pooja:${vidhanam.id}');
 
-  /// The recordings step [st] would queue in this mode.
+  /// The recordings step [st] would queue in this mode. Since the
+  /// founder's 2 Dec 2026 rule, a Hands-on step with a recording speaks it
+  /// too (the instruction first, then the step waits for the icon), so the
+  /// queue log lists it in every mode.
   List<String> _filesOf(PoojaStep st) {
-    if (!guided && mode == PoojaMode.handsOn && !_recited(st) && !_archanaVoiced(st)) {
-      return const [];
-    }
     if (st.upachara == 'sankalpam' && !st.voiceBeforeName.isPlaceholder) {
       return [
         if (!st.voiceOpening.isPlaceholder) st.voiceOpening.uri,
@@ -540,11 +540,14 @@ class PoojaSession extends ChangeNotifier {
     }();
   }
 
-  /// Hands-on: an action step is silent (founder decision, 29 Nov 2026):
-  /// only the action's own sound, the step text stays on screen. The
-  /// Sankalpam and the recited steps (no action) keep Guruswamy's voice;
-  /// Watch Mode keeps its guided voice throughout.
-  bool get silentStep => !guided && mode == PoojaMode.handsOn && !_recited(step) && !_archanaVoiced(step);
+  /// True when nothing of Guruswamy sounds at this step in either mode:
+  /// the step has no recording (and no Sankalpam split). Founder rule,
+  /// 2 Dec 2026 (superseding the silent Hands-on actions of 29 Nov 2026):
+  /// every step that HAS a recording speaks it in Hands-on and Watch
+  /// alike — the instruction first, then Hands-on waits for the icon.
+  /// A step without a recording shows its text and the "voice coming"
+  /// chip instead; there is no silent pointing at a step that can speak.
+  bool get silentStep => step.voice.isPlaceholder && step.voiceBeforeName.isPlaceholder;
 
   /// A recitation step: nothing to perform, the recording is the step.
   /// The Sankalpam is recited too (founder, 29 Nov 2026: no tap anywhere in
@@ -571,7 +574,6 @@ class PoojaSession extends ChangeNotifier {
     namePause = false;
     _releaseNamePause();
     voice.stop();
-    if (silentStep) return;
     _logPlay('start step ${stepIndex + 1}/$stepCount ${step.upachara} ${step.voice.uri}');
     final f = (step.upachara == 'sankalpam' ? _splitSankalpam() : null) ?? _play(step.voice);
     final v = voice;
