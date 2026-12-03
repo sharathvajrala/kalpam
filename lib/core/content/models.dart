@@ -500,6 +500,7 @@ class StotraItem {
     required this.lines,
     required this.complete,
     this.alternates = const [],
+    this.alternateCues = const {},
     this.shortSung = MediaRef.none,
     this.granthamSung = MediaRef.none,
     this.songLyrics,
@@ -516,6 +517,13 @@ class StotraItem {
   /// Other recorded renditions (e.g. a second Vishnu Sahasranamam); the
   /// player offers them when bundled. [sung] is the primary.
   final List<MediaRef> alternates;
+
+  /// Per-rendition line cues, keyed by the rendition's media-ref uri:
+  /// (startMs, endMs) per line, measured from that rendition itself. A
+  /// rendition with its own cues highlights from them, not from the
+  /// primary's `tSung` (the Ayyappa Saranam song version runs 359.76 s
+  /// against the chant's 208.95 s — the chant's cues would race ahead).
+  final Map<String, List<(int, int)>> alternateCues;
 
   /// The short-form archana recording (the ritual's Short 16), if any.
   final MediaRef shortSung;
@@ -547,6 +555,10 @@ class StotraItem {
       sung: _media(audio['sung']),
       learn: _media(audio['learn']),
       alternates: [for (final a in (audio['alternates'] as List? ?? const [])) MediaRef(a.toString())],
+      alternateCues: {
+        for (final e in ((audio['alternateCues'] as Map?) ?? const {}).entries)
+          e.key.toString(): [for (final c in (e.value as List? ?? const [])) TextLine._cue(c)!],
+      },
       shortSung: _media(audio['short']),
       granthamSung: _media(audio['grantham']),
       lines: _list(j['lines'], TextLine.fromJson),
@@ -583,7 +595,7 @@ class BhajanItem {
   final String language;
 
   /// A nama-japa chant (one name sung in blocks), not a song with lyrics
-  /// (`"kind": "chant"`, e.g. Subrahmanya Ahvanam).
+  /// (`"kind": "chant"`, e.g. Murugan Ahvanam).
   final bool isChant;
   final String source;
 

@@ -40,6 +40,11 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> {
   /// Bundled recordings of this stotra: the primary first, then alternate
   /// renditions (e.g. Vishnu Sahasranamam by Tangirala, then Shubhakrith).
   late final List<String> _recordings;
+
+  /// The media refs behind [_recordings], same order: a rendition with
+  /// its own measured cues in the pack (the Saranam song version) is
+  /// looked up by its ref when its program is built.
+  late final List<MediaRef> _recordingRefs;
   int _rendition = 0;
   bool _meaning = true;
   late final AppState _app;
@@ -59,9 +64,11 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> {
       mode: app.elderMode && _hasLearn ? ChantMode.learn : ChantMode.sung,
       japa: JapaCounter(target: app.japaTarget(_stotra.id), initial: app.japaCount(_stotra.id)),
     );
-    _recordings = [
-      for (final r in [_stotra.granthamSung, _stotra.sung, ..._stotra.alternates]) ?Recitation.recordingFor(r),
+    _recordingRefs = [
+      for (final r in [_stotra.granthamSung, _stotra.sung, ..._stotra.alternates])
+        if (Recitation.recordingFor(r) != null) r,
     ];
+    _recordings = [for (final r in _recordingRefs) Recitation.recordingFor(r)!];
     // The bundled recording when there is one; otherwise the placeholder
     // voice reads each line (flagged on screen).
     _program = _make()..addListener(_onEngine);
@@ -126,6 +133,9 @@ class _ChantPlayerScreenState extends State<ChantPlayerScreen> {
     artist: godLabel(_app.repo, _stotra.deityIds, _app.lang),
     lang: _app.lang,
     recordingAsset: _recordings.isEmpty ? null : _recordings[_rendition],
+    // An alternate rendition timed from itself (the Saranam song version)
+    // highlights from its own cues, never the primary chant's.
+    lineCues: _recordings.isEmpty ? null : _stotra.alternateCues[_recordingRefs[_rendition].uri],
     player: recordingPlayer,
   );
 

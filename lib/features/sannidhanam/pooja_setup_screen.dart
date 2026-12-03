@@ -14,15 +14,25 @@ import 'placeholder_sanctum.dart';
 import 'pooja_screen.dart';
 
 /// Gods whose painted plate sanctum opens in the Sannidhanam: Ayyappa plus
-/// the seven Day Gods (plates v2, 29 Nov 2026). Every one runs the same
-/// 8-icon flow and Watch Mode; the plate only changes the look.
+/// the seven Day Gods (plates v2, 29 Nov 2026), and Durga + Murugan, whose
+/// plates landed 2 Dec 2026 — all ten gods now open their own sanctum.
+/// Every one runs the same 8-icon flow and Watch Mode; the plate only
+/// changes the look.
 class PoojaSetupBodyGate {
-  static const openSanctums = {'ayyappa', 'surya', 'shiva', 'hanuman', 'ganapathy', 'sai_baba', 'lakshmi', 'venkateswara'};
-  static String openFor(String deityId) => openSanctums.contains(deityId) ? deityId : 'ayyappa';
+  static const openSanctums = {'ayyappa', 'surya', 'shiva', 'hanuman', 'ganapathy', 'sai_baba', 'lakshmi', 'venkateswara', 'durga', 'subrahmanya'};
+
+  /// The god's own painted plate, or null while its plate is still being
+  /// prepared (founder bug, 2 Dec 2026: Durga and Subrahmanya silently
+  /// became Ayyappa). NEVER another god: a plateless god keeps its own
+  /// pack, its own steps and the neutral stand-in sanctum (its own glyph
+  /// medallion and colours) until its plate lands.
+  static String? plateFor(String deityId) => openSanctums.contains(deityId) ? deityId : null;
 
   /// Gods whose sanctum waits for its plate and who are greeted neutrally
-  /// meanwhile (build-21 N10). Durga is greeted with her own words.
-  static const neutralGreeting = {'subrahmanya'};
+  /// meanwhile (build-21 N10). Empty since 2 Dec 2026: Durga's and
+  /// Murugan's plates have landed, so every god is greeted with its own
+  /// words.
+  static const neutralGreeting = <String>{};
 
   /// The Sannidhanam greeting for the devotee's god: always that god's own
   /// (never the stand-in sanctum's god), or null for a neutral welcome.
@@ -71,7 +81,10 @@ class _PoojaSetupBodyState extends State<PoojaSetupBody> {
     final app = context.app;
     final tt = Theme.of(context).textTheme;
     final requested = app.repo.deities[widget.deityId]!;
-    final deity = app.repo.deities[PoojaSetupBodyGate.openFor(requested.id)]!;
+    // The devotee's own god, always (founder bug, 2 Dec 2026): a god whose
+    // painted plate has not landed yet is never swapped for another god —
+    // its pooja runs in the neutral stand-in sanctum below.
+    final deity = requested;
     final mode = _mode ?? (app.elderMode ? PoojaMode.watch : PoojaMode.handsOn);
     final choices = PoojaChoices.of(app.repo, deity);
     final choice = choices.firstWhere((c) => c.id == _vidhanamId, orElse: () => choices.first);
@@ -83,14 +96,15 @@ class _PoojaSetupBodyState extends State<PoojaSetupBody> {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
       children: [
         ?widget.header,
-        if (requested.id != deity.id)
+        if (PoojaSetupBodyGate.plateFor(requested.id) == null)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: GoldCard(
+              key: const Key('sanctum-plate-coming'),
               child: Row(children: [
                 const Icon(Icons.info_outline, color: K.gold),
                 const SizedBox(width: 12),
-                Expanded(child: Bi((l) => l.sanctumAfterReview(l.localeName == 'te' ? requested.name.of('te') : requested.name.of('en')), style: tt.bodyMedium)),
+                Expanded(child: Bi((l) => l.sanctumPlateComing(l.localeName == 'te' ? requested.name.of('te') : requested.name.of('en')), style: tt.bodyMedium)),
               ]),
             ),
           ),
@@ -202,7 +216,17 @@ class PoojaChoices {
       final s = repo.stotras[id];
       if (s == null || !(id == own || s.category == 'ashtottaram' || s.category == 'saranam')) continue;
       final rec = !s.shortSung.isPlaceholder ? s.shortSung : s.sung;
-      final names = s.lines.length > 16 && !s.shortSung.isPlaceholder ? s.lines.take(16).toList() : s.lines;
+      var names = s.lines.length > 16 && !s.shortSung.isPlaceholder ? s.lines.take(16).toList() : s.lines;
+      // Founder rule (2 Dec 2026): the words on screen are the words being
+      // sung. When the step's recording is another pack's own chant, that
+      // pack's lines are what is chanted — show them, not this pack's.
+      // (Ayyappa: the short Archana recording chants the 16-name Shodasha
+      // Namavali, while the pack it is borrowed from holds the 108
+      // Saranams; the step now displays the namavali names.)
+      final sungText = repo.stotraForSung(rec);
+      if (sungText != null && sungText.id != s.id && sungText.lines.isNotEmpty) {
+        names = sungText.lines;
+      }
       final step = PoojaStep.archana(
         title: const LocalizedText({'en': 'Archana', 'te': 'అర్చన'}),
         instruction: const LocalizedText({'en': 'Offer one flower for each name.', 'te': 'ప్రతి నామానికి ఒక పుష్పం సమర్పించండి.'}),
@@ -211,6 +235,97 @@ class PoojaChoices {
       return step.withVoice(rec);
     }
     return null;
+  }
+
+  /// The god's own Guruswamy track for one everyday step.
+  static MediaRef _gs(DeityPack d, String suffix) => MediaRef('manifest://audio.gs.${d.id}.$suffix');
+
+  /// The first step with [upachara] in any of the god's own poojas.
+  static PoojaStep? _borrow(DeityPack d, String upachara) {
+    for (final p in d.poojas) {
+      for (final s in p.steps) {
+        if (s.upachara == upachara) return s;
+      }
+    }
+    return null;
+  }
+
+  /// Steps the two light packs (Sai Baba, Surya) do not carry, built on
+  /// Ayyappa's template — same titles, instructions, actions and timings —
+  /// with the god's own mantra line, in the pack's own convention
+  /// ("Om Sai Ram — …" / "Om Suryaya Namaha — …").
+  static PoojaStep _templateStep(DeityPack d, String upachara) {
+    final sai = d.id == 'sai_baba';
+    final mantraHead = sai ? ('Om Sai Ram', 'ఓం సాయి రామ్') : ('Om Suryaya Namaha', 'ఓం సూర్యాయ నమః');
+    PoojaStep make(LocalizedText title, LocalizedText instruction, PoojaAction action, int target, double secs, (String, String) offering) => PoojaStep(
+          upachara: upachara,
+          title: title,
+          instruction: instruction,
+          mantra: LocalizedText({'en': '${mantraHead.$1} — ${offering.$1}', 'te': '${mantraHead.$2} — ${offering.$2}'}),
+          voice: _gs(d, switch (upachara) {'dhoopam' => 'step_25', 'coconut' => 'coconut', _ => 'step_31'}),
+          action: action,
+          target: target,
+          autoDurationSec: secs,
+        );
+    return switch (upachara) {
+      'dhoopam' => make(
+          const LocalizedText({'en': 'Dhoopam', 'te': 'ధూపం'}),
+          const LocalizedText({'en': 'Wave the incense: draw three circles.', 'te': 'ధూపం: మూడు వలయాలు గీయండి.'}),
+          PoojaAction.dragCircle, 3, 10, ('dhoopam aaghrapayami', 'ధూపం ఆఘ్రాపయామి')),
+      'coconut' => make(
+          const LocalizedText({'en': 'Coconut', 'te': 'కొబ్బరికాయ'}),
+          const LocalizedText({'en': 'Break the coconut: swipe down firmly.', 'te': 'కొబ్బరికాయ కొట్టండి: గట్టిగా కిందికి స్వైప్ చేయండి.'}),
+          PoojaAction.swipeDown, 1, 6, ('narikelam samarpayami', 'నారికేళం సమర్పయామి')),
+      _ => make(
+          const LocalizedText({'en': 'Mantrapushpam', 'te': 'మంత్రపుష్పం'}),
+          const LocalizedText({'en': 'Offer flowers with folded hands.', 'te': 'చేతులు జోడించి మంత్రపుష్పం సమర్పించండి.'}),
+          PoojaAction.shower, 1, 15, ('mantrapushpam samarpayami', 'మంత్రపుష్పం సమర్పయామి')),
+    };
+  }
+
+  /// THE EVERYDAY ARCHANA (founder spec, 2 Dec 2026) — one fixed order for
+  /// every god, Ayyappa's template, only the god's own content changes:
+  /// Sankalpam → moola mantram → Deepam → Dhoopam → Pushpam → Ganta →
+  /// Archana → Naivedyam → Kobbari → Aarthi → Mantrapushpam → Namaskaram →
+  /// closing. Every step carries the god's own Guruswamy recording, so
+  /// Guruswamy speaks the instruction at every step in both modes: the
+  /// pack steps point at placeholder voices, so the step voices are wired
+  /// here to the per-god tracks (step_03/23/25/27/29/31/36, the Archana-16
+  /// render, and the spoken pushpam / bell / coconut instructions).
+  /// Sai Baba's Archana keeps the full Ashtottaram recording (founder,
+  /// 1 Dec 2026) inside this same structure.
+  static List<PoojaStep> everydaySteps(PackRepository repo, DeityPack d) {
+    final planner = DailyRitualPlanner(repo);
+    final m = planner.moolaMantram(d);
+    final opening = m == null ? null : DailyRitualPlanner.moolaMantramStep(m);
+    var archana = archanaStep(repo, d);
+    if (archana != null && archana.voice.isPlaceholder) {
+      // The god's namavali has no recording of its own (the 16-name packs
+      // point at placeholders): the god's own Archana-16 Guruswamy render
+      // speaks it. A god WITH a namavali recording keeps it — Ayyappa's
+      // short 16, Sai Baba's full Ashtottaram cycle (founder, 1 Dec 2026).
+      archana = archana.withVoice(_gs(d, 'archana_16'));
+    }
+    PoojaStep voiced(String upachara, String suffix) {
+      final s = _borrow(d, upachara) ?? _templateStep(d, upachara);
+      return s.withVoice(_gs(d, suffix));
+    }
+
+    return [
+      ?_borrow(d, 'sankalpam'),
+      ?opening,
+      voiced('deepam', 'step_03'),
+      voiced('dhoopam', 'step_25'),
+      voiced('pushpam', 'pushpam'),
+      voiced('bell', 'bell'),
+      ?archana,
+      voiced('naivedyam', 'step_27'),
+      voiced('coconut', 'coconut'),
+      voiced('aarti', 'step_29'),
+      voiced('mantrapushpam', 'step_31'),
+      voiced('namaskaram', 'step_23'),
+      voiced('closing', 'step_36'),
+    ];
   }
 
   /// Short names for the Archana label (the pack names are long).
@@ -251,7 +366,9 @@ class PoojaChoices {
             })
           : const LocalizedText({'en': '5-minute Archana', 'te': '5 నిమిషాల అర్చన'}),
       lengthMin: full ? 16 : 5,
-      steps: archana == null ? base.steps : base.withArchana(archana, opening: opening).steps,
+      // Founder spec, 2 Dec 2026: the everyday Archana is the fixed
+      // 13-step order (see everydaySteps), not the raw nitya5 list.
+      steps: archana == null ? base.steps : everydaySteps(repo, d),
     );
     final gs = d.pooja(guruswamyId);
     final at24 = gs == null ? -1 : gs.steps.indexWhere((s) => s.voice.uri.endsWith('.step_24'));
@@ -277,8 +394,9 @@ class PoojaChoices {
   }
 }
 
-/// The god's painted sanctum plate (Ayyappa + the Day God plates v2); any
-/// other god keeps the stand-in until its plate arrives.
+/// The god's painted sanctum plate. Every god has its own plate since
+/// 2 Dec 2026 (Durga + Murugan completed the set); the fallback only covers
+/// a plate file failing to load.
 class DeityPlate extends StatelessWidget {
   const DeityPlate({super.key, required this.deity, required this.fallback});
   final DeityPack deity;

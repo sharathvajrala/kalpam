@@ -5,11 +5,11 @@
  "updatedAt": "2026-11-27",
  "minAppVersion": "1.0.0",
  "name": {
-  "en": "Sri Subrahmanya",
-  "te": "శ్రీ సుబ్రహ్మణ్యస్వామి"
+  "en": "Sri Murugan",
+  "te": "శ్రీ మురుగన్"
  },
  "epithet": {
-  "en": "Kartikeya, Murugan",
+  "en": "Kartikeya, Subrahmanya",
   "te": "కార్తికేయుడు, షణ్ముఖుడు"
  },
  "greeting": {
@@ -23,7 +23,7 @@
   "primary": "#5A1A0E",
   "accent": "#D98E04"
  },
- "idolGlyph": "సు",
+ "idolGlyph": "ము",
  "art": {
   "icon": "placeholder://art/subrahmanya/icon",
   "hero": "placeholder://art/subrahmanya/hero"

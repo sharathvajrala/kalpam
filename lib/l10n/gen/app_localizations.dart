@@ -1334,11 +1334,11 @@ abstract class AppLocalizations {
   /// **'Back to Today'**
   String get backToToday;
 
-  /// No description provided for @sanctumAfterReview.
+  /// No description provided for @sanctumPlateComing.
   ///
   /// In en, this message translates to:
-  /// **'{god}\'s sanctum opens after the Ayyappa sanctum is reviewed. Ayyappa\'s sanctum is open now.'**
-  String sanctumAfterReview(String god);
+  /// **'{god}\'s painted sanctum is still being prepared. Until it arrives, {god}\'s pooja runs in the simple sanctum — with {god}\'s own mantrams and steps.'**
+  String sanctumPlateComing(String god);
 
   /// No description provided for @liquidWater.
   ///

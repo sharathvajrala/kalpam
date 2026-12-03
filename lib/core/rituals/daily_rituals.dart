@@ -67,6 +67,15 @@ class DailyRitualPlanner {
     final s = repo.stotras[deity.rituals.archana];
     if (s == null) return const [];
     if (form == ArchanaForm.full) return s.lines;
+    // The short form is paired with the pack's short recording; when that
+    // recording is another pack's own chant, its names are the short text
+    // (founder rule, 2 Dec 2026: screen words = sung words — Ayyappa's
+    // short Archana chants the Shodasha Namavali, not the first 16 of the
+    // 108 Saranams).
+    final shortText = repo.stotraForSung(s.shortSung);
+    if (shortText != null && shortText.id != s.id && shortText.lines.isNotEmpty) {
+      return shortText.lines;
+    }
     final n = deity.rituals.shortCount.clamp(1, s.lines.length);
     return s.lines.take(n).toList();
   }

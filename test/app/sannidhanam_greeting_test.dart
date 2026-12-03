@@ -29,12 +29,16 @@ void main() {
     expect(find.text(s.repo.deities['ayyappa']!.greeting.of('en')), findsNothing);
   });
 
-  testWidgets('Subrahmanya devotee: a neutral welcome until his plate lands', (t) async {
+  testWidgets('Murugan devotee: his own greeting now that his plate has landed', (t) async {
+    // Was 'a neutral welcome until his plate lands' (build-21 N10); his
+    // plate landed 2 Dec 2026, so like every other god he is greeted with
+    // his own words.
     final s = await app(t, 'subrahmanya');
     KalpamShell.tabIndex.value = 1;
     await t.pumpWidget(KalpamApp(state: s));
     await t.pump(const Duration(milliseconds: 200));
-    expect(find.byKey(const ValueKey('sannidhanam-greeting-neutral')), findsOneWidget);
+    expect(find.byKey(const ValueKey('sannidhanam-greeting-subrahmanya')), findsOneWidget);
+    expect(find.text(s.repo.deities['subrahmanya']!.greeting.of('en')), findsOneWidget);
     expect(find.text(s.repo.deities['ayyappa']!.greeting.of('en')), findsNothing);
   });
 

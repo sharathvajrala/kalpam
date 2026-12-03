@@ -247,7 +247,9 @@ class _PoojaScreenState extends State<PoojaScreen> {
                 if (!_unity || SanctumView.unityFailed) PlaceholderChip(context.l.placeholderSanctum),
                 // This step has no Guruswamy recording: shown, not spoken
                 // (device TTS is off; ASSETS_TODO lists the missing files).
-                if (!_session.silentStep && Recitation.usesPlaceholder(_session.step.voice) && _session.step.upachara != 'sankalpam')
+                // Since 2 Dec 2026 a step WITH a recording speaks it in
+                // both modes, so the chip means exactly "no recording yet".
+                if (Recitation.usesPlaceholder(_session.step.voice) && _session.step.upachara != 'sankalpam')
                   PlaceholderChip(context.l.placeholderVoice),
                 if (_session.waitingForVoice) PlaceholderChip(context.l.guruswamyFinishing),
               ],

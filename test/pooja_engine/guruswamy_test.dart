@@ -244,7 +244,7 @@ void main() {
     s.dispose();
   });
 
-  test('bundled Guruswamy files are exactly the manifest set, no stale copies, all the 0.17 re-mix', () {
+  test('bundled Guruswamy files are exactly the manifest set, no stale copies, all the founder-approved bed re-mix', () {
     final manifest = jsonDecode(File('assets/audio/manifest.json').readAsStringSync()) as Map<String, dynamic>;
     final gs = [
       for (final t in (manifest['tracks'] as List).cast<Map<String, dynamic>>())
@@ -265,23 +265,34 @@ void main() {
     expect(pending.where((t) => (t['id'] as String).startsWith('audio.gs.ayyappa.')), isEmpty);
     final onDisk = Directory('assets/audio/guruswamy').listSync().whereType<File>().map((f) => f.path).toSet();
     expect(onDisk, {for (final t in gs) t['file'] as String});
-    // Other gods' live slots: the god-neutral ones share Ayyappa's file;
-    // their own 05b and moola mantram are their own renders.
+    // Other gods' live slots: the god-neutral ones share the one shared
+    // render; everything else is the god's OWN render, filed under the
+    // god's own name — never another god's file. (WS3, 2 Dec 2026: the 54
+    // template files landed, plus step_25 and the spoken pushpam / bell /
+    // coconut instruction lines; before that only 05b + moola mantram
+    // were per-god and the rest were pending slots.)
     for (final t in gs.where((t) => !(t['id'] as String).startsWith('audio.gs.ayyappa.'))) {
       final id = t['id'] as String, g = id.split('.')[2];
-      if (id.endsWith('.step_05b') || id.endsWith('.moola_mantram')) {
-        expect(t['file'], startsWith('assets/audio/guruswamy/$g-'), reason: id);
+      if (id.endsWith('.step_05a') || id.endsWith('.step_05_prompt') || id.endsWith('.step_03') || id.endsWith('.archana_closing')) {
+        expect(t['file'], anyOf(startsWith('assets/audio/guruswamy/step-0'), 'assets/audio/guruswamy/archana-closing-guruswamy.mp3'),
+            reason: 'only god-neutral files are shared: $id');
         continue;
       }
-      expect(id, anyOf(endsWith('.step_05a'), endsWith('.step_05_prompt'), endsWith('.step_03'), endsWith('.archana_closing')),
-          reason: 'only god-neutral files are shared');
-      expect(t['file'], anyOf(startsWith('assets/audio/guruswamy/step-0'), 'assets/audio/guruswamy/archana-closing-guruswamy.mp3'));
+      expect(t['file'], startsWith('assets/audio/guruswamy/$g-'), reason: id);
     }
-    expect(gs.where((t) => (t['id'] as String).startsWith('audio.gs.ayyappa.')).length, 43,
-        reason: 'archana_108 removed: it was step 24 under a second name');
+    expect(gs.where((t) => (t['id'] as String).startsWith('audio.gs.ayyappa.')).length, 48,
+        reason: 'archana_108 removed (it was step 24 under a second name); +3 on 2 Dec 2026: the spoken pushpam / bell / coconut instructions of the everyday flow; +1: the full 108 Saranam chant track (WS4); +1: the 108 Saranam song version (founder-approved 2 Dec 2026)');
     expect(gs.any((t) => t['id'] == 'audio.gs.ayyappa.archana_108'), isFalse);
+    // Bed gain, named per track in the manifest: EVERY Guruswamy track
+    // sits at the founder-approved 0.04. The 2 Dec 2026 re-mix took
+    // every track with a kept voice-raw master to 0.04; the Dec 2
+    // re-render then completed the set — Ayyappa's 39 vidhanam step
+    // files and his Archana-16, whose voice masters were never kept,
+    // were re-rendered from their kept texts in the same voice and
+    // mixed at 0.04 (never re-mixed from the mixed file — the bed
+    // would double). Uniform rule: 0.04 everywhere.
     for (final t in gs) {
-      expect((t['encoding'] as String), contains('0.17'), reason: t['id'] as String);
+      expect((t['encoding'] as String), contains('0.04'), reason: t['id'] as String);
     }
   });
 

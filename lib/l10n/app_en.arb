@@ -391,8 +391,8 @@
  },
  "beingPerformed": "Being performed for you",
  "backToToday": "Back to Today",
- "sanctumAfterReview": "{god}'s sanctum opens after the Ayyappa sanctum is reviewed. Ayyappa's sanctum is open now.",
- "@sanctumAfterReview": {
+ "sanctumPlateComing": "{god}'s painted sanctum is still being prepared. Until it arrives, {god}'s pooja runs in the simple sanctum — with {god}'s own mantrams and steps.",
+ "@sanctumPlateComing": {
   "placeholders": {
    "god": {
     "type": "String"
