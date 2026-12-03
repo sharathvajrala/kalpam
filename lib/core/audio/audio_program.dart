@@ -154,6 +154,7 @@ class ChantProgram extends AudioProgram {
     required this.artist,
     required this.lang,
     this.recordingAsset,
+    this.lineCues,
     this.pauseAfterLine = Delivery.linePause,
     Speaker? speaker,
     TrackPlayer Function()? player,
@@ -177,6 +178,12 @@ class ChantProgram extends AudioProgram {
   final String artist;
   final String lang;
   final String? recordingAsset;
+
+  /// This rendition's own measured line cues, (startMs, endMs) per line,
+  /// when the recording is an alternate rendition whose timing differs
+  /// from the pack lines' `tSung` (measured for the primary). Null for the
+  /// primary rendition: the lines' own cues rule.
+  final List<(int, int)>? lineCues;
   final Duration pauseAfterLine;
   final Speaker speaker;
   final TrackPlayer Function()? _playerFactory;
@@ -217,6 +224,8 @@ class ChantProgram extends AudioProgram {
   // ------------------------------------------------------------ timeline
 
   /// Real line starts (seconds) in the recording, or null (estimate):
+  /// 0. this rendition carries its own measured cues ([lineCues], an
+  ///    alternate rendition timed from itself);
   /// 1. every line carries a measured cue (`tSung`, e.g. the Chalisa);
   /// 2. a verified verse-form text (every line knows its verse, e.g.
   ///    Harivarasanam): the verses share the recording evenly and the lines
@@ -226,6 +235,8 @@ class ChantProgram extends AudioProgram {
   List<double>? get cueStarts {
     if (!usesRecording || engine.lines.isEmpty) return null;
     if (_cueStarts != null) return _cueStarts;
+    final own = lineCues;
+    if (own != null && own.length == engine.lines.length) return _cueStarts = [for (final c in own) c.$1 / 1000];
     final ls = engine.lines;
     if (ls.every((l) => l.tSung != null)) return _cueStarts = [for (final l in ls) l.tSung!.$1 / 1000];
     final total = _trackDuration;
@@ -248,7 +259,7 @@ class ChantProgram extends AudioProgram {
     final c = _cueStarts!;
     if (i + 1 < c.length) return c[i + 1];
     final total = _trackDuration;
-    final cueEnd = engine.lines[i].tSung?.$2;
+    final cueEnd = lineCues?[i].$2 ?? engine.lines[i].tSung?.$2;
     // A measured end wins: a recording can go on past the text on screen
     // (the Sai Ashtottaram's 16 shown names inside its 108-name cycle).
     if (cueEnd != null) return cueEnd / 1000;
