@@ -1,1 +1,128 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJQdWJsaXNoIGFuIEFBQiB0byBHb29nbGUgUGxheSB2aWEgdGhlIEFuZHJvaWQgUHVibGlzaGVyIEFQSSAoQ0kgdmVyc2lvbikuCgpVc2FnZTogcHVibGlzaF90b19wbGF5LnB5IDxhYWJfcGF0aD4gW3JlbGVhc2VfbmFtZV0KCkNyZWRlbnRpYWxzIGNvbWUgZnJvbSBBcHBsaWNhdGlvbiBEZWZhdWx0IENyZWRlbnRpYWxzIOKAlCBpbiBHaXRIdWIgQWN0aW9ucwp0aGF0IGlzIHRoZSBrZXlsZXNzIFdvcmtsb2FkIElkZW50aXR5IEZlZGVyYXRpb24gc2lnbi1pbiBwZXJmb3JtZWQgYnkKZ29vZ2xlLWdpdGh1Yi1hY3Rpb25zL2F1dGggKHNlcnZpY2UgYWNjb3VudCBrYWxwYW0tY2ktcHVibGlzaGVyLCB3aGljaCBob2xkcwpvbmx5ICJyZWxlYXNlIHRvIHRlc3RpbmcgdHJhY2tzIiBvbiB0aGlzIGFwcCkuIFRhcmdldHMgdGhlIGNsb3NlZCB0cmFjawoiRWFybHkgZGV2b3RlZXMiIHdpdGggYSBmdWxsIChjb21wbGV0ZWQpIHJvbGxvdXQgYW5kIHJlYWRzIHRoZSB0cmFjayBiYWNrCmZyb20gYSBmcmVzaCBlZGl0IHRvIHByb3ZlIHdoYXQgaXMgbGl2ZS4KIiIiCmltcG9ydCBqc29uCmltcG9ydCBzeXMKaW1wb3J0IG9zCgppbXBvcnQgZ29vZ2xlLmF1dGgKZnJvbSBnb29nbGUuYXV0aC50cmFuc3BvcnQucmVxdWVzdHMgaW1wb3J0IEF1dGhvcml6ZWRTZXNzaW9uCgpQQUNLQUdFID0gImNvbS5rYWxwYW1hcHAua2FscGFtIgpUUkFDS19OQU1FID0gIkVhcmx5IGRldm90ZWVzIiAgIyBjdXN0b20gY2xvc2VkIHRyYWNrcyBhcmUgbmFtZWQgaW4gdGhlIEFQSQpUUkFDSyA9ICI0NzAwNzg0MjE4OTc5NDc1OTU2IiAgIyBDb25zb2xlIFVSTCBudW1iZXIgKE5PVCB0aGUgQVBJIHRyYWNrIElEKQpTWVNURU1fVFJBQ0tTID0geyJwcm9kdWN0aW9uIiwgImJldGEiLCAiYWxwaGEiLCAiaW50ZXJuYWwifQpCQVNFID0gImh0dHBzOi8vYW5kcm9pZHB1Ymxpc2hlci5nb29nbGVhcGlzLmNvbS9hbmRyb2lkcHVibGlzaGVyL3YzIgpVUExPQUQgPSAiaHR0cHM6Ly9hbmRyb2lkcHVibGlzaGVyLmdvb2dsZWFwaXMuY29tL3VwbG9hZC9hbmRyb2lkcHVibGlzaGVyL3YzIgoKCmRlZiBtYWluKCkgLT4gaW50OgogICAgYWFiID0gc3lzLmFyZ3ZbMV0KICAgIG5hbWUgPSBzeXMuYXJndlsyXSBpZiBsZW4oc3lzLmFyZ3YpID4gMiBlbHNlIE5vbmUKICAgIHNpemUgPSBvcy5wYXRoLmdldHNpemUoYWFiKQogICAgcHJpbnQoZiJBQUI6IHthYWJ9ICh7c2l6ZX0gYnl0ZXMpIikKCiAgICBjcmVkcywgXyA9IGdvb2dsZS5hdXRoLmRlZmF1bHQoCiAgICAgICAgc2NvcGVzPVsiaHR0cHM6Ly93d3cuZ29vZ2xlYXBpcy5jb20vYXV0aC9hbmRyb2lkcHVibGlzaGVyIl0pCiAgICBodHRwID0gQXV0aG9yaXplZFNlc3Npb24oY3JlZHMpCgogICAgciA9IGh0dHAucG9zdChmIntCQVNFfS9hcHBsaWNhdGlvbnMve1BBQ0tBR0V9L2VkaXRzIiwganNvbj17fSkKICAgIHIucmFpc2VfZm9yX3N0YXR1cygpCiAgICBlZGl0X2lkID0gci5qc29uKClbImlkIl0KICAgIHByaW50KGYiZWRpdDoge2VkaXRfaWR9IikKICAgIHRyeToKICAgICAgICBpbml0ID0gaHR0cC5wb3N0KAogICAgICAgICAgICBmIntVUExPQUR9L2FwcGxpY2F0aW9ucy97UEFDS0FHRX0vZWRpdHMve2VkaXRfaWR9L2J1bmRsZXMiLAogICAgICAgICAgICBwYXJhbXM9eyJ1cGxvYWRUeXBlIjogInJlc3VtYWJsZSJ9LAogICAgICAgICAgICBoZWFkZXJzPXsiWC1VcGxvYWQtQ29udGVudC1UeXBlIjogImFwcGxpY2F0aW9uL29jdGV0LXN0cmVhbSIsCiAgICAgICAgICAgICAgICAgICAgICJYLVVwbG9hZC1Db250ZW50LUxlbmd0aCI6IHN0cihzaXplKX0sCiAgICAgICAgKQogICAgICAgIGluaXQucmFpc2VfZm9yX3N0YXR1cygpCiAgICAgICAgc2Vzc2lvbl91cmkgPSBpbml0LmhlYWRlcnNbIkxvY2F0aW9uIl0KICAgICAgICB3aXRoIG9wZW4oYWFiLCAicmIiKSBhcyBmaDoKICAgICAgICAgICAgdXAgPSBodHRwLnB1dChzZXNzaW9uX3VyaSwgZGF0YT1maCwKICAgICAgICAgICAgICAgICAgICAgICAgICBoZWFkZXJzPXsiQ29udGVudC1UeXBlIjogImFwcGxpY2F0aW9uL29jdGV0LXN0cmVhbSIsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIkNvbnRlbnQtTGVuZ3RoIjogc3RyKHNpemUpfSkKICAgICAgICB1cC5yYWlzZV9mb3Jfc3RhdHVzKCkKICAgICAgICB2ZXJzaW9uX2NvZGUgPSBzdHIodXAuanNvbigpWyJ2ZXJzaW9uQ29kZSJdKQogICAgICAgIHByaW50KGYidXBsb2FkZWQ6IHZlcnNpb25Db2RlIHt2ZXJzaW9uX2NvZGV9IikKCiAgICAgICAgIyBSZXNvbHZlIHRoZSB0cmFjayBmcm9tIHdoYXQgdGhpcyBlZGl0IGNhbiBhY3R1YWxseSBzZWUuIFRoZSBBUEkKICAgICAgICAjIGlkZW50aWZpZXMgYSBjdXN0b20gY2xvc2VkIHRyYWNrIGJ5IGl0cyBOQU1FICgiRWFybHkgZGV2b3RlZXMiKTsKICAgICAgICAjIHRoZSBudW1iZXIgaW4gdGhlIENvbnNvbGUgVVJMIGlzIG5vdCB0aGUgQVBJIHRyYWNrIElELiBGYWxsYmFjazoKICAgICAgICAjIHRoZSBvbmx5IG5vbi1zeXN0ZW0gdHJhY2sgY3VycmVudGx5IHNlcnZpbmcgcmVsZWFzZXMuIFN5c3RlbQogICAgICAgICMgdHJhY2tzIGFyZSBuZXZlciBhIHB1Ymxpc2ggdGFyZ2V0IGZvciB0aGlzIHNjcmlwdC4KICAgICAgICBsdCA9IGh0dHAuZ2V0KGYie0JBU0V9L2FwcGxpY2F0aW9ucy97UEFDS0FHRX0vZWRpdHMve2VkaXRfaWR9L3RyYWNrcyIpCiAgICAgICAgbHQucmFpc2VfZm9yX3N0YXR1cygpCiAgICAgICAgdHJhY2tzID0gbHQuanNvbigpLmdldCgidHJhY2tzIiwgW10pCiAgICAgICAgZm9yIHQgaW4gdHJhY2tzOgogICAgICAgICAgICByZWxzID0gWyhyLmdldCgibmFtZSIpLCByLmdldCgidmVyc2lvbkNvZGVzIiksIHIuZ2V0KCJzdGF0dXMiKSkKICAgICAgICAgICAgICAgICAgICBmb3IgciBpbiB0LmdldCgicmVsZWFzZXMiLCBbXSldCiAgICAgICAgICAgIHByaW50KGYidHJhY2sgdmlzaWJsZToge3QuZ2V0KCd0cmFjaycpfSByZWxlYXNlcz17cmVsc30iKQogICAgICAgIHRyYWNrX2lkID0gTm9uZQogICAgICAgIGZvciB0IGluIHRyYWNrczoKICAgICAgICAgICAgaWYgdC5nZXQoInRyYWNrIikgaW4gKFRSQUNLX05BTUUsIFRSQUNLKToKICAgICAgICAgICAgICAgIHRyYWNrX2lkID0gdC5nZXQoInRyYWNrIikKICAgICAgICBpZiB0cmFja19pZCBpcyBOb25lOgogICAgICAgICAgICBjdXN0b20gPSBbdCBmb3IgdCBpbiB0cmFja3MKICAgICAgICAgICAgICAgICAgICAgIGlmIHQuZ2V0KCJ0cmFjayIpIG5vdCBpbiBTWVNURU1fVFJBQ0tTCiAgICAgICAgICAgICAgICAgICAgICBhbmQgdC5nZXQoInJlbGVhc2VzIildCiAgICAgICAgICAgIGlmIGxlbihjdXN0b20pID09IDE6CiAgICAgICAgICAgICAgICB0cmFja19pZCA9IGN1c3RvbVswXS5nZXQoInRyYWNrIikKICAgICAgICBpZiB0cmFja19pZCBpcyBOb25lOgogICAgICAgICAgICByYWlzZSBSdW50aW1lRXJyb3IoImNvdWxkIG5vdCByZXNvbHZlIHRoZSBFYXJseSBkZXZvdGVlcyB0cmFjayAiCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAiZnJvbSB0aGUgdmlzaWJsZSB0cmFja3MgcHJpbnRlZCBhYm92ZSIpCiAgICAgICAgcHJpbnQoZiJwdWJsaXNoaW5nIHRvIHRyYWNrOiB7dHJhY2tfaWR9IikKCiAgICAgICAgYm9keSA9IHsKICAgICAgICAgICAgInJlbGVhc2VzIjogW3sKICAgICAgICAgICAgICAgICJuYW1lIjogbmFtZSBvciBmInt2ZXJzaW9uX2NvZGV9ICgxLjAuMCkiLAogICAgICAgICAgICAgICAgInZlcnNpb25Db2RlcyI6IFt2ZXJzaW9uX2NvZGVdLAogICAgICAgICAgICAgICAgInJlbGVhc2VOb3RlcyI6IFt7Imxhbmd1YWdlIjogImVuLVVTIiwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICJ0ZXh0IjogIkJ1ZyBmaXhlcyBhbmQgaW1wcm92ZW1lbnRzIn1dLAogICAgICAgICAgICAgICAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICAgICAgICAgICB9XQogICAgICAgIH0KICAgICAgICB0ciA9IGh0dHAucHV0KAogICAgICAgICAgICBmIntCQVNFfS9hcHBsaWNhdGlvbnMve1BBQ0tBR0V9L2VkaXRzL3tlZGl0X2lkfS90cmFja3Mve3RyYWNrX2lkfSIsCiAgICAgICAgICAgIGpzb249Ym9keSwKICAgICAgICApCiAgICAgICAgdHIucmFpc2VfZm9yX3N0YXR1cygpCiAgICAgICAgcHJpbnQoInRyYWNrIHVwZGF0ZWQiKQoKICAgICAgICBjbSA9IGh0dHAucG9zdChmIntCQVNFfS9hcHBsaWNhdGlvbnMve1BBQ0tBR0V9L2VkaXRzL3tlZGl0X2lkfTpjb21taXQiKQogICAgICAgIGNtLnJhaXNlX2Zvcl9zdGF0dXMoKQogICAgICAgIHByaW50KGYiY29tbWl0dGVkOiBlZGl0IHtjbS5qc29uKClbJ2lkJ119IikKICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgdHJ5OgogICAgICAgICAgICBodHRwLmRlbGV0ZShmIntCQVNFfS9hcHBsaWNhdGlvbnMve1BBQ0tBR0V9L2VkaXRzL3tlZGl0X2lkfSIpCiAgICAgICAgICAgIHByaW50KCJlZGl0IGFiYW5kb25lZCBhZnRlciBmYWlsdXJlIikKICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICBwYXNzCiAgICAgICAgcmFpc2UKCiAgICByID0gaHR0cC5wb3N0KGYie0JBU0V9L2FwcGxpY2F0aW9ucy97UEFDS0FHRX0vZWRpdHMiLCBqc29uPXt9KQogICAgci5yYWlzZV9mb3Jfc3RhdHVzKCkKICAgIGNoZWNrX2VkaXQgPSByLmpzb24oKVsiaWQiXQogICAgdHJ5OgogICAgICAgIGd0ID0gaHR0cC5nZXQoCiAgICAgICAgICAgIGYie0JBU0V9L2FwcGxpY2F0aW9ucy97UEFDS0FHRX0vZWRpdHMve2NoZWNrX2VkaXR9L3RyYWNrcy97dHJhY2tfaWR9IikKICAgICAgICBndC5yYWlzZV9mb3Jfc3RhdHVzKCkKICAgICAgICBmb3IgcmVsIGluIGd0Lmpzb24oKS5nZXQoInJlbGVhc2VzIiwgW10pOgogICAgICAgICAgICBwcmludCgibGl2ZSByZWxlYXNlOiIsIGpzb24uZHVtcHMocmVsKSkKICAgIGZpbmFsbHk6CiAgICAgICAgaHR0cC5kZWxldGUoZiJ7QkFTRX0vYXBwbGljYXRpb25zL3tQQUNLQUdFfS9lZGl0cy97Y2hlY2tfZWRpdH0iKQogICAgcmV0dXJuIDAKCgppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOgogICAgc3lzLmV4aXQobWFpbigpKQo=
+#!/usr/bin/env python3
+"""Publish an AAB to Google Play via the Android Publisher API (CI version).
+
+Usage: publish_to_play.py <aab_path> [release_name]
+
+Credentials come from Application Default Credentials — in GitHub Actions
+that is the keyless Workload Identity Federation sign-in performed by
+google-github-actions/auth (service account kalpam-ci-publisher, which holds
+only "release to testing tracks" on this app). Targets the closed track
+"Early devotees" with a full (completed) rollout and reads the track back
+from a fresh edit to prove what is live.
+"""
+import json
+import sys
+import os
+
+import google.auth
+from google.auth.transport.requests import AuthorizedSession
+
+PACKAGE = "com.kalpamapp.kalpam"
+TRACK_NAME = "Early devotees"  # custom closed tracks are named in the API
+TRACK = "4700784218979475956"  # Console URL number (NOT the API track ID)
+SYSTEM_TRACKS = {"production", "beta", "alpha", "internal"}
+BASE = "https://androidpublisher.googleapis.com/androidpublisher/v3"
+UPLOAD = "https://androidpublisher.googleapis.com/upload/androidpublisher/v3"
+
+
+def main() -> int:
+    aab = sys.argv[1]
+    name = sys.argv[2] if len(sys.argv) > 2 else None
+    size = os.path.getsize(aab)
+    print(f"AAB: {aab} ({size} bytes)")
+
+    creds, _ = google.auth.default(
+        scopes=["https://www.googleapis.com/auth/androidpublisher"])
+    http = AuthorizedSession(creds)
+
+    r = http.post(f"{BASE}/applications/{PACKAGE}/edits", json={})
+    r.raise_for_status()
+    edit_id = r.json()["id"]
+    print(f"edit: {edit_id}")
+    try:
+        init = http.post(
+            f"{UPLOAD}/applications/{PACKAGE}/edits/{edit_id}/bundles",
+            params={"uploadType": "resumable"},
+            headers={"X-Upload-Content-Type": "application/octet-stream",
+                     "X-Upload-Content-Length": str(size)},
+        )
+        init.raise_for_status()
+        session_uri = init.headers["Location"]
+        with open(aab, "rb") as fh:
+            up = http.put(session_uri, data=fh,
+                          headers={"Content-Type": "application/octet-stream",
+                                   "Content-Length": str(size)})
+        up.raise_for_status()
+        version_code = str(up.json()["versionCode"])
+        print(f"uploaded: versionCode {version_code}")
+
+        # Resolve the track from what this edit can actually see. The API
+        # identifies a custom closed track by its NAME ("Early devotees");
+        # the number in the Console URL is not the API track ID. Fallback:
+        # the only non-system track currently serving releases. System
+        # tracks are never a publish target for this script.
+        lt = http.get(f"{BASE}/applications/{PACKAGE}/edits/{edit_id}/tracks")
+        lt.raise_for_status()
+        tracks = lt.json().get("tracks", [])
+        for t in tracks:
+            rels = [(r.get("name"), r.get("versionCodes"), r.get("status"))
+                    for r in t.get("releases", [])]
+            print(f"track visible: {t.get('track')} releases={rels}")
+        track_id = None
+        for t in tracks:
+            if t.get("track") in (TRACK_NAME, TRACK):
+                track_id = t.get("track")
+        if track_id is None:
+            custom = [t for t in tracks
+                      if t.get("track") not in SYSTEM_TRACKS
+                      and t.get("releases")]
+            if len(custom) == 1:
+                track_id = custom[0].get("track")
+        if track_id is None:
+            raise RuntimeError("could not resolve the Early devotees track "
+                               "from the visible tracks printed above")
+        print(f"publishing to track: {track_id}")
+
+        body = {
+            "releases": [{
+                "name": name or f"{version_code} (1.0.0)",
+                "versionCodes": [version_code],
+                "releaseNotes": [{"language": "en-US",
+                                  "text": "Bug fixes and improvements"}],
+                "status": "completed",
+            }]
+        }
+        tr = http.put(
+            f"{BASE}/applications/{PACKAGE}/edits/{edit_id}/tracks/{track_id}",
+            json=body,
+        )
+        tr.raise_for_status()
+        print("track updated")
+
+        cm = http.post(f"{BASE}/applications/{PACKAGE}/edits/{edit_id}:commit")
+        cm.raise_for_status()
+        print(f"committed: edit {cm.json()['id']}")
+    except Exception:
+        try:
+            http.delete(f"{BASE}/applications/{PACKAGE}/edits/{edit_id}")
+            print("edit abandoned after failure")
+        except Exception:
+            pass
+        raise
+
+    r = http.post(f"{BASE}/applications/{PACKAGE}/edits", json={})
+    r.raise_for_status()
+    check_edit = r.json()["id"]
+    try:
+        gt = http.get(
+            f"{BASE}/applications/{PACKAGE}/edits/{check_edit}/tracks/{track_id}")
+        gt.raise_for_status()
+        for rel in gt.json().get("releases", []):
+            print("live release:", json.dumps(rel))
+    finally:
+        http.delete(f"{BASE}/applications/{PACKAGE}/edits/{check_edit}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
