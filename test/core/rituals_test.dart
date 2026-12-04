@@ -232,7 +232,7 @@ void main() {
     final plan = DailyRitualPlanner(repo).plan(repo.deities['surya']!, RitualSlot.morning, form: ArchanaForm.short);
     expect(plan.steps.map((s) => s.kind), [
       RitualStepKind.sankalpam, RitualStepKind.chant, RitualStepKind.offering, RitualStepKind.deepam,
-      RitualStepKind.mantram, RitualStepKind.archana, RitualStepKind.aarti,
+      RitualStepKind.mantram, RitualStepKind.archana, RitualStepKind.song, RitualStepKind.aarti,
     ]);
     expect(plan.steps[1].stotra!.id, 'aditya_hridayam');
   });
@@ -262,7 +262,12 @@ void main() {
       'lakshmi': ['manifest://audio.free.lakshmi_aarti', 'manifest://audio.cc.lalitha_sahasranamam'],
       'durga': ['manifest://audio.free.lakshmi_aarti', 'manifest://audio.cc.lalitha_sahasranamam'],
       'venkateswara': ['manifest://audio.cc.vishnu_sahasranamam'],
-      'surya': <String>[],
+      // Build 27: Surya's after-Archana song is Aditya Hridayam (its
+      // recording is not bundled yet, so the slot is still a placeholder
+      // and the sanctum flows filter the song out until it lands), and
+      // Murugan's is his Ahvanam chant (a bundled bhajan pack).
+      'surya': ['placeholder://audio/stotra/aditya_hridayam/sung'],
+      'subrahmanya': ['manifest://audio.free.subrahmanya_chant'],
     };
     for (final e in want.entries) {
       final plan = planner.plan(repo.deities[e.key]!, RitualSlot.morning);

@@ -57,6 +57,7 @@
   },
   {
    "id": "audio.free.om_chanting",
+   "bundle": false,
    "title": "Om Chanting (meditation, 9.5 min)",
    "file": "assets/audio/om-chanting.mp3",
    "duration_sec": 571,
@@ -1637,6 +1638,19 @@
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
    "sha256_mp3_prefix": "c929b601cb08fe45",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+  },
+  {
+   "id": "audio.gs.venkateswara.edu_kondala",
+   "title": "Sri Venkateswara: Edu Kondala call x3 (Guruswamy)",
+   "file": "assets/audio/guruswamy/venkateswara-edu-kondala-guruswamy.mp3",
+   "duration_sec": 11.21,
+   "usage": "The Edu Kondala call (Edu Kondalavada Venkata Ramana Govinda Govinda) chanted x3, founder-approved master (rhythm approved 4 Dec 2026). Registered for the build-27 weave through Sri Venkateswara's Archana; not yet referenced by any flow — the Archana-16 recording is one continuous file with no per-group segments, so the weave mechanism is a founder decision (see build-27 part 2 report).",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "9524a92fb1e18e6f",
    "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
   },
   {

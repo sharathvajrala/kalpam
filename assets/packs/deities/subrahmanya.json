@@ -1021,6 +1021,9 @@
   "archana": "subrahmanya_ashtottaram",
   "shortCount": 16,
   "eveningChant": null,
+  "afterArchana": [
+   "subrahmanya_ahvanam"
+  ],
   "moolaMantram": "moola_mantram_subrahmanya"
  },
  "status": "phase_a_minimum"

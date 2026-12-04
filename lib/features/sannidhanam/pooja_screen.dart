@@ -439,6 +439,17 @@ class _PoojaScreenState extends State<PoojaScreen> {
                     tooltip: context.l.seekForward10,
                     onPressed: () => s.seekVoice(10),
                   ),
+                // A song step (build 27) can run 56 minutes: it can always
+                // be skipped, in both modes, and the pooja moves on.
+                if (s.canSkipStep)
+                  IconButton(
+                    key: const Key('skip-step'),
+                    iconSize: 32,
+                    constraints: const BoxConstraints(minWidth: 52, minHeight: 52),
+                    tooltip: context.l.skip,
+                    onPressed: s.skipStep,
+                    icon: const Icon(Icons.skip_next_rounded, color: Colors.white),
+                  ),
                 const Spacer(),
                 if (!stopped)
                   IconButton(
@@ -593,7 +604,8 @@ class _ModeSwitch extends StatelessWidget {
 
 /// The upachara icon bar (Hands-on, Watch, Guruswamy Pooja): Deepam, Pushpam, Dhoopam,
 /// Aarathi, Bell, Shankham, Coconut, Naivedyam, and "Offer" for a step
-/// without an icon of its own. The icon the step waits for glows.
+/// without an icon of its own. The icon the step waits for pulses
+/// (Hands-on only; in Watch Mode nothing waits, so nothing pulses).
 class UpacharaBar extends StatefulWidget {
   const UpacharaBar({super.key, required this.session});
   final PoojaSession session;
@@ -694,7 +706,7 @@ class _UpacharaBarState extends State<UpacharaBar> {
   }
 }
 
-class _UpacharaIcon extends StatelessWidget {
+class _UpacharaIcon extends StatefulWidget {
   const _UpacharaIcon({
     required this.id,
     required this.glyph,
@@ -713,40 +725,88 @@ class _UpacharaIcon extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
+  State<_UpacharaIcon> createState() => _UpacharaIconState();
+}
+
+class _UpacharaIconState extends State<_UpacharaIcon> with SingleTickerProviderStateMixin {
+  /// The waiting icon PULSES (build 27, founder, 3 Dec 2026): a static
+  /// glow was not read as "tap me to continue", so the icon the step waits
+  /// for breathes — a smooth swell of light and size, never a strobe.
+  /// [PoojaSession.expectedIcon] is Hands-on only, so nothing pulses in
+  /// Watch Mode or the guided pooja.
+  late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 950));
+  late final Animation<double> _breath = CurvedAnimation(parent: _pulse, curve: Curves.easeInOut);
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.glow) _pulse.repeat(reverse: true);
+  }
+
+  @override
+  void didUpdateWidget(_UpacharaIcon old) {
+    super.didUpdateWidget(old);
+    if (widget.glow && !_pulse.isAnimating) {
+      _pulse.repeat(reverse: true);
+    } else if (!widget.glow && _pulse.isAnimating) {
+      _pulse
+        ..stop()
+        ..value = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final tt = Theme.of(context).textTheme;
+    final glow = widget.glow;
     return Semantics(
       button: true,
-      label: label,
+      label: widget.label,
       child: InkWell(
-        key: Key('icon-$id'),
-        onTap: onTap,
+        key: Key('icon-${widget.id}'),
+        onTap: widget.onTap,
         borderRadius: BorderRadius.circular(16),
         child: Opacity(
-          opacity: dim ? 0.45 : 1,
+          opacity: widget.dim ? 0.45 : 1,
           child: SizedBox(
             width: 68,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 300),
-                  width: 50,
-                  height: 50,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: glow ? K.goldBright.withValues(alpha: 0.28) : Colors.white10,
-                    border: Border.all(color: glow ? K.goldBright : Colors.white24, width: glow ? 2.5 : 1),
-                    boxShadow: glow ? [BoxShadow(color: K.goldBright.withValues(alpha: 0.6), blurRadius: 14)] : null,
-                  ),
-                  child: glyph != null
-                      ? Text(glyph!, style: const TextStyle(fontSize: 26))
+                AnimatedBuilder(
+                  key: glow ? Key('icon-pulse-${widget.id}') : null,
+                  animation: _breath,
+                  builder: (context, child) {
+                    final t = glow ? _breath.value : 0.0;
+                    return Transform.scale(
+                      scale: 1 + 0.07 * t,
+                      child: Container(
+                        width: 50,
+                        height: 50,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: glow ? K.goldBright.withValues(alpha: 0.28 + 0.22 * t) : Colors.white10,
+                          border: Border.all(color: glow ? K.goldBright : Colors.white24, width: glow ? 2.5 + 0.5 * t : 1),
+                          boxShadow: glow ? [BoxShadow(color: K.goldBright.withValues(alpha: 0.6 + 0.25 * t), blurRadius: 14 + 10 * t)] : null,
+                        ),
+                        child: child,
+                      ),
+                    );
+                  },
+                  child: widget.glyph != null
+                      ? Text(widget.glyph!, style: const TextStyle(fontSize: 26))
                       : const CustomPaint(size: Size(26, 26), painter: _DhoopamPainter()),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  label,
+                  widget.label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: tt.labelSmall?.copyWith(color: glow ? K.goldBright : Colors.white70, fontWeight: glow ? FontWeight.w700 : null),
