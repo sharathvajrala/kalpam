@@ -933,6 +933,22 @@ class PoojaSession extends ChangeNotifier {
     await (voice as SeekableVoice).seekBy(Duration(seconds: seconds));
   }
 
+  /// A song step can be ended by the devotee at any time (build 27): the
+  /// after-Archana song runs to its recording's end — Vishnu Sahasranamam
+  /// is 56 minutes — so it must never trap the pooja. Skipping stops the
+  /// recording and moves on; on the last step the pooja completes.
+  bool get canSkipStep => isActive && program == null && step.upachara == 'song';
+
+  void skipStep() {
+    if (!canSkipStep) return;
+    _logPlay('skip step ${stepIndex + 1} ${step.upachara}');
+    // Detach the recording's completion first, so its late end cannot
+    // complete the step that follows.
+    _voiceDone = null;
+    voice.stop();
+    _complete();
+  }
+
   /// Elder-friendly escape hatch: perform just this step for me.
   void performForMe() {
     if (!isActive) return;

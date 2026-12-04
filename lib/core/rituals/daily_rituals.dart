@@ -8,6 +8,7 @@
 /// in with no code change.
 library;
 
+import '../audio/audio_manifest.dart';
 import '../content/localized.dart';
 import '../content/models.dart';
 import '../content/pack_repository.dart';
@@ -88,6 +89,37 @@ class DailyRitualPlanner {
             RitualSong(id: id, title: s.title, audio: s.sung)
           else if (repo.bhajans[id] case final b?)
             RitualSong(id: id, title: b.title, audio: b.audio),
+      ];
+
+  /// [deity]'s after-Archana songs as sanctum pooja steps (build 27,
+  /// founder, 3 Dec 2026: after the day Pooja a bhajan for each god, in
+  /// Hands-on and Darshan alike). One template for every god:
+  /// - only songs whose recording is actually bundled become steps;
+  /// - a song that IS the god's closing chant is not repeated — the
+  ///   closing step already plays it (Ayyappa's Harivarasanam; the same
+  ///   overlap exists for Durga's and Lakshmi's Lakshmi Aarti);
+  /// - a song step is recited (no action): its recording is the step and
+  ///   the step ends when the recording ends. It can always be skipped
+  ///   (see PoojaSession.skipStep) — a song can run 56 minutes.
+  List<PoojaStep> songSteps(DeityPack deity) => _songSteps(deity, daySongs(deity));
+
+  List<PoojaStep> _songSteps(DeityPack deity, List<RitualSong> songs) => [
+        for (final song in songs)
+          if (song.audio.uri != deity.closingAudio.uri && AudioManifest.instance.assetFor(song.audio) != null)
+            PoojaStep(
+              upachara: 'song',
+              title: song.title,
+              instruction: song.title,
+              mantra: const LocalizedText({'en': ''}),
+              voice: song.audio,
+              action: PoojaAction.none,
+              target: 1,
+              // The step ends on the recording's end; the timeline length
+              // is the recording's own, so Watch Mode never sits in silence
+              // past it (an unknown length ends the wait at once and the
+              // step completes when the recording does).
+              autoDurationSec: (AudioManifest.instance.tracks[song.audio.uri.replaceFirst(AudioManifest.scheme, '')]?.durationSec ?? 0).toDouble(),
+            ),
       ];
 
   RitualPlan plan(DeityPack deity, RitualSlot slot, {ArchanaForm form = ArchanaForm.full}) {
@@ -196,9 +228,11 @@ class DailyRitualPlanner {
             names: s.names,
           ));
         case RitualStepKind.song:
-          // The sanctum's own closing plays the god's chant; the day's song
-          // stays a ritual-screen step.
-          continue;
+          // The day's songs join the sanctum pooja as recited steps
+          // (build 27), the same steps the everyday flow appends after its
+          // closing: bundled recordings only, and never a repeat of the
+          // god's closing chant, which the closing step plays.
+          out.addAll(_songSteps(d, s.songs));
         case RitualStepKind.aarti:
           add(up('aarti'));
         case RitualStepKind.closing:

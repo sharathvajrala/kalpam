@@ -228,6 +228,9 @@
   "archana": "surya_dwadasa_namavali",
   "shortCount": 12,
   "eveningChant": "surya_dwadasa_namavali",
+  "afterArchana": [
+   "aditya_hridayam"
+  ],
   "moolaMantram": "moola_mantram_surya"
  },
  "status": "light"

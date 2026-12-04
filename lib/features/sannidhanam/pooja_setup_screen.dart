@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_scope.dart';
 import '../../app/theme.dart';
+import '../../core/audio/audio_manifest.dart';
 import '../../core/content/localized.dart';
 import '../../core/content/models.dart';
 import '../../core/content/pack_repository.dart';
@@ -240,6 +241,28 @@ class PoojaChoices {
   /// The god's own Guruswamy track for one everyday step.
   static MediaRef _gs(DeityPack d, String suffix) => MediaRef('manifest://audio.gs.${d.id}.$suffix');
 
+  /// Build 27 part 2b (founder, 4 Dec 2026): Venkateswara's Edu Kondala
+  /// call as a recited step — the recording is the step, and the screen
+  /// shows the call's own line, the words being sung at that moment (the
+  /// moola mantram step carries its chanted line the same way, in the
+  /// mantra). Its length is the recording's own, from the manifest.
+  static PoojaStep _eduKondalaStep(MediaRef voice) => PoojaStep(
+        upachara: 'edu_kondala',
+        title: const LocalizedText({'en': 'Edu Kondala Call', 'te': 'ఏడుకొండల పిలుపు'}),
+        instruction: const LocalizedText({
+          'en': 'Chant the Edu Kondala call with folded hands.',
+          'te': 'చేతులు జోడించి ఏడుకొండల పిలుపు పలకండి.',
+        }),
+        mantra: const LocalizedText({
+          'en': 'Edu Kondalavada Venkata Ramana Govinda Govinda',
+          'te': 'ఏడుకొండలవాడా వెంకటరమణా గోవిందా గోవిందా',
+        }),
+        voice: voice,
+        action: PoojaAction.none,
+        target: 1,
+        autoDurationSec: (AudioManifest.instance.tracks['audio.gs.venkateswara.edu_kondala']?.durationSec ?? 0).toDouble(),
+      );
+
   /// The first step with [upachara] in any of the god's own poojas.
   static PoojaStep? _borrow(DeityPack d, String upachara) {
     for (final p in d.poojas) {
@@ -288,7 +311,11 @@ class PoojaChoices {
   /// order for every god, Ayyappa's template, only the god's own content
   /// changes: moola mantram → Deepam → Dhoopam → Pushpam → Sankalpam →
   /// Archana → Naivedyam → Kobbari → Aarthi → Mantrapushpam → Namaskaram →
-  /// closing. The offerings come first; the Sankalpam and the names come
+  /// closing → the god's after-Archana song(s) (build 27). One god carries
+  /// two extra steps inside the order: Venkateswara's Edu Kondala call
+  /// sounds immediately before and immediately after his Archana (founder,
+  /// 4 Dec 2026). The offerings
+  /// come first; the Sankalpam and the names come
   /// after them; there is no standalone Ganta step (the bell still rings
   /// inside the Dhoopam and Aarthi actions). Every step carries the god's
   /// own Guruswamy recording, so
@@ -310,6 +337,16 @@ class PoojaChoices {
       // short 16, Sai Baba's full Ashtottaram cycle (founder, 1 Dec 2026).
       archana = archana.withVoice(_gs(d, 'archana_16'));
     }
+    // Build 27 part 2b (founder, 4 Dec 2026): for Venkateswara alone, the
+    // Edu Kondala call wraps the Archana — once immediately before it and
+    // once immediately after it (before Naivedyam), the two honest
+    // boundaries of the Archana-16, which is one continuous recording with
+    // no seams to weave into. Only when the call's recording is bundled:
+    // a spoken step never enters the flow silent. The founder's repetition
+    // guard admits this one recording exactly twice (see QueueGuard).
+    final eduKondala = d.id == 'venkateswara' && archana != null && AudioManifest.instance.assetFor(_gs(d, 'edu_kondala')) != null
+        ? _eduKondalaStep(_gs(d, 'edu_kondala'))
+        : null;
     PoojaStep voiced(String upachara, String suffix) {
       final s = _borrow(d, upachara) ?? _templateStep(d, upachara);
       return s.withVoice(_gs(d, suffix));
@@ -321,13 +358,20 @@ class PoojaChoices {
       voiced('dhoopam', 'step_25'),
       voiced('pushpam', 'pushpam'),
       ?_borrow(d, 'sankalpam'),
+      ?eduKondala,
       ?archana,
+      ?eduKondala,
       voiced('naivedyam', 'step_27'),
       voiced('coconut', 'coconut'),
       voiced('aarti', 'step_29'),
       voiced('mantrapushpam', 'step_31'),
       voiced('namaskaram', 'step_23'),
       voiced('closing', 'step_36'),
+      // Build 27 (founder, 3 Dec 2026): the god's after-Archana song(s)
+      // close the pooja, in Hands-on and Darshan alike — bundled
+      // recordings only, and never a repeat of the closing chant the
+      // closing step just played (Ayyappa's Harivarasanam).
+      ...planner.songSteps(d),
     ];
   }
 

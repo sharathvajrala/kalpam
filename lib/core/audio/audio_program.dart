@@ -34,8 +34,17 @@ class QueueGuard {
   final Map<String, Object?> _seen = {};
   final Set<String> _second = {};
 
-  /// Files the founder placed at two positions of one flow (29 Nov 2026).
-  static const founderRepeats = {'ayyappa-saranam-x3-guruswamy.mp3', 'ganapathy-moola-mantram-guruswamy.mp3'};
+  /// Files the founder placed at two positions of one flow (29 Nov 2026;
+  /// Venkateswara's Edu Kondala call added 4 Dec 2026). A file is matched
+  /// by the last segment of the string that names it, so a recording known
+  /// by two names — its asset file and its manifest id — carries both;
+  /// both names below are the ONE Edu Kondala recording, nothing else.
+  static const founderRepeats = {
+    'ayyappa-saranam-x3-guruswamy.mp3',
+    'ganapathy-moola-mantram-guruswamy.mp3',
+    'venkateswara-edu-kondala-guruswamy.mp3',
+    'audio.gs.venkateswara.edu_kondala',
+  };
 
   /// Every refusal in this app run (playback proof).
   static final List<String> log = [];
@@ -52,6 +61,9 @@ class QueueGuard {
     // The founder's own repeats (29 Nov 2026), each at most twice: Ayyappa's
     // saranam x3 opens his Sankalpam AND his Archana, and Ganesha's moola
     // mantram opens his Archana AND is Wednesday's after-Archana song.
+    // Venkateswara's Edu Kondala call (founder, 4 Dec 2026) sounds
+    // immediately before AND immediately after his Archana. A third play
+    // of any of them is refused below like any other repeat.
     final name = file.split('/').last;
     if (founderRepeats.contains(name) && !_second.contains(file)) {
       _second.add(file);

@@ -51,7 +51,19 @@ void main() {
     for (final d in repo.deities.values) {
       final choice = PoojaChoices.of(repo, d).first;
       expect(choice.id, PoojaChoices.archanaId, reason: d.id);
-      expect(choice.vidhanam.steps.map((s) => s.upachara).toList(), expectedOrder, reason: d.id);
+      final raw = choice.vidhanam.steps.map((s) => s.upachara).toList();
+      // Founder, 4 Dec 2026 (build 27 part 2b): Venkateswara alone carries
+      // two extra steps inside the order — his Edu Kondala call immediately
+      // before and immediately after the Archana (their exact positions
+      // are pinned in build27_edu_kondala_test.dart). Strip them before
+      // the fixed-order comparison; no other god may carry them.
+      expect(raw.where((u) => u == 'edu_kondala'), d.id == 'venkateswara' ? hasLength(2) : isEmpty, reason: d.id);
+      final upacharas = raw.where((u) => u != 'edu_kondala').toList();
+      // The fixed order, then (build 27) the god's after-Archana song
+      // step(s) after the closing — songs are the only steps that may
+      // follow it.
+      expect(upacharas.take(expectedOrder.length).toList(), expectedOrder, reason: d.id);
+      expect(upacharas.skip(expectedOrder.length).every((u) => u == 'song'), isTrue, reason: d.id);
     }
   });
 
