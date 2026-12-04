@@ -1,0 +1,62 @@
+name: Publish to Play (closed track)
+
+# Publishes an already-built Android bundle to the "Early devotees" closed
+# track. Keyless: GitHub signs in to Google Cloud via Workload Identity
+# Federation as kalpam-ci-publisher (Play permission: release to testing
+# tracks on this app only). No key file or secret exists.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Android build run ID to take the artifact from"
+        required: true
+      artifact_name:
+        description: "Artifact name on that run (e.g. kalpam-android-46)"
+        required: true
+      release_name:
+        description: "Release name (e.g. 46 (1.0.0))"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Download the built bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifact
+
+      - name: Sign in to Google Cloud (keyless)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/349985989380/locations/global/workloadIdentityPools/github-pool/providers/github
+          service_account: kalpam-ci-publisher@kalpam-516700.iam.gserviceaccount.com
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install publisher dependencies
+        run: pip install google-auth requests
+
+      - name: Upload bundle and release to Early devotees
+        run: |
+          AAB=$(find artifact -name "*.aab" | head -1)
+          echo "Publishing $AAB"
+          if [ -n "${{ inputs.release_name }}" ]; then
+            python tool/publish_to_play.py "$AAB" "${{ inputs.release_name }}"
+          else
+            python tool/publish_to_play.py "$AAB"
+          fi
