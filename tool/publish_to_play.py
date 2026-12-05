@@ -18,7 +18,9 @@ import google.auth
 from google.auth.transport.requests import AuthorizedSession
 
 PACKAGE = "com.kalpamapp.kalpam"
-TRACK = "4700784218979475956"  # Early devotees (closed testing)
+TRACK_NAME = "Early devotees"  # custom closed tracks are named in the API
+TRACK = "4700784218979475956"  # Console URL number (NOT the API track ID)
+SYSTEM_TRACKS = {"production", "beta", "alpha", "internal"}
 BASE = "https://androidpublisher.googleapis.com/androidpublisher/v3"
 UPLOAD = "https://androidpublisher.googleapis.com/upload/androidpublisher/v3"
 
@@ -54,10 +56,11 @@ def main() -> int:
         version_code = str(up.json()["versionCode"])
         print(f"uploaded: versionCode {version_code}")
 
-        # Resolve the track from what this edit can actually see (the
-        # Console URL number is not always the API's track ID): prefer the
-        # known Early devotees ID, else the track currently serving
-        # versionCode 35, else the only track with releases.
+        # Resolve the track from what this edit can actually see. The API
+        # identifies a custom closed track by its NAME ("Early devotees");
+        # the number in the Console URL is not the API track ID. Fallback:
+        # the only non-system track currently serving releases. System
+        # tracks are never a publish target for this script.
         lt = http.get(f"{BASE}/applications/{PACKAGE}/edits/{edit_id}/tracks")
         lt.raise_for_status()
         tracks = lt.json().get("tracks", [])
@@ -67,17 +70,14 @@ def main() -> int:
             print(f"track visible: {t.get('track')} releases={rels}")
         track_id = None
         for t in tracks:
-            if t.get("track") == TRACK:
-                track_id = TRACK
+            if t.get("track") in (TRACK_NAME, TRACK):
+                track_id = t.get("track")
         if track_id is None:
-            for t in tracks:
-                for r in t.get("releases", []):
-                    if "35" in (r.get("versionCodes") or []):
-                        track_id = t.get("track")
-        if track_id is None:
-            with_releases = [t for t in tracks if t.get("releases")]
-            if len(with_releases) == 1:
-                track_id = with_releases[0].get("track")
+            custom = [t for t in tracks
+                      if t.get("track") not in SYSTEM_TRACKS
+                      and t.get("releases")]
+            if len(custom) == 1:
+                track_id = custom[0].get("track")
         if track_id is None:
             raise RuntimeError("could not resolve the Early devotees track "
                                "from the visible tracks printed above")
