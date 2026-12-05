@@ -32,12 +32,13 @@ void main() {
     }
   });
 
-  test('aarti circles match the target and are preceded by the bell', () {
+  test('aarti: one bell ring per round, timed to the rounds', () {
     final tl = c.forStep(_step('aarti', target: 3, dur: 20), closingType: 'aarti');
-    expect(tl.cues.where((q) => q.type == CueType.aartiCircle).length, 3);
-    final bell = tl.cues.indexWhere((q) => q.type == CueType.bell);
-    final first = tl.cues.indexWhere((q) => q.type == CueType.aartiCircle);
-    expect(bell, lessThan(first));
+    final circles = [for (final q in tl.cues) if (q.type == CueType.aartiCircle) q.at];
+    final bells = [for (final q in tl.cues) if (q.type == CueType.bell) q.at];
+    expect(circles.length, 3);
+    // Founder, 5 Dec 2026: 3 rounds = 3 bell sounds, one per round.
+    expect(bells, circles);
   });
 
   test('abhishekam pours the chosen liquid', () {

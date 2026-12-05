@@ -140,6 +140,66 @@ abstract class AppLocalizations {
   /// **'Groups'**
   String get tabGroups;
 
+  /// No description provided for @tabEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get tabEvents;
+
+  /// No description provided for @eventsDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple and community listings near your city. Kalpam lists, does not organize.'**
+  String get eventsDisclaimer;
+
+  /// No description provided for @eventsNoListings.
+  ///
+  /// In en, this message translates to:
+  /// **'No listings for this city yet.'**
+  String get eventsNoListings;
+
+  /// No description provided for @eventsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Events could not be loaded. Please check your connection.'**
+  String get eventsLoadFailed;
+
+  /// No description provided for @eventsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get eventsRetry;
+
+  /// No description provided for @eventsCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get eventsCall;
+
+  /// No description provided for @eventsWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get eventsWhatsapp;
+
+  /// No description provided for @eventsCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Calendar'**
+  String get eventsCalendar;
+
+  /// No description provided for @eventsShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get eventsShare;
+
+  /// No description provided for @eventsSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get eventsSource;
+
   /// No description provided for @subhodayam.
   ///
   /// In en, this message translates to:

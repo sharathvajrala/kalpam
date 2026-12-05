@@ -31,6 +31,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabGroups => 'Groups';
 
   @override
+  String get tabEvents => 'Events';
+
+  @override
+  String get eventsDisclaimer =>
+      'Temple and community listings near your city. Kalpam lists, does not organize.';
+
+  @override
+  String get eventsNoListings => 'No listings for this city yet.';
+
+  @override
+  String get eventsLoadFailed =>
+      'Events could not be loaded. Please check your connection.';
+
+  @override
+  String get eventsRetry => 'Try again';
+
+  @override
+  String get eventsCall => 'Call';
+
+  @override
+  String get eventsWhatsapp => 'WhatsApp';
+
+  @override
+  String get eventsCalendar => 'Add to Calendar';
+
+  @override
+  String get eventsShare => 'Share';
+
+  @override
+  String get eventsSource => 'Source';
+
+  @override
   String get subhodayam => 'Subhodayam';
 
   @override

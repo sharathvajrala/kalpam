@@ -31,6 +31,38 @@ class AppLocalizationsTe extends AppLocalizations {
   String get tabGroups => 'బృందాలు';
 
   @override
+  String get tabEvents => 'కార్యక్రమాలు';
+
+  @override
+  String get eventsDisclaimer =>
+      'మీ నగరం దగ్గరి ఆలయ, సమాజ కార్యక్రమాల జాబితా. కల్పం కేవలం జాబితా మాత్రమే ఇస్తుంది, నిర్వహించదు.';
+
+  @override
+  String get eventsNoListings => 'ఈ నగరానికి ఇంకా జాబితాలు లేవు.';
+
+  @override
+  String get eventsLoadFailed =>
+      'కార్యక్రమాలు లోడ్ కాలేదు. దయచేసి మీ కనెక్షన్ చూడండి.';
+
+  @override
+  String get eventsRetry => 'మళ్ళీ ప్రయత్నించండి';
+
+  @override
+  String get eventsCall => 'కాల్ చేయండి';
+
+  @override
+  String get eventsWhatsapp => 'వాట్సాప్';
+
+  @override
+  String get eventsCalendar => 'క్యాలెండర్‌కు జోడించండి';
+
+  @override
+  String get eventsShare => 'పంచుకోండి';
+
+  @override
+  String get eventsSource => 'మూలం';
+
+  @override
   String get subhodayam => 'శుభోదయం';
 
   @override

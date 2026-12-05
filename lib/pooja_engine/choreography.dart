@@ -67,8 +67,10 @@ class WatchChoreography {
         repeat(CueType.dhoopCircle, step.target, d * 0.1, d * 0.28);
         repeat(CueType.bell, step.target, d * 0.1, d * 0.28);
       case 'aarti':
-        cues.add(Cue(d * 0.02, CueType.bell));
+        // One bell ring per round, timed to the rounds (founder, 5 Dec
+        // 2026) — the same pattern as dhoopam above.
         repeat(CueType.aartiCircle, step.target, d * 0.1, d * 0.28);
+        repeat(CueType.bell, step.target, d * 0.1, d * 0.28);
       case 'abhishekam':
         // Watch Mode offers every liquid the pack lists (water, milk,
         // panchamrutam, ghee ...), starting with the chosen one.

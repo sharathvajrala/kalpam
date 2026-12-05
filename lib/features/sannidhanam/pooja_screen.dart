@@ -16,6 +16,18 @@ import 'sanctum_sounds.dart';
 import '../../pooja_engine/tts_voice.dart';
 import 'sanctum_view.dart';
 
+/// The bottom panel's share of the sanctum view, sent to Unity so it can
+/// fit the whole plate (deepam row, flower-shower landing zone) above the
+/// panel. Build 28 (founder's small-screen finding, 5 Dec 2026): the cap
+/// was 0.4, but on small phones (iPhone SE/mini class, taller still with
+/// Elder Mode text) the panel's true share passes 0.4 — the clamped value
+/// made Unity fit the plate into too tall a band and its bottom slid
+/// behind the panel. The cap is now 0.55, and Unity's own clamps match.
+double sanctumBottomInset(double panelHeight, double viewHeight) {
+  if (viewHeight <= 0) return 0;
+  return (panelHeight / viewHeight).clamp(0.0, 0.55);
+}
+
 /// The pooja itself: the sanctum fills the screen, a calm HUD below shows
 /// the step, its mantra and what to do. No points, no streaks, no
 /// notifications while this screen is open (NotificationGate).
@@ -146,7 +158,7 @@ class _PoojaScreenState extends State<PoojaScreen> {
     final view = _sanctumKey.currentContext?.findRenderObject() as RenderBox?;
     final panel = _panelKey.currentContext?.findRenderObject() as RenderBox?;
     if (view == null || panel == null || !view.hasSize || !panel.hasSize || view.size.height <= 0) return;
-    final bottom = (panel.size.height / view.size.height).clamp(0.0, 0.4);
+    final bottom = sanctumBottomInset(panel.size.height, view.size.height);
     if ((bottom - _sentBottom).abs() < 0.02) return;
     _sentBottom = bottom;
     _bridge.send(SanctumCommand.setInsets(top: 0.04, bottom: double.parse(bottom.toStringAsFixed(3))));

@@ -78,12 +78,14 @@ void main() {
     expect(find.byKey(const ValueKey('udyapanam-begin')), findsOneWidget);
   });
 
-  testWidgets('Groups is hidden, not stubbed: four tabs', (t) async {
+  testWidgets('five tabs since build 28: Events is the fifth, Groups stays hidden', (t) async {
     final state = await boot(t);
     await t.pumpWidget(KalpamApp(state: state));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('tab-3')), findsOneWidget);
-    expect(find.byKey(const ValueKey('tab-4')), findsNothing);
+    expect(find.byKey(const ValueKey('tab-4')), findsOneWidget);
+    expect(find.byKey(const ValueKey('tab-5')), findsNothing);
     expect(find.text('Groups'), findsNothing);
+    expect(find.text('Events'), findsOneWidget);
   });
 }

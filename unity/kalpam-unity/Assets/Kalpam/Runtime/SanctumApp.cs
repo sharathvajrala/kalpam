@@ -167,11 +167,17 @@ namespace Kalpam.Sanctum
             _splash = ParticleKit.Make("Splash", parent, soft, 0.5f, 0.02f, 0.9f, Color.white, Color.white, 1.4f, (int)(200 * ps) + 30);
             ParticleKit.Cone(_splash, 70f, 0.05f);
 
-            // Dhoop smoke (founder brief, 29 Nov 2026): warm grey 0.45 at a peak
-            // alpha of 0.55, starting at 0.14 m and growing x2.4, so it reads
-            // against the gold sanctum at every quality tier. Anchor unchanged.
-            _smoke = ParticleKit.Make("DhoopSmoke", _rig.DhoopSmokeAnchor, soft, 2.6f, 0.14f, 0.18f, new Color(0.47f, 0.45f, 0.42f, 0.55f), new Color(0.45f, 0.43f, 0.41f, 0.55f), -0.05f, (int)(160 * ps) + 30);
-            ParticleKit.SizeOverLife(_smoke, 1f, 2.4f);
+            // Dhoop smoke (founder brief, 29 Nov 2026; build-28 fix, 5 Dec
+            // 2026): the original plume (peak alpha 0.55, 0.14 m discs,
+            // 30/s) was effectively invisible — the Glow shader attenuates
+            // soft particles by disc-falloff x particle-alpha (~0.09 average
+            // coverage), and a mid-grey at that coverage over the bright
+            // gold sanctum nets ~2% contrast. The plume is now denser,
+            // larger, lighter and far more opaque; only the smoke's own
+            // settings change, so flames/droplets (which read fine) are
+            // untouched. Anchor unchanged.
+            _smoke = ParticleKit.Make("DhoopSmoke", _rig.DhoopSmokeAnchor, soft, 3.4f, 0.24f, 0.24f, new Color(0.58f, 0.56f, 0.53f, 0.85f), new Color(0.54f, 0.52f, 0.49f, 0.85f), -0.05f, (int)(320 * ps) + 60);
+            ParticleKit.SizeOverLife(_smoke, 1f, 3.0f);
             ParticleKit.Noise(_smoke, 0.12f, 0.8f);
 
             _cocoWater = ParticleKit.Make("CoconutWater", parent, soft, 0.6f, 0.022f, 1.4f, new Color(0.95f, 0.97f, 1f, 0.8f), new Color(0.9f, 0.95f, 1f, 0.6f), 1.6f, (int)(120 * ps) + 20);
@@ -712,8 +718,9 @@ namespace Kalpam.Sanctum
                 }
                 else
                 {
-                    // Smoke only while the dhoop turns run.
-                    float rate = _plateOrbiting ? 30f * _q.ParticleScale : 0f;
+                    // Smoke only while the dhoop turns run (build 28: 80/s —
+                    // overlapping billboards are what make the plume read).
+                    float rate = _plateOrbiting ? 80f * _q.ParticleScale : 0f;
                     ParticleKit.Rate(_smoke, rate);
                     _dhoopLogT += dt;
                     if (_plateOrbiting && _dhoopLogT >= 1f)

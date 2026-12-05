@@ -776,9 +776,14 @@ class PoojaSession extends ChangeNotifier {
           });
         }
       case 'aarti':
-        _cue(CueType.bell.name);
+        // Three rounds, the ganta ringing once with EACH round (founder,
+        // 5 Dec 2026: one aarathi task = 3 rounds = 3 bell sounds, timed
+        // to the rounds — the same pattern as dhoopam above).
         for (var i = 0; i < 3; i++) {
-          _runAt(0.1 + i * 3.3, () => _cue(CueType.aartiCircle.name));
+          _runAt(0.1 + i * 3.3, () {
+            _cue(CueType.aartiCircle.name);
+            _cue(CueType.bell.name);
+          });
         }
       case 'bell':
         _cue(CueType.bell.name);

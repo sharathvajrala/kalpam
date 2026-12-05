@@ -180,8 +180,8 @@
    "source_page": "https://www.youtube.com/watch?v=MC4cVGCizAk",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Tangirala Lakshmi Murty (YouTube; composed and sung by the artist per video description)",
-   "sha256_mp3_prefix": "29d97633196de65b",
-   "encoding": "64 kbps mono (long track; re-encoded from the 128 kbps conversion to fit the Play download limit, 28 Nov 2026)"
+   "sha256_mp3_prefix": "87dcd4010700abfc",
+   "encoding": "32 kbps mono 24 kHz (voice re-encode, founder A/B approved 5 Dec 2026)"
   },
   {
    "id": "audio.cc.lalitha_sahasranamam",
@@ -193,8 +193,8 @@
    "source_page": "https://www.youtube.com/watch?v=ZF-VZTR3Ds8",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Peaceful Aum (YouTube)",
-   "sha256_mp3_prefix": "79b53a41b150dd0e",
-   "encoding": "64 kbps mono (long track; re-encoded from the 128 kbps conversion to fit the Play download limit, 28 Nov 2026)"
+   "sha256_mp3_prefix": "6b2b2a87d864145c",
+   "encoding": "32 kbps mono 24 kHz (voice re-encode, founder A/B approved 5 Dec 2026)"
   },
   {
    "id": "audio.cc.sai_saranam",
@@ -246,8 +246,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "0582a9af9edd3c2c",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "41eea1b28b9ab2cc",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_02",
@@ -259,8 +259,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "48296ebefa7c7b63",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "2c30f4baf0137c29",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_03",
@@ -272,8 +272,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_04",
@@ -285,8 +285,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "986d97e01bd1971b",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "0fa7c6dc2385f9d4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_05",
@@ -298,8 +298,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "0b36978cd52d00a3",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "887a0613146c0b2e",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_06",
@@ -311,8 +311,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "011803d41474e9bf",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "b96174184d92d50e",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_07",
@@ -324,8 +324,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "b9e0b101bea34514",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d33f400974c1de4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_08",
@@ -337,8 +337,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "76ab8057c6c1067f",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "dbe79fc93148aca4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_09",
@@ -350,8 +350,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "2c4f0b4d6c721bfa",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "879b519c381567f7",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_10",
@@ -363,8 +363,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "22444d0da8881534",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "f19e00cf3206e845",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_11",
@@ -376,8 +376,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "b737cd2fb74ea312",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "64453ece8fbaedd4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_12",
@@ -389,8 +389,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "5d9e704d62c5837b",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "714f5b4bea4ccd5e",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_13",
@@ -402,8 +402,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "7904a78e2766524c",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "3b80639401706859",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_14",
@@ -415,8 +415,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "29e29bd042142bb7",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d0017213430eaa6e",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_15",
@@ -428,8 +428,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "8f5bfb4af23991e2",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "94d4f90f52558b63",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_16",
@@ -441,8 +441,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "cc34ed83611e2271",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "f6246aa8c8cadf4d",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_17",
@@ -454,8 +454,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "7e87213769e5d0f6",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "1305b261efa40f7a",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_18",
@@ -467,8 +467,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "89af44a28f9c50d5",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "55c15850690cd67f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_19",
@@ -480,8 +480,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "b377d7501be785f4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "a8c0905eb1740ff5",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_20",
@@ -493,8 +493,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "4b88bbec2527b149",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "6dd1b7d642f01b90",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_21",
@@ -506,8 +506,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "ee9b3c1a32ac63e3",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "6c6e7dd5fcf4c8ab",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_22",
@@ -519,8 +519,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "b493e58cbc0530af",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "75e9790ca67f15c0",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_23",
@@ -532,8 +532,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "58c55d217b7211f8",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "9f3ebd7718d4fe5a",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_24",
@@ -545,8 +545,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "6bcf2a12a42e1a32",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "f8c201b6d976655c",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_25",
@@ -558,8 +558,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "08838d4684517962",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "fab07afecd2d00a7",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_26",
@@ -571,8 +571,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "f3c3815977c33982",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bcfe93e1b7b40e30",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_27",
@@ -584,8 +584,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "59ce902d71d50170",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d891806380ac2608",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_28",
@@ -597,8 +597,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "b9d32c6017789f27",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "958cd0a532d60450",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_29",
@@ -610,8 +610,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "b1d851333ebaa22e",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "054fcee3850915b1",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_30",
@@ -623,8 +623,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "871e78169a1e9ee5",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "c2cf22bffaa383a5",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_31",
@@ -636,8 +636,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "6c479eed10d83722",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "23b636a5a805b210",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_32",
@@ -649,8 +649,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "1c1740bf1a0c4ce2",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "17817cdd36c50f87",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_33",
@@ -662,8 +662,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "455a1aea96b14c10",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e69aa460de351878",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_34",
@@ -675,8 +675,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "90dfc896d6b8d951",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "1451a3785603e799",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_35",
@@ -688,8 +688,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "183b8ad7cb7d0cff",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "670b7d79fe5e977e",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_36",
@@ -701,8 +701,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "1a55bf9fb59578b1",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "edd1ed5a9b512b62",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_05a",
@@ -714,8 +714,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_05b",
@@ -727,8 +727,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "ef8a279c355e8131",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "31050734161de32b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_05_prompt",
@@ -740,8 +740,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.archana_16",
@@ -753,8 +753,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "caa7f021ee997474",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "c8b5fbea6e9a2e67",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.archana_closing",
@@ -766,8 +766,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.moola_mantram",
@@ -779,8 +779,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "51d67a1b27ab149a",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "817f7d4d282d9c66",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.shiva.step_05a",
@@ -792,8 +792,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.shiva.step_05_prompt",
@@ -805,8 +805,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.shiva.step_05b",
@@ -831,8 +831,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.shiva.moola_mantram",
@@ -870,8 +870,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.shiva.step_31",
@@ -948,8 +948,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.hanuman.step_05_prompt",
@@ -961,8 +961,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.hanuman.step_05b",
@@ -987,8 +987,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.hanuman.moola_mantram",
@@ -1026,8 +1026,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.hanuman.step_31",
@@ -1104,8 +1104,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ganapathy.step_05_prompt",
@@ -1117,8 +1117,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ganapathy.step_05b",
@@ -1143,8 +1143,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ganapathy.moola_mantram",
@@ -1182,8 +1182,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ganapathy.step_31",
@@ -1260,8 +1260,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.sai_baba.step_05_prompt",
@@ -1273,8 +1273,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.sai_baba.step_05b",
@@ -1299,8 +1299,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.sai_baba.moola_mantram",
@@ -1338,8 +1338,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.sai_baba.step_31",
@@ -1416,8 +1416,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.lakshmi.step_05_prompt",
@@ -1429,8 +1429,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.lakshmi.step_05b",
@@ -1455,8 +1455,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.lakshmi.moola_mantram",
@@ -1494,8 +1494,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.lakshmi.step_31",
@@ -1572,8 +1572,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.venkateswara.step_05_prompt",
@@ -1585,8 +1585,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.venkateswara.step_05b",
@@ -1611,8 +1611,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.venkateswara.moola_mantram",
@@ -1663,8 +1663,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.venkateswara.step_31",
@@ -1741,8 +1741,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.surya.step_05_prompt",
@@ -1754,8 +1754,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.surya.step_05b",
@@ -1780,8 +1780,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.surya.moola_mantram",
@@ -1819,8 +1819,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.surya.step_31",
@@ -1897,8 +1897,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.durga.step_05_prompt",
@@ -1910,8 +1910,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.durga.step_05b",
@@ -1936,8 +1936,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.durga.moola_mantram",
@@ -1975,8 +1975,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.durga.step_31",
@@ -2053,8 +2053,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.subrahmanya.step_05_prompt",
@@ -2066,8 +2066,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.subrahmanya.step_05b",
@@ -2092,8 +2092,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.subrahmanya.moola_mantram",
@@ -2131,8 +2131,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.subrahmanya.step_31",
@@ -2209,8 +2209,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "51d67a1b27ab149a",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "817f7d4d282d9c66",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.durga.step_25",
@@ -2339,8 +2339,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "32de434d7a25e64c",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "0ac8e2b6b49cf1ce",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.bell",
@@ -2352,8 +2352,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "f612a8405f78df47",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "25576bcac4b9d666",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.coconut",
@@ -2365,8 +2365,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "8e752c578efeaf60",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "f0e22f0437671bd3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.durga.pushpam",
@@ -2729,8 +2729,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "28e3563b7a80741e",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "76f3d0c8f6e8d9e8",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.saranam_108_song",
@@ -2742,8 +2742,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Song version (Guruswamy, Kalpam voice)",
-   "sha256_mp3_prefix": "d48702a7333cfa55",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "f7c547eee27dbf3a",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   }
  ],
  "not_available_free": [
