@@ -821,6 +821,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get audioCredits => 'Audio credits';
 
   @override
+  String get feedback => 'Feedback';
+
+  @override
   String get placeholderVoice =>
       'Guruswamy\'s voice for this is coming. Follow the text on screen.';
 
@@ -1319,6 +1322,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get audioCreditsDesc => 'Every recording, its artist and licence';
+
+  @override
+  String get feedbackDesc => 'Tell us what to fix or improve';
 
   @override
   String get elderModeOnboard => 'Larger text and voice guidance?';

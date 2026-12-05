@@ -1562,6 +1562,12 @@ abstract class AppLocalizations {
   /// **'Audio credits'**
   String get audioCredits;
 
+  /// No description provided for @feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get feedback;
+
   /// No description provided for @placeholderVoice.
   ///
   /// In en, this message translates to:
@@ -2377,6 +2383,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every recording, its artist and licence'**
   String get audioCreditsDesc;
+
+  /// No description provided for @feedbackDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what to fix or improve'**
+  String get feedbackDesc;
 
   /// No description provided for @elderModeOnboard.
   ///

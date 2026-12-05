@@ -820,6 +820,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get audioCredits => 'ఆడియో క్రెడిట్స్';
 
   @override
+  String get feedback => 'అభిప్రాయం';
+
+  @override
   String get placeholderVoice =>
       'దీనికి గురుస్వామి స్వరం త్వరలో. తెరపై పాఠం అనుసరించండి.';
 
@@ -1317,6 +1320,9 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get audioCreditsDesc => 'ప్రతి రికార్డింగ్, కళాకారులు, లైసెన్స్';
+
+  @override
+  String get feedbackDesc => 'ఏమి సరిచేయాలో, ఏమి మెరుగుపరచాలో మాకు చెప్పండి';
 
   @override
   String get elderModeOnboard => 'పెద్ద అక్షరాలు, వాయిస్ మార్గదర్శనం కావాలా?';

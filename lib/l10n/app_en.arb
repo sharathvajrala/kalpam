@@ -464,6 +464,7 @@
  "chantingVoice": "Chanting voice",
  "chantingVoiceDesc": "Used only until each recording arrives.",
  "audioCredits": "Audio credits",
+ "feedback": "Feedback",
  "placeholderVoice": "Guruswamy's voice for this is coming. Follow the text on screen.",
  "guruswamyFinishing": "Guruswamy is finishing this step…",
  "morningIncludes": "Sankalpam for {god} · Archana {n} names",
@@ -915,5 +916,6 @@
  "nextSong": "Next song",
  "aboutKalpam": "About Kalpam",
  "audioCreditsDesc": "Every recording, its artist and licence",
+ "feedbackDesc": "Tell us what to fix or improve",
  "elderModeOnboard": "Larger text and voice guidance?"
 }
