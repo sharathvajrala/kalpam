@@ -194,8 +194,10 @@ void main() {
   });
 
   test('every Latin codepoint the app ships (incl. IAST) is in Cormorant', () {
+    // Control characters (newline in the katha texts, etc.) are not glyphs:
+    // no text font maps them — the text engine turns them into line breaks.
     bool isLatinZone(int cp) =>
-        cp < 0x0250 || (cp >= 0x1E00 && cp <= 0x1EFF) || (cp >= 0x2000 && cp <= 0x206F) || (cp >= 0x20A0 && cp <= 0x20BF);
+        (cp >= 0x20 && cp != 0x7F && cp < 0x0250) || (cp >= 0x1E00 && cp <= 0x1EFF) || (cp >= 0x2000 && cp <= 0x206F) || (cp >= 0x20A0 && cp <= 0x20BF);
     final latin = used.where(isLatinZone).toSet();
     expect(latin, isNotEmpty);
     expect(latin.difference(cormorant), isEmpty,

@@ -80,6 +80,27 @@ void main() {
     expect(find.byKey(const ValueKey('udyapanam-begin')), findsOneWidget);
   });
 
+  testWidgets('Pournami morning: the Satyanarayana season card is the hero and Join reaches its tracker', (t) async {
+    final state = await boot(t, at: '2026-12-24T04:00:00+05:30');
+    await t.pumpWidget(KalpamApp(state: state));
+    await t.pumpAndSettle();
+    final hero = find.byKey(const ValueKey('flagship-hero'));
+    expect(hero, findsOneWidget);
+    expect(find.descendant(of: hero, matching: find.text('Satyanarayana Vratam')), findsOneWidget);
+    await t.drag(find.byType(Scrollable).first, const Offset(0, -150));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('hero-join')));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const Key('join-begin')));
+    await t.tap(find.byKey(const Key('join-begin')));
+    await t.pumpAndSettle();
+    expect(find.byType(VratamScreen), findsOneWidget);
+    expect(find.byKey(const ValueKey('vratam-tracker')), findsOneWidget);
+    expect(state.deekshas['satyanarayana'], isNotNull);
+    expect(state.deekshas['satyanarayana']!.totalDays, 1);
+    expect(state.deekshas['ayyappa_mandala'], isNull, reason: 'the Pournami card joins Satyanarayana, not Mandala');
+  });
+
   testWidgets('Udyapanam runs Darshan-only: Watch badge, no mode switch, no do-it-for-me (founder rule, 5 Dec 2026)', (t) async {
     PoojaScreen.debugUseSensors = false;
     final state = await boot(t);
