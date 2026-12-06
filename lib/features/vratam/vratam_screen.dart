@@ -404,8 +404,12 @@ class _UdyapanamTab extends StatelessWidget {
                 fullscreenDialog: true,
                 builder: (_) => PoojaScreen(
                   deity: deity,
-                  vidhanam: PoojaVidhanam(id: '${vratam.id}:udyapanam', name: LocalizedText({'en': context.l.udyapanam, 'te': context.l2.udyapanam}), lengthMin: 5, steps: vratam.udyapanam),
-                  mode: app.elderMode ? PoojaMode.watch : PoojaMode.handsOn,
+                  // A vratam's own pooja: marked [PoojaFlowKind.vratam]
+                  // and launched in Darshan mode — vratams have no
+                  // Hands-on variant (founder rule, 5 Dec 2026; the
+                  // engine enforces it too, see modeForFlow).
+                  vidhanam: PoojaVidhanam(id: '${vratam.id}:udyapanam', name: LocalizedText({'en': context.l.udyapanam, 'te': context.l2.udyapanam}), lengthMin: 5, steps: vratam.udyapanam, kind: PoojaFlowKind.vratam),
+                  mode: PoojaMode.watch,
                   sankalpamText: app.sankalpam(deity: deity, vratam: vratam).full,
                   onCompleted: () => app.completeDeeksha(vratam.id),
                 ),

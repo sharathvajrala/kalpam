@@ -482,7 +482,9 @@ class _PoojaScreenState extends State<PoojaScreen> {
                       child: Text(context.l.doItForMe, maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis),
                     ),
                   ),
-                _ModeSwitch(session: s),
+                // Vratam flows are Darshan-only (founder rule, 5 Dec
+                // 2026): no mode switch is offered for them.
+                if (!s.modeLocked) _ModeSwitch(session: s),
               ],
             ),
             if (running != null)

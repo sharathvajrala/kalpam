@@ -138,17 +138,31 @@ class PoojaStep {
       );
 }
 
+/// What sort of pooja flow a [PoojaVidhanam] is. The kind decides which
+/// modes the flow may run in (see `modeForFlow` in the pooja engine):
+/// everyday flows offer Hands-on and Darshan (Watch); vratam flows are
+/// Darshan only — no Hands-on variant, no mode picker (founder rule,
+/// 5 Dec 2026).
+enum PoojaFlowKind { everyday, vratam }
+
 class PoojaVidhanam {
-  PoojaVidhanam({required this.id, required this.name, required this.lengthMin, required this.steps});
+  PoojaVidhanam({required this.id, required this.name, required this.lengthMin, required this.steps, this.kind = PoojaFlowKind.everyday});
   final String id;
   final LocalizedText name;
   final int lengthMin;
   final List<PoojaStep> steps;
+  final PoojaFlowKind kind;
+
+  /// True for vratam flows (a vratam's own pooja, e.g. its Udyapanam):
+  /// Darshan mode only, structurally — see `modeForFlow`.
+  bool get isVratam => kind == PoojaFlowKind.vratam;
+
   factory PoojaVidhanam.fromJson(Json j) => PoojaVidhanam(
         id: j['id'] as String,
         name: LocalizedText.fromJson(j['name']),
         lengthMin: (j['lengthMin'] as num).toInt(),
         steps: _list(j['steps'], PoojaStep.fromJson),
+        kind: j['kind'] == 'vratam' ? PoojaFlowKind.vratam : PoojaFlowKind.everyday,
       );
 
   /// Copy with an archana inserted before the aarti (or before the closing).
@@ -158,7 +172,7 @@ class PoojaVidhanam {
     var at = steps.indexWhere((s) => s.upachara == 'aarti');
     if (at < 0) at = steps.indexWhere((s) => s.upachara == 'closing');
     if (at < 0) at = steps.length;
-    return PoojaVidhanam(id: '$id+archana', name: name, lengthMin: lengthMin + (archana.autoDurationSec / 60).ceil(),
+    return PoojaVidhanam(id: '$id+archana', name: name, lengthMin: lengthMin + (archana.autoDurationSec / 60).ceil(), kind: kind,
         steps: [...steps.take(at), ?opening, archana, ...steps.skip(at)]);
   }
 }
