@@ -85,7 +85,7 @@ def main() -> int:
 
         body = {
             "releases": [{
-                "name": name or f"{version_code} (1.0.0)",
+                "name": name or f"{version_code}",
                 "versionCodes": [version_code],
                 "releaseNotes": [{"language": "en-US",
                                   "text": "Bug fixes and improvements"}],
