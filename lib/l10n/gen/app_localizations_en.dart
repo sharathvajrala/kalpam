@@ -60,6 +60,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventsSource => 'Source';
 
   @override
+  String get eventsSubmit => 'Submit an Event';
+
+  @override
+  String get eventsSubmitDesc =>
+      'Know of a temple event? Tell us — we verify it before listing.';
+
+  @override
   String get subhodayam => 'Subhodayam';
 
   @override

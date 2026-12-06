@@ -60,6 +60,13 @@ class AppLocalizationsTe extends AppLocalizations {
   String get eventsSource => 'మూలం';
 
   @override
+  String get eventsSubmit => 'ఈవెంట్ సమర్పించండి';
+
+  @override
+  String get eventsSubmitDesc =>
+      'ఆలయ కార్యక్రమం గురించి తెలుసా? మాకు చెప్పండి — మేము ధృవీకరించిన తర్వాతే జాబితా చేస్తాము';
+
+  @override
   String get subhodayam => 'శుభోదయం';
 
   @override

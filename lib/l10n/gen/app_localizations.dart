@@ -194,6 +194,18 @@ abstract class AppLocalizations {
   /// **'Source'**
   String get eventsSource;
 
+  /// No description provided for @eventsSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit an Event'**
+  String get eventsSubmit;
+
+  /// No description provided for @eventsSubmitDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Know of a temple event? Tell us — we verify it before listing.'**
+  String get eventsSubmitDesc;
+
   /// No description provided for @subhodayam.
   ///
   /// In en, this message translates to:

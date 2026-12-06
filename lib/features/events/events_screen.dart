@@ -6,11 +6,12 @@ import '../../app/app_scope.dart';
 import '../../app/theme.dart';
 import 'events_repository.dart';
 import 'kalpam_event.dart';
+import 'submit_event_link.dart';
 
 /// Events tab (build 28): curated temple and community listings from the
 /// hosted feed, for the user's Panchangam city by default. Kalpam lists,
-/// does not organize — no booking, no payments, no submissions in-app;
-/// new listings arrive through the Dwarapalak-gated feed.
+/// does not organize — no booking, no payments; event submissions arrive
+/// through the hosted form and are Dwarapalak-gated before listing.
 class EventsScreen extends StatefulWidget {
   const EventsScreen({super.key, this.repository});
 
@@ -57,26 +58,45 @@ class _EventsScreenState extends State<EventsScreen> {
     final tt = Theme.of(context).textTheme;
     final events = _events;
 
+    // The tab header — title, the lists-not-organize framing and the
+    // Submit an Event card — renders in every state (loading, offline,
+    // empty, loaded), so the submission door is always visible.
+    final header = <Widget>[
+      Text(l.tabEvents, style: tt.headlineSmall?.copyWith(color: K.maroon, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 4),
+      Text(l.eventsDisclaimer, style: tt.bodyMedium?.copyWith(color: K.inkSoft)),
+      const SizedBox(height: 12),
+      const _SubmitEventCard(),
+      const SizedBox(height: 12),
+    ];
+
     if (events == null) {
       return Scaffold(
         body: SafeArea(
-          child: Center(
-            child: _failed
-                ? Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(l.eventsLoadFailed, style: tt.bodyLarge),
-                      const SizedBox(height: 12),
-                      OutlinedButton(
-                        onPressed: () {
-                          setState(() => _failed = false);
-                          _load();
-                        },
-                        child: Text(l.eventsRetry),
-                      ),
-                    ],
-                  )
-                : const CircularProgressIndicator(),
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+            children: [
+              ...header,
+              const SizedBox(height: 36),
+              Center(
+                child: _failed
+                    ? Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(l.eventsLoadFailed, style: tt.bodyLarge, textAlign: TextAlign.center),
+                          const SizedBox(height: 12),
+                          OutlinedButton(
+                            onPressed: () {
+                              setState(() => _failed = false);
+                              _load();
+                            },
+                            child: Text(l.eventsRetry),
+                          ),
+                        ],
+                      )
+                    : const CircularProgressIndicator(),
+              ),
+            ],
           ),
         ),
       );
@@ -95,10 +115,7 @@ class _EventsScreenState extends State<EventsScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
           children: [
-            Text(l.tabEvents, style: tt.headlineSmall?.copyWith(color: K.maroon, fontWeight: FontWeight.w700)),
-            const SizedBox(height: 4),
-            Text(l.eventsDisclaimer, style: tt.bodyMedium?.copyWith(color: K.inkSoft)),
-            const SizedBox(height: 12),
+            ...header,
             if (cities.length > 1)
               SizedBox(
                 height: 40,
@@ -126,6 +143,32 @@ class _EventsScreenState extends State<EventsScreen> {
             for (final e in shown) _EventCard(event: e),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The Submit an Event door at the top of the tab: opens the hosted
+/// submission form in the device browser, mirroring the Settings →
+/// Feedback row. Submissions are verified by Dwarapalak before listing —
+/// the framing the tab header promises.
+class _SubmitEventCard extends StatelessWidget {
+  const _SubmitEventCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return GoldCard(
+      key: const ValueKey('events-submit-card'),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+      child: ListTile(
+        key: const ValueKey('events-submit'),
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.edit_calendar_outlined, color: K.maroon),
+        title: Text(l.eventsSubmit),
+        subtitle: Text(l.eventsSubmitDesc),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: openSubmitEventForm,
       ),
     );
   }
