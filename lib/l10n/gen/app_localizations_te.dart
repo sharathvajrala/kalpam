@@ -31,6 +31,35 @@ class AppLocalizationsTe extends AppLocalizations {
   String get tabGroups => 'బృందాలు';
 
   @override
+  String get tabEvents => 'కార్యక్రమాలు';
+
+  @override
+  String get eventsDisclaimer =>
+      'మీ నగరం దగ్గరి ఆలయ, సమాజ కార్యక్రమాల జాబితా. కల్పం కేవలం జాబితా మాత్రమే ఇస్తుంది, నిర్వహించదు.';
+
+  @override
+  String get eventsNoListings => 'ఈ నగరానికి ఇంకా జాబితాలు లేవు.';
+
+  @override
+  String get eventsLoadFailed =>
+      'కార్యక్రమాలు లోడ్ కాలేదు. దయచేసి మీ కనెక్షన్ చూడండి.';
+
+  @override
+  String get eventsRetry => 'మళ్ళీ ప్రయత్నించండి';
+
+  @override
+  String get eventsCall => 'కాల్ చేయండి';
+
+  @override
+  String get eventsCalendar => 'క్యాలెండర్‌కు జోడించండి';
+
+  @override
+  String get eventsShare => 'పంచుకోండి';
+
+  @override
+  String get eventsSource => 'మూలం';
+
+  @override
   String get subhodayam => 'శుభోదయం';
 
   @override
@@ -788,6 +817,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get audioCredits => 'ఆడియో క్రెడిట్స్';
 
   @override
+  String get feedback => 'అభిప్రాయం';
+
+  @override
   String get placeholderVoice =>
       'దీనికి గురుస్వామి స్వరం త్వరలో. తెరపై పాఠం అనుసరించండి.';
 
@@ -1285,6 +1317,9 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get audioCreditsDesc => 'ప్రతి రికార్డింగ్, కళాకారులు, లైసెన్స్';
+
+  @override
+  String get feedbackDesc => 'ఏమి సరిచేయాలో, ఏమి మెరుగుపరచాలో మాకు చెప్పండి';
 
   @override
   String get elderModeOnboard => 'పెద్ద అక్షరాలు, వాయిస్ మార్గదర్శనం కావాలా?';

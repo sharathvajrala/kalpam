@@ -25,6 +25,19 @@ import 'sanctum_bridge.dart';
 
 enum PoojaMode { handsOn, watch }
 
+/// The mode a flow actually runs in, given the mode that was requested.
+///
+/// Founder rule (5 Dec 2026): vratams — and the sankalpams spoken for
+/// them — are Darshan (Watch) mode ONLY. A vratam flow is performed for
+/// the devotee with Guruswamy guidance; it has no Hands-on variant and
+/// no mode picker, whatever mode the caller asked for. Everyday Archana
+/// and Daily Pooja flows keep the requested mode (both modes offered).
+/// Every vratam entry point resolves through here (the session
+/// constructor included), so a new vratam — Satyanarayana next —
+/// inherits the rule by marking its vidhanam [PoojaFlowKind.vratam].
+PoojaMode modeForFlow({required PoojaVidhanam vidhanam, required PoojaMode requested}) =>
+    vidhanam.isVratam ? PoojaMode.watch : requested;
+
 /// [stopped]: the devotee pressed Stop (or left); nothing is marked done
 /// and Resume re-enters the current step.
 enum PoojaStatus { notStarted, running, paused, stopped, closing, completed }
@@ -86,10 +99,13 @@ class SilentVoice implements VoicePort {
 }
 
 class PoojaSession extends ChangeNotifier {
+  /// The requested [mode] is resolved through the shared flow rule
+  /// ([modeForFlow]): a vratam session runs Darshan-only however it was
+  /// launched.
   PoojaSession({
     required this.deity,
     required this.vidhanam,
-    required this.mode,
+    required PoojaMode mode,
     required this.bridge,
     required this.lang,
     this.sankalpamText = '',
@@ -102,12 +118,16 @@ class PoojaSession extends ChangeNotifier {
     this.choreography = const WatchChoreography(),
     this.sequencePlayer,
     this.resolve,
-  }) : voice = voice ?? SilentVoice() {
+  }) : mode = modeForFlow(vidhanam: vidhanam, requested: mode),
+       voice = voice ?? SilentVoice() {
     _sub = bridge.events.listen(_onEvent);
   }
 
   final DeityPack deity;
   final PoojaVidhanam vidhanam;
+
+  /// The mode this session runs in — for a vratam flow always
+  /// [PoojaMode.watch] (see [modeLocked]).
   PoojaMode mode;
   final SanctumBridge bridge;
   final String lang;
@@ -166,6 +186,11 @@ class PoojaSession extends ChangeNotifier {
   /// other pooja (action steps silent, advanced only by the glowing icon;
   /// recited steps play their recording and end on it).
   bool get guided => mode == PoojaMode.watch && hasGuidedQueue;
+
+  /// True when this flow's mode can never change: a vratam runs in
+  /// Darshan mode only (founder rule, 5 Dec 2026), so the screen shows
+  /// no mode switch and [switchMode] refuses every change.
+  bool get modeLocked => vidhanam.isVratam;
 
   /// The Nitya and Daily Poojas own a recorded queue (their Watch Mode).
   bool get hasGuidedQueue => vidhanam.id == guidedPoojaId || vidhanam.id == dailyPoojaId;
@@ -776,9 +801,14 @@ class PoojaSession extends ChangeNotifier {
           });
         }
       case 'aarti':
-        _cue(CueType.bell.name);
+        // Three rounds, the ganta ringing once with EACH round (founder,
+        // 5 Dec 2026: one aarathi task = 3 rounds = 3 bell sounds, timed
+        // to the rounds — the same pattern as dhoopam above).
         for (var i = 0; i < 3; i++) {
-          _runAt(0.1 + i * 3.3, () => _cue(CueType.aartiCircle.name));
+          _runAt(0.1 + i * 3.3, () {
+            _cue(CueType.aartiCircle.name);
+            _cue(CueType.bell.name);
+          });
         }
       case 'bell':
         _cue(CueType.bell.name);
@@ -964,6 +994,7 @@ class PoojaSession extends ChangeNotifier {
   /// Daily Pooja ends its queue and Hands-on picks up at the same step;
   /// entering Watch Mode starts the queue from the current step.
   void switchMode(PoojaMode m) {
+    if (modeLocked) return; // vratams are Darshan-only; the mode never changes
     if (m == mode) return;
     final wasActive = isActive;
     _teardownProgram();

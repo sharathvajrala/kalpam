@@ -11,6 +11,7 @@ import '../common/profile_form.dart';
 import '../today/city_picker_screen.dart';
 import 'audio_card.dart';
 import 'audio_credits_screen.dart';
+import 'feedback_link.dart';
 import 'notifications_card.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -123,6 +124,15 @@ class SettingsScreen extends StatelessWidget {
               subtitle: Text(l.audioCreditsDesc),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AudioCreditsScreen())),
+            ),
+            ListTile(
+              key: const ValueKey('about-feedback'),
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.feedback_outlined, color: K.maroon),
+              title: Text(l.feedback),
+              subtitle: Text(l.feedbackDesc),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: openFeedbackForm,
             ),
           ]),
         ),

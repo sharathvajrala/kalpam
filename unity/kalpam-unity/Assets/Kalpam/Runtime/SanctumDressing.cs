@@ -56,6 +56,8 @@ namespace Kalpam.Sanctum
         public static SanctumDressing For(string sceneId, Color? primary = null, Color? accent = null, string closingType = null, string god = null)
         {
             var d = new SanctumDressing { SceneId = string.IsNullOrEmpty(sceneId) ? "sanctum_generic" : sceneId };
+            // Padi Pooja happens at Ayyappa's own sannidhanam (his plate set).
+            if (d.SceneId == PadiScene.SceneId) god = "ayyappa";
             if (string.IsNullOrEmpty(god))
                 god = d.SceneId.StartsWith("sanctum_") ? d.SceneId.Substring(8) : d.SceneId;
             d.God = god;

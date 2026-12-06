@@ -362,7 +362,10 @@ class _UdyapanamTab extends StatelessWidget {
     final app = context.app;
     final tt = Theme.of(context).textTheme;
     final r = app.deekshas[vratam.id];
-    final deity = app.repo.deities[vratam.deityId];
+    // The registry deity when the vratam's god has one (Mandala →
+    // Ayyappa); otherwise the pack's own sanctum host (Satyanarayana,
+    // build 28) — its pooja opens its own sanctum and plate.
+    final deity = app.repo.deities[vratam.deityId] ?? vratam.sanctumHost;
     final done = r?.completedAt != null;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
@@ -404,8 +407,12 @@ class _UdyapanamTab extends StatelessWidget {
                 fullscreenDialog: true,
                 builder: (_) => PoojaScreen(
                   deity: deity,
-                  vidhanam: PoojaVidhanam(id: '${vratam.id}:udyapanam', name: LocalizedText({'en': context.l.udyapanam, 'te': context.l2.udyapanam}), lengthMin: 5, steps: vratam.udyapanam),
-                  mode: app.elderMode ? PoojaMode.watch : PoojaMode.handsOn,
+                  // A vratam's own pooja: marked [PoojaFlowKind.vratam]
+                  // and launched in Darshan mode — vratams have no
+                  // Hands-on variant (founder rule, 5 Dec 2026; the
+                  // engine enforces it too, see modeForFlow).
+                  vidhanam: PoojaVidhanam(id: '${vratam.id}:udyapanam', name: LocalizedText({'en': context.l.udyapanam, 'te': context.l2.udyapanam}), lengthMin: 5, steps: vratam.udyapanam, kind: PoojaFlowKind.vratam),
+                  mode: PoojaMode.watch,
                   sankalpamText: app.sankalpam(deity: deity, vratam: vratam).full,
                   onCompleted: () => app.completeDeeksha(vratam.id),
                 ),

@@ -8,6 +8,9 @@ namespace Kalpam.Sanctum
     public class CameraRig : MonoBehaviour
     {
         public Camera Cam;
+        /// Another scene (Padi Pooja) drives the camera itself; this rig only
+        /// keeps the insets.
+        public bool External;
         Vector3 _homePos, _target, _pivot, _orbitHome;
         float _focus, _focusTarget;
         public float Orbit;        // turns, 0..n (fractional = mid-round)
@@ -97,6 +100,7 @@ namespace Kalpam.Sanctum
 
         void LateUpdate()
         {
+            if (External) return;
             if (_plate != null)
             {
                 FitPlate();
@@ -124,7 +128,7 @@ namespace Kalpam.Sanctum
             // step strip over the bottom: keep the whole plate (floor, deepam,
             // prabhavali flames) inside the band between them.
             float t = _plate.TanHalf, a = _plate.Aspect, over = 0.96f;
-            float band = Mathf.Clamp(1f - InsetTop - InsetBottom, 0.4f, 1f);
+            float band = Mathf.Clamp(1f - InsetTop - InsetBottom, 0.35f, 1f);
             float tanFitH = t * a * over / Cam.aspect;   // plate width fills the view
             float tanFitV = t / band;                    // plate height fills the band
             float tanV = Mathf.Max(tanFitH, tanFitV);
@@ -140,7 +144,12 @@ namespace Kalpam.Sanctum
         public void SetInsets(float top, float bottom)
         {
             InsetTop = Mathf.Clamp(top, 0f, 0.3f);
-            InsetBottom = Mathf.Clamp(bottom, 0f, 0.4f);
+            // Build 28: was 0.4 — on small phones the app's bottom panel
+            // truly covers more than 40% of the sanctum view, and clamping
+            // here (and in Flutter) shrank the band the plate is fitted
+            // into, hiding the deepam row and the flower landing zone
+            // behind the panel. 0.55 matches the Flutter-side cap.
+            InsetBottom = Mathf.Clamp(bottom, 0f, 0.55f);
         }
 
         void ApplyPlate(float dt)

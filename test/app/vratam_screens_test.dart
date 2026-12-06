@@ -7,7 +7,9 @@ import 'package:kalpam/app/app.dart';
 import 'package:kalpam/app/app_state.dart';
 import 'package:kalpam/core/content/pack_repository.dart';
 import 'package:kalpam/features/common/pending_screen.dart';
+import 'package:kalpam/features/sannidhanam/pooja_screen.dart';
 import 'package:kalpam/features/vratam/vratam_screen.dart';
+import 'package:kalpam/pooja_engine/pooja_session.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -78,12 +80,68 @@ void main() {
     expect(find.byKey(const ValueKey('udyapanam-begin')), findsOneWidget);
   });
 
-  testWidgets('Groups is hidden, not stubbed: four tabs', (t) async {
+  testWidgets('Pournami morning: the Satyanarayana season card is the hero and Join reaches its tracker', (t) async {
+    final state = await boot(t, at: '2026-12-24T04:00:00+05:30');
+    await t.pumpWidget(KalpamApp(state: state));
+    await t.pumpAndSettle();
+    final hero = find.byKey(const ValueKey('flagship-hero'));
+    expect(hero, findsOneWidget);
+    expect(find.descendant(of: hero, matching: find.text('Satyanarayana Vratam')), findsOneWidget);
+    await t.drag(find.byType(Scrollable).first, const Offset(0, -150));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('hero-join')));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const Key('join-begin')));
+    await t.tap(find.byKey(const Key('join-begin')));
+    await t.pumpAndSettle();
+    expect(find.byType(VratamScreen), findsOneWidget);
+    expect(find.byKey(const ValueKey('vratam-tracker')), findsOneWidget);
+    expect(state.deekshas['satyanarayana'], isNotNull);
+    expect(state.deekshas['satyanarayana']!.totalDays, 1);
+    expect(state.deekshas['ayyappa_mandala'], isNull, reason: 'the Pournami card joins Satyanarayana, not Mandala');
+  });
+
+  testWidgets('Udyapanam runs Darshan-only: Watch badge, no mode switch, no do-it-for-me (founder rule, 5 Dec 2026)', (t) async {
+    PoojaScreen.debugUseSensors = false;
+    final state = await boot(t);
+    await t.pumpWidget(KalpamApp(state: state));
+    await t.pumpAndSettle();
+    await t.drag(find.byType(Scrollable).first, const Offset(0, -150));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('hero-join')));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const Key('join-begin')));
+    await t.tap(find.byKey(const Key('join-begin')));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const ValueKey('vratam-tab-udyapanam')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('vratam-tab-udyapanam')));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const ValueKey('udyapanam-begin')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('udyapanam-begin')));
+    for (var i = 0; i < 10; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    final s = PoojaScreen.debugSession.value!;
+    expect(s.vidhanam.isVratam, isTrue, reason: 'the Udyapanam vidhanam is a vratam flow');
+    expect(s.mode, PoojaMode.watch, reason: 'a vratam has no Hands-on variant');
+    expect(s.modeLocked, isTrue);
+    expect(find.byKey(const Key('mode-badge-watch')), findsOneWidget);
+    expect(find.byKey(const Key('switch-mode')), findsNothing, reason: 'no mode switch is offered in a vratam');
+    expect(find.byKey(const Key('do-for-me')), findsNothing, reason: 'nothing waits for the devotee in Darshan');
+    await t.tap(find.byKey(const Key('pooja-close')));
+    await t.pump(const Duration(milliseconds: 500));
+  });
+
+  testWidgets('five tabs since build 28: Events is the fifth, Groups stays hidden', (t) async {
     final state = await boot(t);
     await t.pumpWidget(KalpamApp(state: state));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('tab-3')), findsOneWidget);
-    expect(find.byKey(const ValueKey('tab-4')), findsNothing);
+    expect(find.byKey(const ValueKey('tab-4')), findsOneWidget);
+    expect(find.byKey(const ValueKey('tab-5')), findsNothing);
     expect(find.text('Groups'), findsNothing);
+    expect(find.text('Events'), findsOneWidget);
   });
 }
