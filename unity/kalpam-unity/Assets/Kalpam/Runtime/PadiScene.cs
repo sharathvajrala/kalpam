@@ -143,8 +143,8 @@ namespace Kalpam.Sanctum
             // Panchaloha-clad steps (bronze-gold), each its own solid block
             // down to the ground so no plate edge shows between them; a
             // stepped stone parapet either side.
-            Color bronze = MeshKit.Polished(MeshKit.Hex("#B8862E"), 0.45f);
-            Color edge = MeshKit.Polished(MeshKit.Hex("#D9A441"), 0.7f);
+            Color bronze = MeshKit.Polished(MeshKit.Hex("#7E5A24"), 0.45f);
+            Color edge = MeshKit.Polished(MeshKit.Hex("#E2B04C"), 0.75f);
             Color stone = MeshKit.Stone(MeshKit.Hex("#6E5A48"));
             var cols = new GameObject("padi_steps").transform;
             cols.SetParent(_root, false);
@@ -249,7 +249,7 @@ namespace Kalpam.Sanctum
         {
             // One deepam per step: the same brass lamp as the sannidhanam's
             // deepam, at the middle of each tread near its front edge.
-            const float s = 0.62f;
+            const float s = 0.8f;
             var lamps = new MeshKit { Detail = Mathf.Min(detail, 12) };
             var profile = new[] {
                 new Vector2(0, 0), new Vector2(0.06f, 0), new Vector2(0.03f, 0.03f), new Vector2(0.018f, 0.1f),
@@ -266,10 +266,10 @@ namespace Kalpam.Sanctum
                 lamp.transform.SetParent(_root, false);
                 lamp.transform.position = _lampBase[n] + new Vector3(0, 0.165f * s, 0);
                 var flame = MeshKit.Spawn("Flame", lamp.transform, fk.ToMesh("PadiFlame"), _rig.GlowFlameMat);
-                flame.transform.localScale = Vector3.one * 0.75f;
+                flame.transform.localScale = Vector3.one * 0.95f;
                 flame.AddComponent<FlameFlicker>();
                 var hk = new MeshKit();
-                hk.Quad(Matrix4x4.TRS(new Vector3(0, -0.3f, -0.03f), Quaternion.identity, Vector3.one), 0.75f, 0.62f, new Color(1f, 0.6f, 0.24f, 0.6f));
+                hk.Quad(Matrix4x4.TRS(new Vector3(0, -0.34f, -0.03f), Quaternion.identity, Vector3.one), 0.95f, 0.78f, new Color(1f, 0.6f, 0.24f, 0.7f));
                 MeshKit.Spawn("Halo", flame.transform, hk.ToMesh("PadiHalo"), _rig.GlowDiscMat);
                 lamp.SetActive(false);
                 _flame[n] = lamp.transform;
@@ -279,14 +279,17 @@ namespace Kalpam.Sanctum
 
         void BuildHighlight()
         {
-            // A soft warm glow on the active step's tread: where to tap.
+            // Where to tap: a warm glow on the active step's tread and a
+            // bright band along its front edge, pulsing in Hands-on.
             _highlightMat = SanctumMaterials.Additive("PadiActiveStep", 0f, new Color(1f, 0.72f, 0.3f, 0.5f));
+            _highlight = new GameObject("PadiActiveGlow").transform;
+            _highlight.SetParent(_root, false);
             var k = new MeshKit();
-            k.Quad(Matrix4x4.TRS(new Vector3(0, -0.5f, 0), Quaternion.identity, Vector3.one), 1f, 1f, Color.white);
-            var go = MeshKit.Spawn("PadiActiveGlow", _root, k.ToMesh("PadiActiveGlow"), _highlightMat);
-            go.transform.rotation = Quaternion.Euler(90, 0, 0);
-            go.transform.localScale = new Vector3(Width * 1.05f, Run * 2.2f, 1f);
-            _highlight = go.transform;
+            // tread (horizontal), centred on the tread
+            k.Quad(Matrix4x4.TRS(Vector3.zero, Quaternion.Euler(90, 0, 0), new Vector3(Width * 1.1f, Run * 2.6f, 1f)) * Matrix4x4.Translate(new Vector3(0, -0.5f, 0)), 1f, 1f, Color.white);
+            // riser band (vertical, facing the devotee) at the front edge
+            k.Quad(Matrix4x4.TRS(new Vector3(0, -Rise * 0.5f, -Run * 0.5f - 0.01f), Quaternion.identity, new Vector3(Width * 1.15f, Rise * 2.2f, 1f)) * Matrix4x4.Translate(new Vector3(0, -0.5f, 0)), 1f, 1f, Color.white);
+            MeshKit.Spawn("Glow", _highlight, k.ToMesh("PadiActiveGlow"), _highlightMat);
         }
 
         /// The sannidhanam's own ritual props are not part of Padi Pooja.
@@ -609,7 +612,7 @@ namespace Kalpam.Sanctum
             {
                 int a = Active;
                 _highlight.position = new Vector3(0, TreadY(a) + 0.004f, (TreadBack(a) + TreadFront(a)) * 0.5f);
-                float pulse = Mode == "handsOn" ? 0.55f + 0.3f * Mathf.Sin(Time.time * 3f) : 0.3f;
+                float pulse = Mode == "handsOn" ? 1.1f + 0.45f * Mathf.Sin(Time.time * 3f) : 0.6f;
                 _highlightMat.SetColor(ColorId, new Color(1f, 0.72f, 0.3f, 1f) * pulse);
             }
 

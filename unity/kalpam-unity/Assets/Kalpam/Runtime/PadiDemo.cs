@@ -135,7 +135,7 @@ namespace Kalpam.Sanctum
             var st = new GUIStyle(GUI.skin.label) { fontSize = Mathf.RoundToInt(h * 0.016f), wordWrap = true };
             st.normal.textColor = new Color(1f, 0.9f, 0.7f);
             GUI.Label(new Rect(w * 0.04f, h * (1f - _bottom) + h * 0.015f, w * 0.92f, h * 0.2f),
-                $"APP PANEL ZONE (bottom {Mathf.RoundToInt(_bottom * 100)}% of the view, the inset cap). No step, lamp or the idol's base may sit here.", st);
+                $"APP PANEL ZONE (bottom {Mathf.RoundToInt(_bottom * 100)}% of the view; inset cap is 55%). No step, lamp or the idol's base may sit here.", st);
             GUI.Label(new Rect(w * 0.04f, h * (1f - _bottom) + h * 0.09f, w * 0.92f, h * 0.2f), _caption, st);
         }
 
