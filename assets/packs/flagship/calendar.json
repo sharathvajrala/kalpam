@@ -200,8 +200,8 @@
    "deityId": "venkateswara",
    "vratamId": null,
    "title": {
-    "en": "Sri Rama Navami Season",
-    "te": "శ్రీరామ నవమి ఉత్సవాలు"
+    "en": "Rama Navami Season",
+    "te": "రామ నవమి ఉత్సవాలు"
    },
    "subtitle": {
     "en": "Ugadi · Chaitra Navratri · Ramayana parayanam",
@@ -218,8 +218,8 @@
     "id": "rama_navami_2027",
     "at": "2027-04-15T12:00:00+05:30",
     "title": {
-     "en": "Sri Rama Navami",
-     "te": "శ్రీరామ నవమి"
+     "en": "Rama Navami",
+     "te": "రామ నవమి"
     },
     "liveAarti": false
    },
@@ -239,8 +239,8 @@
     {
      "date": "2027-04-15",
      "name": {
-      "en": "Sri Rama Navami",
-      "te": "శ్రీరామ నవమి"
+      "en": "Rama Navami",
+      "te": "రామ నవమి"
      }
     },
     {
@@ -407,7 +407,7 @@
      "date": "2027-08-25",
      "name": {
       "en": "Krishna Janmashtami",
-      "te": "శ్రీకృష్ణ జన్మాష్టమి"
+      "te": "కృష్ణ జన్మాష్టమి"
      }
     }
    ],

@@ -24,8 +24,8 @@ void main() {
   test('Murugan: the subrahmanya god displays as Murugan everywhere (founder, 2 Dec 2026)', () {
     // Internal id stays 'subrahmanya'; every user-facing name reads Murugan.
     final d = repo.deities['subrahmanya']!;
-    expect(d.name.of('en'), 'Sri Murugan');
-    expect(d.name.of('te'), 'శ్రీ మురుగన్');
+    expect(d.name.of('en'), 'Murugan');
+    expect(d.name.of('te'), 'మురుగన్');
     expect(d.idolGlyph, 'ము');
     expect(repo.bhajans['subrahmanya_ahvanam']!.title.of('en'), 'Murugan Ahvanam');
     expect(repo.bhajans['subrahmanya_ahvanam']!.title.of('te'), 'మురుగన్ ఆవాహనం');
