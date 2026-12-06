@@ -13,7 +13,6 @@
  "eventsLoadFailed": "Events could not be loaded. Please check your connection.",
  "eventsRetry": "Try again",
  "eventsCall": "Call",
- "eventsWhatsapp": "WhatsApp",
  "eventsCalendar": "Add to Calendar",
  "eventsShare": "Share",
  "eventsSource": "Source",

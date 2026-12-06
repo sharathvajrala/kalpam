@@ -51,9 +51,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get eventsCall => 'కాల్ చేయండి';
 
   @override
-  String get eventsWhatsapp => 'వాట్సాప్';
-
-  @override
   String get eventsCalendar => 'క్యాలెండర్‌కు జోడించండి';
 
   @override

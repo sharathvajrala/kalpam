@@ -187,12 +187,6 @@ class _EventCard extends StatelessWidget {
                     icon: const Icon(Icons.call_outlined, size: 18),
                     label: Text(l.eventsCall),
                   ),
-                if (e.whatsappUri != null)
-                  TextButton.icon(
-                    onPressed: () => launchUrl(e.whatsappUri!, mode: LaunchMode.externalApplication),
-                    icon: const Icon(Icons.chat_outlined, size: 18),
-                    label: Text(l.eventsWhatsapp),
-                  ),
                 if (e.calendarUri != null)
                   TextButton.icon(
                     onPressed: () => launchUrl(e.calendarUri!, mode: LaunchMode.externalApplication),

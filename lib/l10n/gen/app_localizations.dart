@@ -176,12 +176,6 @@ abstract class AppLocalizations {
   /// **'Call'**
   String get eventsCall;
 
-  /// No description provided for @eventsWhatsapp.
-  ///
-  /// In en, this message translates to:
-  /// **'WhatsApp'**
-  String get eventsWhatsapp;
-
   /// No description provided for @eventsCalendar.
   ///
   /// In en, this message translates to:

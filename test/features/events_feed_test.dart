@@ -101,7 +101,6 @@ void main() {
     final events = jsonDecodeEvents(_feed);
     expect(events.first.phones, ['+91 77290 03004']);
     expect(events.first.callUri.toString(), 'tel:+917729003004');
-    expect(events.first.whatsappUri.toString(), startsWith('https://wa.me/917729003004'));
     expect(events[2].phones, ['425-483-7115']);
     expect(events[1].firstPhone, isNull);
     expect(events[1].callUri, isNull);

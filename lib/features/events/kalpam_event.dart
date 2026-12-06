@@ -89,18 +89,12 @@ class KalpamEvent {
 
   String? get firstPhone => phones.isEmpty ? null : phones.first;
 
-  /// Digits-only form for tel: and wa.me links.
+  /// Digits-only form for tel: links.
   static String digitsOf(String phone) => phone.replaceAll(RegExp(r'\D'), '');
 
   Uri? get callUri {
     final p = firstPhone;
     return p == null ? null : Uri.parse('tel:+${digitsOf(p)}');
-  }
-
-  Uri? get whatsappUri {
-    final p = firstPhone;
-    if (p == null) return null;
-    return Uri.parse('https://wa.me/${digitsOf(p)}?text=${Uri.encodeComponent('Namaste, I found "$title" on Kalpam and would like to know more.')}');
   }
 
   static const _months = {

@@ -51,9 +51,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventsCall => 'Call';
 
   @override
-  String get eventsWhatsapp => 'WhatsApp';
-
-  @override
   String get eventsCalendar => 'Add to Calendar';
 
   @override
