@@ -42,11 +42,11 @@ in this folder.
   https://www.youtube.com/watch?v=AbUKtKzCpk8 — CC-BY
 - Harivarasanam | Makara Jyothi — Rhythm and Blues —
   https://www.youtube.com/watch?v=BWYvMr7OnZo — CC-BY
-- Sri Vishnu Sahasranamam Stotram — Tangirala Lakshmi Murty —
+- Vishnu Sahasranamam Stotram — Tangirala Lakshmi Murty —
   https://www.youtube.com/watch?v=MC4cVGCizAk — CC-BY
 - Sri Vishnu Sahasranamam — Shubhakrith —
   https://www.youtube.com/watch?v=vhm256mN1rU — CC-BY
-- Sri Lalitha Sahasranamam (with lyrics) — Peaceful Aum —
+- Lalitha Sahasranamam (with lyrics) — Peaceful Aum —
   https://www.youtube.com/watch?v=ZF-VZTR3Ds8 — CC-BY
 - Lalitha Sahasranamam — E - Bhakthi —
   https://www.youtube.com/watch?v=bEnI2qJB3sA — CC-BY
@@ -64,7 +64,7 @@ in this folder.
 
 - Ayyappa Nitya Pooja vidhanam (36 steps) and the Ayyappa Archana (108 names) —
   voice: Guruswamy, Kalpam's standard pre-rendered voice — Kalpam original.
-- Sri Satyanarayana Vratam (61 clips: the full vidhanam and the five-chapter
+- Satyanarayana Vratam (61 clips: the full vidhanam and the five-chapter
   katha) — voice: Guruswamy, Kalpam's standard pre-rendered voice — Kalpam
   original. Traditional texts as verified in SATYANARAYANA-TEXT-VERIFIED.md;
   the 19 instruction clips are Kalpam's own narration written for this vratam.
