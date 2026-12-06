@@ -8,6 +8,9 @@ namespace Kalpam.Sanctum
     public class CameraRig : MonoBehaviour
     {
         public Camera Cam;
+        /// Another scene (Padi Pooja) drives the camera itself; this rig only
+        /// keeps the insets.
+        public bool External;
         Vector3 _homePos, _target, _pivot, _orbitHome;
         float _focus, _focusTarget;
         public float Orbit;        // turns, 0..n (fractional = mid-round)
@@ -97,6 +100,7 @@ namespace Kalpam.Sanctum
 
         void LateUpdate()
         {
+            if (External) return;
             if (_plate != null)
             {
                 FitPlate();

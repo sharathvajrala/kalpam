@@ -24,6 +24,7 @@ namespace Kalpam.Sanctum
         CameraRig _cam;
         FlowerShower _flowers;
         SanctumAudio _audio;
+        PadiScene _padi;
         readonly HashSet<string> _recordedSfx = new HashSet<string>();
         QualityTier _q;
         bool _tierLocked;
@@ -110,6 +111,11 @@ namespace Kalpam.Sanctum
             yield return null;
             Send("ready", null, _q.Tier);
             bool demo = Application.isEditor || System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-kalpamDemo") >= 0;
+            if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-kalpamPadiDemo") >= 0)
+            {
+                gameObject.AddComponent<PadiDemo>();
+                yield break;
+            }
             if (demo)
             {
                 yield return new WaitForSeconds(2.5f);
@@ -120,6 +126,7 @@ namespace Kalpam.Sanctum
         // ------------------------------------------------------------ build
         void Build(SanctumDressing d)
         {
+            if (_padi != null) { DestroyImmediate(_padi); _padi = null; }
             if (_rig != null) Destroy(_rig.Root.gameObject);
             if (_flowers != null) Destroy(_flowers.gameObject);
             LampField.Clear();
@@ -148,6 +155,11 @@ namespace Kalpam.Sanctum
             _flowers.SetArchanaCount(_archanaCount);
 
             BuildParticles();
+            if (d.SceneId == PadiScene.SceneId)
+            {
+                _padi = gameObject.AddComponent<PadiScene>();
+                _padi.Init(_rig, _cam, _q.Detail);
+            }
             ResetScene();
         }
 
@@ -227,6 +239,7 @@ namespace Kalpam.Sanctum
             RestoreCoconut();
             ResetStepVisuals();
             _cam.Home();
+            if (_padi != null) _padi.ResetPadi();
         }
 
         void ResetStepVisuals()
@@ -320,6 +333,22 @@ namespace Kalpam.Sanctum
                     if (_closingType == "curtains") _rig.Curtains.Target = 1;
                     LampField.SetIntensity(LampField.Aarti, 0);
                     break;
+                // Padi Pooja (project-docs/padi/SCENE-CONTRACT.md)
+                case "padiMode":
+                    if (_padi != null) _padi.SetMode(MiniJson.Str(m, "mode", "handsOn"));
+                    break;
+                case "padiPhase":
+                    if (_padi != null) _padi.SetPhase(MiniJson.Str(m, "phase", "opening"), (int)MiniJson.Num(m, "step", 1));
+                    break;
+                case "padiCompleteStep":
+                    if (_padi != null) _padi.CompleteStep((int)MiniJson.Num(m, "step", 0));
+                    break;
+                case "padiRestore":
+                    if (_padi != null) _padi.Restore((int)MiniJson.Num(m, "lit", 0));
+                    break;
+                case "padiReset":
+                    if (_padi != null) _padi.ResetPadi();
+                    break;
                 case "peakEvent":
                     // Makara Jyothi etc.: a brighter darshan for the event window.
                     LampField.AmbientTarget = new Color(0.86f, 0.7f, 0.52f);
@@ -361,6 +390,13 @@ namespace Kalpam.Sanctum
             if (!s.StartsWith("#")) s = "#" + s;
             if (ColorUtility.TryParseHtmlString(s, out Color c)) { c.a = 0; return c; }
             return null;
+        }
+
+        /// Scene events back to Flutter (same envelope as ready / fps / error).
+        public static void Notify(string type, string upachara, double value)
+        {
+            Debug.Log("[Kalpam] to flutter: " + type + " " + value.ToString(CultureInfo.InvariantCulture));
+            Send(type, upachara, value);
         }
 
         static void Send(string type, string upachara, double value, string message = null)
@@ -426,6 +462,18 @@ namespace Kalpam.Sanctum
                     float.TryParse(lk[0], NumberStyles.Float, CultureInfo.InvariantCulture, out float lx) &&
                     float.TryParse(lk[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float ly))
                     _cam.Look(lx, ly);
+                return;
+            }
+            if (head == "tap")
+            {
+                // Padi Pooja: a tap at viewport x,y (top-left origin). Only
+                // the active step responds; elsewhere (and in every other
+                // scene) a scene tap is inert.
+                var tp = arg.Split(',');
+                if (_padi != null && tp.Length == 2 &&
+                    float.TryParse(tp[0], NumberStyles.Float, CultureInfo.InvariantCulture, out float tx) &&
+                    float.TryParse(tp[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float ty))
+                    _padi.TapViewport(tx, ty);
                 return;
             }
             if (_auto) return; // Watch Mode: the timeline performs, input is ignored

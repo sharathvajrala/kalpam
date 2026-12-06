@@ -19,12 +19,20 @@ on:
         description: JSON list of export targets
         type: string
         default: '["ios-device","android"]'
+      padi:
+        description: "'true' = record the Padi Pooja review captures instead of the sannidhanam showcase (needs linux-demo)"
+        type: string
+        default: 'false'
   workflow_dispatch:
     inputs:
       targets:
         description: JSON list of export targets
         type: string
         default: '["ios-device","ios-sim","android","linux-demo"]'
+      padi:
+        description: "'true' = record the Padi Pooja review captures instead of the sannidhanam showcase (needs linux-demo)"
+        type: string
+        default: 'false'
 
 jobs:
   license:
@@ -149,7 +157,7 @@ jobs:
   # embedding, so the scene itself is proven even if a mobile link step fails.
   demo-recording:
     needs: export
-    if: ${{ !cancelled() && needs.export.result != 'skipped' && contains(inputs.targets, 'linux-demo') }}
+    if: ${{ !cancelled() && needs.export.result != 'skipped' && contains(inputs.targets, 'linux-demo') && inputs.padi != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
@@ -209,6 +217,88 @@ jobs:
             cd pub
             git add -A
             git commit -qm "Unity sanctum demo recording (run ${{ github.run_id }}, ${GITHUB_SHA::7})" || { echo "nothing to commit"; exit 0; }
+            if git push -q origin captures; then exit 0; fi
+            cd ..
+            sleep $((attempt * 7))
+          done
+          exit 1
+
+  # Padi Pooja review captures (founder review gate): the real scene in the
+  # desktop player, driven by the same messages the app will send, at two
+  # phone sizes with the app's top chips and bottom panel drawn as shaded
+  # zones at their insets. Small = iPhone SE class (750x1334) at the 0.55
+  # bottom-inset cap; standard = 1170x2532 with the same panel height in
+  # points (0.55 x 667 / 844 = 0.43).
+  padi-captures:
+    needs: export
+    if: ${{ !cancelled() && needs.export.result == 'success' && contains(inputs.targets, 'linux-demo') && inputs.padi == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: unity-linux-demo
+          path: demo
+      - name: Run the Padi Pooja scene at two phone sizes
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb ffmpeg mesa-utils x11-utils libgl1-mesa-dri > /dev/null
+          chmod -R a+x demo || true
+          mkdir -p out
+          run_size () {
+            label=$1; W=$2; H=$3; BOTTOM=$4; DISP=$5
+            Xvfb :$DISP -screen 0 ${W}x${H}x24 &
+            XPID=$!
+            sleep 2
+            DISPLAY=:$DISP ./demo/KalpamSanctum.x86_64 -kalpamDemo -kalpamPadiDemo -force-glcore \
+              -screen-width $W -screen-height $H -screen-fullscreen 0 \
+              -padiShots "$PWD/out/$label" -padiLabel $label -padiInsetTop 0.04 -padiInsetBottom $BOTTOM \
+              -logFile "$PWD/out/$label-player.log" > "out/$label-stdout.log" 2>&1 &
+            PID=$!
+            sleep 3
+            ffmpeg -y -loglevel error -f x11grab -framerate 15 -video_size ${W}x${H} -i :$DISP -t 140 \
+              -vf "scale=trunc(iw/4)*2:trunc(ih/4)*2" -c:v libx264 -pix_fmt yuv420p "out/$label-padi-run.mp4" &
+            FF=$!
+            for i in $(seq 1 150); do kill -0 $PID 2>/dev/null || break; sleep 1; done
+            kill $PID 2>/dev/null || true
+            kill -INT $FF 2>/dev/null || true; wait $FF 2>/dev/null || true
+            kill $XPID 2>/dev/null || true
+            grep -h "\[Kalpam\]" "out/$label-player.log" > "out/$label-padi-events.log" || true
+            grep -hE "Exception|error CS|NullReference" "out/$label-player.log" | head -20 || true
+          }
+          run_size small 750 1334 0.55 97
+          run_size standard 1170 2532 0.43 98
+          for f in out/*-padi-events.log; do echo "== $f"; cat "$f"; done
+          ls -laR out
+          n=$(ls out/small/*.png out/standard/*.png 2>/dev/null | wc -l)
+          echo "frames saved: $n"
+          test "$n" -ge 8 || { echo "::error::Padi captures missing (expected 4 per size)"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: padi-captures
+          path: out
+          retention-days: 30
+      - name: Publish to the captures branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          git config --global user.name "kalpam-captures"
+          git config --global user.email "actions@users.noreply.github.com"
+          for attempt in 1 2 3 4; do
+            rm -rf pub
+            git clone --depth 1 --branch captures "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub 2>/dev/null || {
+              mkdir pub && cd pub && git init -q -b captures && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" && cd ..; }
+            DEST="pub/captures/padi-${{ github.run_id }}-${GITHUB_SHA::7}"
+            mkdir -p "$DEST"
+            cp -r out/* "$DEST"/ 2>/dev/null || true
+            cd pub
+            git add -A
+            git commit -qm "Padi Pooja review captures (run ${{ github.run_id }}, ${GITHUB_SHA::7})" || { echo "nothing to commit"; exit 0; }
             if git push -q origin captures; then exit 0; fi
             cd ..
             sleep $((attempt * 7))
