@@ -111,12 +111,16 @@ namespace Kalpam.Sanctum
             bool inside = r.yMin >= bandLo - 0.001f && r.yMax <= bandHi + 0.001f && r.xMin >= -0.001f && r.xMax <= 1.001f;
             _caption = $"{name} · {_label} {Screen.width}x{Screen.height} · lit {p.LitCount}/18";
             Debug.Log($"[Kalpam] padi shot {name}: steps+lamps+idol viewport x=[{r.xMin:F3},{r.xMax:F3}] y=[{r.yMin:F3},{r.yMax:F3}] band y=[{bandLo:F3},{bandHi:F3}] inside={inside} framing={p.Framing} lit={p.LitCount}");
+            yield return null;
+            // (the ScreenCapture module is not in this project: read the
+            // finished frame, overlay included, back from the screen)
             yield return new WaitForEndOfFrame();
-            yield return null;
             string path = Path.Combine(_dir, _label + "-" + name + ".png");
-            ScreenCapture.CaptureScreenshot(path);
-            yield return null;
-            yield return null;
+            var tex = new Texture2D(Screen.width, Screen.height, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, Screen.width, Screen.height), 0, 0);
+            tex.Apply();
+            File.WriteAllBytes(path, tex.EncodeToPNG());
+            Destroy(tex);
             Debug.Log("[Kalpam] padi saved " + path);
         }
 
