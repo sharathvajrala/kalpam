@@ -67,6 +67,19 @@ in this folder.
 - Tanpura under the voice: "Tanpura 10" by Sankalp Gulati —
   https://freesound.org/people/sankalp/sounds/153262/ — CC0 1.0 (credited anyway).
 
+## Permission pending (attribution only — NOT a license)
+
+- Padi Pooja song — sung live by the Guruswamy and devotees at the Maha Padi Pooja (Mana Stars broadcast)
+  Source: "LIVE: Ayyappa Swamy Maha Padi Pooja Event" — Mana Stars,
+  YouTube — https://www.youtube.com/watch?v=npOhrbsmTmo (the song runs
+  211:39–215:55 of the broadcast; cut from it and founder-verified
+  against the full 18-step Telugu Metla Paata text, 2026-12-05).
+  Status: ALL RIGHTS RESERVED. Written permission has been requested
+  from Mana Stars and has NOT been granted. The line above is
+  attribution, not a license: assets/audio/padi-pooja-song.mp3 must
+  NOT be bundled in a public build until permission lands (its
+  manifest entry is registered with bundle: false until then).
+
 ## Still needed (no free version found yet)
 
 Suprabhatam, Ayyappa 108 Saranams (sung), Aditya Hridayam,

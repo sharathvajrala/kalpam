@@ -1,8 +1,8 @@
 {
  "pack": "free-licensed-audio",
- "version": 5,
+ "version": 6,
  "added": "2026-11-28",
- "note": "Real recorded chanting/audio verified as free-licensed (CC0, CC-BY, CC-BY-SA, or Free Art License) from Wikimedia Commons and the Internet Archive. Each track lists its source URL and license; attribution in SOURCES.md must ship in the app (About/Credits screen). MP3s were converted from the source files at 128 kbps; sha256 below is of the converted MP3. The builder downloads each source (or the listed MP3 name) into assets/audio/ and wires the MediaRef per track. Nothing here is a commercial label recording. v4 (2026-11-28): added 5 tracks from YouTube videos whose pages display the official 'Creative Commons Attribution license (reuse allowed)' line, verified on each video page on 2026-11-28. For these, source_url is the YouTube video; the builder downloads the audio (yt-dlp) and converts to MP3 128 kbps at the listed file path, then fills in duration_sec and sha256_mp3_prefix. Attribution below and in SOURCES.md is required by the license and must ship in the app. v5 (2026-11-28): added 6 more YouTube CC-BY verified tracks (license line verified on each video page 2026-11-28): Lalitha Sahasranamam x3 and Sai Baba Telugu songs x3. Library now covers every day-god signature song except Aditya Hridayam (Sun).",
+ "note": "Real recorded chanting/audio verified as free-licensed (CC0, CC-BY, CC-BY-SA, or Free Art License) from Wikimedia Commons and the Internet Archive. Each track lists its source URL and license; attribution in SOURCES.md must ship in the app (About/Credits screen). MP3s were converted from the source files at 128 kbps; sha256 below is of the converted MP3. The builder downloads each source (or the listed MP3 name) into assets/audio/ and wires the MediaRef per track. Nothing here is a commercial label recording. v4 (2026-11-28): added 5 tracks from YouTube videos whose pages display the official 'Creative Commons Attribution license (reuse allowed)' line, verified on each video page on 2026-11-28. For these, source_url is the YouTube video; the builder downloads the audio (yt-dlp) and converts to MP3 128 kbps at the listed file path, then fills in duration_sec and sha256_mp3_prefix. Attribution below and in SOURCES.md is required by the license and must ship in the app. v5 (2026-11-28): added 6 more YouTube CC-BY verified tracks (license line verified on each video page 2026-11-28): Lalitha Sahasranamam x3 and Sai Baba Telugu songs x3. Library now covers every day-god signature song except Aditya Hridayam (Sun). v6 (2026-12-05): added audio.padi.song, the Padi Pooja 18-step song (Sri Ayyappa Metla Paata) from a live Mana Stars broadcast. This one track is NOT free-licensed: all rights reserved, written permission requested and not yet granted. It sits in its own padi family because the gs.ayyappa.* family is reserved for bundled Guruswamy renders and the cc/free families would falsely imply a free license. It is registered with bundle: false and its MP3 stays out of the bundle until written permission lands; its SOURCES.md line is attribution only, not a license.",
  "tracks": [
   {
    "id": "audio.free.gayatri_mantra",
@@ -2744,6 +2744,20 @@
    "artist": "Song version (Guruswamy, Kalpam voice)",
    "sha256_mp3_prefix": "f7c547eee27dbf3a",
    "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
+  },
+  {
+   "id": "audio.padi.song",
+   "bundle": false,
+   "title": "Padi Pooja song (Sri Ayyappa Metla Paata)",
+   "file": "assets/audio/padi-pooja-song.mp3",
+   "duration_sec": 260,
+   "usage": "Ayyappa Padi Pooja: the 18-step song, sung at the steps in the Padi Pooja flow (scene/flow binding lands with the Padi wiring). Founder-verified against the full Telugu Metla Paata text 5 Dec 2026.",
+   "source_url": "https://www.youtube.com/watch?v=npOhrbsmTmo",
+   "source_page": "https://www.youtube.com/watch?v=npOhrbsmTmo",
+   "license": "All rights reserved - live broadcast recording (Mana Stars); written permission requested, not yet granted; ships publicly only after permission lands",
+   "artist": "Guruswamy and devotees at the Maha Padi Pooja (Mana Stars broadcast)",
+   "sha256_mp3_prefix": "0a18a41629a331eb",
+   "encoding": "64 kbps mono (app-standard encode of the broadcast audio; song at 211:39-215:55 of the source video)"
   }
  ],
  "not_available_free": [
