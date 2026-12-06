@@ -221,7 +221,7 @@ void main() {
         reason: 'the file name matches too, like the founder repeats');
   });
 
-  test('manifest: all 61 clips registered pending, with measured durations and hashes', () {
+  test('manifest: all 61 clips registered, uploaded and not pending, with measured durations and hashes', () {
     final j = jsonDecode(File('assets/audio/manifest.json').readAsStringSync()) as Map<String, dynamic>;
     final tracks = (j['tracks'] as List).cast<Map<String, dynamic>>();
     final ids = tracks.map((t) => t['id'] as String).toList();
@@ -230,8 +230,11 @@ void main() {
     expect(mine.length, 61);
     expect({for (final t in mine) (t['id'] as String).split('.').last}, clipOrder.toSet());
     for (final t in mine) {
-      expect(t['pending'], isTrue, reason: '${t['id']}: binaries join by web upload, then pending clears');
-      expect(File(t['file'] as String).existsSync(), isFalse, reason: '${t['id']}: file present, clear pending');
+      expect(t['pending'] ?? false, isFalse,
+          reason: '${t['id']}: binaries uploaded (762f8c2) and pending cleared (b374153d) — a clip back at pending is a regression');
+      final f = File(t['file'] as String);
+      expect(f.existsSync(), isTrue, reason: '${t['id']}: the uploaded file must be present in the repo');
+      expect(f.lengthSync(), greaterThan(0), reason: '${t['id']}: the uploaded file must not be empty');
       expect(t['file'], startsWith('assets/audio/guruswamy/satyanarayana-'), reason: t['id'] as String);
       expect((t['duration_sec'] as num) > 0, isTrue, reason: t['id'] as String);
       expect((t['sha256_mp3_prefix'] as String).length, 16, reason: t['id'] as String);
