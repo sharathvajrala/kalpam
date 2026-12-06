@@ -1,0 +1,100 @@
+{
+ "god": "satyanarayana",
+ "plateAspect": 0.6836,
+ "camera": {
+  "vfov": 47.5,
+  "pitch": 2.5,
+  "height": 1.93
+ },
+ "layers": [
+  {
+   "name": "idol",
+   "file": "idol",
+   "rect": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "depth": 3.2
+  }
+ ],
+ "rig": {
+  "lap": [
+   0.484,
+   0.7
+  ],
+  "lapWidth": 0.34,
+  "bell": [
+   0.84,
+   0.5
+  ]
+ },
+ "flames": [
+  {
+   "u": 0.382,
+   "v": 0.885,
+   "r": 0.012,
+   "layer": "idol"
+  }
+ ],
+ "anchors": {
+  "idolChest": [
+   0.484,
+   0.316
+  ],
+  "idolFace": [
+   0.483,
+   0.187
+  ],
+  "idolFeet": [
+   0.484,
+   0.7
+  ],
+  "peethamTop": [
+   0.484,
+   0.783
+  ],
+  "peethamFront": [
+   0.484,
+   0.86
+  ],
+  "stepTop": [
+   0.5,
+   0.913
+  ],
+  "floor": [
+   0.5,
+   0.98
+  ],
+  "deepam": [
+   0.382,
+   0.897
+  ],
+  "kindi": [
+   0.28,
+   0.955
+  ],
+  "shankh": [
+   0.73,
+   0.95
+  ],
+  "coconut": [
+   0.24,
+   0.97
+  ],
+  "bell": [
+   0.84,
+   0.5
+  ],
+  "lampL": [
+   0.3,
+   0.9
+  ],
+  "lampR": [
+   0.68,
+   0.9
+  ]
+ },
+ "source": "Founder's framed print of Sri Satyanarayana Swamy (the classic Chittilappilly-Thrissur print), approved by the founder on 5 Dec 2026 as the sanctum plate of the Satyanarayana Vratam. Single-layer backdrop plate: the picture is the sanctum; the action animations anchor to it (flowers at the Swamy's feet, aarathi before his face, naivedyam at the kalasha)."
+}

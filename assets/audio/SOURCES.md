@@ -64,6 +64,10 @@ in this folder.
 
 - Ayyappa Nitya Pooja vidhanam (36 steps) and the Ayyappa Archana (108 names) —
   voice: Guruswamy, Kalpam's standard pre-rendered voice — Kalpam original.
+- Sri Satyanarayana Vratam (61 clips: the full vidhanam and the five-chapter
+  katha) — voice: Guruswamy, Kalpam's standard pre-rendered voice — Kalpam
+  original. Traditional texts as verified in SATYANARAYANA-TEXT-VERIFIED.md;
+  the 19 instruction clips are Kalpam's own narration written for this vratam.
 - Tanpura under the voice: "Tanpura 10" by Sankalp Gulati —
   https://freesound.org/people/sankalp/sounds/153262/ — CC0 1.0 (credited anyway).
 

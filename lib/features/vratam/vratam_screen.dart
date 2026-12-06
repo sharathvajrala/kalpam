@@ -362,7 +362,10 @@ class _UdyapanamTab extends StatelessWidget {
     final app = context.app;
     final tt = Theme.of(context).textTheme;
     final r = app.deekshas[vratam.id];
-    final deity = app.repo.deities[vratam.deityId];
+    // The registry deity when the vratam's god has one (Mandala →
+    // Ayyappa); otherwise the pack's own sanctum host (Satyanarayana,
+    // build 28) — its pooja opens its own sanctum and plate.
+    final deity = app.repo.deities[vratam.deityId] ?? vratam.sanctumHost;
     final done = r?.completedAt != null;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
