@@ -16,6 +16,7 @@ import '../elder/elder_mode.dart';
 import '../rituals/ritual_screen.dart';
 import '../rituals/rituals_card.dart';
 import '../grantham/chant_player_screen.dart';
+import '../grantham/grantham_screen.dart';
 import '../grantham/stotra_tile.dart' show VoiceComingMark;
 import '../../core/voice/recitation.dart';
 import '../sannidhanam/pooja_setup_screen.dart';
@@ -441,7 +442,10 @@ class MyGodCard extends StatelessWidget {
                 if (chant != null) {
                   Navigator.of(context).push(MaterialPageRoute(builder: (_) => ChantPlayerScreen(stotraId: chant.id)));
                 } else {
+                  // Grantham lives inside Bhajans since 1.1.1: land on
+                  // the Bhajans tab with the library open on top.
                   KalpamShell.go(2);
+                  Navigator.of(context).push(MaterialPageRoute(builder: (_) => const GranthamPage()));
                 }
               },
               icon: const Icon(Icons.graphic_eq),

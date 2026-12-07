@@ -4,6 +4,7 @@ import '../../app/app_scope.dart';
 import '../../app/theme.dart';
 import '../../core/content/models.dart';
 import '../../core/voice/recitation.dart';
+import '../grantham/grantham_screen.dart';
 import 'bhajan_player_screen.dart';
 
 /// Bhajans tab: only real recordings (bhajans reset, founder decision of
@@ -75,6 +76,26 @@ class BhajansScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
             child: Bi((l) => l.tabBhajans, style: tt.headlineMedium?.copyWith(color: K.maroon)),
+          ),
+          // Grantham lives here now (build 1.1.1): the stotra library
+          // moved inside Bhajans when its own bottom tab went away.
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: GoldCard(
+              key: const Key('bhajans-grantham-entry'),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const GranthamPage())),
+              child: Row(children: [
+                const Icon(Icons.menu_book_outlined, color: K.maroon, size: 28),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    BiPair(context.l.tabGrantham, context.l2.tabGrantham, style: tt.titleMedium?.copyWith(color: K.maroon)),
+                    Bi((l) => l.granthamCardDesc, style: tt.bodySmall),
+                  ]),
+                ),
+                const Icon(Icons.chevron_right, color: K.maroon),
+              ]),
+            ),
           ),
           if (seasonIds.isNotEmpty)
             section(

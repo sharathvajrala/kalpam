@@ -6,10 +6,15 @@ import '../../core/content/models.dart';
 import '../padi/padi_pooja_screen.dart';
 import 'stotra_tile.dart';
 
-/// Grantham tab: the built-in stotra library. Parayanam today on top, then
-/// the library by god (your god first) or by category.
+/// Grantham: the built-in stotra library. Parayanam today on top, then
+/// the library by god (your god first) or by category. Since build
+/// 1.1.1 it lives inside the Bhajans tab (see [GranthamPage]); the
+/// screen itself is unchanged.
 class GranthamScreen extends StatefulWidget {
-  const GranthamScreen({super.key});
+  const GranthamScreen({super.key, this.showHeader = true});
+
+  /// False when hosted by [GranthamPage], whose AppBar carries the title.
+  final bool showHeader;
   @override
   State<GranthamScreen> createState() => _GranthamScreenState();
 }
@@ -74,10 +79,11 @@ class _GranthamScreenState extends State<GranthamScreen> {
       child: ListView(
         padding: EdgeInsets.fromLTRB(16, 8, 16, context.app.elderMode ? 120 : 24), // room for the Elder Mode mic
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
-            child: Bi((l) => l.tabGrantham, style: tt.headlineMedium?.copyWith(color: K.maroon)),
-          ),
+          if (widget.showHeader)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
+              child: Bi((l) => l.tabGrantham, style: tt.headlineMedium?.copyWith(color: K.maroon)),
+            ),
           if (today.isNotEmpty)
             group(Bi((l) => l.parayanamToday, style: tt.titleMedium?.copyWith(color: K.gold)), today),
           // Padi Pooja entry (build 1.2.0): the 18-step worship sits in the
@@ -124,6 +130,23 @@ class _GranthamScreenState extends State<GranthamScreen> {
           ...groups,
         ],
       ),
+    );
+  }
+}
+
+/// Grantham as a pushed page (build 1.1.1): the library moved inside
+/// the Bhajans tab when its own bottom tab went away — the Bhajans
+/// entry card, the Today chant shortcut and the Elder voice command
+/// all land here.
+class GranthamPage extends StatelessWidget {
+  const GranthamPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+    return Scaffold(
+      appBar: AppBar(title: Bi((l) => l.tabGrantham, style: tt.titleLarge)),
+      body: const GranthamScreen(showHeader: false),
     );
   }
 }

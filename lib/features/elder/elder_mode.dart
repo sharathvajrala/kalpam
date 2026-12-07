@@ -22,6 +22,7 @@ import '../../core/voice/voice_guide.dart';
 import '../../core/voice/voice_listener.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../pooja_engine/pooja_session.dart';
+import '../grantham/grantham_screen.dart';
 import '../rituals/ritual_screen.dart';
 import '../sannidhanam/pooja_screen.dart';
 import '../sannidhanam/pooja_setup_screen.dart';
@@ -133,9 +134,14 @@ void runVoiceCommand(BuildContext context, VoiceCommand? c) {
     case VoiceCommand.sannidhanam:
       tab(1, l.tabSannidhanam);
     case VoiceCommand.chanting:
-      tab(2, l.tabGrantham);
+      // Grantham lives inside Bhajans since 1.1.1: switch to the
+      // Bhajans tab and open the library on top of it.
+      nav.popUntil((r) => r.isFirst);
+      KalpamShell.go(2);
+      nav.push(MaterialPageRoute(builder: (_) => const GranthamPage()));
+      say(l.tabGrantham);
     case VoiceCommand.bhajans:
-      tab(3, l.tabBhajans);
+      tab(2, l.tabBhajans);
     case VoiceCommand.groups:
       // Groups is not open yet (Phase B): say when, stay where we are.
       say(l.groupsOpening);

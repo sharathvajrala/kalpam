@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../features/bhajans/bhajans_screen.dart';
 import '../features/elder/elder_mode.dart';
 import '../features/events/events_screen.dart';
-import '../features/grantham/grantham_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/sannidhanam/sannidhanam_screen.dart';
 import '../features/temples/temples_screen.dart';
@@ -50,9 +49,11 @@ class KalpamApp extends StatelessWidget {
   }
 }
 
-/// Bottom tab shell: Today, Sannidhanam, Grantham, Bhajans, Events.
+/// Bottom tab shell: Today, Sannidhanam, Bhajans, Events, Temples.
 /// Events (build 28) shows the curated hosted feed; it replaced the
-/// planned Groups tab (founder decision, 4 Dec 2026).
+/// planned Groups tab (founder decision, 4 Dec 2026). Grantham lost
+/// its own tab in build 1.1.1 (founder decision, 7 Dec 2026) and lives
+/// inside the Bhajans tab.
 class KalpamShell extends StatefulWidget {
   const KalpamShell({super.key});
   static final tabIndex = ValueNotifier<int>(const int.fromEnvironment('KALPAM_TAB'));
@@ -60,7 +61,7 @@ class KalpamShell extends StatefulWidget {
   /// Lets any screen switch tabs (e.g. My God -> Sannidhanam).
   static void go(int i) => tabIndex.value = i.clamp(0, tabCount - 1);
 
-  static const tabCount = 6;
+  static const tabCount = 5;
 
   @override
   State<KalpamShell> createState() => _KalpamShellState();
@@ -79,7 +80,7 @@ class _KalpamShellState extends State<KalpamShell> {
           body: IndexedStack(
             index: index,
             children: [
-              for (final (i, tab) in const [TodayScreen(), SannidhanamScreen(), GranthamScreen(), BhajansScreen(), EventsScreen(), TemplesScreen()].indexed)
+              for (final (i, tab) in const [TodayScreen(), SannidhanamScreen(), BhajansScreen(), EventsScreen(), TemplesScreen()].indexed)
                 TickerMode(enabled: i == index, child: tab),
             ],
           ),
@@ -105,7 +106,6 @@ class _BiTabBar extends StatelessWidget {
     final tabs = [
       (Icons.wb_sunny_outlined, Icons.wb_sunny, l.tabToday, l2.tabToday),
       (Icons.temple_hindu_outlined, Icons.temple_hindu, l.tabSannidhanam, l2.tabSannidhanam),
-      (Icons.menu_book_outlined, Icons.menu_book, l.tabGrantham, l2.tabGrantham),
       (Icons.library_music_outlined, Icons.library_music, l.tabBhajans, l2.tabBhajans),
       (Icons.event_outlined, Icons.event, l.tabEvents, l2.tabEvents),
       (Icons.account_balance_outlined, Icons.account_balance, l.tabTemples, l2.tabTemples),
