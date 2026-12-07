@@ -206,11 +206,15 @@ class _PadiPoojaScreenState extends State<PadiPoojaScreen> {
             child: Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: on ? K.maroonDeep : K.goldSoft)),
           ),
         );
-    return Row(
-      mainAxisSize: MainAxisSize.min,
+    // A Wrap, not a Row: at 375 px the two long bilingual labels
+    // overflowed the panel by 9 px (found in the 1.0.3 audit); now the
+    // Watch chip wraps under the Hands-on chip instead.
+    return Wrap(
+      spacing: 6,
+      runSpacing: 6,
+      alignment: WrapAlignment.end,
       children: [
         chip(context.l.modeHandsOn, _flow.handsOn, () => _flow.setHandsOn(true)),
-        const SizedBox(width: 6),
         chip(context.l.modeWatch, !_flow.handsOn, () => _flow.setHandsOn(false)),
       ],
     );
