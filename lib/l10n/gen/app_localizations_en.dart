@@ -1355,6 +1355,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'The worship of the 18 sacred steps, in Guruswamy\'s voice';
 
   @override
+  String get sharanaluTitle => 'Sharanalu';
+
+  @override
+  String get sharanaluCardDesc =>
+      'The 108 Sharanalu as a song — chant along, name by name';
+
+  @override
   String get padiSankalpam => 'Sankalpam';
 
   @override

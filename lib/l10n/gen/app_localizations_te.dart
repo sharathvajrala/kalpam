@@ -1352,6 +1352,13 @@ class AppLocalizationsTe extends AppLocalizations {
   String get padiCardDesc => 'గురుస్వామి గొంతుతో 18 పవిత్ర మెట్ల పూజ';
 
   @override
+  String get sharanaluTitle => 'శరణాలు';
+
+  @override
+  String get sharanaluCardDesc =>
+      '108 శరణాలు పాటగా — పేరు పేరునా పాడుకుంటూ సాగండి';
+
+  @override
   String get padiSankalpam => 'సంకల్పం';
 
   @override

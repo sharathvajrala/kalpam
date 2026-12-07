@@ -2438,6 +2438,18 @@ abstract class AppLocalizations {
   /// **'The worship of the 18 sacred steps, in Guruswamy\'s voice'**
   String get padiCardDesc;
 
+  /// No description provided for @sharanaluTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharanalu'**
+  String get sharanaluTitle;
+
+  /// No description provided for @sharanaluCardDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The 108 Sharanalu as a song — chant along, name by name'**
+  String get sharanaluCardDesc;
+
   /// No description provided for @padiSankalpam.
   ///
   /// In en, this message translates to:
