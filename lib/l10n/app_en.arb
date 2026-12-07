@@ -7,6 +7,17 @@
  "tabGrantham": "Grantham",
  "tabBhajans": "Bhajans",
  "tabGroups": "Groups",
+ "tabEvents": "Events",
+ "eventsDisclaimer": "Temple and community listings near your city. Kalpam lists, does not organize.",
+ "eventsNoListings": "No listings for this city yet.",
+ "eventsLoadFailed": "Events could not be loaded. Please check your connection.",
+ "eventsRetry": "Try again",
+ "eventsCall": "Call",
+ "eventsCalendar": "Add to Calendar",
+ "eventsShare": "Share",
+ "eventsSource": "Source",
+ "eventsSubmit": "Submit an Event",
+ "eventsSubmitDesc": "Know of a temple event? Tell us — we verify it before listing.",
  "subhodayam": "Subhodayam",
  "subhaSayantram": "Subha Sayantram",
  "myGod": "My God",
@@ -454,6 +465,7 @@
  "chantingVoice": "Chanting voice",
  "chantingVoiceDesc": "Used only until each recording arrives.",
  "audioCredits": "Audio credits",
+ "feedback": "Feedback",
  "placeholderVoice": "Guruswamy's voice for this is coming. Follow the text on screen.",
  "guruswamyFinishing": "Guruswamy is finishing this step…",
  "morningIncludes": "Sankalpam for {god} · Archana {n} names",
@@ -905,5 +917,81 @@
  "nextSong": "Next song",
  "aboutKalpam": "About Kalpam",
  "audioCreditsDesc": "Every recording, its artist and licence",
- "elderModeOnboard": "Larger text and voice guidance?"
+ "feedbackDesc": "Tell us what to fix or improve",
+ "elderModeOnboard": "Larger text and voice guidance?",
+ "tabTemples": "Temples",
+ "vratamsTitle": "Vratams",
+ "vratamNextPournami": "Next Pournami · {date}",
+ "@vratamNextPournami": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "vratamPournamiToday": "Pournami today",
+ "padiTitle": "Padi Pooja",
+ "padiCardDesc": "The worship of the 18 sacred steps, in Guruswamy's voice",
+ "sharanaluTitle": "Sharanalu",
+ "sharanaluCardDesc": "The 108 Sharanalu as a song — chant along, name by name",
+ "padiSankalpam": "Sankalpam",
+ "padiSongPhase": "The Padi Pooja song",
+ "padiSongCredit": "Padi Pooja song — sung live by the Guruswamy and devotees at the Maha Padi Pooja (Mana Stars broadcast)",
+ "padiSkipSong": "Skip song",
+ "padiClosingPhase": "Closing",
+ "padiCompleteMsg": "Padi Pooja complete — Swamiye Saranam Ayyappa",
+ "padiTapStepHint": "Tap step {step} on the staircase",
+ "@padiTapStepHint": {
+  "placeholders": {
+   "step": {
+    "type": "int"
+   }
+  }
+ },
+ "padiStepLabel": "Step {step} of 18",
+ "@padiStepLabel": {
+  "placeholders": {
+   "step": {
+    "type": "int"
+   }
+  }
+ },
+ "templesDisclaimer": "Timings, sevas and prices from each temple's official sources. Kalpam lists — it does not organize or book.",
+ "templesLoadFailed": "Temples could not be loaded. Please check your connection.",
+ "templesOpenNow": "Open now",
+ "templesDarshanam": "Darshanam",
+ "templesSevas": "Sevas",
+ "templesPrasadam": "Prasadam",
+ "templesGoodToKnow": "Good to know",
+ "templesFree": "Free",
+ "templesSeeOfficial": "See official site",
+ "templesVerifiedOn": "Verified on {date}",
+ "@templesVerifiedOn": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "templesWeekday": "Weekday",
+ "templesWeekendFestival": "Weekend / festival",
+ "templesBookOfficial": "Book on the official site",
+ "templesDarshanHours": "Darshanam hours",
+ "templesDressCode": "Dress code",
+ "templesBestTime": "Best time to visit",
+ "templesCrowdNote": "Crowds",
+ "templesSpecialQuotas": "Special quotas",
+ "templesPerPerson": "per person",
+ "templesPerCouple": "per couple",
+ "templesWaitLabel": "Typical wait",
+ "templesDarshanFrom": "Darshan from {price}",
+ "@templesDarshanFrom": {
+  "placeholders": {
+   "price": {
+    "type": "String"
+   }
+  }
+ },
+ "doneButton": "Done",
+ "templesClosedNow": "Closed now"
 }

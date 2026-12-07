@@ -46,6 +46,18 @@ class QueueGuard {
     'audio.gs.venkateswara.edu_kondala',
   };
 
+  /// A recording the vidhi itself prescribes at several positions of one
+  /// flow: the Satyanarayana chapter naivedyam is offered after EACH of
+  /// the five katha chapters — the same Guruswamy offering five times is
+  /// the rite itself, not a repeat (founder wiring rule, 5 Dec 2026: it
+  /// is the sole repeated recording in that flow, every other clip plays
+  /// exactly once). Matched by manifest id or file name, like
+  /// [founderRepeats]; unlike them it is not capped at two plays.
+  static const vidhiRepeats = {
+    'audio.gs.satyanarayana.chapter_naivedya',
+    'satyanarayana-chapter-naivedya-guruswamy.mp3',
+  };
+
   /// Every refusal in this app run (playback proof).
   static final List<String> log = [];
 
@@ -65,6 +77,12 @@ class QueueGuard {
     // immediately before AND immediately after his Archana. A third play
     // of any of them is refused below like any other repeat.
     final name = file.split('/').last;
+    if (vidhiRepeats.contains(name)) {
+      final s = 'KALPAM_REPEAT_VIDHI $session $file (prescribed by the vidhi at this position)';
+      log.add(s);
+      debugPrint(s);
+      return true;
+    }
     if (founderRepeats.contains(name) && !_second.contains(file)) {
       _second.add(file);
       final s = 'KALPAM_REPEAT_FOUNDER $session $file (second position, founder decision)';

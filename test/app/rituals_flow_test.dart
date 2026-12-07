@@ -29,7 +29,7 @@ void main() {
 
     await t.scrollUntilVisible(find.byKey(const ValueKey('my-god')), 300);
     expect(find.text("Today's God · by the day"), findsOneWidget);
-    expect(find.text('Sri Shirdi Sai Baba'), findsWidgets);
+    expect(find.text('Shirdi Sai Baba'), findsWidgets);
     await t.scrollUntilVisible(find.byKey(const ValueKey('rituals-card')), 300);
     expect(find.text('Morning Nitya Archana'), findsOneWidget);
 

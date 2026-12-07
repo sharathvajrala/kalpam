@@ -138,17 +138,31 @@ class PoojaStep {
       );
 }
 
+/// What sort of pooja flow a [PoojaVidhanam] is. The kind decides which
+/// modes the flow may run in (see `modeForFlow` in the pooja engine):
+/// everyday flows offer Hands-on and Darshan (Watch); vratam flows are
+/// Darshan only — no Hands-on variant, no mode picker (founder rule,
+/// 5 Dec 2026).
+enum PoojaFlowKind { everyday, vratam }
+
 class PoojaVidhanam {
-  PoojaVidhanam({required this.id, required this.name, required this.lengthMin, required this.steps});
+  PoojaVidhanam({required this.id, required this.name, required this.lengthMin, required this.steps, this.kind = PoojaFlowKind.everyday});
   final String id;
   final LocalizedText name;
   final int lengthMin;
   final List<PoojaStep> steps;
+  final PoojaFlowKind kind;
+
+  /// True for vratam flows (a vratam's own pooja, e.g. its Udyapanam):
+  /// Darshan mode only, structurally — see `modeForFlow`.
+  bool get isVratam => kind == PoojaFlowKind.vratam;
+
   factory PoojaVidhanam.fromJson(Json j) => PoojaVidhanam(
         id: j['id'] as String,
         name: LocalizedText.fromJson(j['name']),
         lengthMin: (j['lengthMin'] as num).toInt(),
         steps: _list(j['steps'], PoojaStep.fromJson),
+        kind: j['kind'] == 'vratam' ? PoojaFlowKind.vratam : PoojaFlowKind.everyday,
       );
 
   /// Copy with an archana inserted before the aarti (or before the closing).
@@ -158,7 +172,7 @@ class PoojaVidhanam {
     var at = steps.indexWhere((s) => s.upachara == 'aarti');
     if (at < 0) at = steps.indexWhere((s) => s.upachara == 'closing');
     if (at < 0) at = steps.length;
-    return PoojaVidhanam(id: '$id+archana', name: name, lengthMin: lengthMin + (archana.autoDurationSec / 60).ceil(),
+    return PoojaVidhanam(id: '$id+archana', name: name, lengthMin: lengthMin + (archana.autoDurationSec / 60).ceil(), kind: kind,
         steps: [...steps.take(at), ?opening, archana, ...steps.skip(at)]);
   }
 }
@@ -379,6 +393,7 @@ class VratamPack {
     required this.udyapanam,
     required this.recurrence,
     required this.extras,
+    this.sanctumHost,
   });
 
   final String id;
@@ -394,6 +409,16 @@ class VratamPack {
   final List<PoojaStep> udyapanam;
   final Recurrence? recurrence;
   final Json extras;
+
+  /// The sanctum host for a vratam whose god has no everyday deity pack
+  /// (Satyanarayana, build 28): the pack's own `sanctum` block, built as an
+  /// in-memory [DeityPack] so the vratam's pooja can open its own sanctum
+  /// (its own scene and plate). It is never registered in the deity
+  /// registry — the god joins no day-god rotation, picker or everyday
+  /// flow; the host exists only to carry the vratam's own pooja. Null for
+  /// vratams whose god IS a registry deity (Mandala → Ayyappa), which the
+  /// screens prefer.
+  final DeityPack? sanctumHost;
 
   /// Katha chapter for mala day [day] (1-based), cycling if fewer chapters.
   KathaChapter? kathaForDay(int day) {
@@ -450,6 +475,42 @@ class VratamPack {
               weekday: (rec['weekday'] as num?)?.toInt(),
             ),
       extras: (j['extras'] as Map?)?.cast<String, dynamic>() ?? {},
+      sanctumHost: _sanctumHost(j),
+    );
+  }
+
+  /// Builds the in-memory sanctum host from the pack's `sanctum` block
+  /// (see [sanctumHost]). Mirrors the deity pack's sanctum shape so a
+  /// vratam plate is dressed exactly like a god's.
+  static DeityPack? _sanctumHost(Json j) {
+    final s = (j['sanctum'] as Map?)?.cast<String, dynamic>();
+    if (s == null) return null;
+    final closing = (s['closing'] as Map?)?.cast<String, dynamic>() ?? {};
+    final colors = (s['colors'] as Map?)?.cast<String, dynamic>() ?? {};
+    return DeityPack(
+      id: j['deityId'] as String,
+      version: (j['version'] as num).toInt(),
+      name: LocalizedText.fromJson(s['deityName'] ?? j['name']),
+      epithet: LocalizedText.fromJson(s['epithet'] ?? s['deityName'] ?? j['name']),
+      greeting: LocalizedText.fromJson(s['greeting'] ?? s['deityName'] ?? j['name']),
+      weekdays: const [],
+      primaryColor: DeityPack._hex(colors['primary'], 0xFF5E1224),
+      accentColor: DeityPack._hex(colors['accent'], 0xFFC9A227),
+      icon: MediaRef.none,
+      sceneId: s['sceneId'] as String? ?? 'sanctum_${j['deityId']}',
+      alankarams: _list(s['alankarams'], (a) => Alankaram(a['id'] as String, LocalizedText.fromJson(a['name']), a['season'] as String?)),
+      closingType: closing['type'] as String? ?? 'aarti',
+      closingAudio: MediaRef.none,
+      closingName: LocalizedText.fromJson(closing['name'] ?? 'Mangala Aarti'),
+      abhishekamLiquids: _strings(s['abhishekamLiquids']),
+      peakEvents: const [],
+      poojas: const [],
+      chantings: const [],
+      stotras: const [],
+      bhajans: const [],
+      idolGlyph: s['idolGlyph'] as String? ?? 'ॐ',
+      rituals: const DeityRituals(),
+      isLight: true,
     );
   }
 }

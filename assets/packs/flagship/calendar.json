@@ -1,8 +1,8 @@
 {
  "schema": "kalpam.flagship/1",
  "id": "calendar",
- "version": 1,
- "updatedAt": "2026-11-27",
+ "version": 2,
+ "updatedAt": "2026-12-05",
  "seasons": [
   {
    "id": "ayyappa_mandala_2026",
@@ -116,6 +116,50 @@
    "next": null
   },
   {
+   "id": "satyanarayana_pournami_2026",
+   "deityId": "venkateswara",
+   "vratamId": "satyanarayana",
+   "title": {
+    "en": "Satyanarayana Vratam",
+    "te": "సత్యనారాయణ వ్రతం"
+   },
+   "subtitle": {
+    "en": "One-sitting vratam · Pournami 24 Dec",
+    "te": "ఒకే కూర్చుండుట · పౌర్ణమి డిసెంబర్ 24"
+   },
+   "format": "season",
+   "malaDays": 0,
+   "start": "2026-12-21",
+   "end": "2026-12-25",
+   "teaserDays": 30,
+   "priority": "hero",
+   "quiet": false,
+   "peak": {
+    "id": "margashira_pournami_2026",
+    "at": "2026-12-24T18:30:00+05:30",
+    "title": {
+     "en": "Pournami",
+     "te": "పౌర్ణమి"
+    },
+    "liveAarti": false
+   },
+   "daily": {
+    "kathaFromVratam": true,
+    "bhajanSet": [],
+    "chanting": null
+   },
+   "milestones": [
+    {
+     "date": "2026-12-24",
+     "name": {
+      "en": "Pournami Satyanarayana Vratam",
+      "te": "పౌర్ణమి సత్యనారాయణ వ్రతం"
+     }
+    }
+   ],
+   "next": "ayyappa_mandala_2026"
+  },
+  {
    "id": "shiva_shivratri_2027",
    "deityId": "shiva",
    "vratamId": null,
@@ -156,8 +200,8 @@
    "deityId": "venkateswara",
    "vratamId": null,
    "title": {
-    "en": "Sri Rama Navami Season",
-    "te": "శ్రీరామ నవమి ఉత్సవాలు"
+    "en": "Rama Navami Season",
+    "te": "రామ నవమి ఉత్సవాలు"
    },
    "subtitle": {
     "en": "Ugadi · Chaitra Navratri · Ramayana parayanam",
@@ -174,8 +218,8 @@
     "id": "rama_navami_2027",
     "at": "2027-04-15T12:00:00+05:30",
     "title": {
-     "en": "Sri Rama Navami",
-     "te": "శ్రీరామ నవమి"
+     "en": "Rama Navami",
+     "te": "రామ నవమి"
     },
     "liveAarti": false
    },
@@ -195,8 +239,8 @@
     {
      "date": "2027-04-15",
      "name": {
-      "en": "Sri Rama Navami",
-      "te": "శ్రీరామ నవమి"
+      "en": "Rama Navami",
+      "te": "రామ నవమి"
      }
     },
     {
@@ -363,7 +407,7 @@
      "date": "2027-08-25",
      "name": {
       "en": "Krishna Janmashtami",
-      "te": "శ్రీకృష్ణ జన్మాష్టమి"
+      "te": "కృష్ణ జన్మాష్టమి"
      }
     }
    ],

@@ -1,7 +1,7 @@
 {
  "schema": "kalpam.stotra/1",
  "id": "ayyappa_saranam_108",
- "version": 3,
+ "version": 4,
  "title": {
   "en": "Ayyappa 108 Saranams",
   "te": "అయ్యప్ప 108 శరణాలు",
@@ -19,11 +19,9 @@
  "verifiedBy": "Puppy",
  "complete": true,
  "audio": {
-  "sung": "manifest://audio.gs.ayyappa.saranam_108",
+  "sung": "manifest://audio.gs.ayyappa.saranam_108_song",
   "short": "manifest://audio.gs.ayyappa.archana_16",
-  "alternates": [
-   "manifest://audio.gs.ayyappa.saranam_108_song"
-  ],
+  "alternates": [],
   "learn": "placeholder://audio/stotra/ayyappa_saranam_108/learn",
   "alternateCues": {
    "manifest://audio.gs.ayyappa.saranam_108_song": [
@@ -473,12 +471,6 @@
    "holder": "Guruswamy (Kalpam voice)",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "source": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
-   "track": "audio.gs.ayyappa.saranam_108"
-  },
-  {
-   "holder": "Guruswamy (Kalpam voice)",
-   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
-   "source": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "track": "audio.gs.ayyappa.saranam_108_song"
   }
  ],
@@ -488,8 +480,8 @@
    "te": "స్వామియే శరణం అయ్యప్ప",
    "translit": "Swamiye saranam Ayyappa",
    "tSung": [
-    990,
-    2430
+    800,
+    2250
    ],
    "meaning": {
     "en": "Lord, you are my refuge, Ayyappa",
@@ -501,8 +493,8 @@
    "te": "హరిహర సుతనే శరణం అయ్యప్ప",
    "translit": "Harihara sutane saranam Ayyappa",
    "tSung": [
-    2430,
-    4220
+    4100,
+    5740
    ],
    "meaning": {
     "en": "Son of Hari and Hara, my refuge",
@@ -514,8 +506,8 @@
    "te": "ఆపద్బాంధవనే శరణం అయ్యప్ప",
    "translit": "Apadbandhavane saranam Ayyappa",
    "tSung": [
-    4220,
-    6000
+    7400,
+    9110
    ],
    "meaning": {
     "en": "O friend in every danger, you are my refuge, Ayyappa",
@@ -527,8 +519,8 @@
    "te": "అనాథరక్షకనే శరణం అయ్యప్ప",
    "translit": "Anatharakshakane saranam Ayyappa",
    "tSung": [
-    6000,
-    7890
+    10700,
+    12510
    ],
    "meaning": {
     "en": "O protector of the helpless, you are my refuge, Ayyappa",
@@ -540,8 +532,8 @@
    "te": "అఖిలాండకోటి బ్రహ్మాండనాయకనే శరణం అయ్యప్ప",
    "translit": "Akhilandakoti brahmandanayakane saranam Ayyappa",
    "tSung": [
-    7890,
-    10380
+    14000,
+    17140
    ],
    "meaning": {
     "en": "O lord of countless universes, you are my refuge, Ayyappa",
@@ -553,8 +545,8 @@
    "te": "అన్నదాన ప్రభువే శరణం అయ్యప్ప",
    "translit": "Annadana prabhuve saranam Ayyappa",
    "tSung": [
-    10380,
-    12230
+    17300,
+    19200
    ],
    "meaning": {
     "en": "Lord of food-giving, my refuge",
@@ -566,8 +558,8 @@
    "te": "అయ్యప్పనే శరణం అయ్యప్ప",
    "translit": "Ayyappane saranam Ayyappa",
    "tSung": [
-    12230,
-    13750
+    20600,
+    22030
    ],
    "meaning": {
     "en": "O Ayyappa himself, you are my refuge, Ayyappa",
@@ -579,8 +571,8 @@
    "te": "ఆరియంగావు అయ్యావే శరణం అయ్యప్ప",
    "translit": "Ariyangavu ayyave saranam Ayyappa",
    "tSung": [
-    13750,
-    15890
+    23900,
+    26270
    ],
    "meaning": {
     "en": "Lord of Ariyankavu, my refuge",
@@ -592,8 +584,8 @@
    "te": "అచ్చన్‌కోవిల్ అరసే శరణం అయ్యప్ప",
    "translit": "Achankovil arase saranam Ayyappa",
    "tSung": [
-    15890,
-    17780
+    27200,
+    29160
    ],
    "meaning": {
     "en": "King of Achankovil, my refuge",
@@ -605,8 +597,8 @@
    "te": "కుళత్తుపుళ బాలకనే శరణం అయ్యప్ప",
    "translit": "Kulathupuzha balakane saranam Ayyappa",
    "tSung": [
-    17780,
-    19700
+    30500,
+    32430
    ],
    "meaning": {
     "en": "Child-Lord of Kulathupuzha, my refuge",
@@ -618,8 +610,8 @@
    "te": "ఎరుమేలి శాస్తావే శరణం అయ్యప్ప",
    "translit": "Erumeli sasthave saranam Ayyappa",
    "tSung": [
-    19700,
-    21660
+    33800,
+    35590
    ],
    "meaning": {
     "en": "Sastha of Erumeli, my refuge",
@@ -631,8 +623,8 @@
    "te": "వావర్ స్వామియే శరణం అయ్యప్ప",
    "translit": "Vavar swamiye saranam Ayyappa",
    "tSung": [
-    21660,
-    23370
+    37100,
+    38870
    ],
    "meaning": {
     "en": "Vavar Swamy, my refuge",
@@ -644,8 +636,8 @@
    "te": "కన్నిమూల గణపతి భగవానే శరణం అయ్యప్ప",
    "translit": "Kannimoola Ganapathi bhagavane saranam Ayyappa",
    "tSung": [
-    23370,
-    25580
+    40400,
+    43060
    ],
    "meaning": {
     "en": "Lord Ganapathi of Kannimoola, my refuge",
@@ -657,8 +649,8 @@
    "te": "నాగరాజావే శరణం అయ్యప్ప",
    "translit": "Nagarajave saranam Ayyappa",
    "tSung": [
-    25580,
-    27210
+    43700,
+    45270
    ],
    "meaning": {
     "en": "O Nagaraja, you are my refuge, Ayyappa",
@@ -670,8 +662,8 @@
    "te": "మాళికప్పురత్తు మంజమ్మ దేవియే శరణం అయ్యప్ప",
    "translit": "Malikappurathu Manjamma deviye saranam Ayyappa",
    "tSung": [
-    27210,
-    29750
+    47000,
+    49710
    ],
    "meaning": {
     "en": "Devi Manjamma of Malikappuram, my refuge",
@@ -683,8 +675,8 @@
    "te": "కరుప్ప స్వామియే శరణం అయ్యప్ప",
    "translit": "Karuppa swamiye saranam Ayyappa",
    "tSung": [
-    29750,
-    31540
+    50300,
+    52020
    ],
    "meaning": {
     "en": "O Karuppa Swami, you are my refuge, Ayyappa",
@@ -696,8 +688,8 @@
    "te": "సేవిప్పవర్కు ఆనందమూర్తియే శరణం అయ్యప్ప",
    "translit": "Sevippavarku anandamurtiye saranam Ayyappa",
    "tSung": [
-    31540,
-    34020
+    53600,
+    56220
    ],
    "meaning": {
     "en": "O form of bliss for those who serve you, you are my refuge, Ayyappa",
@@ -709,8 +701,8 @@
    "te": "కాశీవాసియే శరణం అయ్యప్ప",
    "translit": "Kashivasiye saranam Ayyappa",
    "tSung": [
-    34020,
-    36150
+    56900,
+    58360
    ],
    "meaning": {
     "en": "O dweller in Kashi, you are my refuge, Ayyappa",
@@ -722,8 +714,8 @@
    "te": "హరిద్వార్ నివాసియే శరణం అయ్యప్ప",
    "translit": "Haridvar nivasiye saranam Ayyappa",
    "tSung": [
-    36150,
-    38090
+    60200,
+    62100
    ],
    "meaning": {
     "en": "O dweller in Haridwar, you are my refuge, Ayyappa",
@@ -735,8 +727,8 @@
    "te": "శ్రీరంగపట్టణవాసియే శరణం అయ్యప్ప",
    "translit": "Shrirangapattana vasiye saranam Ayyappa",
    "tSung": [
-    38090,
-    40110
+    63500,
+    65700
    ],
    "meaning": {
     "en": "O dweller in Srirangapattana, you are my refuge, Ayyappa",
@@ -748,8 +740,8 @@
    "te": "కరుప్పత్తూర్ వాసియే శరణం అయ్యప్ప",
    "translit": "Karuppattur vasiye saranam Ayyappa",
    "tSung": [
-    40110,
-    41850
+    66800,
+    68710
    ],
    "meaning": {
     "en": "O dweller in Karuppattur, you are my refuge, Ayyappa",
@@ -761,8 +753,8 @@
    "te": "గొల్లపూడి ధర్మశాస్తావే శరణం అయ్యప్ప",
    "translit": "Gollapudi Dharmashastave saranam Ayyappa",
    "tSung": [
-    41850,
-    44080
+    70100,
+    72490
    ],
    "meaning": {
     "en": "O Dharmashasta of Gollapudi, you are my refuge, Ayyappa",
@@ -774,8 +766,8 @@
    "te": "సద్గురునాథనే శరణం అయ్యప్ప",
    "translit": "Sadgurunathane saranam Ayyappa",
    "tSung": [
-    44080,
-    45870
+    73400,
+    75120
    ],
    "meaning": {
     "en": "O Sadgurunatha, you are my refuge, Ayyappa",
@@ -787,8 +779,8 @@
    "te": "విల్లాళి వీరనే శరణం అయ్యప్ప",
    "translit": "Villali virane saranam Ayyappa",
    "tSung": [
-    45870,
-    47660
+    76700,
+    78700
    ],
    "meaning": {
     "en": "O bow-bearing hero, you are my refuge, Ayyappa",
@@ -800,8 +792,8 @@
    "te": "వీరమణికంఠనే శరణం అయ్యప్ప",
    "translit": "Viramanikanthane saranam Ayyappa",
    "tSung": [
-    47660,
-    49470
+    80000,
+    81900
    ],
    "meaning": {
     "en": "O heroic Manikanta, you are my refuge, Ayyappa",
@@ -813,8 +805,8 @@
    "te": "ధర్మశాస్తావే శరణం అయ్యప్ప",
    "translit": "Dharmashastave saranam Ayyappa",
    "tSung": [
-    49470,
-    51150
+    83300,
+    85010
    ],
    "meaning": {
     "en": "O Dharmashasta, you are my refuge, Ayyappa",
@@ -826,8 +818,8 @@
    "te": "శరణుఘోషప్రియనే శరణం అయ్యప్ప",
    "translit": "Sharanughosha priyane saranam Ayyappa",
    "tSung": [
-    51150,
-    53060
+    86600,
+    88570
    ],
    "meaning": {
     "en": "O lover of the saranam chant, you are my refuge, Ayyappa",
@@ -839,8 +831,8 @@
    "te": "కంఠమాలైవాసనే శరణం అయ్యప్ప",
    "translit": "Kantamalai vasane saranam Ayyappa",
    "tSung": [
-    53060,
-    54900
+    89900,
+    91760
    ],
    "meaning": {
     "en": "O dweller at Kantamalai, you are my refuge, Ayyappa",
@@ -852,8 +844,8 @@
    "te": "పొన్నంబలవాసనే శరణం అయ్యప్ప",
    "translit": "Ponnambala vasane saranam Ayyappa",
    "tSung": [
-    54900,
-    56670
+    93200,
+    94830
    ],
    "meaning": {
     "en": "O dweller at Ponnambalam, you are my refuge, Ayyappa",
@@ -865,8 +857,8 @@
    "te": "పంపాశిశువే శరణం అయ్యప్ప",
    "translit": "Pampa shishuve saranam Ayyappa",
    "tSung": [
-    56670,
-    58280
+    96500,
+    98060
    ],
    "meaning": {
     "en": "O child of the Pampa, you are my refuge, Ayyappa",
@@ -878,8 +870,8 @@
    "te": "పండలరాజకుమారనే శరణం అయ్యప్ప",
    "translit": "Pandala rajakumarane saranam Ayyappa",
    "tSung": [
-    58280,
-    60260
+    99800,
+    101720
    ],
    "meaning": {
     "en": "O prince of Pandalam, you are my refuge, Ayyappa",
@@ -891,8 +883,8 @@
    "te": "వావరిన్ తోళనే శరణం అయ్యప్ప",
    "translit": "Vavarin tholane saranam Ayyappa",
    "tSung": [
-    60260,
-    61970
+    103100,
+    104960
    ],
    "meaning": {
     "en": "O friend of Vavar, you are my refuge, Ayyappa",
@@ -904,8 +896,8 @@
    "te": "మోహినీసుతనే శరణం అయ్యప్ప",
    "translit": "Mohini sutane saranam Ayyappa",
    "tSung": [
-    61970,
-    63700
+    106400,
+    108170
    ],
    "meaning": {
     "en": "O son of Mohini, you are my refuge, Ayyappa",
@@ -917,8 +909,8 @@
    "te": "కణ్ కండ దైవమే శరణం అయ్యప్ప",
    "translit": "Kan kanda daivame saranam Ayyappa",
    "tSung": [
-    63700,
-    65440
+    109700,
+    111770
    ],
    "meaning": {
     "en": "O god seen by one's own eyes, you are my refuge, Ayyappa",
@@ -930,8 +922,8 @@
    "te": "కలియుగవరదనే శరణం అయ్యప్ప",
    "translit": "Kaliyuga varadane saranam Ayyappa",
    "tSung": [
-    65440,
-    67160
+    113000,
+    114620
    ],
    "meaning": {
     "en": "O giver of boons in the Kali age, you are my refuge, Ayyappa",
@@ -943,8 +935,8 @@
    "te": "సర్వరోగనివారణ ధన్వంతరమూర్తియే శరణం అయ్యప్ప",
    "translit": "Sarvaroga nivarana Dhanvantara murtiye saranam Ayyappa",
    "tSung": [
-    67160,
-    70280
+    116300,
+    119260
    ],
    "meaning": {
     "en": "O Dhanvantari, curer of all disease, you are my refuge, Ayyappa",
@@ -956,8 +948,8 @@
    "te": "మహిషీమర్దననే శరణం అయ్యప్ప",
    "translit": "Mahishi mardanane saranam Ayyappa",
    "tSung": [
-    70280,
-    72280
+    119600,
+    121470
    ],
    "meaning": {
     "en": "O slayer of Mahishi, you are my refuge, Ayyappa",
@@ -969,8 +961,8 @@
    "te": "పూర్ణపుష్కలనాథనే శరణం అయ్యప్ప",
    "translit": "Purna Pushkala nathane saranam Ayyappa",
    "tSung": [
-    72280,
-    74400
+    122900,
+    124870
    ],
    "meaning": {
     "en": "O lord of Purna and Pushkala, you are my refuge, Ayyappa",
@@ -982,8 +974,8 @@
    "te": "వన్ పులివాహననే శరణం అయ్యప్ప",
    "translit": "Van puli vahanane saranam Ayyappa",
    "tSung": [
-    74400,
-    76410
+    126200,
+    128200
    ],
    "meaning": {
     "en": "O rider of the great tiger, you are my refuge, Ayyappa",
@@ -995,8 +987,8 @@
    "te": "భక్తవత్సలనే శరణం అయ్యప్ప",
    "translit": "Bhaktavatsalane saranam Ayyappa",
    "tSung": [
-    76410,
-    78290
+    129500,
+    131210
    ],
    "meaning": {
     "en": "O tender lover of devotees, you are my refuge, Ayyappa",
@@ -1008,8 +1000,8 @@
    "te": "భూలోకనాథనే శరణం అయ్యప్ప",
    "translit": "Bhuloka nathane saranam Ayyappa",
    "tSung": [
-    78290,
-    80200
+    132800,
+    134610
    ],
    "meaning": {
     "en": "O lord of the earthly world, you are my refuge, Ayyappa",
@@ -1021,8 +1013,8 @@
    "te": "ఐందుమలైవాసియే శరణం అయ్యప్ప",
    "translit": "Aindumalai vasiye saranam Ayyappa",
    "tSung": [
-    80200,
-    82180
+    136100,
+    137960
    ],
    "meaning": {
     "en": "O dweller on the five hills, you are my refuge, Ayyappa",
@@ -1034,8 +1026,8 @@
    "te": "శబరిగిరీశనే శరణం అయ్యప్ప",
    "translit": "Shabarigirishane saranam Ayyappa",
    "tSung": [
-    82180,
-    84110
+    139400,
+    141170
    ],
    "meaning": {
     "en": "O lord of Sabarigiri, you are my refuge, Ayyappa",
@@ -1047,8 +1039,8 @@
    "te": "ఇరుముడిప్రియనే శరణం అయ్యప్ప",
    "translit": "Irumudi priyane saranam Ayyappa",
    "tSung": [
-    84110,
-    85970
+    142700,
+    144260
    ],
    "meaning": {
     "en": "O lover of the irumudi, you are my refuge, Ayyappa",
@@ -1060,8 +1052,8 @@
    "te": "అభిషేకప్రియనే శరణం అయ్యప్ప",
    "translit": "Abhisheka priyane saranam Ayyappa",
    "tSung": [
-    85970,
-    87820
+    146000,
+    147720
    ],
    "meaning": {
     "en": "O lover of abhishekam, you are my refuge, Ayyappa",
@@ -1073,8 +1065,8 @@
    "te": "వేదప్పొరుళినే శరణం అయ్యప్ప",
    "translit": "Vedapporuline saranam Ayyappa",
    "tSung": [
-    87820,
-    89580
+    149300,
+    151100
    ],
    "meaning": {
     "en": "O meaning of the Vedas, you are my refuge, Ayyappa",
@@ -1086,8 +1078,8 @@
    "te": "నిత్యబ్రహ్మచారియే శరణం అయ్యప్ప",
    "translit": "Nitya brahmachariye saranam Ayyappa",
    "tSung": [
-    89580,
-    91630
+    152600,
+    154770
    ],
    "meaning": {
     "en": "O eternal celibate, you are my refuge, Ayyappa",
@@ -1099,8 +1091,8 @@
    "te": "సర్వమంగళదాయకనే శరణం అయ్యప్ప",
    "translit": "Sarvamangala dayakane saranam Ayyappa",
    "tSung": [
-    91630,
-    93750
+    155900,
+    157970
    ],
    "meaning": {
     "en": "O giver of all auspiciousness, you are my refuge, Ayyappa",
@@ -1112,8 +1104,8 @@
    "te": "వీరాధివీరనే శరణం అయ్యప్ప",
    "translit": "Viradhi virane saranam Ayyappa",
    "tSung": [
-    93750,
-    95530
+    159200,
+    160970
    ],
    "meaning": {
     "en": "O hero of heroes, you are my refuge, Ayyappa",
@@ -1125,8 +1117,8 @@
    "te": "ఓంకారప్పొరుళే శరణం అయ్యప్ప",
    "translit": "Omkara porule saranam Ayyappa",
    "tSung": [
-    95530,
-    97390
+    162500,
+    164180
    ],
    "meaning": {
     "en": "O meaning of Omkara, you are my refuge, Ayyappa",
@@ -1138,8 +1130,8 @@
    "te": "ఆనందరూపనే శరణం అయ్యప్ప",
    "translit": "Ananda rupane saranam Ayyappa",
    "tSung": [
-    97390,
-    99140
+    165800,
+    167420
    ],
    "meaning": {
     "en": "O form of bliss, you are my refuge, Ayyappa",
@@ -1151,8 +1143,8 @@
    "te": "భక్తచిత్తాధివాసనే శరణం అయ్యప్ప",
    "translit": "Bhaktachitta dhivasane saranam Ayyappa",
    "tSung": [
-    99140,
-    101240
+    169100,
+    171280
    ],
    "meaning": {
     "en": "O dweller in devotees' hearts, you are my refuge, Ayyappa",
@@ -1164,8 +1156,8 @@
    "te": "ఆశ్రితవత్సలనే శరణం అయ్యప్ప",
    "translit": "Ashrita vatsalane saranam Ayyappa",
    "tSung": [
-    101240,
-    103160
+    172400,
+    174320
    ],
    "meaning": {
     "en": "O tender lover of those who surrender, you are my refuge, Ayyappa",
@@ -1177,8 +1169,8 @@
    "te": "భూతగణాధిపతయే శరణం అయ్యప్ప",
    "translit": "Bhutaganadhipataye saranam Ayyappa",
    "tSung": [
-    103160,
-    105560
+    175700,
+    177820
    ],
    "meaning": {
     "en": "O lord of the bhuta hosts, you are my refuge, Ayyappa",
@@ -1190,8 +1182,8 @@
    "te": "శక్తిరూపనే శరణం అయ్యప్ప",
    "translit": "Shakti rupane saranam Ayyappa",
    "tSung": [
-    105560,
-    107490
+    179000,
+    180600
    ],
    "meaning": {
     "en": "O form of Shakti, you are my refuge, Ayyappa",
@@ -1203,8 +1195,8 @@
    "te": "శాంతమూర్తియే శరణం అయ్యప్ప",
    "translit": "Shanta murtiye saranam Ayyappa",
    "tSung": [
-    107490,
-    109380
+    182300,
+    184060
    ],
    "meaning": {
     "en": "O form of peace, you are my refuge, Ayyappa",
@@ -1216,8 +1208,8 @@
    "te": "పదునెట్టాం పడిక్కు అధిపతియే శరణం అయ్యప్ప",
    "translit": "Padunettam padikku adhipatiye saranam Ayyappa",
    "tSung": [
-    109380,
-    111940
+    185600,
+    188190
    ],
    "meaning": {
     "en": "O lord of the eighteen steps, you are my refuge, Ayyappa",
@@ -1229,8 +1221,8 @@
    "te": "ఉత్తమపురుషనే శరణం అయ్యప్ప",
    "translit": "Uttama purushane saranam Ayyappa",
    "tSung": [
-    111940,
-    113810
+    188900,
+    190620
    ],
    "meaning": {
     "en": "O supreme person, you are my refuge, Ayyappa",
@@ -1242,8 +1234,8 @@
    "te": "ఋషికులరక్షకనే శరణం అయ్యప్ప",
    "translit": "Rishikula rakshakane saranam Ayyappa",
    "tSung": [
-    113810,
-    115790
+    192200,
+    194030
    ],
    "meaning": {
     "en": "O protector of the rishis' line, you are my refuge, Ayyappa",
@@ -1255,8 +1247,8 @@
    "te": "వేదప్రియనే శరణం అయ్యప్ప",
    "translit": "Veda priyane saranam Ayyappa",
    "tSung": [
-    115790,
-    117530
+    195500,
+    197030
    ],
    "meaning": {
     "en": "O lover of the Vedas, you are my refuge, Ayyappa",
@@ -1268,8 +1260,8 @@
    "te": "ఉత్తరానక్షత్రజాతకనే శరణం అయ్యప్ప",
    "translit": "Uttara nakshatra jatakane saranam Ayyappa",
    "tSung": [
-    117530,
-    120120
+    198800,
+    201080
    ],
    "meaning": {
     "en": "O born under the Uttara star, you are my refuge, Ayyappa",
@@ -1281,8 +1273,8 @@
    "te": "తపోధననే శరణం అయ్యప్ప",
    "translit": "Tapodhanane saranam Ayyappa",
    "tSung": [
-    120120,
-    121850
+    202100,
+    203640
    ],
    "meaning": {
     "en": "O rich in tapas, you are my refuge, Ayyappa",
@@ -1294,8 +1286,8 @@
    "te": "ఎంగళ్ కులదైవమే శరణం అయ్యప్ప",
    "translit": "Yengal kula daivame saranam Ayyappa",
    "tSung": [
-    121850,
-    123990
+    205400,
+    207470
    ],
    "meaning": {
     "en": "O our family deity, you are my refuge, Ayyappa",
@@ -1307,8 +1299,8 @@
    "te": "జగన్మోహననే శరణం అయ్యప్ప",
    "translit": "Jagan mohanane saranam Ayyappa",
    "tSung": [
-    123990,
-    125880
+    208700,
+    210420
    ],
    "meaning": {
     "en": "O enchanter of the world, you are my refuge, Ayyappa",
@@ -1320,8 +1312,8 @@
    "te": "మోహనరూపనే శరణం అయ్యప్ప",
    "translit": "Mohana rupane saranam Ayyappa",
    "tSung": [
-    125880,
-    127720
+    212000,
+    213680
    ],
    "meaning": {
     "en": "O enchanting form, you are my refuge, Ayyappa",
@@ -1333,8 +1325,8 @@
    "te": "మాధవసుతనే శరణం అయ్యప్ప",
    "translit": "Madhava sutane saranam Ayyappa",
    "tSung": [
-    127720,
-    129590
+    215300,
+    216920
    ],
    "meaning": {
     "en": "O son of Madhava, you are my refuge, Ayyappa",
@@ -1346,8 +1338,8 @@
    "te": "యదుకులవీరనే శరణం అయ్యప్ప",
    "translit": "Yadukula virane saranam Ayyappa",
    "tSung": [
-    129590,
-    131450
+    218600,
+    220410
    ],
    "meaning": {
     "en": "O hero of the Yadu line, you are my refuge, Ayyappa",
@@ -1359,8 +1351,8 @@
    "te": "మామలైవాసనే శరణం అయ్యప్ప",
    "translit": "Mamalai vasane saranam Ayyappa",
    "tSung": [
-    131450,
-    133400
+    221900,
+    223720
    ],
    "meaning": {
     "en": "O dweller on the great hill, you are my refuge, Ayyappa",
@@ -1372,8 +1364,8 @@
    "te": "షణ్ముఖసోదరనే శరణం అయ్యప్ప",
    "translit": "Shanmukha sodarane saranam Ayyappa",
    "tSung": [
-    133400,
-    135380
+    225200,
+    227100
    ],
    "meaning": {
     "en": "O brother of Shanmukha, you are my refuge, Ayyappa",
@@ -1385,8 +1377,8 @@
    "te": "వేదాంతరూపనే శరణం అయ్యప్ప",
    "translit": "Vedanta rupane saranam Ayyappa",
    "tSung": [
-    135380,
-    137300
+    228500,
+    230310
    ],
    "meaning": {
     "en": "O form of Vedanta, you are my refuge, Ayyappa",
@@ -1398,8 +1390,8 @@
    "te": "శంకరసుతనే శరణం అయ్యప్ప",
    "translit": "Shankara sutane saranam Ayyappa",
    "tSung": [
-    137300,
-    139090
+    231800,
+    233560
    ],
    "meaning": {
     "en": "O son of Shankara, you are my refuge, Ayyappa",
@@ -1411,8 +1403,8 @@
    "te": "శత్రుసంహారిణే శరణం అయ్యప్ప",
    "translit": "Shatru samharine saranam Ayyappa",
    "tSung": [
-    139090,
-    141400
+    235100,
+    236930
    ],
    "meaning": {
     "en": "O destroyer of enemies, you are my refuge, Ayyappa",
@@ -1424,8 +1416,8 @@
    "te": "సద్గుణమూర్తియే శరణం అయ్యప్ప",
    "translit": "Sadguna murtiye saranam Ayyappa",
    "tSung": [
-    141400,
-    143270
+    238400,
+    240180
    ],
    "meaning": {
     "en": "O form of all virtues, you are my refuge, Ayyappa",
@@ -1437,8 +1429,8 @@
    "te": "పరాశక్తియే శరణం అయ్యప్ప",
    "translit": "Parashaktiye saranam Ayyappa",
    "tSung": [
-    143270,
-    144920
+    241700,
+    243310
    ],
    "meaning": {
     "en": "O supreme Shakti, you are my refuge, Ayyappa",
@@ -1450,8 +1442,8 @@
    "te": "పరాత్పరనే శరణం అయ్యప్ప",
    "translit": "Paratparane saranam Ayyappa",
    "tSung": [
-    144920,
-    146430
+    245000,
+    246600
    ],
    "meaning": {
     "en": "O beyond the beyond, you are my refuge, Ayyappa",
@@ -1463,8 +1455,8 @@
    "te": "పరంజ్యోతియే శరణం అయ్యప్ప",
    "translit": "Paranjyotiye saranam Ayyappa",
    "tSung": [
-    146430,
-    147830
+    248300,
+    249960
    ],
    "meaning": {
     "en": "O supreme light, you are my refuge, Ayyappa",
@@ -1476,8 +1468,8 @@
    "te": "హోమప్రియనే శరణం అయ్యప్ప",
    "translit": "Homa priyane saranam Ayyappa",
    "tSung": [
-    147830,
-    149410
+    251600,
+    253010
    ],
    "meaning": {
     "en": "O lover of the homa, you are my refuge, Ayyappa",
@@ -1489,8 +1481,8 @@
    "te": "గణపతి సోదరనే శరణం అయ్యప్ప",
    "translit": "Ganapati sodarane saranam Ayyappa",
    "tSung": [
-    149410,
-    151140
+    254900,
+    256940
    ],
    "meaning": {
     "en": "O brother of Ganapathi, you are my refuge, Ayyappa",
@@ -1502,8 +1494,8 @@
    "te": "మహాశాస్తావే శరణం అయ్యప్ప",
    "translit": "Mahashastave saranam Ayyappa",
    "tSung": [
-    151140,
-    152840
+    258200,
+    259960
    ],
    "meaning": {
     "en": "O Mahashasta, you are my refuge, Ayyappa",
@@ -1515,8 +1507,8 @@
    "te": "విష్ణుసుతనే శరణం అయ్యప్ప",
    "translit": "Vishnu sutane saranam Ayyappa",
    "tSung": [
-    152840,
-    154480
+    261500,
+    263070
    ],
    "meaning": {
     "en": "O son of Vishnu, you are my refuge, Ayyappa",
@@ -1528,8 +1520,8 @@
    "te": "సకలకళావల్లభనే శరణం అయ్యప్ప",
    "translit": "Sakala kala vallabhane saranam Ayyappa",
    "tSung": [
-    154480,
-    156270
+    264800,
+    266930
    ],
    "meaning": {
     "en": "O master of all arts, you are my refuge, Ayyappa",
@@ -1541,8 +1533,8 @@
    "te": "లోకరక్షకనే శరణం అయ్యప్ప",
    "translit": "Loka rakshakane saranam Ayyappa",
    "tSung": [
-    156270,
-    157960
+    268100,
+    269900
    ],
    "meaning": {
     "en": "O protector of the worlds, you are my refuge, Ayyappa",
@@ -1554,8 +1546,8 @@
    "te": "అమితగుణాకరనే శరణం అయ్యప్ప",
    "translit": "Amita gunakarane saranam Ayyappa",
    "tSung": [
-    157960,
-    159760
+    271400,
+    273190
    ],
    "meaning": {
     "en": "O mine of boundless virtues, you are my refuge, Ayyappa",
@@ -1567,8 +1559,8 @@
    "te": "అలంకారప్రియనే శరణం అయ్యప్ప",
    "translit": "Alankara priyane saranam Ayyappa",
    "tSung": [
-    159760,
-    161480
+    274700,
+    276490
    ],
    "meaning": {
     "en": "O lover of adornment, you are my refuge, Ayyappa",
@@ -1580,8 +1572,8 @@
    "te": "కన్నిమారైకార్పవనే శరణం అయ్యప్ప",
    "translit": "Kannimarai karpavane saranam Ayyappa",
    "tSung": [
-    161480,
-    163450
+    278000,
+    280080
    ],
    "meaning": {
     "en": "O protector of the Kannimar, you are my refuge, Ayyappa",
@@ -1593,8 +1585,8 @@
    "te": "భువనేశ్వరనే శరణం అయ్యప్ప",
    "translit": "Bhuvaneshvarane saranam Ayyappa",
    "tSung": [
-    163450,
-    165200
+    281300,
+    283010
    ],
    "meaning": {
     "en": "O lord of the universe, you are my refuge, Ayyappa",
@@ -1606,8 +1598,8 @@
    "te": "మాతాపితాగురుదైవమే శరణం అయ్యప్ప",
    "translit": "Matapita guru daivame saranam Ayyappa",
    "tSung": [
-    165200,
-    167330
+    284600,
+    286960
    ],
    "meaning": {
     "en": "O mother, father, guru and god, you are my refuge, Ayyappa",
@@ -1619,8 +1611,8 @@
    "te": "స్వామియిన్ పుంగవనమే శరణం అయ్యప్ప",
    "translit": "Swamiyin pungavaname saranam Ayyappa",
    "tSung": [
-    167330,
-    169280
+    287900,
+    290000
    ],
    "meaning": {
     "en": "O lord of Swami's sacred grove, you are my refuge, Ayyappa",
@@ -1632,8 +1624,8 @@
    "te": "అళుదానదియే శరణం అయ్యప్ప",
    "translit": "Aluda nadiye saranam Ayyappa",
    "tSung": [
-    169280,
-    170740
+    291200,
+    292860
    ],
    "meaning": {
     "en": "O lord of the Azhutha river, you are my refuge, Ayyappa",
@@ -1645,8 +1637,8 @@
    "te": "అళుదామేడే శరణం అయ్యప్ప",
    "translit": "Aluda mede saranam Ayyappa",
    "tSung": [
-    170740,
-    172500
+    294500,
+    295900
    ],
    "meaning": {
     "en": "O lord of Azhutha hill, you are my refuge, Ayyappa",
@@ -1658,8 +1650,8 @@
    "te": "కల్లిడాం కుండ్రే శరణం అయ్యప్ప",
    "translit": "Kallidam kundre saranam Ayyappa",
    "tSung": [
-    172500,
-    174390
+    297800,
+    299580
    ],
    "meaning": {
     "en": "O lord of Kallidam hill, you are my refuge, Ayyappa",
@@ -1671,8 +1663,8 @@
    "te": "కరిమలై ఏట్రమే శరణం అయ్యప్ప",
    "translit": "Karimalai etrame saranam Ayyappa",
    "tSung": [
-    174390,
-    176350
+    301100,
+    303080
    ],
    "meaning": {
     "en": "O lord of the Karimala climb, you are my refuge, Ayyappa",
@@ -1684,8 +1676,8 @@
    "te": "కరిమలై ఏరక్కమే శరణం అయ్యప్ప",
    "translit": "Karimalai erakkame saranam Ayyappa",
    "tSung": [
-    176350,
-    178430
+    304400,
+    306500
    ],
    "meaning": {
     "en": "O lord of the Karimala descent, you are my refuge, Ayyappa",
@@ -1697,8 +1689,8 @@
    "te": "పెరియాన వట్టమే శరణం అయ్యప్ప",
    "translit": "Periyana vattame saranam Ayyappa",
    "tSung": [
-    178430,
-    180390
+    307700,
+    309330
    ],
    "meaning": {
     "en": "O lord of Periyana Vattam, you are my refuge, Ayyappa",
@@ -1710,8 +1702,8 @@
    "te": "చెరియాన వట్టమే శరణం అయ్యప్ప",
    "translit": "Cheriyana vattame saranam Ayyappa",
    "tSung": [
-    180390,
-    182320
+    311000,
+    312610
    ],
    "meaning": {
     "en": "O lord of Cheriyana Vattam, you are my refuge, Ayyappa",
@@ -1723,8 +1715,8 @@
    "te": "పంబానదియే శరణం అయ్యప్ప",
    "translit": "Pamba nadiye saranam Ayyappa",
    "tSung": [
-    182320,
-    184010
+    314300,
+    315820
    ],
    "meaning": {
     "en": "O lord of the Pamba river, you are my refuge, Ayyappa",
@@ -1736,8 +1728,8 @@
    "te": "పంబయిల్ విళక్కే శరణం అయ్యప్ప",
    "translit": "Pambayil vilakke saranam Ayyappa",
    "tSung": [
-    184010,
-    185930
+    317600,
+    319400
    ],
    "meaning": {
     "en": "O lamp on the Pamba, you are my refuge, Ayyappa",
@@ -1749,8 +1741,8 @@
    "te": "నీలిమలై ఏట్రమే శరణం అయ్యప్ప",
    "translit": "Nilimalai etrame saranam Ayyappa",
    "tSung": [
-    185930,
-    188140
+    320900,
+    323030
    ],
    "meaning": {
     "en": "O lord of the Neelimala climb, you are my refuge, Ayyappa",
@@ -1762,8 +1754,8 @@
    "te": "అప్పాచ్చిమేడే శరణం అయ్యప్ప",
    "translit": "Appachi mede saranam Ayyappa",
    "tSung": [
-    188140,
-    189790
+    324200,
+    325750
    ],
    "meaning": {
     "en": "O lord of Appachi hill, you are my refuge, Ayyappa",
@@ -1775,8 +1767,8 @@
    "te": "శబరి పీఠమే శరణం అయ్యప్ప",
    "translit": "Shabari pithame saranam Ayyappa",
    "tSung": [
-    189790,
-    191590
+    327500,
+    329280
    ],
    "meaning": {
     "en": "O lord of Sabari Peetham, you are my refuge, Ayyappa",
@@ -1788,8 +1780,8 @@
    "te": "శరంగుట్టి ఆళే శరణం అయ్యప్ప",
    "translit": "Sharangutti ale saranam Ayyappa",
    "tSung": [
-    191590,
-    193460
+    330800,
+    332440
    ],
    "meaning": {
     "en": "O lord of Sharamkuthi grove, you are my refuge, Ayyappa",
@@ -1801,8 +1793,8 @@
    "te": "భస్మకుళమే శరణం అయ్యప్ప",
    "translit": "Bhasma kulame saranam Ayyappa",
    "tSung": [
-    193460,
-    195160
+    334100,
+    335740
    ],
    "meaning": {
     "en": "O lord of the Bhasma pond, you are my refuge, Ayyappa",
@@ -1814,8 +1806,8 @@
    "te": "పదునెట్టాంపడియే శరణం అయ్యప్ప",
    "translit": "Pathinettampadiye saranam Ayyappa",
    "tSung": [
-    195160,
-    196990
+    337400,
+    339000
    ],
    "meaning": {
     "en": "The holy eighteen steps, my refuge",
@@ -1827,8 +1819,8 @@
    "te": "నెయ్యభిషేకప్రియనే శరణం అయ్యప్ప",
    "translit": "Neyyabhisheka priyane saranam Ayyappa",
    "tSung": [
-    196990,
-    199140
+    340700,
+    342750
    ],
    "meaning": {
     "en": "O lover of the ghee abhishekam, you are my refuge, Ayyappa",
@@ -1840,8 +1832,8 @@
    "te": "కర్పూరజ్యోతియే శరణం అయ్యప్ప",
    "translit": "Karpura jyotiye saranam Ayyappa",
    "tSung": [
-    199140,
-    201050
+    344000,
+    345730
    ],
    "meaning": {
     "en": "O camphor light, you are my refuge, Ayyappa",
@@ -1853,8 +1845,8 @@
    "te": "జ్యోతిస్వరూపనే శరణం అయ్యప్ప",
    "translit": "Jyoti swarupane saranam Ayyappa",
    "tSung": [
-    201050,
-    203020
+    347300,
+    349200
    ],
    "meaning": {
     "en": "O form of light, you are my refuge, Ayyappa",
@@ -1866,8 +1858,8 @@
    "te": "మకరజ్యోతియే శరణం అయ్యప్ప",
    "translit": "Makarajyothiye saranam Ayyappa",
    "tSung": [
-    203020,
-    204660
+    350600,
+    352430
    ],
    "meaning": {
     "en": "The Makara Jyothi, my refuge",
@@ -1879,8 +1871,8 @@
    "te": "ఓం శ్రీ హరిహరసుతన్ ఆనందచిత్తన్ అయ్యన్ అయ్యప్ప",
    "translit": "Om Shri Hariharasutan anandachittan Ayyan Ayyappa",
    "tSung": [
-    204660,
-    208950
+    353900,
+    357630
    ],
    "meaning": {
     "en": "Obeisance to Harihara's son, the bliss-minded Lord Ayyappa",

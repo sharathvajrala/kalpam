@@ -1,8 +1,8 @@
 {
  "pack": "free-licensed-audio",
- "version": 5,
+ "version": 9,
  "added": "2026-11-28",
- "note": "Real recorded chanting/audio verified as free-licensed (CC0, CC-BY, CC-BY-SA, or Free Art License) from Wikimedia Commons and the Internet Archive. Each track lists its source URL and license; attribution in SOURCES.md must ship in the app (About/Credits screen). MP3s were converted from the source files at 128 kbps; sha256 below is of the converted MP3. The builder downloads each source (or the listed MP3 name) into assets/audio/ and wires the MediaRef per track. Nothing here is a commercial label recording. v4 (2026-11-28): added 5 tracks from YouTube videos whose pages display the official 'Creative Commons Attribution license (reuse allowed)' line, verified on each video page on 2026-11-28. For these, source_url is the YouTube video; the builder downloads the audio (yt-dlp) and converts to MP3 128 kbps at the listed file path, then fills in duration_sec and sha256_mp3_prefix. Attribution below and in SOURCES.md is required by the license and must ship in the app. v5 (2026-11-28): added 6 more YouTube CC-BY verified tracks (license line verified on each video page 2026-11-28): Lalitha Sahasranamam x3 and Sai Baba Telugu songs x3. Library now covers every day-god signature song except Aditya Hridayam (Sun).",
+ "note": "Real recorded chanting/audio verified as free-licensed (CC0, CC-BY, CC-BY-SA, or Free Art License) from Wikimedia Commons and the Internet Archive. Each track lists its source URL and license; attribution in SOURCES.md must ship in the app (About/Credits screen). MP3s were converted from the source files at 128 kbps; sha256 below is of the converted MP3. The builder downloads each source (or the listed MP3 name) into assets/audio/ and wires the MediaRef per track. Nothing here is a commercial label recording. v4 (2026-11-28): added 5 tracks from YouTube videos whose pages display the official 'Creative Commons Attribution license (reuse allowed)' line, verified on each video page on 2026-11-28. For these, source_url is the YouTube video; the builder downloads the audio (yt-dlp) and converts to MP3 128 kbps at the listed file path, then fills in duration_sec and sha256_mp3_prefix. Attribution below and in SOURCES.md is required by the license and must ship in the app. v5 (2026-11-28): added 6 more YouTube CC-BY verified tracks (license line verified on each video page 2026-11-28): Lalitha Sahasranamam x3 and Sai Baba Telugu songs x3. Library now covers every day-god signature song except Aditya Hridayam (Sun). v6 (2026-12-05): added audio.padi.song, the Padi Pooja 18-step song (Sri Ayyappa Metla Paata) from a live Mana Stars broadcast. This one track is NOT free-licensed: all rights reserved, written permission requested and not yet granted. It sits in its own padi family because the gs.ayyappa.* family is reserved for bundled Guruswamy renders and the cc/free families would falsely imply a free license. It is registered with bundle: false and its MP3 stays out of the bundle until written permission lands; its SOURCES.md line is attribution only, not a license. Build 28 Phase 2b adds the 61 Guruswamy clips of the Sri Satyanarayana Vratam (audio.gs.satyanarayana.*), registered pending: true — the renders are verified and the binaries join the web-upload batch; pending clears when each file lands at its manifest path. v7 (2026-12-06): the 61 Satyanarayana binaries landed and their pending flags cleared. v8 (2026-12-06, build 1.2.0): the 27 Guruswamy clips of the Padi Pooja (audio.gs.ayyappa.padi.*) registered with their binaries; audio.padi.song ships — the founder confirmed the Mana Stars permission on 6 Dec 2026, so bundle:false is removed and the MP3 joins the bundle at assets/audio/padi-pooja-song.mp3 with its in-app credit. v9 (2026-12-06, build 1.0.3): the spoken Sharanu Ghosha track audio.gs.ayyappa.saranam_108 is REMOVED on the founder's ruling — the Ayyappa 108 Saranams ship with the song version only (audio.gs.ayyappa.saranam_108_song becomes the pack's sung recording); the ghosha MP3 leaves the bundle. The pooja Archana is untouched: it plays the short 16-name Archana (audio.gs.ayyappa.archana_16), as before.",
  "tracks": [
   {
    "id": "audio.free.gayatri_mantra",
@@ -172,7 +172,7 @@
   },
   {
    "id": "audio.cc.vishnu_sahasranamam",
-   "title": "Sri Vishnu Sahasranamam Stotram",
+   "title": "Vishnu Sahasranamam Stotram",
    "file": "assets/audio/vishnu-sahasranamam.mp3",
    "duration_sec": 3376,
    "usage": "Venkateswara/Vishnu pack; Thu + Sat parayanam rotation.",
@@ -180,12 +180,12 @@
    "source_page": "https://www.youtube.com/watch?v=MC4cVGCizAk",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Tangirala Lakshmi Murty (YouTube; composed and sung by the artist per video description)",
-   "sha256_mp3_prefix": "29d97633196de65b",
-   "encoding": "64 kbps mono (long track; re-encoded from the 128 kbps conversion to fit the Play download limit, 28 Nov 2026)"
+   "sha256_mp3_prefix": "87dcd4010700abfc",
+   "encoding": "32 kbps mono 24 kHz (voice re-encode, founder A/B approved 5 Dec 2026)"
   },
   {
    "id": "audio.cc.lalitha_sahasranamam",
-   "title": "Sri Lalitha Sahasranamam (with lyrics)",
+   "title": "Lalitha Sahasranamam (with lyrics)",
    "file": "assets/audio/lalitha-sahasranamam.mp3",
    "duration_sec": 1953,
    "usage": "Devi/Lakshmi pack; Fri parayanam + after-Archana Friday song.",
@@ -193,8 +193,8 @@
    "source_page": "https://www.youtube.com/watch?v=ZF-VZTR3Ds8",
    "license": "CC-BY (YouTube Creative Commons Attribution, reuse allowed; verified on video page 2026-11-28)",
    "artist": "Peaceful Aum (YouTube)",
-   "sha256_mp3_prefix": "79b53a41b150dd0e",
-   "encoding": "64 kbps mono (long track; re-encoded from the 128 kbps conversion to fit the Play download limit, 28 Nov 2026)"
+   "sha256_mp3_prefix": "6b2b2a87d864145c",
+   "encoding": "32 kbps mono 24 kHz (voice re-encode, founder A/B approved 5 Dec 2026)"
   },
   {
    "id": "audio.cc.sai_saranam",
@@ -246,8 +246,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "0582a9af9edd3c2c",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "41eea1b28b9ab2cc",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_02",
@@ -259,8 +259,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "48296ebefa7c7b63",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "2c30f4baf0137c29",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_03",
@@ -272,8 +272,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_04",
@@ -285,8 +285,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "986d97e01bd1971b",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "0fa7c6dc2385f9d4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_05",
@@ -298,8 +298,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "0b36978cd52d00a3",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "887a0613146c0b2e",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_06",
@@ -311,8 +311,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "011803d41474e9bf",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "b96174184d92d50e",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_07",
@@ -324,8 +324,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "b9e0b101bea34514",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d33f400974c1de4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_08",
@@ -337,8 +337,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "76ab8057c6c1067f",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "dbe79fc93148aca4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_09",
@@ -350,8 +350,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "2c4f0b4d6c721bfa",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "879b519c381567f7",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_10",
@@ -363,8 +363,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "22444d0da8881534",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "f19e00cf3206e845",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_11",
@@ -376,8 +376,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "b737cd2fb74ea312",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "64453ece8fbaedd4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_12",
@@ -389,8 +389,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "5d9e704d62c5837b",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "714f5b4bea4ccd5e",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_13",
@@ -402,8 +402,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "7904a78e2766524c",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "3b80639401706859",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_14",
@@ -415,8 +415,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "29e29bd042142bb7",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d0017213430eaa6e",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_15",
@@ -428,8 +428,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "8f5bfb4af23991e2",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "94d4f90f52558b63",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_16",
@@ -441,8 +441,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "cc34ed83611e2271",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "f6246aa8c8cadf4d",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_17",
@@ -454,8 +454,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "7e87213769e5d0f6",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "1305b261efa40f7a",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_18",
@@ -467,8 +467,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "89af44a28f9c50d5",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "55c15850690cd67f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_19",
@@ -480,8 +480,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "b377d7501be785f4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "a8c0905eb1740ff5",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_20",
@@ -493,8 +493,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "4b88bbec2527b149",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "6dd1b7d642f01b90",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_21",
@@ -506,8 +506,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "ee9b3c1a32ac63e3",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "6c6e7dd5fcf4c8ab",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_22",
@@ -519,8 +519,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "b493e58cbc0530af",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "75e9790ca67f15c0",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_23",
@@ -532,8 +532,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "58c55d217b7211f8",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "9f3ebd7718d4fe5a",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_24",
@@ -545,8 +545,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "6bcf2a12a42e1a32",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "f8c201b6d976655c",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_25",
@@ -558,8 +558,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "08838d4684517962",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "fab07afecd2d00a7",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_26",
@@ -571,8 +571,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "f3c3815977c33982",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bcfe93e1b7b40e30",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_27",
@@ -584,8 +584,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "59ce902d71d50170",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d891806380ac2608",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_28",
@@ -597,8 +597,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "b9d32c6017789f27",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "958cd0a532d60450",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_29",
@@ -610,8 +610,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "b1d851333ebaa22e",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "054fcee3850915b1",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_30",
@@ -623,8 +623,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "871e78169a1e9ee5",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "c2cf22bffaa383a5",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_31",
@@ -636,8 +636,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "6c479eed10d83722",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "23b636a5a805b210",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_32",
@@ -649,8 +649,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "1c1740bf1a0c4ce2",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "17817cdd36c50f87",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_33",
@@ -662,8 +662,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "455a1aea96b14c10",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e69aa460de351878",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_34",
@@ -675,8 +675,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "90dfc896d6b8d951",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "1451a3785603e799",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_35",
@@ -688,8 +688,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "183b8ad7cb7d0cff",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "670b7d79fe5e977e",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_36",
@@ -701,8 +701,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "1a55bf9fb59578b1",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "edd1ed5a9b512b62",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_05a",
@@ -714,8 +714,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_05b",
@@ -727,8 +727,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "ef8a279c355e8131",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "31050734161de32b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.step_05_prompt",
@@ -740,8 +740,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.archana_16",
@@ -753,8 +753,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "caa7f021ee997474",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "c8b5fbea6e9a2e67",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.archana_closing",
@@ -766,8 +766,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.moola_mantram",
@@ -779,8 +779,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "51d67a1b27ab149a",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "817f7d4d282d9c66",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.shiva.step_05a",
@@ -792,8 +792,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.shiva.step_05_prompt",
@@ -805,8 +805,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.shiva.step_05b",
@@ -831,8 +831,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.shiva.moola_mantram",
@@ -870,8 +870,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.shiva.step_31",
@@ -940,7 +940,7 @@
   },
   {
    "id": "audio.gs.hanuman.step_05a",
-   "title": "Sri Hanuman: Sankalpam, before the name (Guruswamy)",
+   "title": "Hanuman: Sankalpam, before the name (Guruswamy)",
    "file": "assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3",
    "duration_sec": 53.02,
    "usage": "Sankalpam, before the name, Sri Hanuman's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -948,12 +948,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.hanuman.step_05_prompt",
-   "title": "Sri Hanuman: Sankalpam: Guruswamy asks for the gotram and name (Guruswamy)",
+   "title": "Hanuman: Sankalpam: Guruswamy asks for the gotram and name (Guruswamy)",
    "file": "assets/audio/guruswamy/step-05-prompt-guruswamy.mp3",
    "duration_sec": 4.38,
    "usage": "Sankalpam: Guruswamy asks for the gotram and name, Sri Hanuman's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -961,12 +961,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.hanuman.step_05b",
-   "title": "Sri Hanuman: Sankalpam, after the name (Guruswamy)",
+   "title": "Hanuman: Sankalpam, after the name (Guruswamy)",
    "file": "assets/audio/guruswamy/hanuman-step-05b-sankalpam-after-name.mp3",
    "duration_sec": 32.65,
    "usage": "Sankalpam, after the name, Sri Hanuman's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 29 Nov 2026).",
@@ -979,7 +979,7 @@
   },
   {
    "id": "audio.gs.hanuman.step_03",
-   "title": "Sri Hanuman: 5-minute Archana: Deepam (Guruswamy)",
+   "title": "Hanuman: 5-minute Archana: Deepam (Guruswamy)",
    "file": "assets/audio/guruswamy/step-03-deeparadhana.mp3",
    "duration_sec": 18.56,
    "usage": "5-minute Archana: Deepam, Sri Hanuman's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -987,12 +987,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.hanuman.moola_mantram",
-   "title": "Sri Hanuman: Moola mantram (opens the Archana) (Guruswamy)",
+   "title": "Hanuman: Moola mantram (opens the Archana) (Guruswamy)",
    "file": "assets/audio/guruswamy/hanuman-moola-mantram-guruswamy.mp3",
    "duration_sec": 7.52,
    "usage": "Moola mantram (opens the Archana), Sri Hanuman's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 29 Nov 2026).",
@@ -1005,7 +1005,7 @@
   },
   {
    "id": "audio.gs.hanuman.archana_16",
-   "title": "Sri Hanuman: Archana, 16 names (Guruswamy)",
+   "title": "Hanuman: Archana, 16 names (Guruswamy)",
    "file": "assets/audio/guruswamy/hanuman-archana-16-names-guruswamy.mp3",
    "duration_sec": 39.07,
    "usage": "Archana, 16 names, Sri Hanuman's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1018,7 +1018,7 @@
   },
   {
    "id": "audio.gs.hanuman.archana_closing",
-   "title": "Sri Hanuman: Archana closing: Sarve Jana Sukhino Bhavantu and completion (Guruswamy)",
+   "title": "Hanuman: Archana closing: Sarve Jana Sukhino Bhavantu and completion (Guruswamy)",
    "file": "assets/audio/guruswamy/archana-closing-guruswamy.mp3",
    "duration_sec": 5.96,
    "usage": "Archana closing: Sarve Jana Sukhino Bhavantu and completion, Sri Hanuman's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1026,12 +1026,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.hanuman.step_31",
-   "title": "Sri Hanuman: 5-minute Archana: Pushpam (Mantrapushpam) (Guruswamy)",
+   "title": "Hanuman: 5-minute Archana: Pushpam (Mantrapushpam) (Guruswamy)",
    "file": "assets/audio/guruswamy/hanuman-step-31-mantrapushpam.mp3",
    "duration_sec": 10.85,
    "usage": "5-minute Archana: Pushpam (Mantrapushpam), Sri Hanuman's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1044,7 +1044,7 @@
   },
   {
    "id": "audio.gs.hanuman.step_27",
-   "title": "Sri Hanuman: 5-minute Archana: Naivedyam (Guruswamy)",
+   "title": "Hanuman: 5-minute Archana: Naivedyam (Guruswamy)",
    "file": "assets/audio/guruswamy/hanuman-step-27-naivedyam.mp3",
    "duration_sec": 41.23,
    "usage": "5-minute Archana: Naivedyam, Sri Hanuman's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1057,7 +1057,7 @@
   },
   {
    "id": "audio.gs.hanuman.step_29",
-   "title": "Sri Hanuman: 5-minute Archana: Aarti (Neerajanam) (Guruswamy)",
+   "title": "Hanuman: 5-minute Archana: Aarti (Neerajanam) (Guruswamy)",
    "file": "assets/audio/guruswamy/hanuman-step-29-neerajanam.mp3",
    "duration_sec": 17.95,
    "usage": "5-minute Archana: Aarti (Neerajanam), Sri Hanuman's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1070,7 +1070,7 @@
   },
   {
    "id": "audio.gs.hanuman.step_23",
-   "title": "Sri Hanuman: 5-minute Archana: Namaskaram (Guruswamy)",
+   "title": "Hanuman: 5-minute Archana: Namaskaram (Guruswamy)",
    "file": "assets/audio/guruswamy/hanuman-step-23-namaskaram.mp3",
    "duration_sec": 6.78,
    "usage": "5-minute Archana: Namaskaram, Sri Hanuman's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1083,7 +1083,7 @@
   },
   {
    "id": "audio.gs.hanuman.step_36",
-   "title": "Sri Hanuman: 5-minute Archana: Closing (Guruswamy)",
+   "title": "Hanuman: 5-minute Archana: Closing (Guruswamy)",
    "file": "assets/audio/guruswamy/hanuman-step-36-ending.mp3",
    "duration_sec": 8.16,
    "usage": "5-minute Archana: Closing, Sri Hanuman's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1096,7 +1096,7 @@
   },
   {
    "id": "audio.gs.ganapathy.step_05a",
-   "title": "Sri Ganapathy: Sankalpam, before the name (Guruswamy)",
+   "title": "Ganapathy: Sankalpam, before the name (Guruswamy)",
    "file": "assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3",
    "duration_sec": 53.02,
    "usage": "Sankalpam, before the name, Sri Ganapathy's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1104,12 +1104,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ganapathy.step_05_prompt",
-   "title": "Sri Ganapathy: Sankalpam: Guruswamy asks for the gotram and name (Guruswamy)",
+   "title": "Ganapathy: Sankalpam: Guruswamy asks for the gotram and name (Guruswamy)",
    "file": "assets/audio/guruswamy/step-05-prompt-guruswamy.mp3",
    "duration_sec": 4.38,
    "usage": "Sankalpam: Guruswamy asks for the gotram and name, Sri Ganapathy's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1117,12 +1117,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ganapathy.step_05b",
-   "title": "Sri Ganapathy: Sankalpam, after the name (Guruswamy)",
+   "title": "Ganapathy: Sankalpam, after the name (Guruswamy)",
    "file": "assets/audio/guruswamy/ganapathy-step-05b-sankalpam-after-name.mp3",
    "duration_sec": 36.1,
    "usage": "Sankalpam, after the name, Sri Ganapathy's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 29 Nov 2026).",
@@ -1135,7 +1135,7 @@
   },
   {
    "id": "audio.gs.ganapathy.step_03",
-   "title": "Sri Ganapathy: 5-minute Archana: Deepam (Guruswamy)",
+   "title": "Ganapathy: 5-minute Archana: Deepam (Guruswamy)",
    "file": "assets/audio/guruswamy/step-03-deeparadhana.mp3",
    "duration_sec": 18.56,
    "usage": "5-minute Archana: Deepam, Sri Ganapathy's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1143,12 +1143,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ganapathy.moola_mantram",
-   "title": "Sri Ganapathy: Moola mantram (opens the Archana) (Guruswamy)",
+   "title": "Ganapathy: Moola mantram (opens the Archana) (Guruswamy)",
    "file": "assets/audio/guruswamy/ganapathy-moola-mantram-guruswamy.mp3",
    "duration_sec": 10.38,
    "usage": "Moola mantram (opens the Archana), Sri Ganapathy's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 29 Nov 2026).",
@@ -1161,7 +1161,7 @@
   },
   {
    "id": "audio.gs.ganapathy.archana_16",
-   "title": "Sri Ganapathy: Archana, 16 names (Guruswamy)",
+   "title": "Ganapathy: Archana, 16 names (Guruswamy)",
    "file": "assets/audio/guruswamy/ganapathy-archana-16-names-guruswamy.mp3",
    "duration_sec": 29.6,
    "usage": "Archana, 16 names, Sri Ganapathy's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1174,7 +1174,7 @@
   },
   {
    "id": "audio.gs.ganapathy.archana_closing",
-   "title": "Sri Ganapathy: Archana closing: Sarve Jana Sukhino Bhavantu and completion (Guruswamy)",
+   "title": "Ganapathy: Archana closing: Sarve Jana Sukhino Bhavantu and completion (Guruswamy)",
    "file": "assets/audio/guruswamy/archana-closing-guruswamy.mp3",
    "duration_sec": 5.96,
    "usage": "Archana closing: Sarve Jana Sukhino Bhavantu and completion, Sri Ganapathy's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1182,12 +1182,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ganapathy.step_31",
-   "title": "Sri Ganapathy: 5-minute Archana: Pushpam (Mantrapushpam) (Guruswamy)",
+   "title": "Ganapathy: 5-minute Archana: Pushpam (Mantrapushpam) (Guruswamy)",
    "file": "assets/audio/guruswamy/ganapathy-step-31-mantrapushpam.mp3",
    "duration_sec": 11.78,
    "usage": "5-minute Archana: Pushpam (Mantrapushpam), Sri Ganapathy's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1200,7 +1200,7 @@
   },
   {
    "id": "audio.gs.ganapathy.step_27",
-   "title": "Sri Ganapathy: 5-minute Archana: Naivedyam (Guruswamy)",
+   "title": "Ganapathy: 5-minute Archana: Naivedyam (Guruswamy)",
    "file": "assets/audio/guruswamy/ganapathy-step-27-naivedyam.mp3",
    "duration_sec": 42.19,
    "usage": "5-minute Archana: Naivedyam, Sri Ganapathy's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1213,7 +1213,7 @@
   },
   {
    "id": "audio.gs.ganapathy.step_29",
-   "title": "Sri Ganapathy: 5-minute Archana: Aarti (Neerajanam) (Guruswamy)",
+   "title": "Ganapathy: 5-minute Archana: Aarti (Neerajanam) (Guruswamy)",
    "file": "assets/audio/guruswamy/ganapathy-step-29-neerajanam.mp3",
    "duration_sec": 17.73,
    "usage": "5-minute Archana: Aarti (Neerajanam), Sri Ganapathy's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1226,7 +1226,7 @@
   },
   {
    "id": "audio.gs.ganapathy.step_23",
-   "title": "Sri Ganapathy: 5-minute Archana: Namaskaram (Guruswamy)",
+   "title": "Ganapathy: 5-minute Archana: Namaskaram (Guruswamy)",
    "file": "assets/audio/guruswamy/ganapathy-step-23-namaskaram.mp3",
    "duration_sec": 6.72,
    "usage": "5-minute Archana: Namaskaram, Sri Ganapathy's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1239,7 +1239,7 @@
   },
   {
    "id": "audio.gs.ganapathy.step_36",
-   "title": "Sri Ganapathy: 5-minute Archana: Closing (Guruswamy)",
+   "title": "Ganapathy: 5-minute Archana: Closing (Guruswamy)",
    "file": "assets/audio/guruswamy/ganapathy-step-36-ending.mp3",
    "duration_sec": 8.22,
    "usage": "5-minute Archana: Closing, Sri Ganapathy's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1252,7 +1252,7 @@
   },
   {
    "id": "audio.gs.sai_baba.step_05a",
-   "title": "Sri Shirdi Sai Baba: Sankalpam, before the name (Guruswamy)",
+   "title": "Shirdi Sai Baba: Sankalpam, before the name (Guruswamy)",
    "file": "assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3",
    "duration_sec": 53.02,
    "usage": "Sankalpam, before the name, Sri Shirdi Sai Baba's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1260,12 +1260,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.sai_baba.step_05_prompt",
-   "title": "Sri Shirdi Sai Baba: Sankalpam: Guruswamy asks for the gotram and name (Guruswamy)",
+   "title": "Shirdi Sai Baba: Sankalpam: Guruswamy asks for the gotram and name (Guruswamy)",
    "file": "assets/audio/guruswamy/step-05-prompt-guruswamy.mp3",
    "duration_sec": 4.38,
    "usage": "Sankalpam: Guruswamy asks for the gotram and name, Sri Shirdi Sai Baba's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1273,12 +1273,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.sai_baba.step_05b",
-   "title": "Sri Shirdi Sai Baba: Sankalpam, after the name (Guruswamy)",
+   "title": "Shirdi Sai Baba: Sankalpam, after the name (Guruswamy)",
    "file": "assets/audio/guruswamy/sai_baba-step-05b-sankalpam-after-name.mp3",
    "duration_sec": 34.47,
    "usage": "Sankalpam, after the name, Sri Shirdi Sai Baba's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 29 Nov 2026).",
@@ -1291,7 +1291,7 @@
   },
   {
    "id": "audio.gs.sai_baba.step_03",
-   "title": "Sri Shirdi Sai Baba: 5-minute Archana: Deepam (Guruswamy)",
+   "title": "Shirdi Sai Baba: 5-minute Archana: Deepam (Guruswamy)",
    "file": "assets/audio/guruswamy/step-03-deeparadhana.mp3",
    "duration_sec": 18.56,
    "usage": "5-minute Archana: Deepam, Sri Shirdi Sai Baba's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1299,12 +1299,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.sai_baba.moola_mantram",
-   "title": "Sri Shirdi Sai Baba: Moola mantram (opens the Archana) (Guruswamy)",
+   "title": "Shirdi Sai Baba: Moola mantram (opens the Archana) (Guruswamy)",
    "file": "assets/audio/guruswamy/sai_baba-moola-mantram-guruswamy.mp3",
    "duration_sec": 5.79,
    "usage": "Moola mantram (opens the Archana), Sri Shirdi Sai Baba's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 29 Nov 2026).",
@@ -1317,7 +1317,7 @@
   },
   {
    "id": "audio.gs.sai_baba.archana_16",
-   "title": "Sri Shirdi Sai Baba: Archana, 16 names (Guruswamy)",
+   "title": "Shirdi Sai Baba: Archana, 16 names (Guruswamy)",
    "file": "assets/audio/guruswamy/sai_baba-archana-16-names-guruswamy.mp3",
    "duration_sec": 36.74,
    "usage": "Archana, 16 names, Sri Shirdi Sai Baba's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1330,7 +1330,7 @@
   },
   {
    "id": "audio.gs.sai_baba.archana_closing",
-   "title": "Sri Shirdi Sai Baba: Archana closing: Sarve Jana Sukhino Bhavantu and completion (Guruswamy)",
+   "title": "Shirdi Sai Baba: Archana closing: Sarve Jana Sukhino Bhavantu and completion (Guruswamy)",
    "file": "assets/audio/guruswamy/archana-closing-guruswamy.mp3",
    "duration_sec": 5.96,
    "usage": "Archana closing: Sarve Jana Sukhino Bhavantu and completion, Sri Shirdi Sai Baba's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1338,12 +1338,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.sai_baba.step_31",
-   "title": "Sri Shirdi Sai Baba: 5-minute Archana: Pushpam (Mantrapushpam) (Guruswamy)",
+   "title": "Shirdi Sai Baba: 5-minute Archana: Pushpam (Mantrapushpam) (Guruswamy)",
    "file": "assets/audio/guruswamy/sai_baba-step-31-mantrapushpam.mp3",
    "duration_sec": 10.11,
    "usage": "5-minute Archana: Pushpam (Mantrapushpam), Sri Shirdi Sai Baba's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1356,7 +1356,7 @@
   },
   {
    "id": "audio.gs.sai_baba.step_27",
-   "title": "Sri Shirdi Sai Baba: 5-minute Archana: Naivedyam (Guruswamy)",
+   "title": "Shirdi Sai Baba: 5-minute Archana: Naivedyam (Guruswamy)",
    "file": "assets/audio/guruswamy/sai_baba-step-27-naivedyam.mp3",
    "duration_sec": 41.42,
    "usage": "5-minute Archana: Naivedyam, Sri Shirdi Sai Baba's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1369,7 +1369,7 @@
   },
   {
    "id": "audio.gs.sai_baba.step_29",
-   "title": "Sri Shirdi Sai Baba: 5-minute Archana: Aarti (Neerajanam) (Guruswamy)",
+   "title": "Shirdi Sai Baba: 5-minute Archana: Aarti (Neerajanam) (Guruswamy)",
    "file": "assets/audio/guruswamy/sai_baba-step-29-neerajanam.mp3",
    "duration_sec": 17.34,
    "usage": "5-minute Archana: Aarti (Neerajanam), Sri Shirdi Sai Baba's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1382,7 +1382,7 @@
   },
   {
    "id": "audio.gs.sai_baba.step_23",
-   "title": "Sri Shirdi Sai Baba: 5-minute Archana: Namaskaram (Guruswamy)",
+   "title": "Shirdi Sai Baba: 5-minute Archana: Namaskaram (Guruswamy)",
    "file": "assets/audio/guruswamy/sai_baba-step-23-namaskaram.mp3",
    "duration_sec": 6.75,
    "usage": "5-minute Archana: Namaskaram, Sri Shirdi Sai Baba's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1395,7 +1395,7 @@
   },
   {
    "id": "audio.gs.sai_baba.step_36",
-   "title": "Sri Shirdi Sai Baba: 5-minute Archana: Closing (Guruswamy)",
+   "title": "Shirdi Sai Baba: 5-minute Archana: Closing (Guruswamy)",
    "file": "assets/audio/guruswamy/sai_baba-step-36-ending.mp3",
    "duration_sec": 8.1,
    "usage": "5-minute Archana: Closing, Sri Shirdi Sai Baba's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1408,7 +1408,7 @@
   },
   {
    "id": "audio.gs.lakshmi.step_05a",
-   "title": "Sri Mahalakshmi: Sankalpam, before the name (Guruswamy)",
+   "title": "Mahalakshmi: Sankalpam, before the name (Guruswamy)",
    "file": "assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3",
    "duration_sec": 53.02,
    "usage": "Sankalpam, before the name, Sri Mahalakshmi's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1416,12 +1416,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.lakshmi.step_05_prompt",
-   "title": "Sri Mahalakshmi: Sankalpam: Guruswamy asks for the gotram and name (Guruswamy)",
+   "title": "Mahalakshmi: Sankalpam: Guruswamy asks for the gotram and name (Guruswamy)",
    "file": "assets/audio/guruswamy/step-05-prompt-guruswamy.mp3",
    "duration_sec": 4.38,
    "usage": "Sankalpam: Guruswamy asks for the gotram and name, Sri Mahalakshmi's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1429,12 +1429,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.lakshmi.step_05b",
-   "title": "Sri Mahalakshmi: Sankalpam, after the name (Guruswamy)",
+   "title": "Mahalakshmi: Sankalpam, after the name (Guruswamy)",
    "file": "assets/audio/guruswamy/lakshmi-step-05b-sankalpam-after-name.mp3",
    "duration_sec": 32.1,
    "usage": "Sankalpam, after the name, Sri Mahalakshmi's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 29 Nov 2026).",
@@ -1447,7 +1447,7 @@
   },
   {
    "id": "audio.gs.lakshmi.step_03",
-   "title": "Sri Mahalakshmi: 5-minute Archana: Deepam (Guruswamy)",
+   "title": "Mahalakshmi: 5-minute Archana: Deepam (Guruswamy)",
    "file": "assets/audio/guruswamy/step-03-deeparadhana.mp3",
    "duration_sec": 18.56,
    "usage": "5-minute Archana: Deepam, Sri Mahalakshmi's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1455,12 +1455,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.lakshmi.moola_mantram",
-   "title": "Sri Mahalakshmi: Moola mantram (opens the Archana) (Guruswamy)",
+   "title": "Mahalakshmi: Moola mantram (opens the Archana) (Guruswamy)",
    "file": "assets/audio/guruswamy/lakshmi-moola-mantram-guruswamy.mp3",
    "duration_sec": 10.9,
    "usage": "Moola mantram (opens the Archana), Sri Mahalakshmi's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 29 Nov 2026).",
@@ -1473,7 +1473,7 @@
   },
   {
    "id": "audio.gs.lakshmi.archana_16",
-   "title": "Sri Mahalakshmi: Archana, 16 names (Guruswamy)",
+   "title": "Mahalakshmi: Archana, 16 names (Guruswamy)",
    "file": "assets/audio/guruswamy/lakshmi-archana-16-names-guruswamy.mp3",
    "duration_sec": 26.85,
    "usage": "Archana, 16 names, Sri Mahalakshmi's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1486,7 +1486,7 @@
   },
   {
    "id": "audio.gs.lakshmi.archana_closing",
-   "title": "Sri Mahalakshmi: Archana closing: Sarve Jana Sukhino Bhavantu and completion (Guruswamy)",
+   "title": "Mahalakshmi: Archana closing: Sarve Jana Sukhino Bhavantu and completion (Guruswamy)",
    "file": "assets/audio/guruswamy/archana-closing-guruswamy.mp3",
    "duration_sec": 5.96,
    "usage": "Archana closing: Sarve Jana Sukhino Bhavantu and completion, Sri Mahalakshmi's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1494,12 +1494,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.lakshmi.step_31",
-   "title": "Sri Mahalakshmi: 5-minute Archana: Pushpam (Mantrapushpam) (Guruswamy)",
+   "title": "Mahalakshmi: 5-minute Archana: Pushpam (Mantrapushpam) (Guruswamy)",
    "file": "assets/audio/guruswamy/lakshmi-step-31-mantrapushpam.mp3",
    "duration_sec": 12.26,
    "usage": "5-minute Archana: Pushpam (Mantrapushpam), Sri Mahalakshmi's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1512,7 +1512,7 @@
   },
   {
    "id": "audio.gs.lakshmi.step_27",
-   "title": "Sri Mahalakshmi: 5-minute Archana: Naivedyam (Guruswamy)",
+   "title": "Mahalakshmi: 5-minute Archana: Naivedyam (Guruswamy)",
    "file": "assets/audio/guruswamy/lakshmi-step-27-naivedyam.mp3",
    "duration_sec": 43.12,
    "usage": "5-minute Archana: Naivedyam, Sri Mahalakshmi's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1525,7 +1525,7 @@
   },
   {
    "id": "audio.gs.lakshmi.step_29",
-   "title": "Sri Mahalakshmi: 5-minute Archana: Aarti (Neerajanam) (Guruswamy)",
+   "title": "Mahalakshmi: 5-minute Archana: Aarti (Neerajanam) (Guruswamy)",
    "file": "assets/audio/guruswamy/lakshmi-step-29-neerajanam.mp3",
    "duration_sec": 17.28,
    "usage": "5-minute Archana: Aarti (Neerajanam), Sri Mahalakshmi's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1538,7 +1538,7 @@
   },
   {
    "id": "audio.gs.lakshmi.step_23",
-   "title": "Sri Mahalakshmi: 5-minute Archana: Namaskaram (Guruswamy)",
+   "title": "Mahalakshmi: 5-minute Archana: Namaskaram (Guruswamy)",
    "file": "assets/audio/guruswamy/lakshmi-step-23-namaskaram.mp3",
    "duration_sec": 7.04,
    "usage": "5-minute Archana: Namaskaram, Sri Mahalakshmi's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1551,7 +1551,7 @@
   },
   {
    "id": "audio.gs.lakshmi.step_36",
-   "title": "Sri Mahalakshmi: 5-minute Archana: Closing (Guruswamy)",
+   "title": "Mahalakshmi: 5-minute Archana: Closing (Guruswamy)",
    "file": "assets/audio/guruswamy/lakshmi-step-36-ending.mp3",
    "duration_sec": 8.13,
    "usage": "5-minute Archana: Closing, Sri Mahalakshmi's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1572,8 +1572,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.venkateswara.step_05_prompt",
@@ -1585,8 +1585,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.venkateswara.step_05b",
@@ -1611,8 +1611,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.venkateswara.moola_mantram",
@@ -1663,8 +1663,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.venkateswara.step_31",
@@ -1733,7 +1733,7 @@
   },
   {
    "id": "audio.gs.surya.step_05a",
-   "title": "Sri Surya Narayana: Sankalpam, before the name (Guruswamy)",
+   "title": "Surya Narayana: Sankalpam, before the name (Guruswamy)",
    "file": "assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3",
    "duration_sec": 53.02,
    "usage": "Sankalpam, before the name, Sri Surya Narayana's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1741,12 +1741,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.surya.step_05_prompt",
-   "title": "Sri Surya Narayana: Sankalpam: Guruswamy asks for the gotram and name (Guruswamy)",
+   "title": "Surya Narayana: Sankalpam: Guruswamy asks for the gotram and name (Guruswamy)",
    "file": "assets/audio/guruswamy/step-05-prompt-guruswamy.mp3",
    "duration_sec": 4.38,
    "usage": "Sankalpam: Guruswamy asks for the gotram and name, Sri Surya Narayana's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1754,12 +1754,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.surya.step_05b",
-   "title": "Sri Surya Narayana: Sankalpam, after the name (Guruswamy)",
+   "title": "Surya Narayana: Sankalpam, after the name (Guruswamy)",
    "file": "assets/audio/guruswamy/surya-step-05b-sankalpam-after-name.mp3",
    "duration_sec": 33.82,
    "usage": "Sankalpam, after the name, Sri Surya Narayana's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 29 Nov 2026).",
@@ -1772,7 +1772,7 @@
   },
   {
    "id": "audio.gs.surya.step_03",
-   "title": "Sri Surya Narayana: 5-minute Archana: Deepam (Guruswamy)",
+   "title": "Surya Narayana: 5-minute Archana: Deepam (Guruswamy)",
    "file": "assets/audio/guruswamy/step-03-deeparadhana.mp3",
    "duration_sec": 18.56,
    "usage": "5-minute Archana: Deepam, Sri Surya Narayana's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1780,12 +1780,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.surya.moola_mantram",
-   "title": "Sri Surya Narayana: Moola mantram (opens the Archana) (Guruswamy)",
+   "title": "Surya Narayana: Moola mantram (opens the Archana) (Guruswamy)",
    "file": "assets/audio/guruswamy/surya-moola-mantram-guruswamy.mp3",
    "duration_sec": 7.4,
    "usage": "Moola mantram (opens the Archana), Sri Surya Narayana's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 29 Nov 2026).",
@@ -1798,7 +1798,7 @@
   },
   {
    "id": "audio.gs.surya.archana_16",
-   "title": "Sri Surya Narayana: Archana, 16 names (Guruswamy)",
+   "title": "Surya Narayana: Archana, 16 names (Guruswamy)",
    "file": "assets/audio/guruswamy/surya-archana-16-names-guruswamy.mp3",
    "duration_sec": 20.61,
    "usage": "Archana, 16 names, Sri Surya Narayana's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1811,7 +1811,7 @@
   },
   {
    "id": "audio.gs.surya.archana_closing",
-   "title": "Sri Surya Narayana: Archana closing: Sarve Jana Sukhino Bhavantu and completion (Guruswamy)",
+   "title": "Surya Narayana: Archana closing: Sarve Jana Sukhino Bhavantu and completion (Guruswamy)",
    "file": "assets/audio/guruswamy/archana-closing-guruswamy.mp3",
    "duration_sec": 5.96,
    "usage": "Archana closing: Sarve Jana Sukhino Bhavantu and completion, Sri Surya Narayana's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1819,12 +1819,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.surya.step_31",
-   "title": "Sri Surya Narayana: 5-minute Archana: Pushpam (Mantrapushpam) (Guruswamy)",
+   "title": "Surya Narayana: 5-minute Archana: Pushpam (Mantrapushpam) (Guruswamy)",
    "file": "assets/audio/guruswamy/surya-step-31-mantrapushpam.mp3",
    "duration_sec": 11.04,
    "usage": "5-minute Archana: Pushpam (Mantrapushpam), Sri Surya Narayana's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1837,7 +1837,7 @@
   },
   {
    "id": "audio.gs.surya.step_27",
-   "title": "Sri Surya Narayana: 5-minute Archana: Naivedyam (Guruswamy)",
+   "title": "Surya Narayana: 5-minute Archana: Naivedyam (Guruswamy)",
    "file": "assets/audio/guruswamy/surya-step-27-naivedyam.mp3",
    "duration_sec": 43.22,
    "usage": "5-minute Archana: Naivedyam, Sri Surya Narayana's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1850,7 +1850,7 @@
   },
   {
    "id": "audio.gs.surya.step_29",
-   "title": "Sri Surya Narayana: 5-minute Archana: Aarti (Neerajanam) (Guruswamy)",
+   "title": "Surya Narayana: 5-minute Archana: Aarti (Neerajanam) (Guruswamy)",
    "file": "assets/audio/guruswamy/surya-step-29-neerajanam.mp3",
    "duration_sec": 16.74,
    "usage": "5-minute Archana: Aarti (Neerajanam), Sri Surya Narayana's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1863,7 +1863,7 @@
   },
   {
    "id": "audio.gs.surya.step_23",
-   "title": "Sri Surya Narayana: 5-minute Archana: Namaskaram (Guruswamy)",
+   "title": "Surya Narayana: 5-minute Archana: Namaskaram (Guruswamy)",
    "file": "assets/audio/guruswamy/surya-step-23-namaskaram.mp3",
    "duration_sec": 7.17,
    "usage": "5-minute Archana: Namaskaram, Sri Surya Narayana's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1876,7 +1876,7 @@
   },
   {
    "id": "audio.gs.surya.step_36",
-   "title": "Sri Surya Narayana: 5-minute Archana: Closing (Guruswamy)",
+   "title": "Surya Narayana: 5-minute Archana: Closing (Guruswamy)",
    "file": "assets/audio/guruswamy/surya-step-36-ending.mp3",
    "duration_sec": 8.22,
    "usage": "5-minute Archana: Closing, Sri Surya Narayana's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1889,7 +1889,7 @@
   },
   {
    "id": "audio.gs.durga.step_05a",
-   "title": "Sri Durga Devi: Sankalpam, before the name (Guruswamy)",
+   "title": "Durga Devi: Sankalpam, before the name (Guruswamy)",
    "file": "assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3",
    "duration_sec": 53.02,
    "usage": "Sankalpam, before the name, Sri Durga Devi's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1897,12 +1897,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.durga.step_05_prompt",
-   "title": "Sri Durga Devi: Sankalpam: Guruswamy asks for the gotram and name (Guruswamy)",
+   "title": "Durga Devi: Sankalpam: Guruswamy asks for the gotram and name (Guruswamy)",
    "file": "assets/audio/guruswamy/step-05-prompt-guruswamy.mp3",
    "duration_sec": 4.38,
    "usage": "Sankalpam: Guruswamy asks for the gotram and name, Sri Durga Devi's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1910,12 +1910,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.durga.step_05b",
-   "title": "Sri Durga Devi: Sankalpam, after the name (Guruswamy)",
+   "title": "Durga Devi: Sankalpam, after the name (Guruswamy)",
    "file": "assets/audio/guruswamy/durga-step-05b-sankalpam-after-name.mp3",
    "duration_sec": 30.75,
    "usage": "Sankalpam, after the name, Sri Durga Devi's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 29 Nov 2026).",
@@ -1928,7 +1928,7 @@
   },
   {
    "id": "audio.gs.durga.step_03",
-   "title": "Sri Durga Devi: 5-minute Archana: Deepam (Guruswamy)",
+   "title": "Durga Devi: 5-minute Archana: Deepam (Guruswamy)",
    "file": "assets/audio/guruswamy/step-03-deeparadhana.mp3",
    "duration_sec": 18.56,
    "usage": "5-minute Archana: Deepam, Sri Durga Devi's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1936,12 +1936,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.durga.moola_mantram",
-   "title": "Sri Durga Devi: Moola mantram (opens the Archana) (Guruswamy)",
+   "title": "Durga Devi: Moola mantram (opens the Archana) (Guruswamy)",
    "file": "assets/audio/guruswamy/durga-moola-mantram-guruswamy.mp3",
    "duration_sec": 7.54,
    "usage": "Moola mantram (opens the Archana), Sri Durga Devi's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 29 Nov 2026).",
@@ -1954,7 +1954,7 @@
   },
   {
    "id": "audio.gs.durga.archana_16",
-   "title": "Sri Durga Devi: Archana, 16 names (Guruswamy)",
+   "title": "Durga Devi: Archana, 16 names (Guruswamy)",
    "file": "assets/audio/guruswamy/durga-archana-16-names-guruswamy.mp3",
    "duration_sec": 27.26,
    "usage": "Archana, 16 names, Sri Durga Devi's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1967,7 +1967,7 @@
   },
   {
    "id": "audio.gs.durga.archana_closing",
-   "title": "Sri Durga Devi: Archana closing: Sarve Jana Sukhino Bhavantu and completion (Guruswamy)",
+   "title": "Durga Devi: Archana closing: Sarve Jana Sukhino Bhavantu and completion (Guruswamy)",
    "file": "assets/audio/guruswamy/archana-closing-guruswamy.mp3",
    "duration_sec": 5.96,
    "usage": "Archana closing: Sarve Jana Sukhino Bhavantu and completion, Sri Durga Devi's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -1975,12 +1975,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.durga.step_31",
-   "title": "Sri Durga Devi: 5-minute Archana: Pushpam (Mantrapushpam) (Guruswamy)",
+   "title": "Durga Devi: 5-minute Archana: Pushpam (Mantrapushpam) (Guruswamy)",
    "file": "assets/audio/guruswamy/durga-step-31-mantrapushpam.mp3",
    "duration_sec": 11.62,
    "usage": "5-minute Archana: Pushpam (Mantrapushpam), Sri Durga Devi's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -1993,7 +1993,7 @@
   },
   {
    "id": "audio.gs.durga.step_27",
-   "title": "Sri Durga Devi: 5-minute Archana: Naivedyam (Guruswamy)",
+   "title": "Durga Devi: 5-minute Archana: Naivedyam (Guruswamy)",
    "file": "assets/audio/guruswamy/durga-step-27-naivedyam.mp3",
    "duration_sec": 41.33,
    "usage": "5-minute Archana: Naivedyam, Sri Durga Devi's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -2006,7 +2006,7 @@
   },
   {
    "id": "audio.gs.durga.step_29",
-   "title": "Sri Durga Devi: 5-minute Archana: Aarti (Neerajanam) (Guruswamy)",
+   "title": "Durga Devi: 5-minute Archana: Aarti (Neerajanam) (Guruswamy)",
    "file": "assets/audio/guruswamy/durga-step-29-neerajanam.mp3",
    "duration_sec": 16.86,
    "usage": "5-minute Archana: Aarti (Neerajanam), Sri Durga Devi's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -2019,7 +2019,7 @@
   },
   {
    "id": "audio.gs.durga.step_23",
-   "title": "Sri Durga Devi: 5-minute Archana: Namaskaram (Guruswamy)",
+   "title": "Durga Devi: 5-minute Archana: Namaskaram (Guruswamy)",
    "file": "assets/audio/guruswamy/durga-step-23-namaskaram.mp3",
    "duration_sec": 7.2,
    "usage": "5-minute Archana: Namaskaram, Sri Durga Devi's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -2032,7 +2032,7 @@
   },
   {
    "id": "audio.gs.durga.step_36",
-   "title": "Sri Durga Devi: 5-minute Archana: Closing (Guruswamy)",
+   "title": "Durga Devi: 5-minute Archana: Closing (Guruswamy)",
    "file": "assets/audio/guruswamy/durga-step-36-ending.mp3",
    "duration_sec": 7.65,
    "usage": "5-minute Archana: Closing, Sri Durga Devi's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -2045,7 +2045,7 @@
   },
   {
    "id": "audio.gs.subrahmanya.step_05a",
-   "title": "Sri Murugan: Sankalpam, before the name (Guruswamy)",
+   "title": "Murugan: Sankalpam, before the name (Guruswamy)",
    "file": "assets/audio/guruswamy/step-05a-sankalpam-before-name.mp3",
    "duration_sec": 53.02,
    "usage": "Sankalpam, before the name, Sri Murugan's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -2053,12 +2053,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "441f76cc5c5fec95",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "d80be9da7e952cf3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.subrahmanya.step_05_prompt",
-   "title": "Sri Murugan: Sankalpam: Guruswamy asks for the gotram and name (Guruswamy)",
+   "title": "Murugan: Sankalpam: Guruswamy asks for the gotram and name (Guruswamy)",
    "file": "assets/audio/guruswamy/step-05-prompt-guruswamy.mp3",
    "duration_sec": 4.38,
    "usage": "Sankalpam: Guruswamy asks for the gotram and name, Sri Murugan's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -2066,12 +2066,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "a84b1f37d399470d",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "bd89b9055cf3af4f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.subrahmanya.step_05b",
-   "title": "Sri Murugan: Sankalpam, after the name (Guruswamy)",
+   "title": "Murugan: Sankalpam, after the name (Guruswamy)",
    "file": "assets/audio/guruswamy/subrahmanya-step-05b-sankalpam-after-name.mp3",
    "duration_sec": 34.09,
    "usage": "Sankalpam, after the name, Sri Murugan's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 29 Nov 2026).",
@@ -2084,7 +2084,7 @@
   },
   {
    "id": "audio.gs.subrahmanya.step_03",
-   "title": "Sri Murugan: 5-minute Archana: Deepam (Guruswamy)",
+   "title": "Murugan: 5-minute Archana: Deepam (Guruswamy)",
    "file": "assets/audio/guruswamy/step-03-deeparadhana.mp3",
    "duration_sec": 18.56,
    "usage": "5-minute Archana: Deepam, Sri Murugan's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -2092,12 +2092,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "423cf3785e1da714",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-render approved 2 Dec 2026)"
+   "sha256_mp3_prefix": "e58e30122621a24b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70%, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.subrahmanya.moola_mantram",
-   "title": "Sri Murugan: Moola mantram (opens the Archana) (Guruswamy)",
+   "title": "Murugan: Moola mantram (opens the Archana) (Guruswamy)",
    "file": "assets/audio/guruswamy/subrahmanya-moola-mantram-guruswamy.mp3",
    "duration_sec": 7.62,
    "usage": "Moola mantram (opens the Archana), Sri Murugan's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 29 Nov 2026).",
@@ -2110,7 +2110,7 @@
   },
   {
    "id": "audio.gs.subrahmanya.archana_16",
-   "title": "Sri Murugan: Archana, 16 names (Guruswamy)",
+   "title": "Murugan: Archana, 16 names (Guruswamy)",
    "file": "assets/audio/guruswamy/subrahmanya-archana-16-names-guruswamy.mp3",
    "duration_sec": 30.98,
    "usage": "Archana, 16 names, Sri Murugan's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -2123,7 +2123,7 @@
   },
   {
    "id": "audio.gs.subrahmanya.archana_closing",
-   "title": "Sri Murugan: Archana closing: Sarve Jana Sukhino Bhavantu and completion (Guruswamy)",
+   "title": "Murugan: Archana closing: Sarve Jana Sukhino Bhavantu and completion (Guruswamy)",
    "file": "assets/audio/guruswamy/archana-closing-guruswamy.mp3",
    "duration_sec": 5.96,
    "usage": "Archana closing: Sarve Jana Sukhino Bhavantu and completion, Sri Murugan's everyday flow (Ayyappa template, founder 29 Nov 2026). God-neutral: the same recording as Ayyappa's.",
@@ -2131,12 +2131,12 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "df0a4dd690e449c4",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "8d2f7dd4a74acba4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.subrahmanya.step_31",
-   "title": "Sri Murugan: 5-minute Archana: Pushpam (Mantrapushpam) (Guruswamy)",
+   "title": "Murugan: 5-minute Archana: Pushpam (Mantrapushpam) (Guruswamy)",
    "file": "assets/audio/guruswamy/subrahmanya-step-31-mantrapushpam.mp3",
    "duration_sec": 12.03,
    "usage": "5-minute Archana: Pushpam (Mantrapushpam), Sri Murugan's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -2149,7 +2149,7 @@
   },
   {
    "id": "audio.gs.subrahmanya.step_27",
-   "title": "Sri Murugan: 5-minute Archana: Naivedyam (Guruswamy)",
+   "title": "Murugan: 5-minute Archana: Naivedyam (Guruswamy)",
    "file": "assets/audio/guruswamy/subrahmanya-step-27-naivedyam.mp3",
    "duration_sec": 41.26,
    "usage": "5-minute Archana: Naivedyam, Sri Murugan's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -2162,7 +2162,7 @@
   },
   {
    "id": "audio.gs.subrahmanya.step_29",
-   "title": "Sri Murugan: 5-minute Archana: Aarti (Neerajanam) (Guruswamy)",
+   "title": "Murugan: 5-minute Archana: Aarti (Neerajanam) (Guruswamy)",
    "file": "assets/audio/guruswamy/subrahmanya-step-29-neerajanam.mp3",
    "duration_sec": 15.84,
    "usage": "5-minute Archana: Aarti (Neerajanam), Sri Murugan's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -2175,7 +2175,7 @@
   },
   {
    "id": "audio.gs.subrahmanya.step_23",
-   "title": "Sri Murugan: 5-minute Archana: Namaskaram (Guruswamy)",
+   "title": "Murugan: 5-minute Archana: Namaskaram (Guruswamy)",
    "file": "assets/audio/guruswamy/subrahmanya-step-23-namaskaram.mp3",
    "duration_sec": 6.69,
    "usage": "5-minute Archana: Namaskaram, Sri Murugan's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -2188,7 +2188,7 @@
   },
   {
    "id": "audio.gs.subrahmanya.step_36",
-   "title": "Sri Murugan: 5-minute Archana: Closing (Guruswamy)",
+   "title": "Murugan: 5-minute Archana: Closing (Guruswamy)",
    "file": "assets/audio/guruswamy/subrahmanya-step-36-ending.mp3",
    "duration_sec": 8.1,
    "usage": "5-minute Archana: Closing, Sri Murugan's everyday flow (Ayyappa template, founder 29 Nov 2026). Guruswamy render (Puppy, 2 Dec 2026).",
@@ -2209,8 +2209,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "51d67a1b27ab149a",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "817f7d4d282d9c66",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.durga.step_25",
@@ -2339,8 +2339,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "32de434d7a25e64c",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "0ac8e2b6b49cf1ce",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.bell",
@@ -2352,8 +2352,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "f612a8405f78df47",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "25576bcac4b9d666",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.ayyappa.coconut",
@@ -2365,8 +2365,8 @@
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "8e752c578efeaf60",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "f0e22f0437671bd3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
   },
   {
    "id": "audio.gs.durga.pushpam",
@@ -2720,30 +2720,1174 @@
    "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
   },
   {
-   "id": "audio.gs.ayyappa.saranam_108",
-   "title": "Ayyappa 108 Saranams — full Sharanu Ghosha (Guruswamy)",
-   "file": "assets/audio/guruswamy/ayyappa-saranam-108-guruswamy.mp3",
-   "duration_sec": 208.95,
-   "usage": "Grantham chanting: the full 108 Saranam calls, highlighted name by name from measured cues (ayyappa_saranam_108.cues.json). Guruswamy render (Puppy, 2 Dec 2026).",
-   "source_url": "",
-   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
-   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
-   "artist": "Guruswamy (Kalpam voice)",
-   "sha256_mp3_prefix": "28e3563b7a80741e",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
-  },
-  {
    "id": "audio.gs.ayyappa.saranam_108_song",
    "title": "Ayyappa 108 Saranams — Song version (Guruswamy)",
    "file": "assets/audio/guruswamy/ayyappa-saranam-108-songversion.mp3",
    "duration_sec": 359.76,
-   "usage": "Grantham chanting: the 108 Saranam calls as a song (founder-approved 2 Dec 2026), offered beside the pooja chant on the Ayyappa 108 Saranams pack; highlighted name by name from its own cues (ayyappa_saranam_108_song.cues.json). Guruswamy render (Puppy, 2 Dec 2026).",
+   "usage": "Grantham chanting and the Ayyappa page's Sharanalu tab: the 108 Saranam calls as a song (founder-approved 2 Dec 2026) — since build 1.0.3 the ONLY version on the Ayyappa 108 Saranams pack (the spoken Sharanu Ghosha was removed on the founder's ruling); highlighted name by name from its own cues (ayyappa_saranam_108_song.cues.json). Guruswamy render (Puppy, 2 Dec 2026).",
    "source_url": "",
    "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
    "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
    "artist": "Song version (Guruswamy, Kalpam voice)",
-   "sha256_mp3_prefix": "d48702a7333cfa55",
-   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain (re-mix approved 2 Dec 2026, VOICE-SPEC.md)"
+   "sha256_mp3_prefix": "f7c547eee27dbf3a",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.012 gain (bed reduced 70% for the Ayyappa set, founder order 5 Dec 2026)"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.instr_opening",
+   "title": "Ayyappa Padi Pooja: opening instruction (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-instr-opening.mp3",
+   "duration_sec": 8.13,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "ea9722ec442f9704",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.instr_ganapati",
+   "title": "Ayyappa Padi Pooja: Ganapati instruction (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-instr-ganapati.mp3",
+   "duration_sec": 6.75,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "7798fef78feb671b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.sankalpam_05b",
+   "title": "Ayyappa Padi Pooja: Sankalpam, after the name (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-sankalpam-05b.mp3",
+   "duration_sec": 30.43,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "6d4b5bc972223d91",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.instr_avahanam",
+   "title": "Ayyappa Padi Pooja: avahanam instruction (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-instr-avahanam.mp3",
+   "duration_sec": 6.75,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "e5bcbc6b17b23acd",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.instr_steps",
+   "title": "Ayyappa Padi Pooja: the 18 steps, instruction (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-instr-steps.mp3",
+   "duration_sec": 8.64,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "bf43635ce258490a",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.instr_step_action",
+   "title": "Ayyappa Padi Pooja: step action instruction (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-instr-step-action.mp3",
+   "duration_sec": 5.47,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "94d94f0ea00dd703",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.step_01_salutation",
+   "title": "Ayyappa Padi Pooja: step 1 salutation (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-step-01-salutation.mp3",
+   "duration_sec": 6.05,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "ade73fb9570cbe21",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.step_02_salutation",
+   "title": "Ayyappa Padi Pooja: step 2 salutation (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-step-02-salutation.mp3",
+   "duration_sec": 5.86,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "c00054873af8d004",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.step_03_salutation",
+   "title": "Ayyappa Padi Pooja: step 3 salutation (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-step-03-salutation.mp3",
+   "duration_sec": 5.92,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "dde481c4444ee2ba",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.step_04_salutation",
+   "title": "Ayyappa Padi Pooja: step 4 salutation (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-step-04-salutation.mp3",
+   "duration_sec": 5.89,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "fcd072850ae7772b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.step_05_salutation",
+   "title": "Ayyappa Padi Pooja: step 5 salutation (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-step-05-salutation.mp3",
+   "duration_sec": 5.98,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "f818212b32f10b0e",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.step_06_salutation",
+   "title": "Ayyappa Padi Pooja: step 6 salutation (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-step-06-salutation.mp3",
+   "duration_sec": 6.46,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "2ae64140de91f56a",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.step_07_salutation",
+   "title": "Ayyappa Padi Pooja: step 7 salutation (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-step-07-salutation.mp3",
+   "duration_sec": 6.98,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "c4eceb456190ad15",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.step_08_salutation",
+   "title": "Ayyappa Padi Pooja: step 8 salutation (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-step-08-salutation.mp3",
+   "duration_sec": 6.82,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "75d8ed63202527e1",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.step_09_salutation",
+   "title": "Ayyappa Padi Pooja: step 9 salutation (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-step-09-salutation.mp3",
+   "duration_sec": 6.88,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "4b15b7aebe7e75a9",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.step_10_salutation",
+   "title": "Ayyappa Padi Pooja: step 10 salutation (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-step-10-salutation.mp3",
+   "duration_sec": 6.91,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "d4a5fd12f70f6283",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.step_11_salutation",
+   "title": "Ayyappa Padi Pooja: step 11 salutation (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-step-11-salutation.mp3",
+   "duration_sec": 6.94,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "3d9349bfc5ece1ab",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.step_12_salutation",
+   "title": "Ayyappa Padi Pooja: step 12 salutation (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-step-12-salutation.mp3",
+   "duration_sec": 6.69,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "c2b638af7d48df34",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.step_13_salutation",
+   "title": "Ayyappa Padi Pooja: step 13 salutation (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-step-13-salutation.mp3",
+   "duration_sec": 7.52,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "67c995de57d34dcc",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.step_14_salutation",
+   "title": "Ayyappa Padi Pooja: step 14 salutation (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-step-14-salutation.mp3",
+   "duration_sec": 6.4,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "9cf56b034cfdcd2d",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.step_15_salutation",
+   "title": "Ayyappa Padi Pooja: step 15 salutation (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-step-15-salutation.mp3",
+   "duration_sec": 6.46,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "83574b513b8df4ce",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.step_16_salutation",
+   "title": "Ayyappa Padi Pooja: step 16 salutation (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-step-16-salutation.mp3",
+   "duration_sec": 6.46,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "c5ed7152ec7d5cc4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.step_17_salutation",
+   "title": "Ayyappa Padi Pooja: step 17 salutation (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-step-17-salutation.mp3",
+   "duration_sec": 6.88,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "d5fecdf4cbca9cce",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.step_18_salutation",
+   "title": "Ayyappa Padi Pooja: step 18 salutation (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-step-18-salutation.mp3",
+   "duration_sec": 10.05,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "d9603a51b3b34832",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.instr_ghosha",
+   "title": "Ayyappa Padi Pooja: sharana ghosha instruction (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-instr-ghosha.mp3",
+   "duration_sec": 5.18,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "548eff2bf14e47f9",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.instr_aarathi",
+   "title": "Ayyappa Padi Pooja: aarathi instruction (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-instr-aarathi.mp3",
+   "duration_sec": 4.51,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "e1b1f59e0ee5f72e",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.ayyappa.padi.instr_closing",
+   "title": "Ayyappa Padi Pooja: closing instruction (Guruswamy)",
+   "file": "assets/audio/guruswamy/padi-instr-closing.mp3",
+   "duration_sec": 5.86,
+   "usage": "Ayyappa Padi Pooja flow voice; clip binding: project-docs/padi/CLIP-BINDING.md.",
+   "source_url": "",
+   "source_page": "project-files kalpam/audio/guruswamy/VOICE-SPEC.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "4ed2aa4f0f0cc84b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.padi.song",
+   "title": "Padi Pooja song (Ayyappa Metla Paata)",
+   "file": "assets/audio/padi-pooja-song.mp3",
+   "duration_sec": 260,
+   "usage": "Ayyappa Padi Pooja: the 18-step song (Sri Ayyappa Metla Paata), sung at the steps as its own phase of the Padi Pooja flow after the 18 steps complete. Founder-verified against the full Telugu Metla Paata text 5 Dec 2026.",
+   "source_url": "https://www.youtube.com/watch?v=npOhrbsmTmo",
+   "source_page": "https://www.youtube.com/watch?v=npOhrbsmTmo",
+   "license": "All rights reserved - live broadcast recording (Mana Stars); permission confirmed by the founder 6 Dec 2026; ships with the in-app credit: Padi Pooja song — sung live by the Guruswamy and devotees at the Maha Padi Pooja (Mana Stars broadcast)",
+   "artist": "Guruswamy and devotees at the Maha Padi Pooja (Mana Stars broadcast)",
+   "sha256_mp3_prefix": "0a18a41629a331eb",
+   "encoding": "64 kbps mono (app-standard encode of the broadcast audio; song at 211:39-215:55 of the source video)"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_opening",
+   "title": "Satyanarayana Swamy: Opening Instruction (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-opening-guruswamy.mp3",
+   "duration_sec": 7.65,
+   "usage": "Satyanarayana Vratam (build 28): Opening Instruction.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "81a99381da7aa088",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.prarthana",
+   "title": "Satyanarayana Swamy: Opening Prayer (Dhyanam Sloka) (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-prarthana-guruswamy.mp3",
+   "duration_sec": 7.62,
+   "usage": "Satyanarayana Vratam (build 28): Opening Prayer (Dhyanam Sloka).",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "c494fe7cdffd6105",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.achamanam",
+   "title": "Satyanarayana Swamy: Achamanam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-achamanam-guruswamy.mp3",
+   "duration_sec": 51.98,
+   "usage": "Satyanarayana Vratam (build 28): Achamanam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "93f9d9279f675242",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.pranayamam",
+   "title": "Satyanarayana Swamy: Pranayamam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-pranayamam-guruswamy.mp3",
+   "duration_sec": 14.05,
+   "usage": "Satyanarayana Vratam (build 28): Pranayamam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "d283663b147ff792",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_sankalpam",
+   "title": "Satyanarayana Swamy: Instruction — Sankalpam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-sankalpam-guruswamy.mp3",
+   "duration_sec": 8.7,
+   "usage": "Satyanarayana Vratam (build 28): Instruction — Sankalpam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "aa3f7f7b05430a8c",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.sankalpam_before_name",
+   "title": "Satyanarayana Swamy: Sankalpam, Part 1 (before name) (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-sankalpam-before-name-guruswamy.mp3",
+   "duration_sec": 30.78,
+   "usage": "Satyanarayana Vratam (build 28): Sankalpam, Part 1 (before name).",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "ae2d0b94f136966c",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.sankalpam_after_name",
+   "title": "Satyanarayana Swamy: Sankalpam, Part 2 (after name) (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-sankalpam-after-name-guruswamy.mp3",
+   "duration_sec": 26.11,
+   "usage": "Satyanarayana Vratam (build 28): Sankalpam, Part 2 (after name).",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "7bd9711e9e0cb0e2",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_kalasha",
+   "title": "Satyanarayana Swamy: Instruction — Kalasha (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-kalasha-guruswamy.mp3",
+   "duration_sec": 6.08,
+   "usage": "Satyanarayana Vratam (build 28): Instruction — Kalasha.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "fe224f08062f7624",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.kalasha_avahanam",
+   "title": "Satyanarayana Swamy: Kalasha Aradhanam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-kalasha-avahanam-guruswamy.mp3",
+   "duration_sec": 29.02,
+   "usage": "Satyanarayana Vratam (build 28): Kalasha Aradhanam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "40403e2cd3c8b7a8",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_ganapati",
+   "title": "Satyanarayana Swamy: Instruction — Ganapati Pooja (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-ganapati-guruswamy.mp3",
+   "duration_sec": 6.98,
+   "usage": "Satyanarayana Vratam (build 28): Instruction — Ganapati Pooja.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "369850f799348669",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.ganapati_avahanam",
+   "title": "Satyanarayana Swamy: Maha Ganapati Avahanam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-ganapati-avahanam-guruswamy.mp3",
+   "duration_sec": 16.32,
+   "usage": "Satyanarayana Vratam (build 28): Maha Ganapati Avahanam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "fb598abde52bafc5",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.ganapati_upacharas",
+   "title": "Satyanarayana Swamy: Maha Ganapati Upacharas & Udvasana (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-ganapati-upacharas-guruswamy.mp3",
+   "duration_sec": 58.77,
+   "usage": "Satyanarayana Vratam (build 28): Maha Ganapati Upacharas & Udvasana.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "ed5b7c55e0e1ad7f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_avahanam",
+   "title": "Satyanarayana Swamy: Instruction — Avahanam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-avahanam-guruswamy.mp3",
+   "duration_sec": 5.95,
+   "usage": "Satyanarayana Vratam (build 28): Instruction — Avahanam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "a38740b38a97975d",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_snanam",
+   "title": "Satyanarayana Swamy: Instruction — Snanam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-snanam-guruswamy.mp3",
+   "duration_sec": 7.94,
+   "usage": "Satyanarayana Vratam (build 28): Instruction — Snanam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "36072f9e23f2863f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.panchamrita_snanam",
+   "title": "Satyanarayana Swamy: Panchamrita Snanam Mantras (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-panchamrita-snanam-guruswamy.mp3",
+   "duration_sec": 56.27,
+   "usage": "Satyanarayana Vratam (build 28): Panchamrita Snanam Mantras.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "a15fc4fb65a76da3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.prana_pratishtha",
+   "title": "Satyanarayana Swamy: Prana Pratishtha — Viniyoga (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-prana-pratishtha-guruswamy.mp3",
+   "duration_sec": 16.93,
+   "usage": "Satyanarayana Vratam (build 28): Prana Pratishtha — Viniyoga.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "de1fe6746cdf37a8",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.dhyanam",
+   "title": "Satyanarayana Swamy: Shodashopachara 1 — Dhyanam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-dhyanam-guruswamy.mp3",
+   "duration_sec": 17.06,
+   "usage": "Satyanarayana Vratam (build 28): Shodashopachara 1 — Dhyanam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "2b41bacd6c93bf58",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.avahanam",
+   "title": "Satyanarayana Swamy: Shodashopachara 2 — Avahanam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-avahanam-guruswamy.mp3",
+   "duration_sec": 16.83,
+   "usage": "Satyanarayana Vratam (build 28): Shodashopachara 2 — Avahanam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "9499b6f2623c63d4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.asanam",
+   "title": "Satyanarayana Swamy: Shodashopachara 3 — Asanam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-asanam-guruswamy.mp3",
+   "duration_sec": 16.99,
+   "usage": "Satyanarayana Vratam (build 28): Shodashopachara 3 — Asanam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "77f3ecb048ef362e",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.padyam",
+   "title": "Satyanarayana Swamy: Shodashopachara 4 — Padyam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-padyam-guruswamy.mp3",
+   "duration_sec": 15.97,
+   "usage": "Satyanarayana Vratam (build 28): Shodashopachara 4 — Padyam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "21db539897f0b674",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.arghyam",
+   "title": "Satyanarayana Swamy: Shodashopachara 5 — Arghyam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-arghyam-guruswamy.mp3",
+   "duration_sec": 15.42,
+   "usage": "Satyanarayana Vratam (build 28): Shodashopachara 5 — Arghyam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "43e01bcf6ae9bfb5",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.achamaniyam",
+   "title": "Satyanarayana Swamy: Shodashopachara 6 — Achamaniyam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-achamaniyam-guruswamy.mp3",
+   "duration_sec": 14.78,
+   "usage": "Satyanarayana Vratam (build 28): Shodashopachara 6 — Achamaniyam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "439e203c55cf7aca",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.snanam",
+   "title": "Satyanarayana Swamy: Shodashopachara 7 — Snanam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-snanam-guruswamy.mp3",
+   "duration_sec": 21.76,
+   "usage": "Satyanarayana Vratam (build 28): Shodashopachara 7 — Snanam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "9ec9484c4787d841",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_vastram",
+   "title": "Satyanarayana Swamy: Instruction — Vastram & Gandham (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-vastram-guruswamy.mp3",
+   "duration_sec": 5.54,
+   "usage": "Satyanarayana Vratam (build 28): Instruction — Vastram & Gandham.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "00ed76854468c3c3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.vastram",
+   "title": "Satyanarayana Swamy: Shodashopachara 8 — Vastram (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-vastram-guruswamy.mp3",
+   "duration_sec": 16.0,
+   "usage": "Satyanarayana Vratam (build 28): Shodashopachara 8 — Vastram.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "55281379e0ada71d",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.yajnopaveetam",
+   "title": "Satyanarayana Swamy: Shodashopachara 9 — Yajnopaveetam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-yajnopaveetam-guruswamy.mp3",
+   "duration_sec": 14.4,
+   "usage": "Satyanarayana Vratam (build 28): Shodashopachara 9 — Yajnopaveetam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "edb9484c829411b1",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.gandham",
+   "title": "Satyanarayana Swamy: Shodashopachara 10 — Gandham (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-gandham-guruswamy.mp3",
+   "duration_sec": 16.06,
+   "usage": "Satyanarayana Vratam (build 28): Shodashopachara 10 — Gandham.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "156ffdf298d1174d",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.abharanam",
+   "title": "Satyanarayana Swamy: Shodashopachara 11 — Abharanam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-abharanam-guruswamy.mp3",
+   "duration_sec": 13.73,
+   "usage": "Satyanarayana Vratam (build 28): Shodashopachara 11 — Abharanam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "4a1ac9afd28c33c7",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_pushpam",
+   "title": "Satyanarayana Swamy: Instruction — Pushpam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-pushpam-guruswamy.mp3",
+   "duration_sec": 4.54,
+   "usage": "Satyanarayana Vratam (build 28): Instruction — Pushpam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "f8ad059284f5a115",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.pushpam",
+   "title": "Satyanarayana Swamy: Shodashopachara 12 — Pushpam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-pushpam-guruswamy.mp3",
+   "duration_sec": 14.91,
+   "usage": "Satyanarayana Vratam (build 28): Shodashopachara 12 — Pushpam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "313fcf4d4349eaf0",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.anga_pooja",
+   "title": "Satyanarayana Swamy: Shodashopachara 13 — Anga Pooja (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-anga-pooja-guruswamy.mp3",
+   "duration_sec": 43.49,
+   "usage": "Satyanarayana Vratam (build 28): Shodashopachara 13 — Anga Pooja.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "0d255a7835706103",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_ashtottaram",
+   "title": "Satyanarayana Swamy: Instruction — Ashtottaram (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-ashtottaram-guruswamy.mp3",
+   "duration_sec": 6.08,
+   "usage": "Satyanarayana Vratam (build 28): Instruction — Ashtottaram.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "650452bf32d601be",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.ashtottaram",
+   "title": "Satyanarayana Swamy: Shodashopachara 14 — Ashtottara Shatanama Pooja (Version 1, 'Satya' namavali) (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-ashtottaram-guruswamy.mp3",
+   "duration_sec": 160.44,
+   "usage": "Satyanarayana Vratam (build 28): Shodashopachara 14 — Ashtottara Shatanama Pooja (Version 1, 'Satya' namavali).",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "6afb1eca01703a36",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_dhupam",
+   "title": "Satyanarayana Swamy: Instruction — Dhupam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-dhupam-guruswamy.mp3",
+   "duration_sec": 4.45,
+   "usage": "Satyanarayana Vratam (build 28): Instruction — Dhupam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "167db3ce4387de4b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.dhupam",
+   "title": "Satyanarayana Swamy: Shodashopachara 15 — Dhupam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-dhupam-guruswamy.mp3",
+   "duration_sec": 14.4,
+   "usage": "Satyanarayana Vratam (build 28): Shodashopachara 15 — Dhupam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "83c73bb1aba479d4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_deepam",
+   "title": "Satyanarayana Swamy: Instruction — Deepam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-deepam-guruswamy.mp3",
+   "duration_sec": 4.54,
+   "usage": "Satyanarayana Vratam (build 28): Instruction — Deepam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "06fe2b83906afd92",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.deepam",
+   "title": "Satyanarayana Swamy: Shodashopachara 16 — Deepam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-deepam-guruswamy.mp3",
+   "duration_sec": 15.62,
+   "usage": "Satyanarayana Vratam (build 28): Shodashopachara 16 — Deepam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "6bf540f9a74409bb",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_naivedyam",
+   "title": "Satyanarayana Swamy: Instruction — Naivedyam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-naivedyam-guruswamy.mp3",
+   "duration_sec": 4.8,
+   "usage": "Satyanarayana Vratam (build 28): Instruction — Naivedyam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "9efab11ef1af0522",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.naivedyam",
+   "title": "Satyanarayana Swamy: Shodashopachara 17 — Naivedyam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-naivedyam-guruswamy.mp3",
+   "duration_sec": 29.18,
+   "usage": "Satyanarayana Vratam (build 28): Shodashopachara 17 — Naivedyam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "3cfc38563dbb6ce3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_katha",
+   "title": "Satyanarayana Swamy: Instruction — Katha (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-katha-guruswamy.mp3",
+   "duration_sec": 5.63,
+   "usage": "Satyanarayana Vratam (build 28): Instruction — Katha.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "96ebdd74496b43e4",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.katha_ch1",
+   "title": "Satyanarayana Swamy: Katha — Chapter 1: Narada's Question; the Vratam Revealed (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-katha-ch1-guruswamy.mp3",
+   "duration_sec": 284.97,
+   "usage": "Satyanarayana Vratam (build 28): Katha — Chapter 1: Narada's Question; the Vratam Revealed.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "ff613f8d2bf27f76",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_chapter_naivedya",
+   "title": "Satyanarayana Swamy: Instruction — Chapter-End Naivedya (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-chapter-naivedya-guruswamy.mp3",
+   "duration_sec": 6.85,
+   "usage": "Satyanarayana Vratam (build 28): Instruction — Chapter-End Naivedya.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "b843f14f47a9c614",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.chapter_naivedya",
+   "title": "Satyanarayana Swamy: Chapter-End Naivedya Mantra (played after EACH chapter) (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-chapter-naivedya-guruswamy.mp3",
+   "duration_sec": 29.41,
+   "usage": "Satyanarayana Vratam (build 28): Chapter-End Naivedya Mantra (played after EACH chapter).",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "4b022192bee30dc9",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.katha_ch2",
+   "title": "Satyanarayana Swamy: Katha — Chapter 2: The Poor Brahmin of Kashi; the Woodcutter (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-katha-ch2-guruswamy.mp3",
+   "duration_sec": 192.78,
+   "usage": "Satyanarayana Vratam (build 28): Katha — Chapter 2: The Poor Brahmin of Kashi; the Woodcutter.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "24202e94ce88bef0",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.katha_ch3",
+   "title": "Satyanarayana Swamy: Katha — Chapter 3: King Ulkamukha; the Merchant Sadhu's Vow (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-katha-ch3-guruswamy.mp3",
+   "duration_sec": 327.45,
+   "usage": "Satyanarayana Vratam (build 28): Katha — Chapter 3: King Ulkamukha; the Merchant Sadhu's Vow.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "bddd73f1b09cb57d",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.katha_ch4",
+   "title": "Satyanarayana Swamy: Katha — Chapter 4: The Boat of Leaves; the Sinking and Raising of the Ship (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-katha-ch4-guruswamy.mp3",
+   "duration_sec": 269.33,
+   "usage": "Satyanarayana Vratam (build 28): Katha — Chapter 4: The Boat of Leaves; the Sinking and Raising of the Ship.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "056886d5b60b862b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.katha_ch5",
+   "title": "Satyanarayana Swamy: Katha — Chapter 5: King Tungadhvaja and the Cowherds; Phalashruti (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-katha-ch5-guruswamy.mp3",
+   "duration_sec": 108.92,
+   "usage": "Satyanarayana Vratam (build 28): Katha — Chapter 5: King Tungadhvaja and the Cowherds; Phalashruti.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "9d8a7b9befb62995",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.katha_akshata_samarpanam",
+   "title": "Satyanarayana Swamy: Katha Akshata Samarpanam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-katha-akshata-samarpanam-guruswamy.mp3",
+   "duration_sec": 4.19,
+   "usage": "Satyanarayana Vratam (build 28): Katha Akshata Samarpanam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "f009d334aa4e8ab2",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_maha_naivedyam",
+   "title": "Satyanarayana Swamy: Instruction — Maha Naivedyam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-maha-naivedyam-guruswamy.mp3",
+   "duration_sec": 4.61,
+   "usage": "Satyanarayana Vratam (build 28): Instruction — Maha Naivedyam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "977ecd1a051d647f",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.maha_naivedyam",
+   "title": "Satyanarayana Swamy: Maha Naivedyam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-maha-naivedyam-guruswamy.mp3",
+   "duration_sec": 53.07,
+   "usage": "Satyanarayana Vratam (build 28): Maha Naivedyam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "f6257c4cb3f04caa",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.tamboolam",
+   "title": "Satyanarayana Swamy: Tamboolam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-tamboolam-guruswamy.mp3",
+   "duration_sec": 17.22,
+   "usage": "Satyanarayana Vratam (build 28): Tamboolam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "7a2bb2a1acfb8be3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_neerajanam",
+   "title": "Satyanarayana Swamy: Instruction — Neerajanam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-neerajanam-guruswamy.mp3",
+   "duration_sec": 4.67,
+   "usage": "Satyanarayana Vratam (build 28): Instruction — Neerajanam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "6c5f3015073c7f2e",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.neerajanam",
+   "title": "Satyanarayana Swamy: Neerajanam (Mangala Aarathi Verse) (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-neerajanam-guruswamy.mp3",
+   "duration_sec": 11.84,
+   "usage": "Satyanarayana Vratam (build 28): Neerajanam (Mangala Aarathi Verse).",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "463750119bc7fa86",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_mantrapushpam",
+   "title": "Satyanarayana Swamy: Instruction — Mantrapushpam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-mantrapushpam-guruswamy.mp3",
+   "duration_sec": 4.42,
+   "usage": "Satyanarayana Vratam (build 28): Instruction — Mantrapushpam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "04edcf51b5c43ee3",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.mantrapushpam",
+   "title": "Satyanarayana Swamy: Mantrapushpam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-mantrapushpam-guruswamy.mp3",
+   "duration_sec": 41.25,
+   "usage": "Satyanarayana Vratam (build 28): Mantrapushpam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "38cfc29cd7bec3e8",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_pradakshina",
+   "title": "Satyanarayana Swamy: Instruction — Pradakshina (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-pradakshina-guruswamy.mp3",
+   "duration_sec": 5.44,
+   "usage": "Satyanarayana Vratam (build 28): Instruction — Pradakshina.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "cc8cd88f3196591b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.pradakshina",
+   "title": "Satyanarayana Swamy: Pradakshina Namaskaram (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-pradakshina-guruswamy.mp3",
+   "duration_sec": 28.13,
+   "usage": "Satyanarayana Vratam (build 28): Pradakshina Namaskaram.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "e057ffffd641f555",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.sarvopachara",
+   "title": "Satyanarayana Swamy: Sarvopachara (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-sarvopachara-guruswamy.mp3",
+   "duration_sec": 11.3,
+   "usage": "Satyanarayana Vratam (build 28): Sarvopachara.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "1d78af7b224a2f2e",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.closing_prarthana",
+   "title": "Satyanarayana Swamy: Prarthana (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-closing-prarthana-guruswamy.mp3",
+   "duration_sec": 31.87,
+   "usage": "Satyanarayana Vratam (build 28): Prarthana.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "fe4cb1bf51b42896",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.phala_samarpana_kshama",
+   "title": "Satyanarayana Swamy: Phala Samarpanam & Kshama Prarthana (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-phala-samarpana-kshama-guruswamy.mp3",
+   "duration_sec": 32.48,
+   "usage": "Satyanarayana Vratam (build 28): Phala Samarpanam & Kshama Prarthana.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "b741997f44c29dbd",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
+  },
+  {
+   "id": "audio.gs.satyanarayana.instr_prasadam",
+   "title": "Satyanarayana Swamy: Instruction — Prasadam (Guruswamy)",
+   "file": "assets/audio/guruswamy/satyanarayana-instr-prasadam-guruswamy.mp3",
+   "duration_sec": 6.05,
+   "usage": "Satyanarayana Vratam (build 28): Instruction — Prasadam.",
+   "source_url": "",
+   "source_page": "project-files SATYANARAYANA-RENDER-LIST.md; texts verified in SATYANARAYANA-TEXT-VERIFIED.md",
+   "license": "Kalpam original voice (Guruswamy, founder-approved 28 Nov 2026); tanpura bed: Sankalp Gulati, Freesound 153262, CC0 1.0",
+   "artist": "Guruswamy (Kalpam voice)",
+   "sha256_mp3_prefix": "653a91828bd9573b",
+   "encoding": "64 kbps mono 24 kHz; tanpura bed at 0.04 gain"
   }
  ],
  "not_available_free": [

@@ -805,7 +805,9 @@ class _RitualScreenState extends State<RitualScreen> {
                 builder: (_) => PoojaScreen(
                   deity: plan.deity,
                   vidhanam: app.ritualPlanner.toVidhanam(plan),
-                  mode: app.elderMode ? PoojaMode.watch : PoojaMode.handsOn,
+                  // Founder rule (6 Dec 2026): a pooja starts in Darshan
+                  // mode; Hands-on is chosen inside the pooja, not before.
+                  mode: PoojaMode.watch,
                   sankalpamText: app.sankalpam(deity: plan.deity, vratam: null).full,
                   onCompleted: () => AppScope.read(context).setRitualDone(widget.slot, true),
                 ),

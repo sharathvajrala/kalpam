@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/app_scope.dart';
 import '../../app/theme.dart';
 import '../../core/content/models.dart';
+import '../padi/padi_pooja_screen.dart';
 import 'stotra_tile.dart';
 
 /// Grantham tab: the built-in stotra library. Parayanam today on top, then
@@ -79,6 +80,30 @@ class _GranthamScreenState extends State<GranthamScreen> {
           ),
           if (today.isNotEmpty)
             group(Bi((l) => l.parayanamToday, style: tt.titleMedium?.copyWith(color: K.gold)), today),
+          // Padi Pooja entry (build 1.2.0): the 18-step worship sits in the
+          // library beside Ayyappa's own texts and the Mandala deeksha.
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: GoldCard(
+              key: const Key('grantham-padi-pooja'),
+              onTap: () {
+                final ayyappa = app.repo.deities['ayyappa'];
+                if (ayyappa == null) return;
+                Navigator.of(context).push(MaterialPageRoute(fullscreenDialog: true, builder: (_) => PadiPoojaScreen(deity: ayyappa)));
+              },
+              child: Row(children: [
+                const Icon(Icons.stairs_outlined, color: K.maroon),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    BiPair(context.l.padiTitle, context.l2.padiTitle, style: tt.titleMedium?.copyWith(color: K.maroon)),
+                    Bi((l) => l.padiCardDesc, style: tt.bodySmall),
+                  ]),
+                ),
+                const Icon(Icons.chevron_right, color: K.maroon),
+              ]),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Wrap(spacing: 8, children: [

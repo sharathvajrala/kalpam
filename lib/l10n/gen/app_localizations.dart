@@ -140,6 +140,72 @@ abstract class AppLocalizations {
   /// **'Groups'**
   String get tabGroups;
 
+  /// No description provided for @tabEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get tabEvents;
+
+  /// No description provided for @eventsDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple and community listings near your city. Kalpam lists, does not organize.'**
+  String get eventsDisclaimer;
+
+  /// No description provided for @eventsNoListings.
+  ///
+  /// In en, this message translates to:
+  /// **'No listings for this city yet.'**
+  String get eventsNoListings;
+
+  /// No description provided for @eventsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Events could not be loaded. Please check your connection.'**
+  String get eventsLoadFailed;
+
+  /// No description provided for @eventsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get eventsRetry;
+
+  /// No description provided for @eventsCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get eventsCall;
+
+  /// No description provided for @eventsCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Calendar'**
+  String get eventsCalendar;
+
+  /// No description provided for @eventsShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get eventsShare;
+
+  /// No description provided for @eventsSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get eventsSource;
+
+  /// No description provided for @eventsSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit an Event'**
+  String get eventsSubmit;
+
+  /// No description provided for @eventsSubmitDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Know of a temple event? Tell us — we verify it before listing.'**
+  String get eventsSubmitDesc;
+
   /// No description provided for @subhodayam.
   ///
   /// In en, this message translates to:
@@ -1502,6 +1568,12 @@ abstract class AppLocalizations {
   /// **'Audio credits'**
   String get audioCredits;
 
+  /// No description provided for @feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get feedback;
+
   /// No description provided for @placeholderVoice.
   ///
   /// In en, this message translates to:
@@ -2318,11 +2390,257 @@ abstract class AppLocalizations {
   /// **'Every recording, its artist and licence'**
   String get audioCreditsDesc;
 
+  /// No description provided for @feedbackDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what to fix or improve'**
+  String get feedbackDesc;
+
   /// No description provided for @elderModeOnboard.
   ///
   /// In en, this message translates to:
   /// **'Larger text and voice guidance?'**
   String get elderModeOnboard;
+
+  /// No description provided for @tabTemples.
+  ///
+  /// In en, this message translates to:
+  /// **'Temples'**
+  String get tabTemples;
+
+  /// No description provided for @vratamsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vratams'**
+  String get vratamsTitle;
+
+  /// No description provided for @vratamNextPournami.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Pournami · {date}'**
+  String vratamNextPournami(String date);
+
+  /// No description provided for @vratamPournamiToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Pournami today'**
+  String get vratamPournamiToday;
+
+  /// No description provided for @padiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Padi Pooja'**
+  String get padiTitle;
+
+  /// No description provided for @padiCardDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The worship of the 18 sacred steps, in Guruswamy\'s voice'**
+  String get padiCardDesc;
+
+  /// No description provided for @sharanaluTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharanalu'**
+  String get sharanaluTitle;
+
+  /// No description provided for @sharanaluCardDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The 108 Sharanalu as a song — chant along, name by name'**
+  String get sharanaluCardDesc;
+
+  /// No description provided for @padiSankalpam.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankalpam'**
+  String get padiSankalpam;
+
+  /// No description provided for @padiSongPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'The Padi Pooja song'**
+  String get padiSongPhase;
+
+  /// No description provided for @padiSongCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Padi Pooja song — sung live by the Guruswamy and devotees at the Maha Padi Pooja (Mana Stars broadcast)'**
+  String get padiSongCredit;
+
+  /// No description provided for @padiSkipSong.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip song'**
+  String get padiSkipSong;
+
+  /// No description provided for @padiClosingPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing'**
+  String get padiClosingPhase;
+
+  /// No description provided for @padiCompleteMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Padi Pooja complete — Swamiye Saranam Ayyappa'**
+  String get padiCompleteMsg;
+
+  /// No description provided for @padiTapStepHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap step {step} on the staircase'**
+  String padiTapStepHint(int step);
+
+  /// No description provided for @padiStepLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of 18'**
+  String padiStepLabel(int step);
+
+  /// No description provided for @templesDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Timings, sevas and prices from each temple\'s official sources. Kalpam lists — it does not organize or book.'**
+  String get templesDisclaimer;
+
+  /// No description provided for @templesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Temples could not be loaded. Please check your connection.'**
+  String get templesLoadFailed;
+
+  /// No description provided for @templesOpenNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Open now'**
+  String get templesOpenNow;
+
+  /// No description provided for @templesDarshanam.
+  ///
+  /// In en, this message translates to:
+  /// **'Darshanam'**
+  String get templesDarshanam;
+
+  /// No description provided for @templesSevas.
+  ///
+  /// In en, this message translates to:
+  /// **'Sevas'**
+  String get templesSevas;
+
+  /// No description provided for @templesPrasadam.
+  ///
+  /// In en, this message translates to:
+  /// **'Prasadam'**
+  String get templesPrasadam;
+
+  /// No description provided for @templesGoodToKnow.
+  ///
+  /// In en, this message translates to:
+  /// **'Good to know'**
+  String get templesGoodToKnow;
+
+  /// No description provided for @templesFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get templesFree;
+
+  /// No description provided for @templesSeeOfficial.
+  ///
+  /// In en, this message translates to:
+  /// **'See official site'**
+  String get templesSeeOfficial;
+
+  /// No description provided for @templesVerifiedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified on {date}'**
+  String templesVerifiedOn(String date);
+
+  /// No description provided for @templesWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekday'**
+  String get templesWeekday;
+
+  /// No description provided for @templesWeekendFestival.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekend / festival'**
+  String get templesWeekendFestival;
+
+  /// No description provided for @templesBookOfficial.
+  ///
+  /// In en, this message translates to:
+  /// **'Book on the official site'**
+  String get templesBookOfficial;
+
+  /// No description provided for @templesDarshanHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Darshanam hours'**
+  String get templesDarshanHours;
+
+  /// No description provided for @templesDressCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dress code'**
+  String get templesDressCode;
+
+  /// No description provided for @templesBestTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Best time to visit'**
+  String get templesBestTime;
+
+  /// No description provided for @templesCrowdNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Crowds'**
+  String get templesCrowdNote;
+
+  /// No description provided for @templesSpecialQuotas.
+  ///
+  /// In en, this message translates to:
+  /// **'Special quotas'**
+  String get templesSpecialQuotas;
+
+  /// No description provided for @templesPerPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'per person'**
+  String get templesPerPerson;
+
+  /// No description provided for @templesPerCouple.
+  ///
+  /// In en, this message translates to:
+  /// **'per couple'**
+  String get templesPerCouple;
+
+  /// No description provided for @templesWaitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Typical wait'**
+  String get templesWaitLabel;
+
+  /// No description provided for @templesDarshanFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Darshan from {price}'**
+  String templesDarshanFrom(String price);
+
+  /// No description provided for @doneButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get doneButton;
+
+  /// No description provided for @templesClosedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed now'**
+  String get templesClosedNow;
 }
 
 class _AppLocalizationsDelegate

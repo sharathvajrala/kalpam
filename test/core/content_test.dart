@@ -82,6 +82,25 @@ void main() {
       expect(e.secondaryFor(d).map((s) => s.id), contains('dhanurmasam_2026'));
     });
 
+    test('Satyanarayana Pournami season: hero 21-25 Dec, peak on Pournami, Mandala resumes', () {
+      // The window opens after Vaikuntha Ekadashi day; Mandala still owns the 20th.
+      final s = e.heroFor(DateTime.utc(2026, 12, 21))!;
+      expect(s.season.id, 'satyanarayana_pournami_2026');
+      expect(s.season.deityId, 'venkateswara');
+      expect(s.season.vratamId, 'satyanarayana');
+      expect(s.phase, FlagshipPhase.season);
+      expect(s.daysToPeak, 3);
+      final peak = e.heroFor(DateTime.utc(2026, 12, 24))!;
+      expect(peak.season.id, 'satyanarayana_pournami_2026');
+      expect(peak.phase, FlagshipPhase.peak);
+      final closing = e.heroFor(DateTime.utc(2026, 12, 25))!;
+      expect(closing.season.id, 'satyanarayana_pournami_2026');
+      expect(closing.phase, FlagshipPhase.closing);
+      expect(closing.next!.id, 'ayyappa_mandala_2026');
+      // Mandala Pooja (27 Dec) belongs to the Mandala hero again.
+      expect(e.heroFor(DateTime.utc(2026, 12, 27))!.season.id, 'ayyappa_mandala_2026');
+    });
+
     test('14 Jan 2027 is peak, 16 Jan closing with Shiva teased next', () {
       expect(e.heroFor(DateTime.utc(2027, 1, 14))!.phase, FlagshipPhase.peak);
       final c = e.heroFor(DateTime.utc(2027, 1, 16))!;

@@ -280,19 +280,27 @@ void main() {
       }
       expect(t['file'], startsWith('assets/audio/guruswamy/$g-'), reason: id);
     }
-    expect(gs.where((t) => (t['id'] as String).startsWith('audio.gs.ayyappa.')).length, 48,
-        reason: 'archana_108 removed (it was step 24 under a second name); +3 on 2 Dec 2026: the spoken pushpam / bell / coconut instructions of the everyday flow; +1: the full 108 Saranam chant track (WS4); +1: the 108 Saranam song version (founder-approved 2 Dec 2026)');
+    expect(gs.where((t) => (t['id'] as String).startsWith('audio.gs.ayyappa.')).length, 74,
+        reason: 'archana_108 removed (it was step 24 under a second name); +3 on 2 Dec 2026: the spoken pushpam / bell / coconut instructions of the everyday flow; +1: the full 108 Saranam chant track (WS4); +1: the 108 Saranam song version (founder-approved 2 Dec 2026); +27 on 6 Dec 2026 (build 1.2.0): the Padi Pooja spoken clips, audio.gs.ayyappa.padi.*; −1 on 6 Dec 2026 (build 1.0.3): the spoken Sharanu Ghosha track removed on the founder\'s ruling — the song version only');
     expect(gs.any((t) => t['id'] == 'audio.gs.ayyappa.archana_108'), isFalse);
-    // Bed gain, named per track in the manifest: EVERY Guruswamy track
-    // sits at the founder-approved 0.04. The 2 Dec 2026 re-mix took
-    // every track with a kept voice-raw master to 0.04; the Dec 2
-    // re-render then completed the set — Ayyappa's 39 vidhanam step
-    // files and his Archana-16, whose voice masters were never kept,
-    // were re-rendered from their kept texts in the same voice and
-    // mixed at 0.04 (never re-mixed from the mixed file — the bed
-    // would double). Uniform rule: 0.04 everywhere.
+    // Bed gain, named per track in the manifest. The 2 Dec 2026 standard
+    // was a uniform 0.04. Founder order 5 Dec 2026 (build 28) supersedes
+    // it for Ayyappa's set: the files of the bed-0.012 re-mix (47 before
+    // build 1.0.3 removed the Sharanu Ghosha render, 46 after) — his
+    // step files (also the god-neutral shared renders), his archana
+    // files and the shared closing render — sit at 0.012 because the bed
+    // still covered his voice; he approved the result the same day.
+    // Every other god's own files stay at 0.04.
+    bool bed012(String file) {
+      final base = file.split('/').last;
+      return base.startsWith('step-') ||
+          base.startsWith('ayyappa-') ||
+          base == 'archana-16-names-guruswamy.mp3' ||
+          base == 'archana-closing-guruswamy.mp3';
+    }
+
     for (final t in gs) {
-      expect((t['encoding'] as String), contains('0.04'), reason: t['id'] as String);
+      expect((t['encoding'] as String), contains(bed012(t['file'] as String) ? '0.012' : '0.04'), reason: t['id'] as String);
     }
   });
 

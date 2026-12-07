@@ -42,11 +42,11 @@ in this folder.
   https://www.youtube.com/watch?v=AbUKtKzCpk8 — CC-BY
 - Harivarasanam | Makara Jyothi — Rhythm and Blues —
   https://www.youtube.com/watch?v=BWYvMr7OnZo — CC-BY
-- Sri Vishnu Sahasranamam Stotram — Tangirala Lakshmi Murty —
+- Vishnu Sahasranamam Stotram — Tangirala Lakshmi Murty —
   https://www.youtube.com/watch?v=MC4cVGCizAk — CC-BY
 - Sri Vishnu Sahasranamam — Shubhakrith —
   https://www.youtube.com/watch?v=vhm256mN1rU — CC-BY
-- Sri Lalitha Sahasranamam (with lyrics) — Peaceful Aum —
+- Lalitha Sahasranamam (with lyrics) — Peaceful Aum —
   https://www.youtube.com/watch?v=ZF-VZTR3Ds8 — CC-BY
 - Lalitha Sahasranamam — E - Bhakthi —
   https://www.youtube.com/watch?v=bEnI2qJB3sA — CC-BY
@@ -64,8 +64,25 @@ in this folder.
 
 - Ayyappa Nitya Pooja vidhanam (36 steps) and the Ayyappa Archana (108 names) —
   voice: Guruswamy, Kalpam's standard pre-rendered voice — Kalpam original.
+- Satyanarayana Vratam (61 clips: the full vidhanam and the five-chapter
+  katha) — voice: Guruswamy, Kalpam's standard pre-rendered voice — Kalpam
+  original. Traditional texts as verified in SATYANARAYANA-TEXT-VERIFIED.md;
+  the 19 instruction clips are Kalpam's own narration written for this vratam.
 - Tanpura under the voice: "Tanpura 10" by Sankalp Gulati —
   https://freesound.org/people/sankalp/sounds/153262/ — CC0 1.0 (credited anyway).
+
+## Used with the rights holder's permission (attribution — NOT a free license)
+
+- Padi Pooja song — sung live by the Guruswamy and devotees at the Maha Padi Pooja (Mana Stars broadcast)
+  Source: "LIVE: Ayyappa Swamy Maha Padi Pooja Event" — Mana Stars,
+  YouTube — https://www.youtube.com/watch?v=npOhrbsmTmo (the song runs
+  211:39–215:55 of the broadcast; cut from it and founder-verified
+  against the full 18-step Telugu Metla Paata text, 2026-12-05).
+  Status: ALL RIGHTS RESERVED; the founder confirmed the permission
+  is handled on 2026-12-06, so the recording ships in the app from
+  build 1.2.0 with the credit line above shown in the app. The line
+  above is attribution, not a license: the permission covers this
+  app use; do not reuse the recording elsewhere.
 
 ## Still needed (no free version found yet)
 

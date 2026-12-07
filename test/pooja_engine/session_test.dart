@@ -118,6 +118,25 @@ void main() {
     s.dispose();
   });
 
+  test('aarathi: one tap makes three rounds with exactly one bell ring per round', () async {
+    final d = repo.deities['ayyappa']!;
+    final bridge = SanctumBridge();
+    final gs = d.pooja('guruswamy_nitya')!;
+    final at = gs.steps.indexWhere((x) => x.upachara == 'aarti');
+    final v = PoojaVidhanam(id: 't', name: gs.name, lengthMin: 1, steps: gs.steps.sublist(at));
+    final s = PoojaSession(deity: d, vidhanam: v, mode: PoojaMode.handsOn, bridge: bridge, lang: 'te', timeScale: 0.001);
+    await s.start();
+    expect(s.expectedIcon, 'aarti');
+    s.offer('aarti');
+    await Future<void>.delayed(const Duration(milliseconds: 80));
+    // Founder, 5 Dec 2026: one aarathi task = 3 rounds and 3 bell sounds,
+    // one ring timed to each round (before build 28 the bell rang once).
+    expect(bridge.sentLog.where((m) => m.contains('aartiCircle')).length, 3);
+    expect(bridge.sentLog.where((m) => m.contains('"cue":"bell"')).length, 3);
+    expect(s.step.upachara, isNot('aarti'));
+    s.dispose();
+  });
+
   test('watch mode highlights each archana name and closes the curtains with Harivarasanam', () async {
     final d = repo.deities['ayyappa']!;
     final bridge = SanctumBridge();

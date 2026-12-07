@@ -11,6 +11,8 @@ import '../../core/voice/recitation.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../pooja_engine/pooja_session.dart';
 import '../../pooja_engine/sanctum_bridge.dart';
+import '../grantham/chant_player_screen.dart';
+import '../padi/padi_pooja_screen.dart';
 import 'placeholder_sanctum.dart';
 import 'pooja_screen.dart';
 
@@ -86,7 +88,10 @@ class _PoojaSetupBodyState extends State<PoojaSetupBody> {
     // painted plate has not landed yet is never swapped for another god —
     // its pooja runs in the neutral stand-in sanctum below.
     final deity = requested;
-    final mode = _mode ?? (app.elderMode ? PoojaMode.watch : PoojaMode.handsOn);
+    // Founder rule (6 Dec 2026): every god's everyday pooja OPENS in
+    // Darshan (Watch) mode; Hands-on is the devotee's choice, never the
+    // starting point. No last-used mode is persisted for pooja start.
+    final mode = _mode ?? PoojaMode.watch;
     final choices = PoojaChoices.of(app.repo, deity);
     final choice = choices.firstWhere((c) => c.id == _vidhanamId, orElse: () => choices.first);
     final sankalpam = app.sankalpam(deity: deity, vratam: null);
@@ -143,6 +148,52 @@ class _PoojaSetupBodyState extends State<PoojaSetupBody> {
                       style: tt.titleMedium?.copyWith(color: c.id == choice.id ? Colors.white : K.maroon)),
                 ),
                 if (c.id == choice.id) const Icon(Icons.check_circle, color: K.goldSoft),
+              ]),
+            ),
+          ),
+        if (deity.id == 'ayyappa')
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: GoldCard(
+              key: const Key('pooja-choice-padi'),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                fullscreenDialog: true,
+                builder: (_) => PadiPoojaScreen(deity: deity),
+              )),
+              child: Row(children: [
+                const Icon(Icons.stairs_outlined, color: K.maroon),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    BiPair(context.l.padiTitle, context.l2.padiTitle, style: tt.titleMedium?.copyWith(color: K.maroon)),
+                    Bi((l) => l.padiCardDesc, style: tt.bodySmall),
+                  ]),
+                ),
+                const Icon(Icons.chevron_right, color: K.maroon),
+              ]),
+            ),
+          ),
+        // Founder (6 Dec 2026): the 108 Sharanalu get their own entry on
+        // the Ayyappa page itself, beside the Padi card — the song version
+        // only (the spoken Sharanu Ghosha was removed the same day).
+        if (deity.id == 'ayyappa')
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: GoldCard(
+              key: const Key('pooja-choice-sharanalu'),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => const ChantPlayerScreen(stotraId: 'ayyappa_saranam_108'),
+              )),
+              child: Row(children: [
+                const Icon(Icons.music_note_outlined, color: K.maroon),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    BiPair(context.l.sharanaluTitle, context.l2.sharanaluTitle, style: tt.titleMedium?.copyWith(color: K.maroon)),
+                    Bi((l) => l.sharanaluCardDesc, style: tt.bodySmall),
+                  ]),
+                ),
+                const Icon(Icons.chevron_right, color: K.maroon),
               ]),
             ),
           ),
