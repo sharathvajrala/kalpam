@@ -280,8 +280,8 @@ void main() {
       }
       expect(t['file'], startsWith('assets/audio/guruswamy/$g-'), reason: id);
     }
-    expect(gs.where((t) => (t['id'] as String).startsWith('audio.gs.ayyappa.')).length, 48,
-        reason: 'archana_108 removed (it was step 24 under a second name); +3 on 2 Dec 2026: the spoken pushpam / bell / coconut instructions of the everyday flow; +1: the full 108 Saranam chant track (WS4); +1: the 108 Saranam song version (founder-approved 2 Dec 2026)');
+    expect(gs.where((t) => (t['id'] as String).startsWith('audio.gs.ayyappa.')).length, 75,
+        reason: 'archana_108 removed (it was step 24 under a second name); +3 on 2 Dec 2026: the spoken pushpam / bell / coconut instructions of the everyday flow; +1: the full 108 Saranam chant track (WS4); +1: the 108 Saranam song version (founder-approved 2 Dec 2026); +27 on 6 Dec 2026 (build 1.2.0): the Padi Pooja spoken clips, audio.gs.ayyappa.padi.*');
     expect(gs.any((t) => t['id'] == 'audio.gs.ayyappa.archana_108'), isFalse);
     // Bed gain, named per track in the manifest. The 2 Dec 2026 standard
     // was a uniform 0.04. Founder order 5 Dec 2026 (build 28) supersedes

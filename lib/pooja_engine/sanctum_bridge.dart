@@ -41,7 +41,20 @@ class SanctumCommand {
   String encode(String sessionId, int seq) => jsonEncode({'v': 1, 'session': sessionId, 'seq': seq, 'type': type, ...payload});
 }
 
-enum SanctumEventType { ready, actionDone, progress, fps, error }
+enum SanctumEventType {
+  ready,
+  actionDone,
+  progress,
+  fps,
+  error,
+
+  /// Padi Pooja scene events (project-docs/padi/SCENE-CONTRACT.md): the
+  /// scene built, a step tapped (Hands-on), a step's lamp lit, all 18 lit.
+  padiReady,
+  padiStepTapped,
+  padiStepLit,
+  padiComplete,
+}
 
 String _hex(int argb) => '#${(argb & 0xFFFFFF).toRadixString(16).padLeft(6, '0').toUpperCase()}';
 

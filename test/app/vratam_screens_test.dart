@@ -134,14 +134,15 @@ void main() {
     await t.pump(const Duration(milliseconds: 500));
   });
 
-  testWidgets('five tabs since build 28: Events is the fifth, Groups stays hidden', (t) async {
+  testWidgets('six tabs since 1.2.0: Temples is the sixth, Groups stays hidden', (t) async {
     final state = await boot(t);
     await t.pumpWidget(KalpamApp(state: state));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('tab-3')), findsOneWidget);
     expect(find.byKey(const ValueKey('tab-4')), findsOneWidget);
-    expect(find.byKey(const ValueKey('tab-5')), findsNothing);
+    expect(find.byKey(const ValueKey('tab-5')), findsOneWidget);
     expect(find.text('Groups'), findsNothing);
     expect(find.text('Events'), findsOneWidget);
+    expect(find.text('Temples'), findsOneWidget);
   });
 }

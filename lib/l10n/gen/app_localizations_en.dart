@@ -1332,4 +1332,132 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get elderModeOnboard => 'Larger text and voice guidance?';
+
+  @override
+  String get tabTemples => 'Temples';
+
+  @override
+  String get vratamsTitle => 'Vratams';
+
+  @override
+  String vratamNextPournami(String date) {
+    return 'Next Pournami · $date';
+  }
+
+  @override
+  String get vratamPournamiToday => 'Pournami today';
+
+  @override
+  String get padiTitle => 'Padi Pooja';
+
+  @override
+  String get padiCardDesc =>
+      'The worship of the 18 sacred steps, in Guruswamy\'s voice';
+
+  @override
+  String get padiSankalpam => 'Sankalpam';
+
+  @override
+  String get padiSongPhase => 'The Padi Pooja song';
+
+  @override
+  String get padiSongCredit =>
+      'Padi Pooja song — sung live by the Guruswamy and devotees at the Maha Padi Pooja (Mana Stars broadcast)';
+
+  @override
+  String get padiSkipSong => 'Skip song';
+
+  @override
+  String get padiClosingPhase => 'Closing';
+
+  @override
+  String get padiCompleteMsg => 'Padi Pooja complete — Swamiye Saranam Ayyappa';
+
+  @override
+  String padiTapStepHint(int step) {
+    return 'Tap step $step on the staircase';
+  }
+
+  @override
+  String padiStepLabel(int step) {
+    return 'Step $step of 18';
+  }
+
+  @override
+  String get templesDisclaimer =>
+      'Timings, sevas and prices from each temple\'s official sources. Kalpam lists — it does not organize or book.';
+
+  @override
+  String get templesLoadFailed =>
+      'Temples could not be loaded. Please check your connection.';
+
+  @override
+  String get templesOpenNow => 'Open now';
+
+  @override
+  String get templesDarshanam => 'Darshanam';
+
+  @override
+  String get templesSevas => 'Sevas';
+
+  @override
+  String get templesPrasadam => 'Prasadam';
+
+  @override
+  String get templesGoodToKnow => 'Good to know';
+
+  @override
+  String get templesFree => 'Free';
+
+  @override
+  String get templesSeeOfficial => 'See official site';
+
+  @override
+  String templesVerifiedOn(String date) {
+    return 'Verified on $date';
+  }
+
+  @override
+  String get templesWeekday => 'Weekday';
+
+  @override
+  String get templesWeekendFestival => 'Weekend / festival';
+
+  @override
+  String get templesBookOfficial => 'Book on the official site';
+
+  @override
+  String get templesDarshanHours => 'Darshanam hours';
+
+  @override
+  String get templesDressCode => 'Dress code';
+
+  @override
+  String get templesBestTime => 'Best time to visit';
+
+  @override
+  String get templesCrowdNote => 'Crowds';
+
+  @override
+  String get templesSpecialQuotas => 'Special quotas';
+
+  @override
+  String get templesPerPerson => 'per person';
+
+  @override
+  String get templesPerCouple => 'per couple';
+
+  @override
+  String get templesWaitLabel => 'Typical wait';
+
+  @override
+  String templesDarshanFrom(String price) {
+    return 'Darshan from $price';
+  }
+
+  @override
+  String get doneButton => 'Done';
+
+  @override
+  String get templesClosedNow => 'Closed now';
 }

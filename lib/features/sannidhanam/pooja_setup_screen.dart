@@ -11,6 +11,7 @@ import '../../core/voice/recitation.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../pooja_engine/pooja_session.dart';
 import '../../pooja_engine/sanctum_bridge.dart';
+import '../padi/padi_pooja_screen.dart';
 import 'placeholder_sanctum.dart';
 import 'pooja_screen.dart';
 
@@ -143,6 +144,28 @@ class _PoojaSetupBodyState extends State<PoojaSetupBody> {
                       style: tt.titleMedium?.copyWith(color: c.id == choice.id ? Colors.white : K.maroon)),
                 ),
                 if (c.id == choice.id) const Icon(Icons.check_circle, color: K.goldSoft),
+              ]),
+            ),
+          ),
+        if (deity.id == 'ayyappa')
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: GoldCard(
+              key: const Key('pooja-choice-padi'),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                fullscreenDialog: true,
+                builder: (_) => PadiPoojaScreen(deity: deity),
+              )),
+              child: Row(children: [
+                const Icon(Icons.stairs_outlined, color: K.maroon),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    BiPair(context.l.padiTitle, context.l2.padiTitle, style: tt.titleMedium?.copyWith(color: K.maroon)),
+                    Bi((l) => l.padiCardDesc, style: tt.bodySmall),
+                  ]),
+                ),
+                const Icon(Icons.chevron_right, color: K.maroon),
               ]),
             ),
           ),

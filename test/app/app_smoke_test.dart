@@ -84,8 +84,13 @@ void main() {
     expect(state.gotra, 'Bharadwaja');
     expect(state.dayGodMode, isFalse);
     expect(state.deity.id, 'ayyappa');
-    expect(find.byKey(const ValueKey('my-god'), skipOffstage: false), findsOneWidget);
     expect(find.textContaining('48 days to Makara Jyothi'), findsOneWidget);
+    // The permanent Vratams section (1.2.0) sits between the flagship card
+    // and My God, so My God is one scroll down the Today list now (and the
+    // flagship card unbuilds once scrolled away — assert it first).
+    await t.scrollUntilVisible(find.byKey(const ValueKey('my-god')), 200);
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('my-god'), skipOffstage: false), findsOneWidget);
     await t.scrollUntilVisible(find.byKey(const ValueKey('panchang-strip')), 300);
     expect(find.byKey(const ValueKey('panchang-strip')), findsOneWidget);
   });

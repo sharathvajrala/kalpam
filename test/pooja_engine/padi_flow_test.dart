@@ -1,0 +1,210 @@
+// Build 1.2.0 WS2: the Padi Pooja wiring — the 35-entry sequence of
+// PADI-SPOKEN-RENDER-LIST.md (27 Guruswamy renders + 6 reuses + the name
+// mechanism + the interim avahanam reuse), bound to the scene contract's
+// phases and step messages, in both modes.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kalpam/features/padi/padi_flow.dart';
+import 'package:kalpam/pooja_engine/sanctum_bridge.dart';
+
+class _Rig {
+  final played = <String>[];
+  final sent = <SanctumCommand>[];
+  final spoken = <String>[];
+  late final PadiFlowController flow = PadiFlowController(
+    playClip: (id) async => played.add(id),
+    send: sent.add,
+    sayName: (line) async => spoken.add(line),
+    devoteeName: 'Sharath',
+    gotram: 'Bharadwaja',
+    timeScale: 0.001,
+  );
+
+  List<String> get phases => [for (final c in sent.where((c) => c.type == 'padiPhase')) '${c.payload['phase']}${c.payload['step'] != null ? ':${c.payload['step']}' : ''}'];
+  List<int> get completedSteps => [for (final c in sent.where((c) => c.type == 'padiCompleteStep')) c.payload['step'] as int];
+}
+
+void main() {
+  test('darshan: the whole 35-entry sequence plays in order, phases and step messages bound', () async {
+    final r = _Rig();
+    r.flow.setHandsOn(false);
+    await r.flow.start();
+    expect(r.flow.phase, PadiPhase.done);
+    expect(r.flow.litCount, 18);
+    expect(r.played, [
+      PadiClips.opening,
+      PadiClips.ganapatiInstr, PadiClips.ganapatiDhyanam, PadiClips.sankalpam05a, PadiClips.sankalpamPrompt,
+      // (name pause — no clip)
+      PadiClips.sankalpam05b, PadiClips.avahanamInstr, PadiClips.avahanamInterim, PadiClips.stepsInstr,
+      for (var n = 1; n <= 18; n++) ...[PadiClips.salutation(n), PadiClips.stepAction],
+      PadiClips.song,
+      PadiClips.ghoshaInstr, PadiClips.sharanaGhosha, PadiClips.harivarasanam, PadiClips.aarathiInstr, PadiClips.neerajanam, PadiClips.closing,
+    ]);
+    expect(r.phases, [
+      'opening', 'sankalpam',
+      for (var n = 1; n <= 18; n++) 'step:$n',
+      'song', 'closing',
+    ]);
+    expect(r.completedSteps, [for (var n = 1; n <= 18; n++) n]);
+    // The name mechanism spoke the devotee's own line in the pause.
+    expect(r.spoken, ['Bharadwaja గోత్రోద్భవస్య Sharath నామధేయస్య']);
+    r.flow.dispose();
+  });
+
+  test('hands-on: each step waits for its tap; a wrong-step tap is ignored', () async {
+    final r = _Rig();
+    final done = r.flow.start();
+    // Let the flow reach step 1's tap wait.
+    for (var i = 0; i < 50 && !r.flow.awaitingTap; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 2));
+    }
+    expect(r.flow.awaitingTap, isTrue);
+    expect(r.flow.currentStep, 1);
+    expect(r.played.last, PadiClips.stepAction, reason: 'salutation then action instruction, then the tap');
+    r.flow.onEvent(const SanctumEvent(SanctumEventType.padiStepTapped, value: 2));
+    await Future<void>.delayed(const Duration(milliseconds: 5));
+    expect(r.flow.awaitingTap, isTrue, reason: 'step 2 is not the active step');
+    expect(r.completedSteps, isEmpty);
+    // Drive all 18 taps (with their lit confirmations).
+    for (var n = 1; n <= 18; n++) {
+      for (var i = 0; i < 50 && !r.flow.awaitingTap; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 2));
+      }
+      expect(r.flow.currentStep, n);
+      r.flow.onEvent(SanctumEvent(SanctumEventType.padiStepTapped, value: n.toDouble()));
+      for (var i = 0; i < 50 && r.flow.litCount < n; i++) {
+        r.flow.onEvent(SanctumEvent(SanctumEventType.padiStepLit, value: n.toDouble()));
+        await Future<void>.delayed(const Duration(milliseconds: 2));
+      }
+      expect(r.flow.litCount, n);
+    }
+    await done;
+    expect(r.flow.phase, PadiPhase.done);
+    r.flow.dispose();
+  });
+
+  test('switching to Darshan mid-step releases the tap wait (the contract clears a pending tap)', () async {
+    final r = _Rig();
+    final done = r.flow.start();
+    for (var i = 0; i < 50 && !r.flow.awaitingTap; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 2));
+    }
+    expect(r.flow.awaitingTap, isTrue);
+    r.flow.setHandsOn(false);
+    await done;
+    expect(r.flow.phase, PadiPhase.done);
+    expect(r.sent.any((c) => c.type == 'padiMode' && c.payload['mode'] == 'darshan'), isTrue);
+    r.flow.dispose();
+  });
+
+  test('no name and gotram: the pause still runs, nothing is spoken, the flow completes', () async {
+    final played = <String>[];
+    final flow = PadiFlowController(
+      playClip: (id) async => played.add(id),
+      send: (_) {},
+      sayName: (line) async => fail('no line may be spoken without name+gotram'),
+      timeScale: 0.001,
+    );
+    flow.setHandsOn(false);
+    await flow.start();
+    expect(flow.phase, PadiPhase.done);
+    expect(flow.sankalpamNameLine, 'మీ గోత్రం, మీ పేరు చెప్పండి');
+    flow.dispose();
+  });
+
+  test('song not in the bundle: no song phase, no stall, closing still complete', () async {
+    final played = <String>[];
+    final phases = <String>[];
+    final flow = PadiFlowController(
+      playClip: (id) async => played.add(id),
+      send: (c) {
+        if (c.type == 'padiPhase') phases.add(c.payload['phase'] as String);
+      },
+      songAvailable: false,
+      timeScale: 0.001,
+    );
+    flow.setHandsOn(false);
+    await flow.start();
+    expect(flow.phase, PadiPhase.done);
+    expect(played, isNot(contains(PadiClips.song)));
+    expect(phases, isNot(contains('song')));
+    flow.dispose();
+  });
+
+  test('the song is skippable', () async {
+    var songFinished = false;
+    final flow = PadiFlowController(
+      playClip: (id) async {
+        if (id == PadiClips.song) {
+          await Future<void>.delayed(const Duration(seconds: 30));
+          songFinished = true;
+        }
+      },
+      send: (_) {},
+      stopClip: () {},
+      timeScale: 0.001,
+    );
+    flow.setHandsOn(false);
+    final done = flow.start();
+    for (var i = 0; i < 100 && flow.phase != PadiPhase.song; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 2));
+    }
+    expect(flow.phase, PadiPhase.song);
+    flow.skipSong();
+    await done;
+    expect(flow.phase, PadiPhase.done);
+    expect(songFinished, isFalse, reason: 'the skip ended the song phase without waiting for the recording');
+    flow.dispose();
+  });
+
+  test('manifest: the 27 Padi clips and the song are registered, with files, measured durations and hashes', () {
+    final m = jsonDecode(File('assets/audio/manifest.json').readAsStringSync()) as Map<String, dynamic>;
+    final tracks = {for (final t in (m['tracks'] as List).cast<Map<String, dynamic>>()) t['id'] as String: t};
+    const expectedDur = {
+      'instr_opening': 8.13, 'instr_ganapati': 6.75, 'sankalpam_05b': 30.43, 'instr_avahanam': 6.75,
+      'instr_steps': 8.64, 'instr_step_action': 5.47, 'instr_ghosha': 5.18, 'instr_aarathi': 4.51, 'instr_closing': 5.86,
+    };
+    var total = 0.0;
+    for (final e in expectedDur.entries) {
+      final t = tracks['audio.gs.ayyappa.padi.${e.key}'];
+      expect(t, isNotNull, reason: e.key);
+      expect(File(t!['file'] as String).existsSync(), isTrue, reason: e.key);
+      expect((t['duration_sec'] as num).toDouble(), closeTo(e.value, 0.06), reason: e.key);
+      expect((t['sha256_mp3_prefix'] as String).length, 16, reason: e.key);
+      expect(t['pending'], isNot(true), reason: e.key);
+      total += e.value;
+    }
+    for (var n = 1; n <= 18; n++) {
+      final id = 'audio.gs.ayyappa.padi.step_${n.toString().padLeft(2, '0')}_salutation';
+      final t = tracks[id];
+      expect(t, isNotNull, reason: id);
+      expect(File(t!['file'] as String).existsSync(), isTrue, reason: id);
+      total += (t['duration_sec'] as num).toDouble();
+    }
+    expect(total, closeTo(202.9, 1.0), reason: 'the render batch totalled 202.9 s');
+    final song = tracks['audio.padi.song']!;
+    expect(song['bundle'], isNot(false), reason: 'the Mana Stars permission landed 6 Dec 2026 — the song ships');
+    expect(File(song['file'] as String).existsSync(), isTrue);
+    expect(File(song['file'] as String).lengthSync(), 2080656);
+    expect(song['license'], contains('permission confirmed by the founder'));
+    expect(song['license'], contains('Mana Stars broadcast'));
+  });
+
+  test('step anchors are the contract\'s, in order', () {
+    expect(padiSteps.map((s) => s.anchor).toList(), [
+      for (var n = 1; n <= 5; n++) 'padi_step_${n.toString().padLeft(2, '0')}_panchendriya_$n',
+      for (var n = 6; n <= 13; n++) 'padi_step_${n.toString().padLeft(2, '0')}_ashtaraga_${n - 5}',
+      for (var n = 14; n <= 16; n++) 'padi_step_${n.toString().padLeft(2, '0')}_triguna_${n - 13}',
+      'padi_step_17_vidya',
+      'padi_step_18_avidya',
+    ]);
+    // Every meaning is bilingual-complete (the Dwarapalak rule for data).
+    for (final s in padiSteps) {
+      expect(s.meaning.en, isNotEmpty);
+      expect(s.meaning.of('te'), isNotEmpty);
+      expect(s.meaning.of('te'), isNot(s.meaning.en));
+    }
+  });
+}

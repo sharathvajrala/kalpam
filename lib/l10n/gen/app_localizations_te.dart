@@ -1330,4 +1330,130 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get elderModeOnboard => 'పెద్ద అక్షరాలు, వాయిస్ మార్గదర్శనం కావాలా?';
+
+  @override
+  String get tabTemples => 'ఆలయాలు';
+
+  @override
+  String get vratamsTitle => 'వ్రతాలు';
+
+  @override
+  String vratamNextPournami(String date) {
+    return 'తదుపరి పౌర్ణమి · $date';
+  }
+
+  @override
+  String get vratamPournamiToday => 'నేడు పౌర్ణమి';
+
+  @override
+  String get padiTitle => 'పది పూజ';
+
+  @override
+  String get padiCardDesc => 'గురుస్వామి గొంతుతో 18 పవిత్ర మెట్ల పూజ';
+
+  @override
+  String get padiSankalpam => 'సంకల్పం';
+
+  @override
+  String get padiSongPhase => 'పది పూజ పాట';
+
+  @override
+  String get padiSongCredit =>
+      'పది పూజ పాట — మహా పది పూజలో గురుస్వామి, భక్తులు ప్రత్యక్షంగా పాడినది (మన స్టార్స్ ప్రసారం)';
+
+  @override
+  String get padiSkipSong => 'పాట దాటవేయండి';
+
+  @override
+  String get padiClosingPhase => 'ముగింపు';
+
+  @override
+  String get padiCompleteMsg => 'పది పూజ పూర్తయింది — స్వామియే శరణం అయ్యప్పా';
+
+  @override
+  String padiTapStepHint(int step) {
+    return 'మెట్లపై $stepవ మెట్టును తాకండి';
+  }
+
+  @override
+  String padiStepLabel(int step) {
+    return '18 మెట్లలో $stepవది';
+  }
+
+  @override
+  String get templesDisclaimer =>
+      'సమయాలు, సేవలు, ధరలు ప్రతి ఆలయ అధికారిక మూలాల నుండి. కల్పం జాబితా మాత్రమే ఇస్తుంది — నిర్వహించదు, బుక్ చేయదు.';
+
+  @override
+  String get templesLoadFailed => 'ఆలయాలు లోడ్ కాలేదు. మీ కనెక్షన్ చూడండి.';
+
+  @override
+  String get templesOpenNow => 'ఇప్పుడు తెరిచి ఉంది';
+
+  @override
+  String get templesDarshanam => 'దర్శనం';
+
+  @override
+  String get templesSevas => 'సేవలు';
+
+  @override
+  String get templesPrasadam => 'ప్రసాదం';
+
+  @override
+  String get templesGoodToKnow => 'తెలుసుకోవలసినవి';
+
+  @override
+  String get templesFree => 'ఉచితం';
+
+  @override
+  String get templesSeeOfficial => 'అధికారిక సైట్ చూడండి';
+
+  @override
+  String templesVerifiedOn(String date) {
+    return '$dateన ధృవీకించబడింది';
+  }
+
+  @override
+  String get templesWeekday => 'వారపు రోజులు';
+
+  @override
+  String get templesWeekendFestival => 'వారాంతం / పండుగ';
+
+  @override
+  String get templesBookOfficial => 'అధికారిక సైట్లో బుక్ చేయండి';
+
+  @override
+  String get templesDarshanHours => 'దర్శన సమయాలు';
+
+  @override
+  String get templesDressCode => 'వస్త్రధారణ నియమం';
+
+  @override
+  String get templesBestTime => 'దర్శనానికి మంచి సమయం';
+
+  @override
+  String get templesCrowdNote => 'రద్దీ';
+
+  @override
+  String get templesSpecialQuotas => 'ప్రత్యేక కోటాలు';
+
+  @override
+  String get templesPerPerson => 'ఒక్కరికి';
+
+  @override
+  String get templesPerCouple => 'జంటకు';
+
+  @override
+  String get templesWaitLabel => 'సాధారణ నిరీక్షణ సమయం';
+
+  @override
+  String templesDarshanFrom(String price) {
+    return '$price నుండి దర్శనం';
+  }
+
+  @override
+  String get doneButton => 'పూర్తయింది';
+
+  @override
+  String get templesClosedNow => 'ఇప్పుడు మూసి ఉంది';
 }

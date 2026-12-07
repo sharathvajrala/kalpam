@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
 import '../../app/app_scope.dart';
+import '../../app/app_state.dart';
 import '../../app/theme.dart';
 import '../../core/content/models.dart';
 import '../../core/flagship/flagship_engine.dart';
@@ -42,6 +43,8 @@ class TodayScreen extends StatelessWidget {
           const AyyappaPoojaTile(),
           const SizedBox(height: 14),
           if (hero != null) FlagshipHero(state: hero),
+          const SizedBox(height: 14),
+          const _VratamsSection(),
           const SizedBox(height: 14),
           const MyGodCard(),
           const SizedBox(height: 14),
@@ -637,6 +640,107 @@ class AyyappaPoojaTile extends StatelessWidget {
         ),
         const Icon(Icons.chevron_right, color: K.maroon, size: 30),
       ]),
+    );
+  }
+}
+
+// ------------------------------------------------------------- vratams
+
+/// The permanent Vratams section (build 1.2.0, the Satyanarayana fix):
+/// every vratam in the app, listed on Today ALL year — a vratam must be
+/// findable and startable from a cold start on an ordinary day, not only
+/// while its season card holds the flagship spot (founder, 6 Dec 2026:
+/// the vratam shipped in 1.1.0 but had no door outside Dec 21–25). The
+/// flagship season card above keeps its own behaviour; this section is
+/// the always-open door. Satyanarayana's row carries its next occasion
+/// from the app's own panchangam (the next Pournami).
+class _VratamsSection extends StatelessWidget {
+  const _VratamsSection();
+
+  /// The next day (from today, within 40 days) whose panchangam touches
+  /// Pournami (tithi 15), or null if none computes.
+  static DateTime? nextPournami(AppState app) {
+    var d = app.today;
+    for (var i = 0; i < 40; i++) {
+      if (app.panchangFor(d).tithisInDay.contains(15)) return d;
+      d = d.add(const Duration(days: 1));
+    }
+    return null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final tt = Theme.of(context).textTheme;
+    // Recurring / single-day vratams first (Satyanarayana leads), then the
+    // mala deekshas — stable within each kind by pack order.
+    final vratams = app.repo.vratams.values.toList()
+      ..sort((a, b) {
+        final ka = a.kind == VratamKind.mala ? 1 : 0;
+        final kb = b.kind == VratamKind.mala ? 1 : 0;
+        return ka.compareTo(kb);
+      });
+    if (vratams.isEmpty) return const SizedBox.shrink();
+    return GoldCard(
+      key: const ValueKey('today-vratams'),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          const Icon(Icons.auto_stories_outlined, color: K.maroon, size: 20),
+          const SizedBox(width: 8),
+          Bi((l) => l.vratamsTitle, style: tt.titleMedium?.copyWith(color: K.maroon)),
+        ]),
+        for (final (i, v) in vratams.indexed) ...[
+          if (i > 0) const Divider(height: 1),
+          _VratamRow(vratam: v, pournami: v.id == 'satyanarayana' ? nextPournami(app) : null),
+        ],
+      ]),
+    );
+  }
+}
+
+class _VratamRow extends StatelessWidget {
+  const _VratamRow({required this.vratam, required this.pournami});
+  final VratamPack vratam;
+  final DateTime? pournami;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final l = context.l;
+    final tt = Theme.of(context).textTheme;
+    final record = app.deekshas[vratam.id];
+    final joined = record != null && !record.isFinished(app.today);
+    final deity = app.repo.deities[vratam.deityId] ?? vratam.sanctumHost;
+    final subtitle = vratam.id == 'satyanarayana'
+        ? (pournami == null
+            ? context.t(vratam.summary)
+            : (pournami == app.today ? l.vratamPournamiToday : l.vratamNextPournami(fmtDate(context, pournami!))))
+        : (record != null && joined ? l.dayOf(record.dayNumber(app.today), record.totalDays) : l.joinDaysStandard(vratam.defaultDays));
+    return InkWell(
+      key: ValueKey('vratam-row-${vratam.id}'),
+      onTap: () async {
+        // The hero's join flow, unchanged: joining asks days + check-in
+        // time first, then the vratam opens at its tracker.
+        if (!joined && !await showJoinVratamSheet(context, vratam)) return;
+        if (!context.mounted) return;
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => VratamScreen(vratamId: vratam.id, initialTab: VratamTab.tracker)));
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: Row(children: [
+          if (deity != null) DeityAvatar(deity: deity, size: 44) else const Icon(Icons.temple_hindu_outlined, color: K.maroon, size: 34),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              BiL(vratam.name, style: tt.titleMedium?.copyWith(color: K.maroon)),
+              const SizedBox(height: 2),
+              Text(subtitle, style: tt.bodySmall?.copyWith(color: K.saffron), maxLines: 2, overflow: TextOverflow.ellipsis),
+            ]),
+          ),
+          const Icon(Icons.chevron_right, color: K.maroon),
+        ]),
+      ),
     );
   }
 }
