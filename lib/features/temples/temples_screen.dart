@@ -97,10 +97,6 @@ class _TemplesScreenState extends State<TemplesScreen> {
   }
 }
 
-/// Plate fallbacks for temples whose feed entry has no licensed photo
-/// yet (Tirumala): the god's own sanctum plate from the app.
-const _plateFallback = {'tirumala': 'assets/plates/venkateswara.jpg'};
-
 class _TempleCard extends StatelessWidget {
   const _TempleCard({required this.temple, required this.now});
   final Temple temple;
@@ -117,18 +113,20 @@ class _TempleCard extends StatelessWidget {
     return Card(
       key: ValueKey('temple-card-${temple.id}'),
       clipBehavior: Clip.antiAlias,
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      elevation: 4,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
       child: InkWell(
         onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => TempleDetailScreen(temple: temple))),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          SizedBox(height: 170, width: double.infinity, child: _hero(context)),
+          SizedBox(height: 218, width: double.infinity, child: _hero(context, open: open, wait: wait)),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              BiL(temple.name, style: tt.titleMedium?.copyWith(color: K.maroon, fontWeight: FontWeight.w700)),
+              BiL(temple.name, style: tt.titleLarge?.copyWith(color: K.maroon, fontWeight: FontWeight.w800)),
               const SizedBox(height: 2),
-              Text('${context.t(temple.city)} · ${context.t(temple.state)}', style: tt.bodySmall?.copyWith(color: K.saffron)),
+              Text('${context.t(temple.city)} · ${context.t(temple.state)}', style: tt.bodySmall?.copyWith(color: K.saffron, fontWeight: FontWeight.w600)),
+              const SizedBox(height: 4),
+              Text(context.t(temple.famousFor), style: tt.bodyMedium?.copyWith(color: K.inkSoft), maxLines: 2, overflow: TextOverflow.ellipsis),
               if (season != null) ...[
                 const SizedBox(height: 10),
                 Container(
@@ -139,19 +137,10 @@ class _TempleCard extends StatelessWidget {
                   child: Text(context.t(season), style: tt.bodySmall?.copyWith(color: K.maroonDeep, fontWeight: FontWeight.w600), maxLines: 3, overflow: TextOverflow.ellipsis),
                 ),
               ],
-              const SizedBox(height: 10),
-              Wrap(spacing: 8, runSpacing: 8, children: [
-                if (open != null)
-                  _chip(
-                    context,
-                    open ? Icons.check_circle_outline : Icons.schedule_outlined,
-                    open ? l.templesOpenNow : l.templesClosedNow,
-                    highlight: open,
-                  ),
-                if (wait != null) _chip(context, Icons.hourglass_bottom_outlined, '${l.templesWaitLabel}: ${context.t(wait.weekday)}'),
-                if (from != null)
-                  _chip(context, Icons.confirmation_number_outlined, from == 0 ? l.templesFree : l.templesDarshanFrom('₹$from')),
-              ]),
+              if (from != null) ...[
+                const SizedBox(height: 10),
+                _chip(context, Icons.confirmation_number_outlined, from == 0 ? l.templesFree : l.templesDarshanFrom('₹$from')),
+              ],
             ]),
           ),
         ]),
@@ -159,38 +148,80 @@ class _TempleCard extends StatelessWidget {
     );
   }
 
-  Widget _hero(BuildContext context) {
+  /// The tall photo with a deepening scrim at its foot and the live
+  /// status as frosted-glass chips over the photo (mockup v2). A temple
+  /// whose photo is missing or fails to load gets the designed gradient
+  /// hero with the gopuram glyph — never a deity plate (founder ruling,
+  /// 7 Dec 2026: the display picture is the temple, not the god).
+  Widget _hero(BuildContext context, {required bool? open, required WaitTime? wait}) {
+    final l = context.l;
+    return Stack(fit: StackFit.expand, children: [
+      _heroPhoto(context),
+      const DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Color(0xB33E0A17)], stops: [0.55, 1]),
+        ),
+      ),
+      Positioned(
+        left: 12,
+        right: 12,
+        bottom: 12,
+        child: Wrap(spacing: 8, runSpacing: 8, children: [
+          if (open != null)
+            _glassChip(open ? Icons.check_circle_outline : Icons.schedule_outlined, open ? l.templesOpenNow : l.templesClosedNow),
+          if (wait != null) _glassChip(Icons.hourglass_bottom_outlined, '${l.templesWaitLabel}: ${context.t(wait.weekday)}'),
+        ]),
+      ),
+    ]);
+  }
+
+  Widget _heroPhoto(BuildContext context) {
     final url = temple.heroImage;
     if (url != null) {
       return Image.network(
         url,
         fit: BoxFit.cover,
-        errorBuilder: (_, _, _) => _heroFallback(context),
-        loadingBuilder: (c, child, p) => p == null ? child : _heroFallback(context),
+        errorBuilder: (_, _, _) => _gradientHero(),
+        loadingBuilder: (c, child, p) => p == null ? child : _gradientHero(),
       );
     }
-    return _heroFallback(context);
+    return _gradientHero();
   }
 
-  Widget _heroFallback(BuildContext context) {
-    final plate = _plateFallback[temple.id];
-    if (plate != null) {
-      return Image.asset(plate, fit: BoxFit.cover, errorBuilder: (_, _, _) => _gradientHero(context));
-    }
-    return _gradientHero(context);
-  }
-
-  Widget _gradientHero(BuildContext context) => Container(
+  Widget _gradientHero() => Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [K.maroonDeep, K.maroon, K.saffron]),
         ),
-        child: Center(child: Icon(Icons.temple_hindu_outlined, color: K.goldSoft.withValues(alpha: 0.8), size: 64)),
+        child: Stack(children: [
+          Positioned(
+            right: -18,
+            bottom: -22,
+            child: Icon(Icons.temple_hindu_outlined, color: K.goldSoft.withValues(alpha: 0.18), size: 170),
+          ),
+          Center(child: Icon(Icons.temple_hindu_outlined, color: K.goldSoft.withValues(alpha: 0.9), size: 68)),
+        ]),
       );
 
-  Widget _chip(BuildContext context, IconData icon, String label, {bool highlight = false}) => Container(
+  Widget _glassChip(IconData icon, String label) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
-          color: highlight ? K.gold.withValues(alpha: 0.22) : K.card,
+          color: Colors.white.withValues(alpha: 0.16),
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.4)),
+        ),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(icon, size: 14, color: Colors.white),
+          const SizedBox(width: 5),
+          Flexible(
+            child: Text(label, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white), maxLines: 1, overflow: TextOverflow.ellipsis),
+          ),
+        ]),
+      );
+
+  Widget _chip(BuildContext context, IconData icon, String label) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        decoration: BoxDecoration(
+          color: K.card,
           borderRadius: BorderRadius.circular(999),
           border: Border.all(color: K.gold.withValues(alpha: 0.7)),
         ),

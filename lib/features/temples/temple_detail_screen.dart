@@ -53,6 +53,7 @@ class TempleDetailScreen extends StatelessWidget {
               ]),
             ),
           ),
+          if (temple.nextSeva(templeLocalNow()) case final next?) SliverToBoxAdapter(child: _nextSevaStrip(context, next)),
           for (final (id, label, body) in sections)
             SliverToBoxAdapter(
               child: Padding(
@@ -73,6 +74,40 @@ class TempleDetailScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  /// The gold Next Seva strip (mockup v2): the next seva to begin by
+  /// the temple's own published start times, with its time as published.
+  Widget _nextSevaStrip(BuildContext context, ({Seva seva, bool tomorrow}) next) {
+    final tt = Theme.of(context).textTheme;
+    final seva = next.seva;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+      child: Container(
+        key: const Key('temple-next-seva'),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(colors: [K.goldBright, K.gold]),
+          borderRadius: BorderRadius.circular(14),
+          boxShadow: [BoxShadow(color: K.gold.withValues(alpha: 0.35), blurRadius: 10, offset: const Offset(0, 3))],
+        ),
+        child: Row(children: [
+          const Icon(Icons.notifications_active_outlined, color: K.maroonDeep, size: 20),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(context.l.templesNextSeva, style: tt.labelMedium?.copyWith(color: K.maroonDeep, fontWeight: FontWeight.w800, letterSpacing: 0.4)),
+              Text(
+                '${context.t(seva.name)}${seva.time != null ? ' · ${context.t(seva.time!)}' : ''}',
+                style: tt.bodyMedium?.copyWith(color: K.maroonDeep, fontWeight: FontWeight.w700),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ]),
+          ),
+        ]),
       ),
     );
   }
@@ -103,6 +138,8 @@ class TempleDetailScreen extends StatelessWidget {
           Wrap(spacing: 8, runSpacing: 8, children: [
             if (open != null) _glassChip(open ? Icons.check_circle_outline : Icons.schedule_outlined, open ? context.l.templesOpenNow : context.l.templesClosedNow),
             if (wait != null) _glassChip(Icons.hourglass_bottom_outlined, '${context.l.templesWaitLabel}: ${context.t(wait.weekday)}'),
+            if (temple.darshanFromINR != null)
+              _glassChip(Icons.confirmation_number_outlined, temple.darshanFromINR == 0 ? context.l.templesFree : context.l.templesDarshanFrom('₹${temple.darshanFromINR}')),
             if (temple.imageCredit != null) _glassChip(Icons.photo_camera_outlined, temple.imageCredit!),
           ]),
         ]),
@@ -125,15 +162,22 @@ class TempleDetailScreen extends StatelessWidget {
     if (url != null) {
       return Image.network(url, fit: BoxFit.cover, errorBuilder: (_, _, _) => _gradientHero());
     }
-    if (temple.id == 'tirumala') {
-      return Image.asset('assets/plates/venkateswara.jpg', fit: BoxFit.cover, errorBuilder: (_, _, _) => _gradientHero());
-    }
     return _gradientHero();
   }
 
+  /// The designed fallback hero: temple gradient + gopuram glyph. A
+  /// missing photo never falls back to a deity plate (founder ruling,
+  /// 7 Dec 2026: the display picture is the temple, not the god).
   Widget _gradientHero() => Container(
         decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [K.maroonDeep, K.maroon, K.saffron])),
-        child: const Center(child: Icon(Icons.temple_hindu_outlined, color: K.goldSoft, size: 72)),
+        child: Stack(children: [
+          Positioned(
+            right: -18,
+            bottom: -22,
+            child: Icon(Icons.temple_hindu_outlined, color: K.goldSoft.withValues(alpha: 0.18), size: 190),
+          ),
+          const Center(child: Icon(Icons.temple_hindu_outlined, color: K.goldSoft, size: 76)),
+        ]),
       );
 
   // ---------------------------------------------------------- darshanam

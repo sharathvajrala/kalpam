@@ -1467,4 +1467,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get templesClosedNow => 'Closed now';
+
+  @override
+  String get templesNextSeva => 'Next Seva';
+
+  @override
+  String get granthamCardDesc =>
+      'Stotras, sahasranamams and daily parayanam — the sacred library';
 }

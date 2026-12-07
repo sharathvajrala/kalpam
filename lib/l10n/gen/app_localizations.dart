@@ -2641,6 +2641,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Closed now'**
   String get templesClosedNow;
+
+  /// No description provided for @templesNextSeva.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Seva'**
+  String get templesNextSeva;
+
+  /// No description provided for @granthamCardDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Stotras, sahasranamams and daily parayanam — the sacred library'**
+  String get granthamCardDesc;
 }
 
 class _AppLocalizationsDelegate

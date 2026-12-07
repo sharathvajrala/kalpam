@@ -1463,4 +1463,11 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get templesClosedNow => 'ఇప్పుడు మూసి ఉంది';
+
+  @override
+  String get templesNextSeva => 'తదుపరి సేవ';
+
+  @override
+  String get granthamCardDesc =>
+      'స్తోత్రాలు, సహస్రనామాలు, రోజువారీ పారాయణం — పవిత్ర గ్రంథాలయం';
 }

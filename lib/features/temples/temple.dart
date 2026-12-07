@@ -202,6 +202,48 @@ class Temple {
     return null;
   }
 
+  /// Start-of-window times (minutes past midnight) published in a
+  /// seva's time text: the first clock time of each comma/and-separated
+  /// segment ("05:30–06:00, 09:00–10:00" gives 05:30 and 09:00).
+  static List<int> _sevaStarts(String timeEn) {
+    final out = <int>[];
+    for (final seg in timeEn.split(RegExp(r',|\band\b'))) {
+      final m = RegExp(r'(\d{1,2}):(\d{2})\s*([AaPp][Mm])?').firstMatch(seg);
+      if (m == null) continue;
+      var h = int.parse(m.group(1)!);
+      final min = int.parse(m.group(2)!);
+      final mer = m.group(3)?.toUpperCase();
+      if (mer != null) {
+        if (h == 12) h = 0;
+        if (mer == 'PM') h += 12;
+      }
+      if (h > 23 || min > 59) continue;
+      out.add(h * 60 + min);
+    }
+    return out;
+  }
+
+  /// The next seva to begin, from the start times the temple itself
+  /// publishes: the earliest start still ahead today at temple-local
+  /// [now]; when today's sevas are all done, the earliest tomorrow
+  /// (flagged). Null when no seva publishes a parseable start time —
+  /// the app shows no strip rather than guessing.
+  ({Seva seva, bool tomorrow})? nextSeva(DateTime now) {
+    final at = now.hour * 60 + now.minute;
+    ({Seva seva, int start})? later, earliest;
+    for (final s in sevas) {
+      final time = s.time;
+      if (time == null) continue;
+      for (final start in _sevaStarts(time.en)) {
+        if (earliest == null || start < earliest.start) earliest = (seva: s, start: start);
+        if (start > at && (later == null || start < later.start)) later = (seva: s, start: start);
+      }
+    }
+    if (later != null) return (seva: later.seva, tomorrow: false);
+    if (earliest != null) return (seva: earliest.seva, tomorrow: true);
+    return null;
+  }
+
   static const _weekdayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
   /// Parses a plain weekday spec ("Daily", "All days", "Monday, Tuesday",
