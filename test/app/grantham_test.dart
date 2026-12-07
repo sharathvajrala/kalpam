@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kalpam/app/app.dart';
 import 'package:kalpam/app/app_state.dart';
+import 'package:kalpam/features/grantham/grantham_screen.dart';
 import 'package:kalpam/core/audio/audio_manifest.dart';
 import 'package:kalpam/core/audio/kalpam_audio.dart';
 import 'package:kalpam/core/content/pack_repository.dart';
@@ -31,6 +32,15 @@ Future<AppState> _app(WidgetTester t, {String deity = 'ayyappa', String at = '20
   SharedPreferences.setMockInitialValues({'onboarded': true, 'lang': 'en', 'deity': deity, 'godPinned': true, 'city': 'hyderabad'});
   final repo = await t.runAsync(() => PackRepository.load((p) => File(p).readAsString()));
   return AppState(repo: repo!, prefs: await SharedPreferences.getInstance(), clock: () => DateTime.parse(at));
+}
+
+
+/// Grantham is reached through the Bhajans tab's entry card (1.1.1).
+Future<void> _openGrantham(WidgetTester t) async {
+  expect(find.byKey(const ValueKey('bhajans-grantham-entry')), findsOneWidget, reason: 'the Grantham door sits at the top of Bhajans');
+  await t.tap(find.byKey(const ValueKey('bhajans-grantham-entry')));
+  await t.pumpAndSettle();
+  expect(find.byType(GranthamScreen), findsOneWidget, reason: 'the library opened');
 }
 
 Future<void> _open(WidgetTester t, String key) async {
@@ -68,9 +78,10 @@ void main() {
     // This test previously asserted the 12-line sample state (Sample
     // flag, voice-coming chip, no chant play); that state is gone.
     final state = await _app(t);
-    KalpamShell.tabIndex.value = 2;
+    KalpamShell.tabIndex.value = 2; // Bhajans — Grantham lives inside it since 1.1.1
     await t.pumpWidget(KalpamApp(state: state));
     await t.pumpAndSettle();
+    await _openGrantham(t);
     // The tile offers play because the full chant recording is real.
     expect(find.byKey(const ValueKey('stotra-play-ayyappa_saranam_108')), findsWidgets);
     await t.tap(find.byKey(const ValueKey('stotra-ayyappa_saranam_108')).last);
@@ -102,9 +113,10 @@ void main() {
     expect(silent, isNotEmpty);
     // ignore: avoid_print
     print('KALPAM_PROOF stotras with no recording (text + chip, no play): ${silent.length}: ${silent.join(', ')}');
-    KalpamShell.tabIndex.value = 2;
+    KalpamShell.tabIndex.value = 2; // Bhajans — Grantham lives inside it since 1.1.1
     await t.pumpWidget(KalpamApp(state: state));
     await t.pumpAndSettle();
+    await _openGrantham(t);
     for (final id in silent) {
       expect(find.byKey(ValueKey('stotra-play-$id'), skipOffstage: false), findsNothing, reason: '$id: no play icon');
     }
@@ -120,9 +132,10 @@ void main() {
 
   testWidgets('moola mantram ×11 on screen: the chip sets 11 plays and the counter shows k / 11', (t) async {
     final state = await _app(t);
-    KalpamShell.tabIndex.value = 2;
+    KalpamShell.tabIndex.value = 2; // Bhajans — Grantham lives inside it since 1.1.1
     await t.pumpWidget(KalpamApp(state: state));
     await t.pumpAndSettle();
+    await _openGrantham(t);
     await _open(t, 'stotra-moola_mantram_ayyappa');
     await t.pump(const Duration(milliseconds: 300));
     expect(find.byKey(const ValueKey('chant-play')), findsOneWidget);
@@ -141,9 +154,10 @@ void main() {
 
   testWidgets('japa counter still counts by tap and persists', (t) async {
     final state = await _app(t);
-    KalpamShell.tabIndex.value = 2;
+    KalpamShell.tabIndex.value = 2; // Bhajans — Grantham lives inside it since 1.1.1
     await t.pumpWidget(KalpamApp(state: state));
     await t.pumpAndSettle();
+    await _openGrantham(t);
     await t.tap(find.byKey(const ValueKey('stotra-ayyappa_saranam_108')).last);
     await t.pumpAndSettle();
     // The full 108 lines (was a 12-line sample): the japa card sits at
@@ -167,9 +181,10 @@ void main() {
 
   testWidgets('D-B: the stotra god at the top of the chant player (plate, else avatar art)', (t) async {
     final state = await _app(t);
-    KalpamShell.tabIndex.value = 2;
+    KalpamShell.tabIndex.value = 2; // Bhajans — Grantham lives inside it since 1.1.1
     await t.pumpWidget(KalpamApp(state: state));
     await t.pumpAndSettle();
+    await _openGrantham(t);
     await _open(t, 'stotra-hanuman_chalisa');
     await t.pump(const Duration(milliseconds: 300));
     expect(find.byKey(const ValueKey('chant-plate-hanuman')), findsOneWidget);
@@ -177,6 +192,10 @@ void main() {
     final top = t.getTopLeft(find.byKey(const ValueKey('chant-plate-hanuman')));
     final firstLine = t.getTopLeft(find.text('శ్రీగురు చరన సరోజ రజ నిజ మను ముకుర సుధారి'));
     expect(top.dy, lessThan(firstLine.dy), reason: 'plate above the text');
+    // Settle first: the Grantham page under the player carries its own
+    // back button until the push transition completes (1.1.1 — the
+    // library is a pushed page now, not a tab).
+    await t.pumpAndSettle();
     await t.pageBack();
     await t.pumpAndSettle();
   });

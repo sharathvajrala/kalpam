@@ -66,7 +66,7 @@ void main() {
     await t.pumpAndSettle();
     await _shot(t, capKey, 'today-vratams-small.png');
 
-    KalpamShell.go(5);
+    KalpamShell.go(4); // Temples: fifth tab since 1.1.1
     await _pumpN(t);
     await _shot(t, capKey, 'temples-list-small.png');
 

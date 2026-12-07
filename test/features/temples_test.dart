@@ -123,7 +123,7 @@ Future<AppState> _boot(WidgetTester t, String feedBody) async {
   });
   final repo = await t.runAsync(() => PackRepository.load((p) => File(p).readAsString()));
   final state = AppState(repo: repo!, prefs: await SharedPreferences.getInstance(), clock: () => DateTime.parse('2026-12-07T04:00:00+05:30'));
-  KalpamShell.tabIndex.value = 5;
+  KalpamShell.tabIndex.value = 4; // Temples is the fifth tab since 1.1.1
   return state;
 }
 
@@ -169,6 +169,20 @@ void main() {
     expect(tiru.seasonNote, isNull);
   });
 
+  test('next seva: the earliest published start still ahead today, else tomorrow\'s first', () {
+    final tiru = Temple.fromJson(_tiru());
+    final early = tiru.nextSeva(DateTime(2026, 12, 7, 2, 0));
+    expect(early, isNotNull);
+    expect(early!.seva.name.en, 'Suprabhatam');
+    expect(early.tomorrow, isFalse, reason: 'Suprabhatam is still ahead at 02:00');
+    final late = tiru.nextSeva(DateTime(2026, 12, 7, 10, 0));
+    expect(late, isNotNull);
+    expect(late!.seva.name.en, 'Suprabhatam');
+    expect(late.tomorrow, isTrue, reason: 'at 10:00 the next Suprabhatam is tomorrow\'s');
+    final sab = Temple.fromJson(_sab());
+    expect(sab.nextSeva(DateTime(2026, 12, 7, 2, 0)), isNull, reason: 'the Padi Pooja publishes no start time — no strip, no guess');
+  });
+
   testWidgets('the tab lists all 12 from the cache and a detail page renders waits, prices and the stamp', (t) async {
     final state = await _boot(t, _feedBody(10));
     await t.pumpWidget(KalpamApp(state: state));
@@ -190,6 +204,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('temple-card-tirumala')));
     await t.pumpAndSettle();
+    expect(find.byKey(const Key('temple-next-seva')), findsOneWidget, reason: 'the gold Next Seva strip rides under the pills');
     expect(find.text('₹300'), findsWidgets, reason: 'the Special Entry price renders');
     expect(find.text('6–12 hours'), findsWidgets, reason: 'the Sarva wait range renders');
     for (var i = 0; i < 30 && find.byKey(const Key('temple-verified-stamp')).evaluate().isEmpty; i++) {

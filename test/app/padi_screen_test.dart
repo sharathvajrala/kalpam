@@ -68,8 +68,12 @@ void main() {
 
   testWidgets('enterable from the Grantham library too', (t) async {
     final state = await boot(t);
-    KalpamShell.tabIndex.value = 2; // Grantham
+    KalpamShell.tabIndex.value = 2; // Bhajans — Grantham lives inside it since 1.1.1
     await t.pumpWidget(KalpamApp(state: state));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('bhajans-grantham-entry')));
+    await t.pumpAndSettle();
+    await t.scrollUntilVisible(find.byKey(const Key('grantham-padi-pooja')), 160);
     await t.pumpAndSettle();
     expect(find.byKey(const Key('grantham-padi-pooja')), findsOneWidget);
     await t.tap(find.byKey(const Key('grantham-padi-pooja')));

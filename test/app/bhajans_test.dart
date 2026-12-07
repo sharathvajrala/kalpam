@@ -40,7 +40,7 @@ void main() {
     }
     final fixed = DateTime.parse('2026-11-28T06:30:00+05:30');
     final state = AppState(repo: repo, prefs: await SharedPreferences.getInstance(), clock: () => fixed);
-    KalpamShell.tabIndex.value = 3;
+    KalpamShell.tabIndex.value = 2; // Bhajans is the third tab since 1.1.1
     await t.pumpWidget(KalpamApp(state: state));
     await t.pumpAndSettle();
 

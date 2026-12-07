@@ -134,15 +134,17 @@ void main() {
     await t.pump(const Duration(milliseconds: 500));
   });
 
-  testWidgets('six tabs since 1.2.0: Temples is the sixth, Groups stays hidden', (t) async {
+  testWidgets('five tabs since 1.1.1: Temples is the fifth, Grantham has no tab, Groups stays hidden', (t) async {
     final state = await boot(t);
     await t.pumpWidget(KalpamApp(state: state));
     await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('tab-0')), findsOneWidget);
     expect(find.byKey(const ValueKey('tab-3')), findsOneWidget);
     expect(find.byKey(const ValueKey('tab-4')), findsOneWidget);
-    expect(find.byKey(const ValueKey('tab-5')), findsOneWidget);
+    expect(find.byKey(const ValueKey('tab-5')), findsNothing, reason: 'there is no sixth tab anymore');
     expect(find.text('Groups'), findsNothing);
     expect(find.text('Events'), findsOneWidget);
     expect(find.text('Temples'), findsOneWidget);
+    expect(find.text('Grantham'), findsNothing, reason: 'Grantham moved inside Bhajans — no tab label');
   });
 }

@@ -139,7 +139,7 @@ void main() {
     await t.tap(find.byKey(const ValueKey('voice-mic')));
     await frames(t);
     expect(fake.listens, 1);
-    expect(KalpamShell.tabIndex.value, 3);
+    expect(KalpamShell.tabIndex.value, 2); // Bhajans is tab 2 since 1.1.1
     expect(VoiceGuide.spokenLog, isEmpty, reason: 'D-A: confirmations are shown, never sent to a device voice');
 
     fake.heard = 'పంచాంగం';
