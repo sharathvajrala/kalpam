@@ -992,6 +992,12 @@ abstract class AppLocalizations {
   /// **'Udyapanam'**
   String get udyapanam;
 
+  /// No description provided for @udyapanamIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The Udyapanam is the conclusion of the vratam. Its closing steps are the last steps of the Vidhanam itself — when the Vidhanam is complete, the vratam is complete.'**
+  String get udyapanamIntro;
+
   /// No description provided for @fasting.
   ///
   /// In en, this message translates to:
@@ -2486,6 +2492,18 @@ abstract class AppLocalizations {
   /// **'Padi Pooja complete — Swamiye Saranam Ayyappa'**
   String get padiCompleteMsg;
 
+  /// No description provided for @padiPreviousStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous step'**
+  String get padiPreviousStep;
+
+  /// No description provided for @padiStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Pooja stopped'**
+  String get padiStopped;
+
   /// No description provided for @padiTapStepHint.
   ///
   /// In en, this message translates to:
@@ -2647,6 +2665,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next Seva'**
   String get templesNextSeva;
+
+  /// No description provided for @templesAllCountries.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get templesAllCountries;
 
   /// No description provided for @granthamCardDesc.
   ///

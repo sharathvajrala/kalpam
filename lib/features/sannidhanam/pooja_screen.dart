@@ -12,6 +12,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../core/voice/recitation.dart';
 import '../../pooja_engine/pooja_session.dart';
 import '../../pooja_engine/sanctum_bridge.dart';
+import '../../pooja_engine/screen_awake.dart';
 import 'sanctum_sounds.dart';
 import '../../pooja_engine/tts_voice.dart';
 import 'sanctum_view.dart';
@@ -80,6 +81,8 @@ class _PoojaScreenState extends State<PoojaScreen> {
   @override
   void initState() {
     super.initState();
+    // The screen stays awake for the whole pooja (founder, 8 Dec 2026).
+    unawaited(ScreenAwake.enable());
     final app = AppScope.read(context);
     final lang = app.lang;
     _session = PoojaSession(
@@ -127,6 +130,7 @@ class _PoojaScreenState extends State<PoojaScreen> {
 
   @override
   void dispose() {
+    unawaited(ScreenAwake.disable());
     _accel?.cancel();
     _readySub?.cancel();
     if (PoojaScreen.debugSession.value == _session) PoojaScreen.debugSession.value = null;

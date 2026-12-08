@@ -21,8 +21,10 @@ import '../../core/audio/audio_program.dart';
 import '../../core/audio/kalpam_audio.dart';
 import '../../core/content/models.dart';
 import '../../core/voice/voice_guide.dart';
+import '../../pooja_engine/gestures.dart';
 import '../../pooja_engine/pooja_session.dart' show NotificationGate;
 import '../../pooja_engine/sanctum_bridge.dart';
+import '../../pooja_engine/screen_awake.dart';
 import '../sannidhanam/pooja_screen.dart' show sanctumBottomInset;
 import '../sannidhanam/sanctum_view.dart';
 import 'padi_flow.dart';
@@ -40,10 +42,27 @@ class PadiPoojaScreen extends StatefulWidget {
   State<PadiPoojaScreen> createState() => _PadiPoojaScreenState();
 }
 
+/// Forwards a devotee's tap on the scene to the renderer as the
+/// contract's `tap:x,y` effect (viewport fractions, top-left origin):
+/// Unity's PadiScene raycasts it to the active step; the stand-in maps
+/// it to its staircase. Without this recognizer the input layer over
+/// the Unity view swallows every tap and no scene tap can ever arrive
+/// (one half of the 8 Dec 2026 defect).
+class _PadiTapRecognizer extends UpacharaRecognizer {
+  _PadiTapRecognizer(super.sink);
+
+  @override
+  void tap(Vec p) => sink.onEffect?.call('tap:${p.x.toStringAsFixed(3)},${p.y.toStringAsFixed(3)}');
+}
+
 class _PadiPoojaScreenState extends State<PadiPoojaScreen> {
   final _bridge = SanctumBridge();
   late final PadiFlowController _flow;
+  late final UpacharaRecognizer _tapRecognizer = _PadiTapRecognizer(
+    GestureSink(onAction: () {}, onEffect: (e) => _bridge.send(SanctumCommand('effect', {'effect': e}))),
+  );
   final bool _unity = SanctumView.willUseUnity;
+  bool _sceneSent = false;
   StreamSubscription<SanctumEvent>? _sub;
   AudioProgram? _program;
   Completer<void>? _programDone;
@@ -52,11 +71,14 @@ class _PadiPoojaScreenState extends State<PadiPoojaScreen> {
   void initState() {
     super.initState();
     final app = AppScope.read(context);
+    unawaited(ScreenAwake.enable());
     _flow = PadiFlowController(
       playClip: _playClip,
       send: _bridge.send,
       sayName: (line) => VoiceGuide.instance.speakSankalpamName(line),
       stopClip: _stopClip,
+      pauseClip: () => unawaited(KalpamAudio.instance.pause()),
+      resumeClip: () => unawaited(KalpamAudio.instance.play()),
       devoteeName: app.devoteeName,
       gotram: app.gotra,
       songAvailable: AudioManifest.instance.assetFor(const MediaRef('manifest://${PadiClips.song}')) != null,
@@ -64,13 +86,9 @@ class _PadiPoojaScreenState extends State<PadiPoojaScreen> {
     );
     PadiPoojaScreen.debugFlow.value = _flow;
     NotificationGate.poojaActive.value = true;
-    _bridge.send(
-      SanctumCommand.loadSanctum('padi_pooja', alankaram: 'daily', extra: {'deityId': widget.deity.id, 'devoteeName': app.devoteeName, 'gotram': app.gotra}),
-    );
-    _bridge.send(const SanctumCommand('padiMode', {'mode': 'handsOn'}));
     _sub = _bridge.events.listen((e) {
       if (e.type == SanctumEventType.ready) {
-        _flow.start();
+        _startSceneAndFlow();
       } else {
         _flow.onEvent(e);
       }
@@ -78,8 +96,33 @@ class _PadiPoojaScreenState extends State<PadiPoojaScreen> {
     if (!_unity) {
       // The stand-in also says ready, but begin after first frame regardless
       // (the PoojaScreen pattern) so a missed ready never stalls the pooja.
-      WidgetsBinding.instance.addPostFrameCallback((_) => _flow.start());
+      WidgetsBinding.instance.addPostFrameCallback((_) => _startSceneAndFlow());
     }
+  }
+
+  /// Sends the scene setup, then starts the flow — in that order, and
+  /// only once the renderer is listening.
+  ///
+  /// ROOT CAUSE of the 8 Dec 2026 defect: this screen used to send
+  /// `loadSanctum('padi_pooja')` from initState, before the SanctumView
+  /// had subscribed to the bridge's broadcast command stream, so the
+  /// command was dropped and Unity never built the Padi scene — the
+  /// phone showed the fallback Ayyappa sanctum, its everyday props
+  /// unhidden, while every `padiPhase`/`padiCompleteStep` went to a
+  /// scene that did not exist. The everyday PoojaSession avoids this by
+  /// sending loadSanctum from inside start(), which the screen calls
+  /// on `ready`; this screen now follows the same pattern.
+  void _startSceneAndFlow() {
+    if (!mounted) return;
+    if (!_sceneSent) {
+      _sceneSent = true;
+      final app = AppScope.read(context);
+      _bridge.send(
+        SanctumCommand.loadSanctum('padi_pooja', alankaram: 'daily', extra: {'deityId': widget.deity.id, 'devoteeName': app.devoteeName, 'gotram': app.gotra}),
+      );
+      _bridge.send(const SanctumCommand('padiMode', {'mode': 'handsOn'}));
+    }
+    _flow.start();
   }
 
   @override
@@ -87,6 +130,7 @@ class _PadiPoojaScreenState extends State<PadiPoojaScreen> {
     _sub?.cancel();
     if (PadiPoojaScreen.debugFlow.value == _flow) PadiPoojaScreen.debugFlow.value = null;
     NotificationGate.poojaActive.value = false;
+    unawaited(ScreenAwake.disable());
     _bridge.send(SanctumCommand.stopAll());
     _flow.dispose();
     _bridge.dispose();
@@ -162,7 +206,7 @@ class _PadiPoojaScreenState extends State<PadiPoojaScreen> {
                 left: 0,
                 right: 0,
                 bottom: 0,
-                child: ClipRect(key: _sanctumKey, child: SanctumView(bridge: _bridge, deity: widget.deity)),
+                child: ClipRect(key: _sanctumKey, child: SanctumView(bridge: _bridge, deity: widget.deity, recognizer: () => _tapRecognizer)),
               ),
               Positioned(top: 0, left: 0, right: 0, child: SafeArea(child: _topBar(context))),
               Positioned(left: 0, right: 0, bottom: 0, child: KeyedSubtree(key: _panelKey, child: _panel(context))),
@@ -220,6 +264,44 @@ class _PadiPoojaScreenState extends State<PadiPoojaScreen> {
     );
   }
 
+  /// Transport controls (founder, 8 Dec 2026): pause/resume, back one
+  /// step, stop — the everyday pooja screen's pattern, which this
+  /// screen lacked entirely (only a close X).
+  Widget _transport(BuildContext context) {
+    final l = context.l;
+    final f = _flow;
+    return Row(
+      children: [
+        IconButton(
+          key: const Key('padi-prev-step'),
+          iconSize: 26,
+          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+          tooltip: l.padiPreviousStep,
+          onPressed: f.canGoBack && !f.paused ? _flow.previousStep : null,
+          icon: Icon(Icons.skip_previous_rounded, color: f.canGoBack ? K.goldBright : K.goldSoft.withValues(alpha: 0.4)),
+        ),
+        IconButton(
+          key: const Key('padi-pause'),
+          iconSize: 30,
+          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+          tooltip: f.paused ? l.resume : l.pause,
+          onPressed: f.paused ? _flow.resume : _flow.pause,
+          icon: Icon(f.paused ? Icons.play_arrow : Icons.pause, color: K.goldBright),
+        ),
+        IconButton(
+          key: const Key('padi-stop'),
+          iconSize: 26,
+          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+          tooltip: l.stopPooja,
+          onPressed: _flow.stop,
+          icon: const Icon(Icons.stop_circle_outlined, color: K.goldSoft),
+        ),
+        if (f.paused)
+          Text(l.pause, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: K.goldBright)),
+      ],
+    );
+  }
+
   Widget _panel(BuildContext context) {
     final l = context.l;
     final tt = Theme.of(context).textTheme;
@@ -230,7 +312,23 @@ class _PadiPoojaScreenState extends State<PadiPoojaScreen> {
       Align(alignment: Alignment.centerRight, child: _modeToggle(context)),
       const SizedBox(height: 8),
     ];
-    if (f.namePause) {
+    if (f.stopped) {
+      children.addAll([
+        Text(l.padiStopped, key: const Key('padi-stopped'), textAlign: TextAlign.center, style: tt.titleMedium?.copyWith(color: K.goldBright, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 8),
+        FilledButton(
+          key: const Key('padi-done'),
+          style: FilledButton.styleFrom(backgroundColor: K.gold, foregroundColor: K.maroonDeep),
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l.doneButton),
+        ),
+      ]);
+    } else if (f.phase != PadiPhase.done) {
+      children.addAll([_transport(context), const SizedBox(height: 4)]);
+    }
+    if (f.stopped) {
+      // The stopped state replaces the phase content below.
+    } else if (f.namePause) {
       children.addAll([
         Text(f.sankalpamNameLine, key: const Key('padi-name-line'), textAlign: TextAlign.center, style: tt.titleLarge?.copyWith(color: K.goldBright)),
         const SizedBox(height: 4),
@@ -308,7 +406,11 @@ class _PadiPoojaScreenState extends State<PadiPoojaScreen> {
       children: [
         for (var n = 1; n <= 18; n++)
           GestureDetector(
-            onTap: (!_unity && f.awaitingTap && n == f.currentStep) ? () => f.tapStep(n) : null,
+            // Tappable in EVERY build, Unity or stand-in: the panel
+            // lamps are a full tap path, not a fallback for one
+            // renderer — a scene tap that fails to arrive on a phone
+            // must never strand the pooja (8 Dec 2026 defect).
+            onTap: (f.awaitingTap && n == f.currentStep) ? () => f.tapStep(n) : null,
             child: Container(
               width: 22,
               height: 22,

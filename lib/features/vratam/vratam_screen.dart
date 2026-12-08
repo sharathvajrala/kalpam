@@ -11,6 +11,8 @@
 /// (founder decision D-A: no device-TTS voice).
 library;
 
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_scope.dart';
@@ -20,6 +22,7 @@ import '../../core/content/localized.dart';
 import '../../core/content/models.dart';
 import '../../core/voice/recitation.dart';
 import '../../pooja_engine/pooja_session.dart';
+import '../../pooja_engine/screen_awake.dart';
 import '../sannidhanam/pooja_screen.dart';
 import '../sannidhanam/pooja_setup_screen.dart';
 import '../today/today_screen.dart' show DayRing;
@@ -52,7 +55,16 @@ class _VratamScreenState extends State<VratamScreen> with SingleTickerProviderSt
   late final TabController _tabs = TabController(length: VratamScreen.tabs.length, vsync: this, initialIndex: VratamScreen.indexOf(widget.initialTab));
 
   @override
+  void initState() {
+    super.initState();
+    // The screen stays awake while the devotee is with the vratam
+    // (founder, 8 Dec 2026: no auto-lock during any pooja).
+    unawaited(ScreenAwake.enable());
+  }
+
+  @override
   void dispose() {
+    unawaited(ScreenAwake.disable());
     _tabs.dispose();
     super.dispose();
   }

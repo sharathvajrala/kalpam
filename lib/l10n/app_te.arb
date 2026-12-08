@@ -399,6 +399,8 @@
  "padiSkipSong": "పాట దాటవేయండి",
  "padiClosingPhase": "ముగింపు",
  "padiCompleteMsg": "పది పూజ పూర్తయింది — స్వామియే శరణం అయ్యప్పా",
+ "padiPreviousStep": "మునుపటి మెట్టు",
+ "padiStopped": "పూజ ఆపబడింది",
  "padiTapStepHint": "మెట్లపై {step}వ మెట్టును తాకండి",
  "padiStepLabel": "18 మెట్లలో {step}వది",
  "templesDisclaimer": "సమయాలు, సేవలు, ధరలు ప్రతి ఆలయ అధికారిక మూలాల నుండి. కల్పం జాబితా మాత్రమే ఇస్తుంది — నిర్వహించదు, బుక్ చేయదు.",

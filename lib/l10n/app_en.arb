@@ -941,6 +941,8 @@
  "padiSkipSong": "Skip song",
  "padiClosingPhase": "Closing",
  "padiCompleteMsg": "Padi Pooja complete — Swamiye Saranam Ayyappa",
+ "padiPreviousStep": "Previous step",
+ "padiStopped": "Pooja stopped",
  "padiTapStepHint": "Tap step {step} on the staircase",
  "@padiTapStepHint": {
   "placeholders": {

@@ -492,6 +492,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get udyapanam => 'ఉద్యాపనం';
 
   @override
+  String get udyapanamIntro =>
+      'ఉద్యాపనం వ్రతం ముగింపు. దాని చివరి అడుగులు విధానంలోని చివరి అడుగులే — విధానం పూర్తయితే వ్రతం పూర్తయినట్టే.';
+
+  @override
   String get fasting => 'ఉపవాస నియమాలు';
 
   @override
@@ -1378,6 +1382,12 @@ class AppLocalizationsTe extends AppLocalizations {
   String get padiCompleteMsg => 'పది పూజ పూర్తయింది — స్వామియే శరణం అయ్యప్పా';
 
   @override
+  String get padiPreviousStep => 'మునుపటి మెట్టు';
+
+  @override
+  String get padiStopped => 'పూజ ఆపబడింది';
+
+  @override
   String padiTapStepHint(int step) {
     return 'మెట్లపై $stepవ మెట్టును తాకండి';
   }
@@ -1466,6 +1476,9 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get templesNextSeva => 'తదుపరి సేవ';
+
+  @override
+  String get templesAllCountries => 'అన్నీ';
 
   @override
   String get granthamCardDesc =>

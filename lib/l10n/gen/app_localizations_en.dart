@@ -492,6 +492,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get udyapanam => 'Udyapanam';
 
   @override
+  String get udyapanamIntro =>
+      'The Udyapanam is the conclusion of the vratam. Its closing steps are the last steps of the Vidhanam itself — when the Vidhanam is complete, the vratam is complete.';
+
+  @override
   String get fasting => 'Fasting';
 
   @override
@@ -1381,6 +1385,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get padiCompleteMsg => 'Padi Pooja complete — Swamiye Saranam Ayyappa';
 
   @override
+  String get padiPreviousStep => 'Previous step';
+
+  @override
+  String get padiStopped => 'Pooja stopped';
+
+  @override
   String padiTapStepHint(int step) {
     return 'Tap step $step on the staircase';
   }
@@ -1470,6 +1480,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get templesNextSeva => 'Next Seva';
+
+  @override
+  String get templesAllCountries => 'All';
 
   @override
   String get granthamCardDesc =>

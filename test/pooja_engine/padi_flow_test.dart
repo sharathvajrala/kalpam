@@ -2,6 +2,7 @@
 // PADI-SPOKEN-RENDER-LIST.md (27 Guruswamy renders + 6 reuses + the name
 // mechanism + the interim avahanam reuse), bound to the scene contract's
 // phases and step messages, in both modes.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -207,4 +208,143 @@ void main() {
       expect(s.meaning.of('te'), isNot(s.meaning.en));
     }
   });
+
+  group('transport (8 Dec 2026: pause / stop / previous step)', () {
+    Future<void> until(bool Function() ok, String what) async {
+      for (var i = 0; i < 300; i++) {
+        if (ok()) return;
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+      fail('timed out waiting for $what');
+    }
+
+    /// Finishes gated clips until [ok] holds (the tap waits have no
+    /// pending clip, so this settles exactly there).
+    Future<void> drive(_GateRig rig, bool Function() ok, String what) async {
+      for (var i = 0; i < 400; i++) {
+        rig.finishClip();
+        if (ok()) return;
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+      fail('timed out driving to $what');
+    }
+
+    Future<void> toStep(_GateRig rig, int step) async {
+      final f = rig.flow;
+      for (var n = 1; n < step; n++) {
+        await drive(rig, () => f.awaitingTap && f.currentStep == n, 'tap wait at step $n');
+        f.onEvent(SanctumEvent(SanctumEventType.padiStepTapped, value: n.toDouble()));
+        f.onEvent(SanctumEvent(SanctumEventType.padiStepLit, value: n.toDouble()));
+      }
+      await drive(rig, () => f.awaitingTap && f.currentStep == step, 'tap wait at step $step');
+    }
+
+    test('pause halts clip progression; resume continues', () async {
+      final rig = _GateRig();
+      final f = rig.flow..setHandsOn(false); // Watch: no tap waits
+      final done = f.start();
+      await until(() => rig.played.length == 1, 'first clip');
+      rig.finishClip();
+      await until(() => rig.played.length == 2, 'second clip');
+      f.pause();
+      expect(rig.pauses, 1);
+      rig.finishClip(); // the sounding clip ends while paused
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      expect(rig.played.length, 2, reason: 'no new clip starts while paused');
+      f.resume();
+      expect(rig.resumes, 1);
+      await until(() => rig.played.length == 3, 'clip after resume');
+      for (var i = 0; i < 600 && f.phase != PadiPhase.done; i++) {
+        rig.finishClip();
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+      await done;
+      expect(f.phase, PadiPhase.done);
+      f.dispose();
+    });
+
+    test('stop mid-step retires the runner; nothing advances after', () async {
+      final rig = _GateRig();
+      final f = rig.flow;
+      final done = f.start();
+      await toStep(rig, 1);
+      f.stop();
+      expect(f.stopped, isTrue);
+      expect(rig.sent.any((c) => c.type == 'stopAll'), isTrue);
+      await done; // the runner returns instead of hanging on the tap wait
+      expect(rig.completedSteps, isEmpty);
+      f.dispose();
+    });
+
+    test('a tap while paused is held, not consumed', () async {
+      final rig = _GateRig();
+      final f = rig.flow;
+      final done = f.start();
+      await toStep(rig, 1);
+      f.pause();
+      f.onEvent(const SanctumEvent(SanctumEventType.padiStepTapped, value: 1));
+      await Future<void>.delayed(const Duration(milliseconds: 40));
+      expect(rig.completedSteps, isEmpty);
+      expect(f.awaitingTap, isTrue);
+      f.resume();
+      f.onEvent(const SanctumEvent(SanctumEventType.padiStepTapped, value: 1));
+      await until(() => rig.completedSteps.length == 1, 'step completes after resume');
+      f.stop();
+      await done;
+      f.dispose();
+    });
+
+    test('previous step rewinds, resets the staircase and re-runs the step', () async {
+      final rig = _GateRig();
+      final f = rig.flow;
+      final done = f.start();
+      await toStep(rig, 2);
+      expect(f.litCount, 1);
+      expect(f.canGoBack, isTrue);
+      f.previousStep();
+      await drive(rig, () => f.awaitingTap && f.currentStep == 1, 'back at step 1');
+      expect(rig.sent.any((c) => c.type == 'padiReset'), isTrue, reason: 'the staircase is reset for the re-run');
+      expect(f.litCount, 0);
+      f.onEvent(const SanctumEvent(SanctumEventType.padiStepTapped, value: 1));
+      f.onEvent(const SanctumEvent(SanctumEventType.padiStepLit, value: 1));
+      await drive(rig, () => f.awaitingTap && f.currentStep == 2, 'step 2 again');
+      f.stop();
+      await done;
+      f.dispose();
+    });
+  });
+}
+
+/// A rig whose clips finish only when the test completes them, so
+/// pause/resume can be observed mid-clip.
+class _GateRig {
+  final played = <String>[];
+  final sent = <SanctumCommand>[];
+  final pending = <Completer<void>>[];
+  int pauses = 0;
+  int resumes = 0;
+
+  List<int> get completedSteps => [for (final c in sent.where((c) => c.type == 'padiCompleteStep')) c.payload['step'] as int];
+
+  late final PadiFlowController flow = PadiFlowController(
+    playClip: (id) {
+      played.add(id);
+      final c = Completer<void>();
+      pending.add(c);
+      return c.future;
+    },
+    send: sent.add,
+    sayName: (_) async {},
+    stopClip: () {},
+    pauseClip: () => pauses++,
+    resumeClip: () => resumes++,
+    devoteeName: 'Sharath',
+    gotram: 'Bharadwaja',
+    songAvailable: true,
+    timeScale: 0.01,
+  );
+
+  void finishClip() {
+    if (pending.isNotEmpty) pending.removeAt(0).complete();
+  }
 }

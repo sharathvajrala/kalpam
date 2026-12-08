@@ -99,6 +99,8 @@ class PadiFlowController extends ChangeNotifier {
     required this.send,
     this.sayName,
     this.stopClip,
+    this.pauseClip,
+    this.resumeClip,
     this.devoteeName = '',
     this.gotram = '',
     this.songAvailable = true,
@@ -110,6 +112,13 @@ class PadiFlowController extends ChangeNotifier {
   final void Function(SanctumCommand) send;
   final PadiNameSpeaker? sayName;
   final void Function()? stopClip;
+
+  /// Pauses / resumes the clip that is sounding now (the screen's audio
+  /// service). The flow's own progression halts separately, at the
+  /// checkpoint after the current clip, so a pause taken between clips
+  /// still freezes the pooja before the next line is spoken.
+  final void Function()? pauseClip;
+  final void Function()? resumeClip;
   final String devoteeName, gotram;
 
   /// Whether the song's MP3 is in this build's bundle (feature-detected
@@ -124,25 +133,81 @@ class PadiFlowController extends ChangeNotifier {
   bool awaitingTap = false;
   bool handsOn;
 
+  /// Transport state (founder, 8 Dec 2026: the Padi screen had no way to
+  /// pause or stop the pooja). [paused] freezes the sounding clip and the
+  /// flow's progression; [stopped] ends the pooja where it stands — the
+  /// screen then offers only Done, like the everyday flow's stop.
+  bool paused = false;
+  bool stopped = false;
+
   bool _started = false;
   bool _disposed = false;
   int _gen = 0;
+  int? _rewindTo;
   Completer<void>? _tapWait;
   Completer<void>? _litWait;
   Completer<void>? _songWait;
+  Completer<void>? _resumeWait;
   Timer? _delayTimer;
   Completer<void>? _delayWait;
 
   /// A delay the dispose can cut short: the runner wakes, sees the flow
-  /// is gone, and returns — no timer outlives the screen.
-  Future<void> _delay(Duration d) {
-    _delayTimer?.cancel();
-    final c = Completer<void>();
-    _delayWait = c;
-    _delayTimer = Timer(d, () {
-      if (!c.isCompleted) c.complete();
-    });
+  /// is gone, and returns — no timer outlives the screen. The delay is
+  /// pause-aware: while [paused] the clock does not run down (the
+  /// Sankalpam name pause keeps its full five seconds of silence), and a
+  /// stop wakes it at once so the runner can retire.
+  Future<void> _delay(Duration d) async {
+    final sw = Stopwatch()..start();
+    while (sw.elapsed < d) {
+      if (_disposed || stopped) return;
+      if (paused) {
+        sw.stop();
+        await _waitResume();
+        sw.start();
+        continue;
+      }
+      final left = d - sw.elapsed;
+      final slice = left < const Duration(milliseconds: 50) ? left : const Duration(milliseconds: 50);
+      _delayTimer?.cancel();
+      final c = Completer<void>();
+      _delayWait = c;
+      _delayTimer = Timer(slice, () {
+        if (!c.isCompleted) c.complete();
+      });
+      await c.future;
+    }
+  }
+
+  Future<void> _waitResume() {
+    final c = _resumeWait ??= Completer<void>();
     return c.future;
+  }
+
+  void _releasePauseGate() {
+    final c = _resumeWait;
+    _resumeWait = null;
+    if (c != null && !c.isCompleted) c.complete();
+  }
+
+  /// Wakes every wait the runner may be parked in (a stop or a rewind
+  /// interrupts taps, lamp confirmations, delays and the song alike);
+  /// the runner then re-checks its state and does the right thing.
+  void _wakeWaits() {
+    _delayTimer?.cancel();
+    for (final c in [_tapWait, _litWait, _songWait, _delayWait]) {
+      if (c != null && !c.isCompleted) c.complete();
+    }
+    _releasePauseGate();
+  }
+
+  /// The pause gate, checked after every clip and every wait: while the
+  /// devotee has paused, nothing further is spoken or lit. Returns false
+  /// when the runner should retire (disposed, stopped, superseded).
+  Future<bool> _checkpoint(int g) async {
+    while (paused && _alive(g) && !stopped) {
+      await _waitResume();
+    }
+    return _alive(g) && !stopped;
   }
 
   bool get hasNameAndGotra => devoteeName.trim().isNotEmpty && gotram.trim().isNotEmpty;
@@ -163,7 +228,7 @@ class PadiFlowController extends ChangeNotifier {
 
   Future<bool> _play(String id, int g) async {
     await playClip(id);
-    return _alive(g);
+    return _checkpoint(g);
   }
 
   Future<void> start() async {
@@ -198,29 +263,49 @@ class PadiFlowController extends ChangeNotifier {
     if (!await _play(PadiClips.avahanamInstr, g)) return;
     if (!await _play(PadiClips.avahanamInterim, g)) return;
     if (!await _play(PadiClips.stepsInstr, g)) return;
-    // The 18 steps.
+    // The 18 steps. A while loop, not a for: the devotee can step back
+    // (previousStep) and the loop re-runs the earlier step.
     phase = PadiPhase.steps;
-    for (var n = 1; n <= 18; n++) {
+    var n = 1;
+    while (n <= 18) {
       currentStep = n;
       send(SanctumCommand('padiPhase', {'phase': 'step', 'step': n}));
       _notify();
       if (!await _play(PadiClips.salutation(n), g)) return;
+      if (_takeRewind() case final rw?) {
+        n = rw;
+        continue;
+      }
       if (!await _play(PadiClips.stepAction, g)) return;
+      if (_takeRewind() case final rw?) {
+        n = rw;
+        continue;
+      }
       if (handsOn) {
         awaitingTap = true;
         _notify();
         _tapWait = Completer<void>();
         await _tapWait!.future;
-        if (!_alive(g)) return;
+        if (!_alive(g) || stopped) return;
         awaitingTap = false;
         _notify();
+        if (_takeRewind() case final rw?) {
+          n = rw;
+          continue;
+        }
+        if (!await _checkpoint(g)) return;
       }
       send(SanctumCommand('padiCompleteStep', {'step': n}));
       _litWait = Completer<void>();
       await Future.any([_litWait!.future, _delay(Duration(milliseconds: (1200 * timeScale).round()))]);
-      if (!_alive(g)) return;
+      if (!_alive(g) || stopped) return;
+      if (_takeRewind() case final rw?) {
+        n = rw;
+        continue;
+      }
       if (litCount < n) litCount = n;
       _notify();
+      n++;
     }
     // The song: one whole recording, its own phase, skippable.
     if (songAvailable) {
@@ -250,11 +335,88 @@ class PadiFlowController extends ChangeNotifier {
   }
 
   /// A step tap, from the scene (`padiStepTapped`) or from the panel's
-  /// step dots when the stand-in sanctum is showing.
+  /// step lamps. (The panel lamps are a full tap path of their own, not
+  /// a stand-in-only fallback: if a scene tap ever fails to arrive on a
+  /// phone, the pooja can still be completed from the panel.)
   void tapStep(int n) {
-    if (phase != PadiPhase.steps || !awaitingTap || n != currentStep) return;
+    if (phase != PadiPhase.steps || !awaitingTap || n != currentStep || paused || stopped) return;
     final w = _tapWait;
     if (w != null && !w.isCompleted) w.complete();
+  }
+
+  // ------------------------------------------------------------- transport
+  /// Pause: the sounding clip pauses (via the screen's [pauseClip]) and
+  /// the flow halts at its next checkpoint; a tap wait or the Sankalpam
+  /// name pause simply holds. Nothing is lost and nothing restarts.
+  void pause() {
+    if (paused || stopped || !_started || phase == PadiPhase.done) return;
+    paused = true;
+    pauseClip?.call();
+    _notify();
+  }
+
+  /// Resume from [pause]: the clip and the flow continue where they held.
+  void resume() {
+    if (!paused || stopped) return;
+    paused = false;
+    resumeClip?.call();
+    _releasePauseGate();
+    _notify();
+  }
+
+  /// Stop the pooja where it stands. The runner retires at its next
+  /// check; the scene is told to stop (lit lamps stay lit); the screen
+  /// shows the stopped state. There is no resume from a stop — the
+  /// devotee closes the screen and begins again, as with the everyday
+  /// flow's stop.
+  void stop() {
+    if (stopped || phase == PadiPhase.done) return;
+    stopped = true;
+    paused = false;
+    awaitingTap = false;
+    _gen++;
+    stopClip?.call();
+    send(SanctumCommand.stopAll());
+    _wakeWaits();
+    _notify();
+  }
+
+  /// The step the Previous button returns to, or null when there is no
+  /// earlier step to redo: during step n the button redoes step n−1 —
+  /// or step n itself when its lamp has already lit (the pooja is about
+  /// to move on, so "back" redoes the step just completed).
+  int? get previousStepTarget {
+    if (phase != PadiPhase.steps || stopped) return null;
+    final target = litCount >= currentStep ? currentStep : currentStep - 1;
+    return target >= 1 ? target : null;
+  }
+
+  bool get canGoBack => previousStepTarget != null;
+
+  /// Go back one step (steps phase only): the current clip ends, the
+  /// scene's lamps are re-set to the steps before the target, and the
+  /// target step is worshipped again from its salutation.
+  void previousStep() {
+    final target = previousStepTarget;
+    if (target == null) return;
+    _rewindTo = target;
+    stopClip?.call();
+    _wakeWaits();
+    _notify();
+  }
+
+  /// Consumes a pending rewind: re-syncs the lamp state to just before
+  /// the target step and returns the step to run, or null.
+  int? _takeRewind() {
+    final target = _rewindTo;
+    if (target == null) return null;
+    _rewindTo = null;
+    awaitingTap = false;
+    litCount = target - 1;
+    send(const SanctumCommand('padiReset', {}));
+    if (litCount > 0) send(SanctumCommand('padiRestore', {'lit': litCount}));
+    _notify();
+    return target;
   }
 
   /// Skips the song phase (the everyday flows' song steps are skippable).
@@ -309,8 +471,7 @@ class PadiFlowController extends ChangeNotifier {
     _disposed = true;
     _gen++;
     _delayTimer?.cancel();
-    final c = _delayWait;
-    if (c != null && !c.isCompleted) c.complete();
+    _wakeWaits();
     stopClip?.call();
     super.dispose();
   }
