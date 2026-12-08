@@ -235,6 +235,7 @@
  "vidhanam": "Vidhanam",
  "tracker": "Tracker",
  "udyapanam": "Udyapanam",
+ "udyapanamIntro": "The Udyapanam is the conclusion of the vratam. Its closing steps are the last steps of the Vidhanam itself — when the Vidhanam is complete, the vratam is complete.",
  "fasting": "Fasting",
  "rules": "Deeksha rules",
  "morning": "Morning",
@@ -995,5 +996,6 @@
  "doneButton": "Done",
  "templesClosedNow": "Closed now",
  "templesNextSeva": "Next Seva",
+ "templesAllCountries": "All",
  "granthamCardDesc": "Stotras, sahasranamams and daily parayanam — the sacred library"
 }

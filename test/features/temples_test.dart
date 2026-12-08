@@ -89,6 +89,42 @@ Map<String, dynamic> _sab() => {
       'sources': [{'section': 'season', 'url': 'https://sabarimalaonline.org'}],
     };
 
+/// A diaspora temple (build 1.2.0): prices live in `priceLocal` +
+/// `currency` because `priceINR` cannot hold dollars; the entry also
+/// carries its `country` for the tab's filter.
+Map<String, dynamic> _pitts() => {
+      'id': 'pittsburgh-venkateswara',
+      'name': {'en': 'Sri Venkateswara Temple, Pittsburgh', 'te': 'శ్రీ వేంకటేశ్వర ఆలయం, పిట్స్‌బర్గ్'},
+      'deity': 'Lord Venkateswara', 'deityTe': 'శ్రీ వేంకటేశ్వర స్వామి',
+      'city': 'Penn Hills', 'cityTe': 'పెన్ హిల్స్', 'district': 'Allegheny', 'districtTe': 'అల్లెఘెనీ',
+      'state': 'Pennsylvania', 'stateTe': 'పెన్సిల్వేనియా', 'country': 'United States',
+      'famousFor': {'en': 'The first Venkateswara temple in the US', 'te': 'అమెరికాలో తొలి వేంకటేశ్వర ఆలయం'},
+      'heroImage': null, 'imageCredit': null, 'imageLicense': null,
+      'lastVerified': '2026-12-07', 'phone': null, 'mapsUrl': null,
+      'darshanam': {
+        'generalHours': [],
+        'types': [
+          {'name': {'en': 'General Darshanam', 'te': 'సాధారణ దర్శనం'}, 'mode': 'walk-in', 'priceINR': null},
+        ],
+      },
+      'sevas': [
+        {
+          'name': {'en': 'Archana', 'te': 'అర్చన'}, 'priceINR': null, 'priceUnverified': true, 'priceLocal': 25, 'currency': 'USD',
+          'per': 'person', 'time': null, 'timeTe': null, 'booking': 'offline',
+          'notes': {'en': 'Archana \$25 per person, as published.', 'te': 'అర్చన \$25.'},
+        },
+        {
+          'name': {'en': 'Abhishekam', 'te': 'అభిషేకం'}, 'priceINR': null, 'priceUnverified': true,
+          'per': null, 'time': null, 'timeTe': null, 'booking': null, 'notes': null,
+        },
+      ],
+      'prasadam': [],
+      'practical': {},
+      'specialQuotas': [],
+      'booking': {'officialUrl': 'https://www.svtemple.org', 'releaseNote': null},
+      'sources': [{'section': 'sevas', 'url': 'https://www.svtemple.org'}],
+    };
+
 String _feedBody(int extra) => jsonEncode({
       'version': 1,
       'generated': '2026-12-06',
@@ -126,6 +162,14 @@ Future<AppState> _boot(WidgetTester t, String feedBody) async {
   KalpamShell.tabIndex.value = 4; // Temples is the fifth tab since 1.1.1
   return state;
 }
+
+
+/// The tab's vertical list (the country chip row is a second,
+/// horizontal ListView since 1.2.0).
+Finder templeList() => find.descendant(
+      of: find.byType(TemplesScreen),
+      matching: find.byWidgetPredicate((w) => w is ListView && w.scrollDirection == Axis.vertical),
+    );
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -183,13 +227,108 @@ void main() {
     expect(sab.nextSeva(DateTime(2026, 12, 7, 2, 0)), isNull, reason: 'the Padi Pooja publishes no start time — no strip, no guess');
   });
 
+  test('local currency: priceLocal + currency parse and render; absent fields keep the old semantics', () {
+    final pitts = Temple.fromJson(_pitts());
+    expect(pitts.country, 'United States');
+    final archana = pitts.sevas.first;
+    expect(archana.priceLocal, 25);
+    expect(archana.currency, 'USD');
+    String item({int? inr, bool unv = false, double? local, String? cur}) =>
+        templeItemPrice(priceINR: inr, priceUnverified: unv, priceLocal: local, currency: cur, freeLabel: 'Free', seeOfficialLabel: 'See official site');
+    expect(item(local: 25, cur: 'USD', unv: true), r'$25', reason: 'a verified local price wins over the unverified-INR label');
+    expect(item(local: 10.5, cur: 'GBP'), '£10.50');
+    expect(item(inr: 300), '₹300', reason: 'India items render exactly as before');
+    expect(item(unv: true), 'See official site', reason: 'unverified with no local price still points at the official site');
+    expect(item(), 'Free');
+    expect(formatTemplePrice(5, 'MYR'), 'MYR 5', reason: 'a currency without a symbol renders its code');
+    expect(pitts.darshanFromLocal, (amount: 0.0, currency: 'INR'), reason: 'the free general darshanam is the from-price');
+    // An old feed (no country, no priceLocal) still parses — the fields
+    // are optional on purpose: the live feed gains them before this
+    // build ships, and old caches must keep working after it.
+    final tiru = Temple.fromJson(_tiru());
+    expect(tiru.country, '');
+    expect(tiru.sevas.single.priceLocal, isNull);
+    expect(tiru.darshanFromLocal, (amount: 0.0, currency: 'INR'));
+  });
+
+  testWidgets('country filter: chips list the feed countries; a tap shows only that country', (t) async {
+    final body = jsonEncode({
+      'version': 1,
+      'generated': '2026-12-07',
+      'temples': [
+        {..._tiru(), 'country': 'India'},
+        _pitts(),
+        _sab(),
+      ],
+    });
+    final state = await _boot(t, body);
+    await t.pumpWidget(KalpamApp(state: state));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('temples-country-all')), findsOneWidget);
+    expect(find.byKey(const ValueKey('temples-country-India')), findsOneWidget);
+    expect(find.byKey(const ValueKey('temples-country-United States')), findsOneWidget);
+    expect(find.byKey(const ValueKey('temple-card-tirumala')), findsOneWidget);
+    final listInit = templeList();
+    for (var i = 0; i < 10 && find.byKey(const ValueKey('temple-card-pittsburgh-venkateswara')).evaluate().isEmpty; i++) {
+      await t.drag(listInit, const Offset(0, -300));
+      await t.pumpAndSettle();
+    }
+    expect(find.byKey(const ValueKey('temple-card-pittsburgh-venkateswara')), findsOneWidget);
+    for (var i = 0; i < 10 && find.byKey(const ValueKey('temples-country-United States')).evaluate().isEmpty; i++) {
+      await t.drag(listInit, const Offset(0, 300));
+      await t.pumpAndSettle();
+    }
+    await t.pumpAndSettle();
+    // Filter to the United States: only Pittsburgh remains.
+    await t.tap(find.byKey(const ValueKey('temples-country-United States')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('temple-card-pittsburgh-venkateswara')), findsOneWidget);
+    expect(find.byKey(const ValueKey('temple-card-tirumala')), findsNothing);
+    expect(find.byKey(const ValueKey('temple-card-sabarimala')), findsNothing);
+    // The detail renders the seva's real dollar price.
+    await t.ensureVisible(find.byKey(const ValueKey('temple-card-pittsburgh-venkateswara')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('temple-card-pittsburgh-venkateswara')));
+    await t.pumpAndSettle();
+    for (var i = 0; i < 20 && find.textContaining(r'$25').evaluate().isEmpty; i++) {
+      await t.drag(find.byType(CustomScrollView), const Offset(0, -400));
+      await t.pumpAndSettle();
+    }
+    expect(find.text('\$25\nper person'), findsOneWidget, reason: 'the Archana renders its verified \$25 price, not "See official site"');
+    expect(find.text('See official site'), findsOneWidget, reason: 'the Abhishekam, with no verified amount anywhere, still points at the official site');
+    // Back, and All restores every temple.
+    await t.pageBack();
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('temples-country-all')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('temple-card-tirumala')), findsOneWidget);
+    // The second card sits below the fold at this size (1.2.0's taller
+    // type and chip row): scroll it into the build range, then assert.
+    final list0 = templeList();
+    for (var i = 0; i < 10 && find.byKey(const ValueKey('temple-card-pittsburgh-venkateswara')).evaluate().isEmpty; i++) {
+      await t.drag(list0, const Offset(0, -300));
+      await t.pumpAndSettle();
+    }
+    expect(find.byKey(const ValueKey('temple-card-pittsburgh-venkateswara')), findsOneWidget);
+  });
+
   testWidgets('the tab lists all 12 from the cache and a detail page renders waits, prices and the stamp', (t) async {
     final state = await _boot(t, _feedBody(10));
     await t.pumpWidget(KalpamApp(state: state));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('temple-card-tirumala')), findsOneWidget);
+    final listTop = templeList();
+    for (var i = 0; i < 10 && find.byKey(const ValueKey('temple-card-sabarimala')).evaluate().isEmpty; i++) {
+      await t.drag(listTop, const Offset(0, -300));
+      await t.pumpAndSettle();
+    }
     expect(find.byKey(const ValueKey('temple-card-sabarimala')), findsOneWidget);
     expect(find.byKey(const ValueKey('temple-season-sabarimala')), findsOneWidget, reason: 'the season note rides the card');
+    for (var i = 0; i < 10 && find.byKey(const ValueKey('temple-card-tirumala')).evaluate().isEmpty; i++) {
+      await t.drag(listTop, const Offset(0, 300));
+      await t.pumpAndSettle();
+    }
+    await t.pumpAndSettle();
     // Scroll the last card in (all 12 listed), then back to the top.
     final list = find.descendant(of: find.byType(TemplesScreen), matching: find.byType(ListView));
     for (var i = 0; i < 30 && find.byKey(const ValueKey('temple-card-t9')).evaluate().isEmpty; i++) {
@@ -201,6 +340,8 @@ void main() {
       await t.drag(list, const Offset(0, 400));
       await t.pumpAndSettle();
     }
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const ValueKey('temple-card-tirumala')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('temple-card-tirumala')));
     await t.pumpAndSettle();
@@ -221,9 +362,15 @@ void main() {
     final state = await _boot(t, _feedBody(10));
     await t.pumpWidget(KalpamApp(state: state));
     await t.pumpAndSettle();
-    // The card's centre starts under the tab bar; bring it fully in.
-    final list = find.descendant(of: find.byType(TemplesScreen), matching: find.byType(ListView));
-    await t.drag(list, const Offset(0, -250));
+    // The cards grew with 1.2.0's type scale; scroll the card into the
+    // build range, then fully in before tapping (its centre otherwise
+    // sits under the nav bar).
+    final sabList = templeList();
+    for (var i = 0; i < 10 && find.byKey(const ValueKey('temple-card-sabarimala')).evaluate().isEmpty; i++) {
+      await t.drag(sabList, const Offset(0, -300));
+      await t.pumpAndSettle();
+    }
+    await t.ensureVisible(find.byKey(const ValueKey('temple-card-sabarimala')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('temple-card-sabarimala')));
     await t.pumpAndSettle();

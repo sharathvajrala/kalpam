@@ -1,8 +1,10 @@
 // Build 28 Phase 2b: the Satyanarayana Vratam screen end to end — join
 // the one-day vratam, read the katha, and begin the pooja from the
-// Udyapanam tab. The Begin button is the sanctum-host proof: Satyanarayana
+// Vidhanam tab. The Begin button is the sanctum-host proof: Satyanarayana
 // has no registry deity pack, so without the pack's own host the tab could
 // only offer "join first" forever.
+// Build 1.2.0: the founder's section order — Samagri, Vidhanam, Katha,
+// Udyapanam, Tracker — and the screen opens on Samagri, not the Tracker.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -40,6 +42,14 @@ void main() {
     nav.push(MaterialPageRoute(builder: (_) => const VratamScreen(vratamId: 'satyanarayana')));
     await t.pumpAndSettle();
     expect(find.byType(VratamScreen), findsOneWidget);
+    // The founder's order, and Samagri is where the screen opens.
+    expect(VratamScreen.tabs, [VratamTab.samagri, VratamTab.vidhanam, VratamTab.katha, VratamTab.udyapanam, VratamTab.tracker]);
+    expect(find.byKey(const ValueKey('samagri-samagri-kalasham')), findsOneWidget, reason: 'the screen opens on Samagri (1.2.0), not the Tracker');
+    // The Tracker is still there — last — carrying the join door.
+    await t.ensureVisible(find.byKey(const ValueKey('vratam-tab-tracker')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('vratam-tab-tracker')));
+    await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('vratam-not-joined')), findsOneWidget);
 
     // Join the one-day vratam.
@@ -67,36 +77,49 @@ void main() {
     expect(find.byIcon(Icons.play_arrow), findsNothing);
 
     // Samagri: the vratam's own checklist.
+    await t.ensureVisible(find.byKey(const ValueKey('vratam-tab-samagri')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('vratam-tab-samagri')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('samagri-samagri-kalasham')));
     await t.pumpAndSettle();
     expect(state.checklist('satyanarayana:samagri'), contains('kalasham'));
 
-    // Udyapanam: the full vidhi outline and a REAL Begin (the host).
+    // Udyapanam: the conclusion tab — the closing steps of the vidhi
+    // and the door back to the Vidhanam.
     await t.ensureVisible(find.byKey(const ValueKey('vratam-tab-udyapanam')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('vratam-tab-udyapanam')));
     await t.pumpAndSettle();
-    // The Begin button sits below the 63-step outline; drag the list
+    for (var i = 0; i < 10 && find.byKey(const ValueKey('udyapanam-go-vidhanam')).evaluate().isEmpty; i++) {
+      await t.drag(find.byType(ListView), const Offset(0, -600));
+      await t.pumpAndSettle();
+    }
+    expect(find.byKey(const ValueKey('udyapanam-go-vidhanam')), findsOneWidget, reason: 'the conclusion points at the Vidhanam');
+    await t.ensureVisible(find.byKey(const ValueKey('udyapanam-go-vidhanam')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('udyapanam-go-vidhanam')));
+    await t.pumpAndSettle();
+    // Vidhanam: the full vidhi outline and a REAL Begin (the host).
+    // The Begin button sits below the 77-step outline; drag the list
     // until it is built (an explicit scrollable finder would catch the
     // TabBarView's own horizontal pager instead of this list).
-    for (var i = 0; i < 15 && find.byKey(const ValueKey('udyapanam-begin')).evaluate().isEmpty; i++) {
+    for (var i = 0; i < 15 && find.byKey(const ValueKey('vidhanam-begin')).evaluate().isEmpty; i++) {
       await t.drag(find.byType(ListView), const Offset(0, -2200));
       await t.pumpAndSettle();
     }
-    expect(find.byKey(const ValueKey('udyapanam-begin')), findsOneWidget,
+    expect(find.byKey(const ValueKey('vidhanam-begin')), findsOneWidget,
         reason: 'the pack sanctum host makes Begin possible without a registry deity');
-    expect(find.byKey(const ValueKey('udyapanam-join-first')), findsNothing);
-    await t.ensureVisible(find.byKey(const ValueKey('udyapanam-begin')));
-    await t.tap(find.byKey(const ValueKey('udyapanam-begin')));
+    expect(find.byKey(const ValueKey('vidhanam-join-first')), findsNothing);
+    await t.ensureVisible(find.byKey(const ValueKey('vidhanam-begin')));
+    await t.tap(find.byKey(const ValueKey('vidhanam-begin')));
     for (var i = 0; i < 10; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }
     final s = PoojaScreen.debugSession.value!;
     expect(s.vidhanam.id, 'satyanarayana:udyapanam');
     expect(s.vidhanam.isVratam, isTrue);
-    expect(s.vidhanam.steps.length, 63);
+    expect(s.vidhanam.steps.length, 77);
     expect(s.mode, PoojaMode.watch, reason: 'vratams are Darshan only');
     expect(s.modeLocked, isTrue);
     expect(s.deity.id, 'satyanarayana');

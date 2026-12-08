@@ -44,6 +44,12 @@ class QueueGuard {
     'ganapathy-moola-mantram-guruswamy.mp3',
     'venkateswara-edu-kondala-guruswamy.mp3',
     'audio.gs.venkateswara.edu_kondala',
+    // Satyanarayana (7 Dec 2026, SATYANARAYANA-INSTR-GAPS.md): the one
+    // dhyanam instruction serves both dhyanam points of the vratam —
+    // before the opening Dhyanam sloka and again at Shodashopachara 1.
+    // Exactly two plays, like the founder repeats above.
+    'satyanarayana-instr-dhyanam-guruswamy.mp3',
+    'audio.gs.satyanarayana.instr_dhyanam',
   };
 
   /// A recording the vidhi itself prescribes at several positions of one

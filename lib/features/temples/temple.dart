@@ -29,7 +29,7 @@ class WaitTime {
 }
 
 class DarshanType {
-  const DarshanType({required this.name, required this.mode, required this.priceINR, required this.priceUnverified, required this.reportingPoint, required this.notes, required this.waitTime});
+  const DarshanType({required this.name, required this.mode, required this.priceINR, required this.priceUnverified, required this.reportingPoint, required this.notes, required this.waitTime, this.priceLocal, this.currency});
   final LocalizedText name;
   final String mode;
   final int? priceINR;
@@ -37,6 +37,13 @@ class DarshanType {
   final LocalizedText? reportingPoint;
   final LocalizedText? notes;
   final WaitTime? waitTime;
+
+  /// The verified price in the temple's own currency (build 1.2.0 feed
+  /// extension): diaspora temples price in USD/GBP/…, carried as
+  /// `priceLocal` + ISO `currency` because `priceINR` cannot hold them.
+  /// Optional — feeds published before the extension simply lack them.
+  final double? priceLocal;
+  final String? currency;
   factory DarshanType.fromJson(Json j) => DarshanType(
         name: _lt(j['name']),
         mode: (j['mode'] as String?) ?? '',
@@ -45,6 +52,8 @@ class DarshanType {
         reportingPoint: j['reportingPoint'] == null ? null : _pair(j['reportingPoint'], j['reportingPointTe']),
         notes: j['notes'] == null ? null : _lt(j['notes']),
         waitTime: j['waitTime'] == null ? null : WaitTime.fromJson((j['waitTime'] as Map).cast<String, dynamic>()),
+        priceLocal: (j['priceLocal'] as num?)?.toDouble(),
+        currency: j['currency'] as String?,
       );
 }
 
@@ -66,7 +75,7 @@ class HoursBlock {
 }
 
 class Seva {
-  const Seva({required this.name, required this.priceINR, required this.priceUnverified, required this.priceAsOf, required this.per, required this.time, required this.booking, required this.notes});
+  const Seva({required this.name, required this.priceINR, required this.priceUnverified, required this.priceAsOf, required this.per, required this.time, required this.booking, required this.notes, this.priceLocal, this.currency});
   final LocalizedText name;
   final int? priceINR;
   final bool priceUnverified;
@@ -75,6 +84,10 @@ class Seva {
   final LocalizedText? time;
   final String? booking;
   final LocalizedText? notes;
+
+  /// Verified local-currency price (see [DarshanType.priceLocal]).
+  final double? priceLocal;
+  final String? currency;
   factory Seva.fromJson(Json j) => Seva(
         name: _lt(j['name']),
         priceINR: (j['priceINR'] as num?)?.toInt(),
@@ -84,20 +97,28 @@ class Seva {
         time: j['time'] == null ? null : _pair(j['time'], j['timeTe']),
         booking: j['booking'] as String?,
         notes: j['notes'] == null ? null : _lt(j['notes']),
+        priceLocal: (j['priceLocal'] as num?)?.toDouble(),
+        currency: j['currency'] as String?,
       );
 }
 
 class PrasadamItem {
-  const PrasadamItem({required this.name, required this.priceINR, required this.priceUnverified, required this.where});
+  const PrasadamItem({required this.name, required this.priceINR, required this.priceUnverified, required this.where, this.priceLocal, this.currency});
   final LocalizedText name;
   final int? priceINR;
   final bool priceUnverified;
   final LocalizedText? where;
+
+  /// Verified local-currency price (see [DarshanType.priceLocal]).
+  final double? priceLocal;
+  final String? currency;
   factory PrasadamItem.fromJson(Json j) => PrasadamItem(
         name: _pair(j['name'], j['nameTe']),
         priceINR: (j['priceINR'] as num?)?.toInt(),
         priceUnverified: j['priceUnverified'] == true,
         where: j['where'] == null ? null : _pair(j['where'], j['whereTe']),
+        priceLocal: (j['priceLocal'] as num?)?.toDouble(),
+        currency: j['currency'] as String?,
       );
 }
 
@@ -128,9 +149,15 @@ class Temple {
     required this.officialUrl,
     required this.releaseNote,
     required this.sources,
+    required this.country,
   });
 
   final String id;
+
+  /// The temple's country, Events-style ("United States", "India", …),
+  /// carried by the feed for the tab's country filter. Empty when a
+  /// cached feed predates the field.
+  final String country;
   final LocalizedText name, deity, city, district, state, famousFor;
   final String? heroImage, imageCredit, imageLicense, phone, mapsUrl;
   final String lastVerified;
@@ -150,6 +177,7 @@ class Temple {
     final b = (j['booking'] as Map?)?.cast<String, dynamic>() ?? const {};
     return Temple(
       id: j['id'] as String,
+      country: (j['country'] as String?) ?? '',
       name: _lt(j['name']),
       deity: _pair(j['deity'], j['deityTe']),
       city: _pair(j['city'], j['cityTe']),
@@ -190,6 +218,26 @@ class Temple {
     for (final t in types) {
       final p = t.priceINR ?? (t.priceUnverified ? null : 0);
       if (p != null && (best == null || p < best)) best = p;
+    }
+    return best;
+  }
+
+  /// The same from-price in the temple's own currency: a type's
+  /// verified `priceLocal` when the feed carries one, else its
+  /// `priceINR` (currency INR), else free (0) unless unverified.
+  /// All of a temple's types price in its country's currency, so the
+  /// minimum is meaningful. Null when nothing is usable.
+  ({double amount, String currency})? get darshanFromLocal {
+    ({double amount, String currency})? best;
+    for (final t in types) {
+      final p = t.priceLocal != null
+          ? (amount: t.priceLocal!, currency: t.currency ?? 'INR')
+          : t.priceINR != null
+              ? (amount: t.priceINR!.toDouble(), currency: 'INR')
+              : t.priceUnverified
+                  ? null
+                  : (amount: 0.0, currency: t.currency ?? 'INR');
+      if (p != null && (best == null || p.amount < best.amount)) best = p;
     }
     return best;
   }
@@ -349,4 +397,22 @@ DateTime templeLocalNow() => DateTime.now().toUtc().add(const Duration(hours: 5,
 String templePriceLabel(int? priceINR, bool priceUnverified, {required String freeLabel, required String seeOfficialLabel}) {
   if (priceINR != null) return '₹$priceINR';
   return priceUnverified ? seeOfficialLabel : freeLabel;
+}
+
+/// A price in its own currency: the currency's symbol where one is in
+/// everyday use, else the ISO code in front ("RM25"). Whole amounts
+/// render without decimals, as the feed's ₹ prices always have.
+String formatTemplePrice(num amount, String currency) {
+  final a = amount == amount.roundToDouble() ? amount.toInt().toString() : amount.toStringAsFixed(2);
+  const symbols = {'INR': '₹', 'USD': r'$', 'GBP': '£', 'EUR': '€', 'CAD': r'$', 'AUD': r'$', 'NZD': r'$', 'SGD': r'$'};
+  final s = symbols[currency];
+  return s != null ? '$s$a' : '$currency $a';
+}
+
+/// The price line for one priced item: its verified local-currency
+/// price when the feed carries one, else the `priceINR` semantics of
+/// [templePriceLabel] exactly as before.
+String templeItemPrice({int? priceINR, bool priceUnverified = false, double? priceLocal, String? currency, required String freeLabel, required String seeOfficialLabel}) {
+  if (priceLocal != null && currency != null) return formatTemplePrice(priceLocal, currency);
+  return templePriceLabel(priceINR, priceUnverified, freeLabel: freeLabel, seeOfficialLabel: seeOfficialLabel);
 }

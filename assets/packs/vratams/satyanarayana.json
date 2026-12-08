@@ -2,7 +2,7 @@
  "schema": "kalpam.vratam/1",
  "id": "satyanarayana",
  "version": 1,
- "updatedAt": "2026-12-05",
+ "updatedAt": "2026-12-07",
  "deityId": "satyanarayana",
  "kind": "singleDay",
  "name": {
@@ -272,6 +272,25 @@
     "autoDurationSec": 7.65
    },
    {
+    "upachara": "instr_dhyanam",
+    "title": {
+     "en": "Instruction — Dhyanam",
+     "te": "సూచన — ధ్యానం"
+    },
+    "instruction": {
+     "en": "Fold both hands, close your eyes, and meditate on the Swami's form in your mind.",
+     "te": "రెండు చేతులు జోడించి, కళ్లు మూసుకొని, స్వామి రూపమును మనస్సులో ధ్యానించుఁడు."
+    },
+    "mantra": {
+     "en": "",
+     "te": ""
+    },
+    "voice": "manifest://audio.gs.satyanarayana.instr_dhyanam",
+    "action": "none",
+    "target": 1,
+    "autoDurationSec": 6.85
+   },
+   {
     "upachara": "dhyanam",
     "title": {
      "en": "Opening Prayer (Dhyanam Sloka)",
@@ -291,6 +310,25 @@
     "autoDurationSec": 7.62
    },
    {
+    "upachara": "instr_achamanam",
+    "title": {
+     "en": "Instruction — Achamanam",
+     "te": "సూచన — ఆచమనం"
+    },
+    "instruction": {
+     "en": "Take water in your right palm with the spoon, and sip three times as the Kesava names are chanted.",
+     "te": "కుడిచేతిలో ఉద్ధరిణితో నీరు తీసుకొని, కేశవ నామములు చెప్పుచుండగా మూడు సార్లు ఆచమనము చేయుఁడు."
+    },
+    "mantra": {
+     "en": "",
+     "te": ""
+    },
+    "voice": "manifest://audio.gs.satyanarayana.instr_achamanam",
+    "action": "none",
+    "target": 1,
+    "autoDurationSec": 7.87
+   },
+   {
     "upachara": "achamanam",
     "title": {
      "en": "Achamanam",
@@ -308,6 +346,25 @@
     "action": "none",
     "target": 1,
     "autoDurationSec": 51.98
+   },
+   {
+    "upachara": "instr_pranayamam",
+    "title": {
+     "en": "Instruction — Pranayamam",
+     "te": "సూచన — ప్రాణాయామం"
+    },
+    "instruction": {
+     "en": "Hold your nose with the fingers of your right hand, control your breath slowly, and perform pranayamam.",
+     "te": "కుడిచేతి వేళ్లతో ముక్కును పట్టుకొని, నెమ్మదిగా శ్వాసను నియంత్రించి ప్రాణాయామము చేయుఁడు."
+    },
+    "mantra": {
+     "en": "",
+     "te": ""
+    },
+    "voice": "manifest://audio.gs.satyanarayana.instr_pranayamam",
+    "action": "none",
+    "target": 1,
+    "autoDurationSec": 7.23
    },
    {
     "upachara": "pranayamam",
@@ -526,6 +583,25 @@
     "autoDurationSec": 16.93
    },
    {
+    "upachara": "instr_dhyanam",
+    "title": {
+     "en": "Instruction — Dhyanam",
+     "te": "సూచన — ధ్యానం"
+    },
+    "instruction": {
+     "en": "Fold both hands, close your eyes, and meditate on the Swami's form in your mind.",
+     "te": "రెండు చేతులు జోడించి, కళ్లు మూసుకొని, స్వామి రూపమును మనస్సులో ధ్యానించుఁడు."
+    },
+    "mantra": {
+     "en": "",
+     "te": ""
+    },
+    "voice": "manifest://audio.gs.satyanarayana.instr_dhyanam",
+    "action": "none",
+    "target": 1,
+    "autoDurationSec": 6.85
+   },
+   {
     "upachara": "dhyanam",
     "title": {
      "en": "Shodashopachara 1 — Dhyanam",
@@ -564,6 +640,25 @@
     "autoDurationSec": 16.83
    },
    {
+    "upachara": "instr_asanam",
+    "title": {
+     "en": "Instruction — Asanam",
+     "te": "సూచన — ఆసనం"
+    },
+    "instruction": {
+     "en": "Offer a few flowers and akshatas lovingly to the Swami as His seat.",
+     "te": "స్వామికి ఆసనముగా కొన్ని పుష్పములు, అక్షతలు ప్రేమతో సమర్పించుఁడు."
+    },
+    "mantra": {
+     "en": "",
+     "te": ""
+    },
+    "voice": "manifest://audio.gs.satyanarayana.instr_asanam",
+    "action": "none",
+    "target": 1,
+    "autoDurationSec": 5.98
+   },
+   {
     "upachara": "asanam",
     "title": {
      "en": "Shodashopachara 3 — Asanam",
@@ -581,6 +676,25 @@
     "action": "tap",
     "target": 1,
     "autoDurationSec": 16.99
+   },
+   {
+    "upachara": "instr_padyam",
+    "title": {
+     "en": "Instruction — Padyam",
+     "te": "సూచన — పాద్యం"
+    },
+    "instruction": {
+     "en": "Take water in the vessel and offer padyam at the Swami's feet.",
+     "te": "చెంబుతో నీరు తీసుకొని, స్వామి పాదముల చెంత పాద్యము సమర్పించుఁడు."
+    },
+    "mantra": {
+     "en": "",
+     "te": ""
+    },
+    "voice": "manifest://audio.gs.satyanarayana.instr_padyam",
+    "action": "none",
+    "target": 1,
+    "autoDurationSec": 5.89
    },
    {
     "upachara": "padyam",
@@ -602,6 +716,25 @@
     "autoDurationSec": 15.97
    },
    {
+    "upachara": "instr_arghyam",
+    "title": {
+     "en": "Instruction — Arghyam",
+     "te": "సూచన — అర్ఘ్యం"
+    },
+    "instruction": {
+     "en": "Take water in the arghya vessel and offer arghyam to the Swami's hands.",
+     "te": "అర్ఘ్యపాత్రలో నీరు తీసుకొని, స్వామి చేతులకు అర్ఘ్యము సమర్పించుఁడు."
+    },
+    "mantra": {
+     "en": "",
+     "te": ""
+    },
+    "voice": "manifest://audio.gs.satyanarayana.instr_arghyam",
+    "action": "none",
+    "target": 1,
+    "autoDurationSec": 6.02
+   },
+   {
     "upachara": "arghyam",
     "title": {
      "en": "Shodashopachara 5 — Arghyam",
@@ -619,6 +752,25 @@
     "action": "tap",
     "target": 1,
     "autoDurationSec": 15.42
+   },
+   {
+    "upachara": "instr_achamaniyam",
+    "title": {
+     "en": "Instruction — Achamaniyam",
+     "te": "సూచన — ఆచమనీయం"
+    },
+    "instruction": {
+     "en": "Take pure water in a small vessel and offer achamaniyam to the Swami.",
+     "te": "చిన్న పాత్రతో శుద్ధజలము తీసుకొని, స్వామికి ఆచమనీయము సమర్పించుఁడు."
+    },
+    "mantra": {
+     "en": "",
+     "te": ""
+    },
+    "voice": "manifest://audio.gs.satyanarayana.instr_achamaniyam",
+    "action": "none",
+    "target": 1,
+    "autoDurationSec": 6.72
    },
    {
     "upachara": "achamaniyam",
@@ -697,6 +849,25 @@
     "autoDurationSec": 16.0
    },
    {
+    "upachara": "instr_yajnopaveetam",
+    "title": {
+     "en": "Instruction — Yajnopaveetam",
+     "te": "సూచన — యజ్ఞోపవీతం"
+    },
+    "instruction": {
+     "en": "Take the sacred thread in both hands and place it over the Swami's shoulder.",
+     "te": "రెండు చేతులతో యజ్ఞోపవీతమును తీసుకొని, స్వామి భుజముపై అలంకరించుఁడు."
+    },
+    "mantra": {
+     "en": "",
+     "te": ""
+    },
+    "voice": "manifest://audio.gs.satyanarayana.instr_yajnopaveetam",
+    "action": "none",
+    "target": 1,
+    "autoDurationSec": 6.46
+   },
+   {
     "upachara": "yagnopavitam",
     "title": {
      "en": "Shodashopachara 9 — Yajnopaveetam",
@@ -733,6 +904,25 @@
     "action": "tap",
     "target": 1,
     "autoDurationSec": 16.06
+   },
+   {
+    "upachara": "instr_abharanam",
+    "title": {
+     "en": "Instruction — Abharanam",
+     "te": "సూచన — ఆభరణం"
+    },
+    "instruction": {
+     "en": "Adorn the Swami's image with ornaments and flower garlands, with love.",
+     "te": "స్వామి మూర్తికి ఆభరణములు, పూలదండలు ప్రేమతో అలంకరించుఁడు."
+    },
+    "mantra": {
+     "en": "",
+     "te": ""
+    },
+    "voice": "manifest://audio.gs.satyanarayana.instr_abharanam",
+    "action": "none",
+    "target": 1,
+    "autoDurationSec": 5.95
    },
    {
     "upachara": "abharanam",
@@ -790,6 +980,25 @@
     "action": "shower",
     "target": 3,
     "autoDurationSec": 14.91
+   },
+   {
+    "upachara": "instr_anga_pooja",
+    "title": {
+     "en": "Instruction — Anga Pooja",
+     "te": "సూచన — అంగపూజ"
+    },
+    "instruction": {
+     "en": "With each limb's name, offer a flower or a few akshatas at that limb.",
+     "te": "ప్రతి అంగ నామముతో ఆయా అంగము చెంత పుష్పము గాని, అక్షతలు గాని సమర్పించుఁడు."
+    },
+    "mantra": {
+     "en": "",
+     "te": ""
+    },
+    "voice": "manifest://audio.gs.satyanarayana.instr_anga_pooja",
+    "action": "none",
+    "target": 1,
+    "autoDurationSec": 6.88
    },
    {
     "upachara": "anga_pooja",
@@ -1625,6 +1834,25 @@
     "autoDurationSec": 29.41
    },
    {
+    "upachara": "instr_akshata_samarpanam",
+    "title": {
+     "en": "Instruction — Katha Akshata Samarpanam",
+     "te": "సూచన — కథా అక్షత సమర్పణం"
+    },
+    "instruction": {
+     "en": "Offer the akshatas you held in your hand through the whole katha at the Swami's feet, and bow in namaskaram.",
+     "te": "కథ అంతా చేతిలో ఉంచుకొన్న అక్షతలను స్వామి పాదముల చెంత సమర్పించి, నమస్కరించుఁడు."
+    },
+    "mantra": {
+     "en": "",
+     "te": ""
+    },
+    "voice": "manifest://audio.gs.satyanarayana.instr_akshata_samarpanam",
+    "action": "none",
+    "target": 1,
+    "autoDurationSec": 6.85
+   },
+   {
     "upachara": "akshata_samarpanam",
     "title": {
      "en": "Katha Akshata Samarpanam",
@@ -1680,6 +1908,25 @@
     "action": "tap",
     "target": 1,
     "autoDurationSec": 53.07
+   },
+   {
+    "upachara": "instr_tamboolam",
+    "title": {
+     "en": "Instruction — Tamboolam",
+     "te": "సూచన — తాంబూలం"
+    },
+    "instruction": {
+     "en": "Place betel nuts on the betel leaves and offer tamboolam to the Swami.",
+     "te": "తమలపాకులపై వక్కలు ఉంచి, స్వామికి తాంబూలము సమర్పించుఁడు."
+    },
+    "mantra": {
+     "en": "",
+     "te": ""
+    },
+    "voice": "manifest://audio.gs.satyanarayana.instr_tamboolam",
+    "action": "none",
+    "target": 1,
+    "autoDurationSec": 5.6
    },
    {
     "upachara": "tambulam",
@@ -1851,6 +2098,25 @@
     "action": "none",
     "target": 1,
     "autoDurationSec": 31.87
+   },
+   {
+    "upachara": "instr_phala_samarpanam",
+    "title": {
+     "en": "Instruction — Phala Samarpanam",
+     "te": "సూచన — ఫల సమర్పణం"
+    },
+    "instruction": {
+     "en": "Place a fruit before the Swami and offer the fruit of the vratam to Him.",
+     "te": "ఒక పండును స్వామి ముందు ఉంచి, వ్రతఫలమును స్వామికే సమర్పించుఁడు."
+    },
+    "mantra": {
+     "en": "",
+     "te": ""
+    },
+    "voice": "manifest://audio.gs.satyanarayana.instr_phala_samarpanam",
+    "action": "none",
+    "target": 1,
+    "autoDurationSec": 6.02
    },
    {
     "upachara": "phala_samarpana",

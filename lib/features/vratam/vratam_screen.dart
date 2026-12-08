@@ -1,8 +1,10 @@
-/// The vratam screens (Phase A flagship, build-21 audit N1): Tracker, Katha,
-/// Samagri and Udyapanam, built on the vratam pack (e.g.
-/// assets/packs/vratams/ayyappa_mandala.json) and the deeksha record in
-/// AppState. Reached from the Today hero (Join / Continue, Today's Katha,
-/// Samagri checklist, Begin Udyapanam) and from vratam notifications.
+/// The vratam screens (Phase A flagship, build-21 audit N1): Samagri,
+/// Vidhanam, Katha, Udyapanam and Tracker — the founder's section order
+/// (7 Dec 2026), Samagri first and the Tracker kept last — built on the
+/// vratam pack (e.g. assets/packs/vratams/ayyappa_mandala.json) and the
+/// deeksha record in AppState. Reached from the Today hero (Join /
+/// Continue, Today's Katha, Samagri checklist, Begin Udyapanam) and from
+/// vratam notifications.
 ///
 /// Streaks live only here (reverence rule: never inside the sanctum).
 /// Katha has no recordings yet, so it is text only with the honest chip
@@ -26,18 +28,20 @@ import 'join_sheet.dart';
 enum VratamTab { katha, samagri, sankalpam, vidhanam, tracker, udyapanam }
 
 class VratamScreen extends StatefulWidget {
-  const VratamScreen({super.key, required this.vratamId, this.initialTab = VratamTab.tracker});
+  const VratamScreen({super.key, required this.vratamId, this.initialTab = VratamTab.samagri});
   final String vratamId;
   final VratamTab initialTab;
 
-  /// The four tabs, in order. Sankalpam and Vidhanam open the Tracker,
-  /// which carries the Sankalpam and the day's pooja.
-  static const tabs = [VratamTab.tracker, VratamTab.katha, VratamTab.samagri, VratamTab.udyapanam];
+  /// The five tabs, in the founder's order (7 Dec 2026): Samagri,
+  /// Vidhanam, Katha, Udyapanam, Tracker. The screen opens on Samagri.
+  /// Sankalpam opens the Tracker, which carries the Sankalpam text.
+  static const tabs = [VratamTab.samagri, VratamTab.vidhanam, VratamTab.katha, VratamTab.udyapanam, VratamTab.tracker];
   static int indexOf(VratamTab t) => switch (t) {
-    VratamTab.katha => 1,
-    VratamTab.samagri => 2,
+    VratamTab.samagri => 0,
+    VratamTab.vidhanam => 1,
+    VratamTab.katha => 2,
     VratamTab.udyapanam => 3,
-    _ => 0,
+    _ => 4,
   };
 
   @override
@@ -71,20 +75,22 @@ class _VratamScreenState extends State<VratamScreen> with SingleTickerProviderSt
           labelColor: K.maroon,
           indicatorColor: K.gold,
           tabs: [
-            Tab(key: const ValueKey('vratam-tab-tracker'), text: context.l.tracker),
-            Tab(key: const ValueKey('vratam-tab-katha'), text: context.l.katha),
             Tab(key: const ValueKey('vratam-tab-samagri'), text: context.l.samagri),
+            Tab(key: const ValueKey('vratam-tab-vidhanam'), text: context.l.vidhanam),
+            Tab(key: const ValueKey('vratam-tab-katha'), text: context.l.katha),
             Tab(key: const ValueKey('vratam-tab-udyapanam'), text: context.l.udyapanam),
+            Tab(key: const ValueKey('vratam-tab-tracker'), text: context.l.tracker),
           ],
         ),
       ),
       body: TabBarView(
         controller: _tabs,
         children: [
-          _TrackerTab(vratam: v, onUdyapanam: () => _tabs.animateTo(3)),
-          _KathaTab(vratam: v),
           _SamagriTab(vratam: v),
-          _UdyapanamTab(vratam: v),
+          _VidhanamTab(vratam: v),
+          _KathaTab(vratam: v),
+          _UdyapanamTab(vratam: v, onVidhanam: () => _tabs.animateTo(1)),
+          _TrackerTab(vratam: v, onUdyapanam: () => _tabs.animateTo(3)),
         ],
       ),
     );
@@ -351,10 +357,15 @@ class _SamagriTab extends StatelessWidget {
   }
 }
 
-// ------------------------------------------------------------------ Udyapanam
+// ------------------------------------------------------------------ Vidhanam
 
-class _UdyapanamTab extends StatelessWidget {
-  const _UdyapanamTab({required this.vratam});
+/// The Vidhanam tab: the vratam's pooja itself — its steps in order and
+/// the door into the sanctum. (The pack stores the flow under its
+/// `udyapanam` key and the launched [PoojaVidhanam] keeps that id; the
+/// founder's section order names this tab for what the devotee does
+/// here — the vidhanam.)
+class _VidhanamTab extends StatelessWidget {
+  const _VidhanamTab({required this.vratam});
   final VratamPack vratam;
 
   @override
@@ -391,7 +402,7 @@ class _UdyapanamTab extends StatelessWidget {
         const SizedBox(height: 16),
         if (done)
           GoldCard(
-            key: const ValueKey('udyapanam-done'),
+            key: const ValueKey('vidhanam-done'),
             child: Row(children: [
               const Icon(Icons.check_circle, color: K.success),
               const SizedBox(width: 10),
@@ -400,7 +411,7 @@ class _UdyapanamTab extends StatelessWidget {
           )
         else if (r != null && deity != null)
           FilledButton.icon(
-            key: const ValueKey('udyapanam-begin'),
+            key: const ValueKey('vidhanam-begin'),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(
@@ -411,7 +422,7 @@ class _UdyapanamTab extends StatelessWidget {
                   // and launched in Darshan mode — vratams have no
                   // Hands-on variant (founder rule, 5 Dec 2026; the
                   // engine enforces it too, see modeForFlow).
-                  vidhanam: PoojaVidhanam(id: '${vratam.id}:udyapanam', name: LocalizedText({'en': context.l.udyapanam, 'te': context.l2.udyapanam}), lengthMin: 5, steps: vratam.udyapanam, kind: PoojaFlowKind.vratam),
+                  vidhanam: PoojaVidhanam(id: '${vratam.id}:udyapanam', name: LocalizedText({'en': context.l.vidhanam, 'te': context.l2.vidhanam}), lengthMin: 5, steps: vratam.udyapanam, kind: PoojaFlowKind.vratam),
                   mode: PoojaMode.watch,
                   sankalpamText: app.sankalpam(deity: deity, vratam: vratam).full,
                   onCompleted: () => app.completeDeeksha(vratam.id),
@@ -423,10 +434,84 @@ class _UdyapanamTab extends StatelessWidget {
           )
         else
           FilledButton.icon(
-            key: const ValueKey('udyapanam-join-first'),
+            key: const ValueKey('vidhanam-join-first'),
             onPressed: () => showJoinVratamSheet(context, vratam),
             icon: const Icon(Icons.self_improvement),
             label: Text(context.l.startDeeksha),
+          ),
+      ],
+    );
+  }
+}
+
+// ------------------------------------------------------------------ Udyapanam
+
+/// The Udyapanam tab: the conclusion of the vratam. The verified vidhi
+/// carries no separate concluding rite — the vratam ends inside the
+/// Vidhanam, with its closing steps (SATYANARAYANA-TEXT-VERIFIED §4) —
+/// so this tab shows those closing steps and the completion state, and
+/// points the devotee to the Vidhanam tab to perform them.
+class _UdyapanamTab extends StatelessWidget {
+  const _UdyapanamTab({required this.vratam, required this.onVidhanam});
+  final VratamPack vratam;
+  final VoidCallback onVidhanam;
+
+  /// The closing steps of the flow: from Sarvopachara to the end where
+  /// the pack has one, else the last four steps.
+  List<PoojaStep> get _closing {
+    final steps = vratam.udyapanam;
+    final at = steps.indexWhere((s) => s.upachara == 'sarvopachara');
+    if (at >= 0) return steps.sublist(at);
+    return steps.length <= 4 ? steps : steps.sublist(steps.length - 4);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final tt = Theme.of(context).textTheme;
+    final done = app.deekshas[vratam.id]?.completedAt != null;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+      children: [
+        GoldCard(
+          child: Text(context.l.udyapanamIntro, style: tt.bodyMedium?.copyWith(height: 1.6)),
+        ),
+        const SizedBox(height: 12),
+        GoldCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            for (final (i, s) in _closing.indexed)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  CircleAvatar(radius: 13, backgroundColor: K.goldSoft, child: Text('${i + 1}', style: tt.labelMedium?.copyWith(color: K.maroon))),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      BiL(s.title, style: tt.titleSmall?.copyWith(color: K.maroon)),
+                      Text(context.t(s.instruction), style: tt.bodySmall),
+                    ]),
+                  ),
+                ]),
+              ),
+          ]),
+        ),
+        const SizedBox(height: 16),
+        if (done)
+          GoldCard(
+            key: const ValueKey('udyapanam-done'),
+            child: Row(children: [
+              const Icon(Icons.check_circle, color: K.success),
+              const SizedBox(width: 10),
+              Expanded(child: Text(context.l.poojaComplete, style: tt.titleMedium)),
+            ]),
+          )
+        else
+          FilledButton.icon(
+            key: const ValueKey('udyapanam-go-vidhanam'),
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+            onPressed: onVidhanam,
+            icon: const Icon(Icons.temple_hindu_outlined),
+            label: Text(context.l.vidhanam),
           ),
       ],
     );

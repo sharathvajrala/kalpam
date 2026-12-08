@@ -66,18 +66,29 @@ void main() {
     expect(find.byIcon(Icons.play_arrow), findsNothing);
 
     // Samagri: a checklist that remembers.
+    await t.ensureVisible(find.byKey(const ValueKey('vratam-tab-samagri')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('vratam-tab-samagri')));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const ValueKey('samagri-samagri-mala')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('samagri-samagri-mala')));
     await t.pumpAndSettle();
     expect(state.checklist('ayyappa_mandala:samagri'), contains('mala'));
     expect(find.textContaining('1/'), findsWidgets);
 
-    // Udyapanam: the closing steps and a real Begin.
+    // Udyapanam: the conclusion tab carries the closing steps.
+    await t.ensureVisible(find.byKey(const ValueKey('vratam-tab-udyapanam')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('vratam-tab-udyapanam')));
     await t.pumpAndSettle();
     expect(find.text('Udyapana Sankalpam'), findsOneWidget);
-    expect(find.byKey(const ValueKey('udyapanam-begin')), findsOneWidget);
+    // Vidhanam: the pooja itself, with a real Begin.
+    await t.ensureVisible(find.byKey(const ValueKey('vratam-tab-vidhanam')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('vratam-tab-vidhanam')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('vidhanam-begin')), findsOneWidget);
   });
 
   testWidgets('Pournami morning: the Satyanarayana season card is the hero and Join reaches its tracker', (t) async {
@@ -113,13 +124,13 @@ void main() {
     await t.ensureVisible(find.byKey(const Key('join-begin')));
     await t.tap(find.byKey(const Key('join-begin')));
     await t.pumpAndSettle();
-    await t.ensureVisible(find.byKey(const ValueKey('vratam-tab-udyapanam')));
+    await t.ensureVisible(find.byKey(const ValueKey('vratam-tab-vidhanam')));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('vratam-tab-udyapanam')));
+    await t.tap(find.byKey(const ValueKey('vratam-tab-vidhanam')));
     await t.pumpAndSettle();
-    await t.ensureVisible(find.byKey(const ValueKey('udyapanam-begin')));
+    await t.ensureVisible(find.byKey(const ValueKey('vidhanam-begin')));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('udyapanam-begin')));
+    await t.tap(find.byKey(const ValueKey('vidhanam-begin')));
     for (var i = 0; i < 10; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }

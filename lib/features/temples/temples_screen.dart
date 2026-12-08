@@ -29,6 +29,10 @@ class _TemplesScreenState extends State<TemplesScreen> {
   TemplesFeed? _feed;
   bool _failed = false;
 
+  /// The country filter (build 1.2.0): null shows every country — the
+  /// "All" chip — mirroring the Events tab's chip row.
+  String? _country;
+
   @override
   void initState() {
     super.initState();
@@ -56,6 +60,11 @@ class _TemplesScreenState extends State<TemplesScreen> {
     final app = context.app;
     final tt = Theme.of(context).textTheme;
     final feed = _feed;
+    final countries = {for (final t in feed?.temples ?? const <Temple>[]) if (t.country.isNotEmpty) t.country}.toList();
+    countries.sort();
+    final shown = feed == null
+        ? const <Temple>[]
+        : [for (final t in feed.temples) if (_country == null || t.country == _country) t];
     return SafeArea(
       child: ListView(
         padding: EdgeInsets.fromLTRB(16, 8, 16, app.elderMode ? 120 : 24),
@@ -66,8 +75,38 @@ class _TemplesScreenState extends State<TemplesScreen> {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
-            child: Bi((l) => l.templesDisclaimer, style: tt.bodySmall?.copyWith(color: K.saffron)),
+            child: Bi((l) => l.templesDisclaimer, style: tt.bodyMedium?.copyWith(color: K.saffron)),
           ),
+          if (feed != null && countries.length > 1) ...[
+            SizedBox(
+              height: 40,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      key: const ValueKey('temples-country-all'),
+                      label: Text(context.l.templesAllCountries),
+                      selected: _country == null,
+                      onSelected: (_) => setState(() => _country = null),
+                    ),
+                  ),
+                  for (final c in countries)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ChoiceChip(
+                        key: ValueKey('temples-country-$c'),
+                        label: Text(c),
+                        selected: c == _country,
+                        onSelected: (_) => setState(() => _country = c),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
           if (feed == null && !_failed)
             const Padding(padding: EdgeInsets.only(top: 48), child: Center(child: CircularProgressIndicator(color: K.gold)))
           else if (feed == null)
@@ -87,7 +126,7 @@ class _TemplesScreenState extends State<TemplesScreen> {
               ]),
             )
           else
-            for (final t in feed.temples) ...[
+            for (final t in shown) ...[
               _TempleCard(temple: t, now: templeLocalNow()),
               const SizedBox(height: 14),
             ],
@@ -108,7 +147,7 @@ class _TempleCard extends StatelessWidget {
     final l = context.l;
     final open = temple.openNow(now);
     final wait = temple.firstWait;
-    final from = temple.darshanFromINR;
+    final from = temple.darshanFromLocal;
     final season = temple.seasonNote;
     return Card(
       key: ValueKey('temple-card-${temple.id}'),
@@ -124,7 +163,7 @@ class _TempleCard extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               BiL(temple.name, style: tt.titleLarge?.copyWith(color: K.maroon, fontWeight: FontWeight.w800)),
               const SizedBox(height: 2),
-              Text('${context.t(temple.city)} · ${context.t(temple.state)}', style: tt.bodySmall?.copyWith(color: K.saffron, fontWeight: FontWeight.w600)),
+              Text('${context.t(temple.city)} · ${context.t(temple.state)}', style: tt.bodyMedium?.copyWith(color: K.saffron, fontWeight: FontWeight.w600)),
               const SizedBox(height: 4),
               Text(context.t(temple.famousFor), style: tt.bodyMedium?.copyWith(color: K.inkSoft), maxLines: 2, overflow: TextOverflow.ellipsis),
               if (season != null) ...[
@@ -134,12 +173,12 @@ class _TempleCard extends StatelessWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(color: K.gold.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(12), border: Border.all(color: K.gold)),
-                  child: Text(context.t(season), style: tt.bodySmall?.copyWith(color: K.maroonDeep, fontWeight: FontWeight.w600), maxLines: 3, overflow: TextOverflow.ellipsis),
+                  child: Text(context.t(season), style: tt.bodyMedium?.copyWith(color: K.maroonDeep, fontWeight: FontWeight.w600), maxLines: 3, overflow: TextOverflow.ellipsis),
                 ),
               ],
               if (from != null) ...[
                 const SizedBox(height: 10),
-                _chip(context, Icons.confirmation_number_outlined, from == 0 ? l.templesFree : l.templesDarshanFrom('₹$from')),
+                _chip(context, Icons.confirmation_number_outlined, from.amount == 0 ? l.templesFree : l.templesDarshanFrom(formatTemplePrice(from.amount, from.currency))),
               ],
             ]),
           ),
@@ -210,10 +249,10 @@ class _TempleCard extends StatelessWidget {
           border: Border.all(color: Colors.white.withValues(alpha: 0.4)),
         ),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, size: 14, color: Colors.white),
+          Icon(icon, size: 15, color: Colors.white),
           const SizedBox(width: 5),
           Flexible(
-            child: Text(label, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white), maxLines: 1, overflow: TextOverflow.ellipsis),
+            child: Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white), maxLines: 1, overflow: TextOverflow.ellipsis),
           ),
         ]),
       );
@@ -226,11 +265,11 @@ class _TempleCard extends StatelessWidget {
           border: Border.all(color: K.gold.withValues(alpha: 0.7)),
         ),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, size: 14, color: K.maroon),
+          Icon(icon, size: 15, color: K.maroon),
           const SizedBox(width: 5),
           Flexible(
             child: Text(label,
-                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: K.maroonDeep),
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: K.maroonDeep),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis),
           ),

@@ -98,7 +98,7 @@ class TempleDetailScreen extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(context.l.templesNextSeva, style: tt.labelMedium?.copyWith(color: K.maroonDeep, fontWeight: FontWeight.w800, letterSpacing: 0.4)),
+              Text(context.l.templesNextSeva, style: tt.labelLarge?.copyWith(color: K.maroonDeep, fontWeight: FontWeight.w800, letterSpacing: 0.4)),
               Text(
                 '${context.t(seva.name)}${seva.time != null ? ' · ${context.t(seva.time!)}' : ''}',
                 style: tt.bodyMedium?.copyWith(color: K.maroonDeep, fontWeight: FontWeight.w700),
@@ -138,8 +138,8 @@ class TempleDetailScreen extends StatelessWidget {
           Wrap(spacing: 8, runSpacing: 8, children: [
             if (open != null) _glassChip(open ? Icons.check_circle_outline : Icons.schedule_outlined, open ? context.l.templesOpenNow : context.l.templesClosedNow),
             if (wait != null) _glassChip(Icons.hourglass_bottom_outlined, '${context.l.templesWaitLabel}: ${context.t(wait.weekday)}'),
-            if (temple.darshanFromINR != null)
-              _glassChip(Icons.confirmation_number_outlined, temple.darshanFromINR == 0 ? context.l.templesFree : context.l.templesDarshanFrom('₹${temple.darshanFromINR}')),
+            if (temple.darshanFromLocal case final from?)
+              _glassChip(Icons.confirmation_number_outlined, from.amount == 0 ? context.l.templesFree : context.l.templesDarshanFrom(formatTemplePrice(from.amount, from.currency))),
             if (temple.imageCredit != null) _glassChip(Icons.photo_camera_outlined, temple.imageCredit!),
           ]),
         ]),
@@ -151,9 +151,9 @@ class TempleDetailScreen extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(999), border: Border.all(color: Colors.white.withValues(alpha: 0.35))),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, size: 14, color: Colors.white),
+          Icon(icon, size: 15, color: Colors.white),
           const SizedBox(width: 5),
-          Flexible(child: Text(label, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white), overflow: TextOverflow.ellipsis)),
+          Flexible(child: Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white), overflow: TextOverflow.ellipsis)),
         ]),
       );
 
@@ -205,8 +205,8 @@ class TempleDetailScreen extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('${context.t(b.days)}: ${b.windows.join(',  ')}', style: tt.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
               for (final br in b.breaks)
-                Text('${br.window}${br.note != null ? ' — ${context.t(br.note!)}' : ''}', style: tt.bodySmall?.copyWith(color: K.saffron)),
-              if (b.note != null) Text(context.t(b.note!), style: tt.bodySmall?.copyWith(color: Colors.black54)),
+                Text('${br.window}${br.note != null ? ' — ${context.t(br.note!)}' : ''}', style: tt.bodyMedium?.copyWith(color: K.saffron)),
+              if (b.note != null) Text(context.t(b.note!), style: tt.bodyMedium?.copyWith(color: Colors.black54)),
             ]),
           ),
         const SizedBox(height: 8),
@@ -221,7 +221,7 @@ class TempleDetailScreen extends StatelessWidget {
               Row(children: [
                 Expanded(child: Text(context.t(t.name), style: tt.titleMedium?.copyWith(color: K.maroon, fontWeight: FontWeight.w700))),
                 Text(
-                  templePriceLabel(t.priceINR, t.priceUnverified, freeLabel: l.templesFree, seeOfficialLabel: l.templesSeeOfficial),
+                  templeItemPrice(priceINR: t.priceINR, priceUnverified: t.priceUnverified, priceLocal: t.priceLocal, currency: t.currency, freeLabel: l.templesFree, seeOfficialLabel: l.templesSeeOfficial),
                   style: tt.titleMedium?.copyWith(color: K.maroonDeep, fontWeight: FontWeight.w800),
                 ),
               ]),
@@ -231,15 +231,15 @@ class TempleDetailScreen extends StatelessWidget {
                 const SizedBox(height: 6),
                 _waitMeter(context, l.templesWeekendFestival, context.t(t.waitTime!.weekend)),
                 const SizedBox(height: 4),
-                Text('${l.templesWaitLabel} · ${t.waitTime!.lastChecked}', style: tt.bodySmall?.copyWith(color: Colors.black54)),
+                Text('${l.templesWaitLabel} · ${t.waitTime!.lastChecked}', style: tt.bodyMedium?.copyWith(color: Colors.black54)),
               ],
               if (t.reportingPoint != null) ...[
                 const SizedBox(height: 8),
-                Text(context.t(t.reportingPoint!), style: tt.bodySmall),
+                Text(context.t(t.reportingPoint!), style: tt.bodyMedium),
               ],
               if (t.notes != null) ...[
                 const SizedBox(height: 6),
-                Text(context.t(t.notes!), style: tt.bodySmall?.copyWith(color: Colors.black87)),
+                Text(context.t(t.notes!), style: tt.bodyMedium?.copyWith(color: Colors.black87)),
               ],
             ]),
           ),
@@ -284,7 +284,7 @@ class TempleDetailScreen extends StatelessWidget {
               if (s.notes != null) context.t(s.notes!),
             ].join(' · ')),
             trailing: Text(
-              '${templePriceLabel(s.priceINR, s.priceUnverified, freeLabel: l.templesFree, seeOfficialLabel: l.templesSeeOfficial)}${s.per == 'person' ? '\n${l.templesPerPerson}' : s.per == 'couple' ? '\n${l.templesPerCouple}' : ''}',
+              '${templeItemPrice(priceINR: s.priceINR, priceUnverified: s.priceUnverified, priceLocal: s.priceLocal, currency: s.currency, freeLabel: l.templesFree, seeOfficialLabel: l.templesSeeOfficial)}${s.per == 'person' ? '\n${l.templesPerPerson}' : s.per == 'couple' ? '\n${l.templesPerCouple}' : ''}',
               textAlign: TextAlign.right,
               style: tt.bodyMedium?.copyWith(fontWeight: FontWeight.w800, color: K.maroonDeep),
             ),
@@ -308,7 +308,7 @@ class TempleDetailScreen extends StatelessWidget {
             title: Text(context.t(p.name), style: tt.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
             subtitle: p.where == null ? null : Text(context.t(p.where!)),
             trailing: Text(
-              templePriceLabel(p.priceINR, p.priceUnverified, freeLabel: l.templesFree, seeOfficialLabel: l.templesSeeOfficial),
+              templeItemPrice(priceINR: p.priceINR, priceUnverified: p.priceUnverified, priceLocal: p.priceLocal, currency: p.currency, freeLabel: l.templesFree, seeOfficialLabel: l.templesSeeOfficial),
               style: tt.bodyMedium?.copyWith(fontWeight: FontWeight.w800, color: K.maroonDeep),
             ),
           ),

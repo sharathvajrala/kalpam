@@ -240,6 +240,10 @@ void main() {
     }
     expect(find.byKey(const ValueKey('temple-card-sabarimala')), findsOneWidget);
     expect(find.byKey(const ValueKey('temple-season-sabarimala')), findsOneWidget, reason: 'the season note rides the card');
+    // 1.2.0's taller cards: bring the card fully in before tapping —
+    // its centre otherwise sits under the nav bar and the tap misses.
+    await t.ensureVisible(find.byKey(const ValueKey('temple-card-sabarimala')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('temple-card-sabarimala')));
     await t.pumpAndSettle();
     expect(find.byType(TempleDetailScreen), findsOneWidget);
@@ -280,6 +284,8 @@ void main() {
       await t.drag(list, const Offset(0, -400));
       await _pumpN(t, 3);
     }
+    await t.ensureVisible(find.byKey(const ValueKey('temple-card-sabarimala')));
+    await _pumpN(t);
     await t.tap(find.byKey(const ValueKey('temple-card-sabarimala')));
     await _pumpN(t);
     await _shot(t, capKey, 'sabarimala-detail.png');
