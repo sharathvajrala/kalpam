@@ -78,6 +78,10 @@ Future<void> waitFlow(WidgetTester t, bool Function(PadiFlowController f) ok, St
   final w = Stopwatch()..start();
   while (!ok(f!)) {
     if (w.elapsed > const Duration(seconds: 25)) break;
+    // The sanctum phases precede the steps (founder's order,
+    // 9 Dec 2026): release their Hands-on offering waits on the way,
+    // as the devotee's tap on the offering button would.
+    if (f.awaitingAction) f.performAction();
     await t.pump(const Duration(milliseconds: 50));
   }
   expect(ok(f), isTrue, reason: what);

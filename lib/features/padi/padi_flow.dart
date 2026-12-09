@@ -2,12 +2,14 @@
 /// state machine for Ayyappa's 18 sacred steps, inside the full home
 /// Maha Padi Pooja.
 ///
-/// The phase order is the Atlanta Ayyappa Temple Home Padi Pooja
-/// Booklet's programme (founder decision, 8 Dec 2026), mapped in
-/// files/PADI-VIDHANAM-STUDY.md §6: Ganesh Pooja + Sankalpam → the
-/// steps → Ayyappa Abhishekam → the main pooja (archana) → naivedyam →
-/// bhajans + sharana ghosha → Padi paatu → Harivarasanam → aarathi →
-/// prasadam/closing. The binding table lives in
+/// The phase order is the founder's order (9 Dec 2026, superseding
+/// the Atlanta booklet's day-programme timetable that 1.2.2 shipped —
+/// he rejected that order on his phone): Ganapati pooja → Sankalpam →
+/// Avahanam → Abhishekam → Archana (the main pooja) → Naivedyam →
+/// Bhajans → Padi (the 18 steps, the Padam song attached right after
+/// step 18) → Harivarasanam → Aarathi → prasadam/closing. The
+/// avahanam carries invocation content only; the lamp-lighting
+/// instruction sounds at the steps phase alone. The binding table lives in
 /// project-docs/padi/CLIP-BINDING.md; the spoken Padi clips follow
 /// files/PADI-SPOKEN-RENDER-LIST.md and files/PADI-MEANING-TEXTS.md,
 /// and the sanctum phases reuse the everyday Ayyappa template's
@@ -126,17 +128,16 @@ abstract final class PadiClips {
   static const saranamSong = 'audio.gs.ayyappa.saranam_108_song'; // reuse (bhajans)
 }
 
-/// The flow's phases, in the Atlanta Ayyappa Temple Home Padi Pooja
-/// Booklet's programme order (founder decision, 8 Dec 2026; study:
-/// files/PADI-VIDHANAM-STUDY.md §2.1 + §6): Ganesh Pooja + Sankalpam →
-/// the steps block → Ayyappa Abhishekam → the main pooja (archana) →
-/// naivedyam → bhajans + sharana ghosha → Padi paatu (the song) →
-/// Harivarasanam → aarathi → prasadam/closing. Booklet phases with no
+/// The flow's phases, in play order — the founder's order
+/// (9 Dec 2026): opening (Ganapati pooja) → Sankalpam → avahanam →
+/// abhishekam → archana (the main pooja) → naivedyam → bhajans →
+/// steps (the 18 steps) → song (the Padam, attached to the steps) →
+/// closing (Harivarasanam → aarathi → prasadam). Phases with no
 /// verified material (Ganapathi Homam, Subramanya Pooja, the
 /// Bhoothanatha opening sloka, the morning Sabarigireesashtakam) are
 /// NOT silently dropped — they are named sourcing gaps in the batch
 /// manifest, awaiting sourcing.
-enum PadiPhase { opening, sankalpam, steps, abhishekam, archana, naivedyam, bhajans, song, closing, done }
+enum PadiPhase { opening, sankalpam, abhishekam, archana, naivedyam, bhajans, steps, song, closing, done }
 
 /// Plays one manifest track to completion (the screen resolves the asset;
 /// a track whose file is not in this build's bundle completes at once, so
@@ -361,6 +362,71 @@ class PadiFlowController extends ChangeNotifier {
     if (!await _play(PadiClips.sankalpam05b, g)) return;
     if (!await _play(PadiClips.avahanamInstr, g)) return;
     if (!await _play(PadiClips.avahanamInterim, g)) return;
+    // Avahanam ends the opening, and it carries invocation ONLY: the
+    // instruction clip invites Swamy onto the steps, and the interim
+    // clip is the template's own avahanam mantra ("Avahayami" — I
+    // invoke). The lamp-lighting instruction (instr_steps) sounds at
+    // the steps phase alone — in the 1.2.2 order it played immediately
+    // after this mantra, so the devotee heard "light the lamps on the
+    // stairs" during avahanam (founder, live on 1.2.2, 9 Dec 2026).
+    // Abhishekam (the founder's order: avahanam → abhishekam → the
+    // main pooja; the steps come after the bhajans). The template's
+    // verified snanam run:
+    // asanam → padyam → arghyam → achamaniyam → madhuparkam →
+    // panchamruta snanam → shuddhodaka snanam → vastram →
+    // yajnopaveetam. The G-2 instruction narration names the offering
+    // and its substances (the booklet's list); no traditional text was
+    // needed — the mantram clips are the template's own.
+    phase = PadiPhase.abhishekam;
+    send(const SanctumCommand('padiPhase', {'phase': 'abhishekam'}));
+    _notify();
+    if (!await _play(PadiClips.abhishekamInstr, g)) return;
+    if (!await _offeringWait(g)) return;
+    send(const SanctumCommand('cue', {'upachara': 'abhishekam', 'cue': 'pour', 'arg': 'panchamrutam'}));
+    for (final clip in [
+      PadiClips.asanam, PadiClips.padyam, PadiClips.arghyam, PadiClips.achamaniyam, PadiClips.madhuparkam,
+      PadiClips.panchamrutaSnanam, PadiClips.shuddhodakaSnanam, PadiClips.vastram, PadiClips.yajnopaveetam,
+    ]) {
+      if (!await _play(clip, g)) return;
+    }
+    // The main pooja — archana (the booklet readies thamboolams "for
+    // archana and Padi"; the study's §6 row 6): alankaram (parimala
+    // dravyani, akshatalu), anga pooja, moola mantram, the pushpam
+    // archana run, the 16 names (the Ayyappa Archana tier's verified
+    // form — never silently swapped for the 108), dhoopam, deepam.
+    phase = PadiPhase.archana;
+    send(const SanctumCommand('padiPhase', {'phase': 'archana'}));
+    _notify();
+    if (!await _offeringWait(g)) return;
+    send(const SanctumCommand('cue', {'upachara': 'archana', 'cue': 'flowers', 'arg': 20}));
+    for (final clip in [
+      PadiClips.parimalaDravyani, PadiClips.akshatalu, PadiClips.angaPooja, PadiClips.moolaMantram,
+      PadiClips.pushpamArchana, PadiClips.archana16, PadiClips.archanaClosing, PadiClips.dhoopam, PadiClips.deepam,
+    ]) {
+      if (!await _play(clip, g)) return;
+    }
+    // Naivedyam (G-3 narration; the template's naivedyam + tambulam).
+    phase = PadiPhase.naivedyam;
+    send(const SanctumCommand('padiPhase', {'phase': 'naivedyam'}));
+    _notify();
+    if (!await _play(PadiClips.naivedyamInstr, g)) return;
+    if (!await _offeringWait(g)) return;
+    send(const SanctumCommand('cue', {'upachara': 'naivedyam', 'cue': 'offerTray', 'arg': 'naivedyam'}));
+    if (!await _play(PadiClips.naivedyam, g)) return;
+    if (!await _play(PadiClips.tambulam, g)) return;
+    // Bhajans + sharana ghosha (the booklet's bhajan team, woven
+    // through the event, is a section here — the study's §6 row 8):
+    // the ghosha and the verified Saranam 108 SONG version (the
+    // founder's 6 Dec ruling: the song version only). The ghosha moved
+    // here from the closing, where it sat before this restructure.
+    phase = PadiPhase.bhajans;
+    send(const SanctumCommand('padiPhase', {'phase': 'bhajans'}));
+    _notify();
+    if (!await _play(PadiClips.ghoshaInstr, g)) return;
+    if (!await _play(PadiClips.sharanaGhosha, g)) return;
+    if (!await _play(PadiClips.saranamSong, g)) return;
+    // The steps instruction sounds HERE — at the steps phase alone
+    // (founder correction, 9 Dec 2026; see the avahanam note above).
     if (!await _play(PadiClips.stepsInstr, g)) return;
     // The 18 steps. A while loop, not a for: the devotee can step back
     // (previousStep) and the loop re-runs the earlier step.
@@ -418,61 +484,6 @@ class PadiFlowController extends ChangeNotifier {
       _notify();
       n++;
     }
-    // Abhishekam (Item F — the booklet's order: the steps block, then
-    // the Ayyappa Abhishekam). The template's verified snanam run:
-    // asanam → padyam → arghyam → achamaniyam → madhuparkam →
-    // panchamruta snanam → shuddhodaka snanam → vastram →
-    // yajnopaveetam. The G-2 instruction narration names the offering
-    // and its substances (the booklet's list); no traditional text was
-    // needed — the mantram clips are the template's own.
-    phase = PadiPhase.abhishekam;
-    send(const SanctumCommand('padiPhase', {'phase': 'abhishekam'}));
-    _notify();
-    if (!await _play(PadiClips.abhishekamInstr, g)) return;
-    if (!await _offeringWait(g)) return;
-    send(const SanctumCommand('cue', {'upachara': 'abhishekam', 'cue': 'pour', 'arg': 'panchamrutam'}));
-    for (final clip in [
-      PadiClips.asanam, PadiClips.padyam, PadiClips.arghyam, PadiClips.achamaniyam, PadiClips.madhuparkam,
-      PadiClips.panchamrutaSnanam, PadiClips.shuddhodakaSnanam, PadiClips.vastram, PadiClips.yajnopaveetam,
-    ]) {
-      if (!await _play(clip, g)) return;
-    }
-    // The main pooja — archana (the booklet readies thamboolams "for
-    // archana and Padi"; the study's §6 row 6): alankaram (parimala
-    // dravyani, akshatalu), anga pooja, moola mantram, the pushpam
-    // archana run, the 16 names (the Ayyappa Archana tier's verified
-    // form — never silently swapped for the 108), dhoopam, deepam.
-    phase = PadiPhase.archana;
-    send(const SanctumCommand('padiPhase', {'phase': 'archana'}));
-    _notify();
-    if (!await _offeringWait(g)) return;
-    send(const SanctumCommand('cue', {'upachara': 'archana', 'cue': 'flowers', 'arg': 20}));
-    for (final clip in [
-      PadiClips.parimalaDravyani, PadiClips.akshatalu, PadiClips.angaPooja, PadiClips.moolaMantram,
-      PadiClips.pushpamArchana, PadiClips.archana16, PadiClips.archanaClosing, PadiClips.dhoopam, PadiClips.deepam,
-    ]) {
-      if (!await _play(clip, g)) return;
-    }
-    // Naivedyam (G-3 narration; the template's naivedyam + tambulam).
-    phase = PadiPhase.naivedyam;
-    send(const SanctumCommand('padiPhase', {'phase': 'naivedyam'}));
-    _notify();
-    if (!await _play(PadiClips.naivedyamInstr, g)) return;
-    if (!await _offeringWait(g)) return;
-    send(const SanctumCommand('cue', {'upachara': 'naivedyam', 'cue': 'offerTray', 'arg': 'naivedyam'}));
-    if (!await _play(PadiClips.naivedyam, g)) return;
-    if (!await _play(PadiClips.tambulam, g)) return;
-    // Bhajans + sharana ghosha (the booklet's bhajan team, woven
-    // through the event, is a section here — the study's §6 row 8):
-    // the ghosha and the verified Saranam 108 SONG version (the
-    // founder's 6 Dec ruling: the song version only). The ghosha moved
-    // here from the closing, where it sat before this restructure.
-    phase = PadiPhase.bhajans;
-    send(const SanctumCommand('padiPhase', {'phase': 'bhajans'}));
-    _notify();
-    if (!await _play(PadiClips.ghoshaInstr, g)) return;
-    if (!await _play(PadiClips.sharanaGhosha, g)) return;
-    if (!await _play(PadiClips.saranamSong, g)) return;
     // The song (Padi paatu): one whole recording, its own phase,
     // skippable.
     if (songAvailable) {
@@ -487,9 +498,9 @@ class PadiFlowController extends ChangeNotifier {
       if (!_alive(g)) return;
     }
     // Closing: Harivarasanam, then the aarathi, then prasadam — the
-    // booklet's evening close (Padi paatu → Harivarasanam →
-    // prasadham), with the aarathi at the Harivarasanam's side as in
-    // S2/S3's combined step.
+    // founder's order (the song, attached to the steps → Harivarasanam
+    // → aarathi → prasadam/closing), with the aarathi at the
+    // Harivarasanam's side as in S2/S3's combined step.
     phase = PadiPhase.closing;
     send(const SanctumCommand('padiPhase', {'phase': 'closing'}));
     _notify();

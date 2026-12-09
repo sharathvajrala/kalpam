@@ -41,12 +41,15 @@ Future<void> _pumpN(WidgetTester t, [int n = 6]) async {
 
 /// Pumps until the flow condition holds (its delays and the fake
 /// tracks mix fake timers with real stopwatches; the name pause alone
-/// is 5 real seconds).
+/// is 5 real seconds). The sanctum phases precede the steps
+/// (founder's order, 9 Dec 2026): their Hands-on offering waits are
+/// released on the way, as the devotee's offering tap would.
 Future<void> _untilFlow(WidgetTester t, bool Function(PadiFlowController f) ok, String what) async {
   final f = PadiPoojaScreen.debugFlow.value!;
   final w = Stopwatch()..start();
   while (!ok(f)) {
     if (w.elapsed > const Duration(seconds: 25)) fail('timed out waiting for $what');
+    if (f.awaitingAction) f.performAction();
     await t.pump(const Duration(milliseconds: 50));
   }
 }

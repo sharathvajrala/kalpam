@@ -28,7 +28,7 @@ class _Rig {
 }
 
 void main() {
-  test('darshan: the whole sequence plays in the Atlanta booklet order, phases and step messages bound', () async {
+  test('darshan: the whole sequence plays in the founder\'s order (9 Dec 2026), phases and step messages bound', () async {
     final r = _Rig();
     r.flow.setHandsOn(false);
     await r.flow.start();
@@ -38,10 +38,12 @@ void main() {
       PadiClips.opening,
       PadiClips.ganapatiInstr, PadiClips.ganapatiDhyanam, PadiClips.sankalpam05a, PadiClips.sankalpamPrompt,
       // (name pause — no clip)
-      PadiClips.sankalpam05b, PadiClips.avahanamInstr, PadiClips.avahanamInterim, PadiClips.stepsInstr,
-      for (var n = 1; n <= 18; n++) ...[PadiClips.salutation(n), PadiClips.meaning(n), PadiClips.stepAction],
-      // Abhishekam (Item F, booklet order — after the steps block):
-      // the G-2 narration, then the template's verified snanam run.
+      PadiClips.sankalpam05b, PadiClips.avahanamInstr, PadiClips.avahanamInterim,
+      // Avahanam carries invocation ONLY: the lamp-lighting instruction
+      // (stepsInstr) must NOT sound here — it belongs to the steps
+      // phase alone (founder, live on 1.2.2, 9 Dec 2026).
+      // Abhishekam: the G-2 narration, then the template's verified
+      // snanam run.
       PadiClips.abhishekamInstr, PadiClips.asanam, PadiClips.padyam, PadiClips.arghyam, PadiClips.achamaniyam,
       PadiClips.madhuparkam, PadiClips.panchamrutaSnanam, PadiClips.shuddhodakaSnanam, PadiClips.vastram, PadiClips.yajnopaveetam,
       // The main pooja — archana (alankaram, anga pooja, moola mantram,
@@ -50,16 +52,22 @@ void main() {
       PadiClips.pushpamArchana, PadiClips.archana16, PadiClips.archanaClosing, PadiClips.dhoopam, PadiClips.deepam,
       // Naivedyam (G-3 narration + the template's pair).
       PadiClips.naivedyamInstr, PadiClips.naivedyam, PadiClips.tambulam,
-      // Bhajans + sharana ghosha (the ghosha lives here now, not in
-      // the closing), then Padi paatu (the song).
+      // Bhajans + sharana ghosha (the ghosha lives here, not in the
+      // closing — unchanged by the reorder).
       PadiClips.ghoshaInstr, PadiClips.sharanaGhosha, PadiClips.saranamSong,
+      // Padi — the 18 steps: the steps instruction sounds only now,
+      // then each step's salutation, meaning and action instruction.
+      PadiClips.stepsInstr,
+      for (var n = 1; n <= 18; n++) ...[PadiClips.salutation(n), PadiClips.meaning(n), PadiClips.stepAction],
+      // The Padam song, attached to the steps block (right after
+      // step 18), then the closing: Harivarasanam, aarathi, prasadam.
       PadiClips.song,
       PadiClips.harivarasanam, PadiClips.aarathiInstr, PadiClips.neerajanam, PadiClips.closing,
     ]);
     expect(r.phases, [
-      'opening', 'sankalpam',
+      'opening', 'sankalpam', 'abhishekam', 'archana', 'naivedyam', 'bhajans',
       for (var n = 1; n <= 18; n++) 'step:$n',
-      'abhishekam', 'archana', 'naivedyam', 'bhajans', 'song', 'closing',
+      'song', 'closing',
     ]);
     expect(r.completedSteps, [for (var n = 1; n <= 18; n++) n]);
     // The name mechanism spoke the devotee's own line in the pause.
@@ -70,8 +78,23 @@ void main() {
   test('hands-on: each step waits for its tap; a wrong-step tap is ignored', () async {
     final r = _Rig();
     final done = r.flow.start();
-    // Let the flow reach step 1's tap wait.
-    for (var i = 0; i < 50 && !r.flow.awaitingTap; i++) {
+    // The founder's order (9 Dec 2026): the sanctum phases come BEFORE
+    // the steps. In Hands-on each holds at its offering moment until
+    // the devotee acts. Poll on the PHASE (not just the wait flag):
+    // the flag stays up across the hand-off between one phase's wait
+    // and the next, so a flag-only poll can fire performAction at a
+    // wait that has already been released.
+    for (final phase in [PadiPhase.abhishekam, PadiPhase.archana, PadiPhase.naivedyam]) {
+      for (var i = 0; i < 200 && !(r.flow.phase == phase && r.flow.awaitingAction); i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 2));
+      }
+      expect(r.flow.phase, phase);
+      expect(r.flow.awaitingAction, isTrue, reason: '$phase waits for the devotee\'s offering');
+      r.flow.performAction();
+    }
+    // Then the bhajans run through and the steps phase begins: let the
+    // flow reach step 1's tap wait.
+    for (var i = 0; i < 200 && !r.flow.awaitingTap; i++) {
       await Future<void>.delayed(const Duration(milliseconds: 2));
     }
     expect(r.flow.awaitingTap, isTrue);
@@ -94,19 +117,6 @@ void main() {
       }
       expect(r.flow.litCount, n);
     }
-    // The sanctum phases (Item F): in Hands-on each holds at its
-    // offering moment until the devotee acts. Poll on the PHASE (not
-    // just the wait flag): the flag stays up across the hand-off
-    // between one phase's wait and the next, so a flag-only poll can
-    // fire performAction at a wait that has already been released.
-    for (final phase in [PadiPhase.abhishekam, PadiPhase.archana, PadiPhase.naivedyam]) {
-      for (var i = 0; i < 200 && !(r.flow.phase == phase && r.flow.awaitingAction); i++) {
-        await Future<void>.delayed(const Duration(milliseconds: 2));
-      }
-      expect(r.flow.phase, phase);
-      expect(r.flow.awaitingAction, isTrue, reason: '$phase waits for the devotee\'s offering');
-      r.flow.performAction();
-    }
     await done;
     expect(r.flow.phase, PadiPhase.done);
     r.flow.dispose();
@@ -115,7 +125,10 @@ void main() {
   test('switching to Darshan mid-step releases the tap wait (the contract clears a pending tap)', () async {
     final r = _Rig();
     final done = r.flow.start();
-    for (var i = 0; i < 50 && !r.flow.awaitingTap; i++) {
+    // The sanctum phases precede the steps (founder's order): release
+    // their offering waits on the way to step 1's tap wait.
+    for (var i = 0; i < 400 && !r.flow.awaitingTap; i++) {
+      if (r.flow.awaitingAction) r.flow.performAction();
       await Future<void>.delayed(const Duration(milliseconds: 2));
     }
     expect(r.flow.awaitingTap, isTrue);
@@ -260,10 +273,13 @@ void main() {
     }
 
     /// Finishes gated clips until [ok] holds (the tap waits have no
-    /// pending clip, so this settles exactly there).
+    /// pending clip, so this settles exactly there). The sanctum
+    /// phases precede the steps (founder's order), so their offering
+    /// waits are released on the way.
     Future<void> drive(_GateRig rig, bool Function() ok, String what) async {
       for (var i = 0; i < 400; i++) {
         rig.finishClip();
+        if (rig.flow.awaitingAction) rig.flow.performAction();
         if (ok()) return;
         await Future<void>.delayed(const Duration(milliseconds: 5));
       }
@@ -367,6 +383,7 @@ void main() {
     Future<void> drive(_GateRig rig, bool Function() ok, String what) async {
       for (var i = 0; i < 400; i++) {
         rig.finishClip();
+        if (rig.flow.awaitingAction) rig.flow.performAction();
         if (ok()) return;
         await Future<void>.delayed(const Duration(milliseconds: 5));
       }

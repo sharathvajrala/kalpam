@@ -1,9 +1,11 @@
 // Padi scene-completion batch (8 Dec 2026) — verification captures,
 // READ by the builder before the batch is reported: the opening
-// staircase with BOTH painted guardian figures at the foot, a
-// mid-steps frame after flower offerings, the abhishekam pour, and
-// the closing aarathi plate presented before Swamy. 375×667, written
-// to captures/padi-scene-completion/.
+// staircase with BOTH painted guardian figures at the foot, the
+// abhishekam pour, a mid-steps frame after flower offerings, and
+// the closing aarathi plate presented before Swamy. (Capture order
+// follows the founder's phase order of 9 Dec 2026: the abhishekam
+// precedes the steps.) 375×667, written to
+// captures/padi-scene-completion/.
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -90,17 +92,12 @@ void main() {
     expect(find.byKey(const Key('padi-standin')), findsOneWidget, reason: 'the staircase scene');
     await _shot(t, capKey, 'opening-staircase-guardians-375x667.png');
 
-    // Three steps completed (lamps + flower offerings), step 4 waiting.
-    await _drive(t, (f) => f.litCount == 3 && f.awaitingTap && f.currentStep == 4, 'step 4 wait with 3 steps offered');
-    await t.pump();
-    expect(PlaceholderSanctum.debugPadiFlowers.value, {1, 2, 3});
-    await _shot(t, capKey, 'mid-steps-flowers-375x667.png');
-
-    // Through the steps and into the abhishekam. The phase's offering
-    // wait is a stable hold; once the offering is made, the phase's
-    // clips (30 ms fakes, real-time) run through in a blink, so the
-    // flow is PAUSED at its next checkpoint — the pour cue has fired,
-    // the kindi stream is running, the phase holds for the frame.
+    // The founder's order (9 Dec 2026): the abhishekam comes BEFORE
+    // the steps. The phase's offering wait is a stable hold; once the
+    // offering is made, the phase's clips (30 ms fakes, real-time) run
+    // through in a blink, so the flow is PAUSED at its next checkpoint
+    // — the pour cue has fired, the kindi stream is running, the phase
+    // holds for the frame. No step is lit yet at this point.
     await _drive(t, (f) => f.phase == PadiPhase.abhishekam && f.awaitingAction, 'the abhishekam offering wait');
     final flow = PadiPoojaScreen.debugFlow.value!;
     await t.tap(find.byKey(const Key('padi-make-offering')));
@@ -108,8 +105,16 @@ void main() {
     await _pumpN(t);
     expect(flow.phase, PadiPhase.abhishekam, reason: 'held inside the abhishekam phase');
     expect(flow.paused, isTrue, reason: 'the pour frame is held by the pause');
+    expect(flow.litCount, 0, reason: 'the steps have not begun — nothing is lit during the abhishekam');
     await _shot(t, capKey, 'abhishekam-pour-375x667.png');
     flow.resume();
+
+    // Through the archana, naivedyam and bhajans, into the steps:
+    // three steps completed (lamps + flower offerings), step 4 waiting.
+    await _drive(t, (f) => f.litCount == 3 && f.awaitingTap && f.currentStep == 4, 'step 4 wait with 3 steps offered');
+    await t.pump();
+    expect(PlaceholderSanctum.debugPadiFlowers.value, {1, 2, 3});
+    await _shot(t, capKey, 'mid-steps-flowers-375x667.png');
 
     // All the way to the end: the aarathi plate was presented in the
     // closing (the stand-in's aarti state persists at completion, so
