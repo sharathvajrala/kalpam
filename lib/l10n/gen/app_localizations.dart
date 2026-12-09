@@ -2486,6 +2486,36 @@ abstract class AppLocalizations {
   /// **'Closing'**
   String get padiClosingPhase;
 
+  /// No description provided for @padiAbhishekamPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayyappa Abhishekam'**
+  String get padiAbhishekamPhase;
+
+  /// No description provided for @padiArchanaPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayyappa Pooja — Archana'**
+  String get padiArchanaPhase;
+
+  /// No description provided for @padiNaivedyamPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Naivedyam'**
+  String get padiNaivedyamPhase;
+
+  /// No description provided for @padiBhajansPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Bhajans and Sharana Ghosha'**
+  String get padiBhajansPhase;
+
+  /// No description provided for @padiMakeOffering.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the offering'**
+  String get padiMakeOffering;
+
   /// No description provided for @padiCompleteMsg.
   ///
   /// In en, this message translates to:

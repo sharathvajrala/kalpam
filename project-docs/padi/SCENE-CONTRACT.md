@@ -31,18 +31,30 @@ Unity answers `{"type":"padiReady","value":18}` after building.
 ## Phases (anchors for clip binding)
 
 Sent as `{"type":"padiPhase","phase":<name>,"step":<n>}` (`step` only for
-`step`). Each phase sets the camera framing.
+`step`). Each phase sets the camera framing (full staircase for every
+non-step phase; gentle focus for `step`).
 
-| Order | Phase anchor | Framing | Clip to bind (from PADI-SPOKEN-RENDER-LIST.md) |
-|---|---|---|---|
-| 1 | `opening` | full staircase | opening instructions clip(s) |
-| 2 | `sankalpam` | full staircase | Sankalpam clip(s) |
-| 3–20 | `step` + `step: 1..18` | gentle focus on step n | step n salutation |
-| 21 | `closing` | full staircase, all 18 lamps + idol | closing clip(s) |
-| (22) | `song` | full staircase | **SONG slot: wired but hidden.** No song asset ships and no song UI is shown. Reserved anchor only. |
+The phase order is the **Atlanta Ayyappa Temple Home Padi Pooja
+Booklet's programme** (founder decision, 8 Dec 2026; study:
+files/PADI-VIDHANAM-STUDY.md §2.1 + §6 app mapping):
 
-27 clips total per the render list (opening + Sankalpam + 18 salutations +
-closing); the table above is where each id gets its anchor.
+| Order | Phase anchor | What plays / happens |
+|---|---|---|
+| 1 | `opening` | opening instruction |
+| 2 | `sankalpam` | Ganapati instruction + dhyanam, Sankalpam 05a → prompt → 5 s name pause → Padi 05b, avahanam instruction + interim avahanam (step_09 reuse) |
+| 3–20 | `step` + `step: 1..18` | per step: salutation → fuller meaning → step-action instruction → (Hands-on) the devotee's tap → completion (lamp + flowers) |
+| 21 | `abhishekam` | G-2 instruction narration; Hands-on offering wait, then the `pour` cue (panchamrutam) and the template snanam run (steps 10–18). The scene un-hides the kindi for this phase |
+| 22 | `archana` | Hands-on offering wait, then the `flowers` cue and the main pooja: alankaram (19, 20), anga pooja (21), moola mantram (22), pushpam archana (24), the 16 names + archana closing, dhoopam (25), deepam (26) |
+| 23 | `naivedyam` | G-3 instruction narration; Hands-on offering wait, then the `offerTray` cue and steps 27–28. The scene un-hides the tray for this phase |
+| 24 | `bhajans` | ghosha instruction, sharana ghosha (step_34), the Saranam 108 song version |
+| 25 | `song` | Padi paatu — the Telugu Metla Paata recording, whole, skippable |
+| 26 | `closing` | Harivarasanam → aarathi instruction → **the aarathi cues (below)** → neerajanam → prasadam/closing narration |
+
+Booklet phases with no verified material — Ganapathi Homam, Subramanya
+Pooja, the Bhoothanatha opening sloka (G-7), the morning
+Sabarigireesashtakam (G-8) — are named sourcing gaps in the batch
+manifest; they are not silently dropped and nothing was composed to
+fill them.
 
 ## Steps (1–18) and scene anchor names
 
@@ -65,24 +77,54 @@ scene; the on-screen text comes from Flutter and the requirements doc.
 
 Hands-on (primary):
 1. Flutter: `padiPhase step n` → camera focuses, step n glows (tap target).
-2. Devotee taps step n. Unity sends `{"type":"padiStepTapped","value":n}`.
-   - Taps are accepted only in Hands-on, only in phase `step`, only on the
-     active step, once. Everything else is inert (logged, nothing sent):
-     other steps, guardians, idol, any tap during opening/Sankalpam/closing,
-     a second tap while the salutation plays, any tap in Darshan.
+2. Flutter plays the step's clips in order: salutation, fuller meaning,
+   step-action instruction. **The step glows for its whole turn, and a
+   tap on the active step counts whenever it lands** — during the clips
+   or during the tap wait that follows them (scene-completion batch,
+   Item 0; the shipped latch that refused every tap after the first,
+   combined with the flow dropping taps sent before its wait, hard-stuck
+   the founder's phone at step 1):
+   - Unity: a tap on the ACTIVE step in phase `step` (Hands-on) sends
+     `{"type":"padiStepTapped","value":n}` — and RE-SENDS it on every
+     further tap of the active step while awaiting completion. Taps on
+     anything else (other steps, guardians, idol), in any other phase,
+     or in Darshan are inert (logged, nothing sent).
+   - Flutter: a `padiStepTapped` for the current step during its clips
+     is buffered and consumed the moment the tap wait begins; during
+     the wait it completes the wait at once. Duplicates are harmless.
    - Taps arrive either as Unity's own touch or as
      `{"type":"effect","effect":"tap:x,y"}` (viewport fractions, top-left
-     origin). A duplicate from both paths is harmless (second is inert).
-3. Flutter plays the step n salutation clip.
-4. On clip end Flutter sends `{"type":"padiCompleteStep","step":n}` → lamp n
-   lights (and stays lit), Unity sends `{"type":"padiStepLit","value":n}`,
-   step n+1 becomes active and the focus moves to it. Flutter then sends
-   `padiPhase step n+1` (either order is fine).
-5. After step 18 is lit Unity also sends `{"type":"padiComplete","value":18}`.
-   Flutter sends `padiPhase closing` → full framing with all 18 lamps + idol.
+     origin).
+   - The panel's step lamps are a full second tap path (same handler):
+     the current step's lamp is live for the whole step phase, and its
+     tap drives the same `padiCompleteStep` → scene state, so Hands-on
+     can never be hard-stuck even if scene hit-testing degrades.
+3. On completion Flutter sends `{"type":"padiCompleteStep","step":n}` →
+   lamp n lights (and stays lit) **and the step receives its flower
+   offering** (Item B): a petal scatter drops onto the tread and rests
+   there (a restored step shows its petals already resting). Unity
+   sends `{"type":"padiStepLit","value":n}`; step n+1 becomes active
+   and the focus moves to it. Flutter then sends `padiPhase step n+1`
+   (either order is fine).
+4. After step 18 is lit Unity also sends `{"type":"padiComplete","value":18}`.
 
 Darshan: identical messages, but Flutter auto-advances: `padiPhase step n`,
-play salutation, `padiCompleteStep n`, next. No tap is needed or accepted.
+play the clips, `padiCompleteStep n`, next. No tap is needed or accepted.
+
+## Closing aarathi
+
+The aarathi plate starts hidden in the Padi scene (with the other
+sanctum props). At the aarathi moment of the closing phase Flutter
+sends the everyday flow's cue pair, in this order:
+
+```json
+{"type":"cue","cue":"bell"}
+{"type":"cue","cue":"aartiCircle"}
+```
+
+One bell at the round's start (the standing aarathi rule), then the
+plate comes out, lit, and circles once before Swamy (3.2 s), resting
+visible for the rest of the closing (Item C).
 
 ## Other messages
 
@@ -107,16 +149,26 @@ promises can sit under the bottom panel at any inset up to the 0.55 cap.
 
 | New texture | Source PNG | Est. shipped (ASTC 8×8, 2 bpp) |
 |---|---|---|
-| `Plates/padi/guardian_karuppu.png` (512×1024, placeholder) | 30.0 KB | 128 KB |
-| `Plates/padi/guardian_valiya_kadutha.png` (512×1024, placeholder) | 32.9 KB | 128 KB |
-| Steps, lamps, walls | none (procedural geometry, KalpamBaked shader) | 0 |
-| **Total added** | **62.9 KB** | **≈ 256 KB** (budget 5 MB) |
+| `Plates/padi/guardian_karuppu.png` (1024×2048, painted plate) | 3,626,876 B | ≈ 512 KB |
+| `Plates/padi/guardian_valiya_kadutha.png` (1024×2048, painted plate) | 3,815,135 B | ≈ 512 KB |
+| Steps, lamps, walls, per-step petals | none (procedural geometry, KalpamBaked shader) | 0 |
+| **Total added** | **7,442,011 B** | **≈ 1 MB** (budget 5 MB) |
 
 Both `.meta` files are committed with the iPhone and Android ASTC 8×8
 overrides (same pattern as `Plates/ayyappa/*.png.meta`), and the files sit
 under `Resources/Plates/` so `KalpamTextureImport` applies. A founder plate
 replaces a PNG in place; keep its `.meta`. At the 2048 cap a 1:2 plate
 ships as 1024×2048, ≈ 512 KB each at ASTC 8×8 (both ≈ 1 MB, still in budget).
+
+The painted guardian plates landed in the scene-completion batch
+(8 Dec 2026, Item A): Karuppu Swami (right — dark guardian, raised
+arival, horse carved on his plinth) and Valiya Kadutha Swami (left —
+tall crown, guardian staff, the golden steps behind him), painted in
+the sannidhanam reference style (deep maroon + gold, ivory carved
+pillars, warm lamplight, no text). Founder-review copies:
+`files/sannidhanam-reference/plate-guardian-karuppu.webp` and
+`plate-guardian-valiya-kadutha.webp`. The per-step petal scatters are
+procedural (merged quad meshes on the baked material) — no textures.
 
 ## Review captures
 

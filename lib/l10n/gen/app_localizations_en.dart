@@ -1382,6 +1382,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get padiClosingPhase => 'Closing';
 
   @override
+  String get padiAbhishekamPhase => 'Ayyappa Abhishekam';
+
+  @override
+  String get padiArchanaPhase => 'Ayyappa Pooja — Archana';
+
+  @override
+  String get padiNaivedyamPhase => 'Naivedyam';
+
+  @override
+  String get padiBhajansPhase => 'Bhajans and Sharana Ghosha';
+
+  @override
+  String get padiMakeOffering => 'Make the offering';
+
+  @override
   String get padiCompleteMsg => 'Padi Pooja complete — Swamiye Saranam Ayyappa';
 
   @override

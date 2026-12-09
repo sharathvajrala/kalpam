@@ -1,18 +1,28 @@
-/// Padi Pooja flow (build 1.2.0): the clip sequence, the scene binding and
-/// the step state machine for Ayyappa's 18 sacred steps.
+/// Padi Pooja flow: the clip sequence, the scene binding and the step
+/// state machine for Ayyappa's 18 sacred steps, inside the full home
+/// Maha Padi Pooja.
 ///
-/// The binding table lives in project-docs/padi/CLIP-BINDING.md and follows
-/// files/PADI-SPOKEN-RENDER-LIST.md (35 entries: 27 Guruswamy renders,
-/// 6 reuses of everyday Ayyappa clips, the Sankalpam name-insert mechanism,
-/// and the avahanam mantra as an interim reuse of step_09). The scene side
-/// is project-docs/padi/SCENE-CONTRACT.md: Flutter owns audio, timing and
-/// the step sequence; the scene renders what it is told and reports taps.
+/// The phase order is the Atlanta Ayyappa Temple Home Padi Pooja
+/// Booklet's programme (founder decision, 8 Dec 2026), mapped in
+/// files/PADI-VIDHANAM-STUDY.md §6: Ganesh Pooja + Sankalpam → the
+/// steps → Ayyappa Abhishekam → the main pooja (archana) → naivedyam →
+/// bhajans + sharana ghosha → Padi paatu → Harivarasanam → aarathi →
+/// prasadam/closing. The binding table lives in
+/// project-docs/padi/CLIP-BINDING.md; the spoken Padi clips follow
+/// files/PADI-SPOKEN-RENDER-LIST.md and files/PADI-MEANING-TEXTS.md,
+/// and the sanctum phases reuse the everyday Ayyappa template's
+/// verified clips. The scene side is project-docs/padi/SCENE-CONTRACT.md:
+/// Flutter owns audio, timing and the step sequence; the scene renders
+/// what it is told and reports taps.
 ///
-/// Per step the order is the render list's: the step's salutation sounds,
-/// then the step-action instruction ("hear the word, press the step, light
+/// Per step the order is: the step's salutation sounds, then the step's
+/// fuller spoken meaning (scene-completion batch, Item D), then the
+/// step-action instruction ("hear the word, press the step, light
 /// the lamp"), then — Hands-on — the devotee's tap on the step, then
-/// `padiCompleteStep` lights the lamp. Darshan runs the same sequence with
-/// no tap. The song is ONE live recording with no verified per-verse cue
+/// `padiCompleteStep` lights the lamp and offers the step's flowers.
+/// A tap that lands on the current step at ANY point of its turn counts
+/// (Item 0: early taps are buffered, never dropped). Darshan runs the
+/// same sequence with no tap. The song is ONE live recording with no verified per-verse cue
 /// timings, so it is never sliced: it sounds whole, as its own phase,
 /// after the 18th lamp is lit and before the closing section, and it is
 /// skippable like the everyday flows' song steps.
@@ -73,6 +83,12 @@ abstract final class PadiClips {
   static const stepsInstr = 'audio.gs.ayyappa.padi.instr_steps';
   static const stepAction = 'audio.gs.ayyappa.padi.instr_step_action';
   static String salutation(int n) => 'audio.gs.ayyappa.padi.step_${n.toString().padLeft(2, '0')}_salutation';
+
+  /// The step's fuller spoken meaning (audit item C3, rendered in the
+  /// scene-completion batch from the requirements doc's own step
+  /// meanings — see files/PADI-MEANING-TEXTS.md). Plays between the
+  /// salutation and the step-action instruction.
+  static String meaning(int n) => 'audio.gs.ayyappa.padi.step_${n.toString().padLeft(2, '0')}_meaning';
   static const ghoshaInstr = 'audio.gs.ayyappa.padi.instr_ghosha';
   static const sharanaGhosha = 'audio.gs.ayyappa.step_34'; // reuse
   static const harivarasanam = 'audio.cc.harivarasanam_sailaja'; // reuse
@@ -80,9 +96,47 @@ abstract final class PadiClips {
   static const neerajanam = 'audio.gs.ayyappa.step_29'; // reuse
   static const closing = 'audio.gs.ayyappa.padi.instr_closing';
   static const song = 'audio.padi.song';
+
+  // Item F (scene-completion batch): the Atlanta booklet phases wired
+  // from the everyday Ayyappa template's verified clips (the study's
+  // §6 app mapping). New Padi narration only where the study prescribes
+  // it (G-2 abhishekam, G-3 naivedyam) — no traditional text composed.
+  static const abhishekamInstr = 'audio.gs.ayyappa.padi.instr_abhishekam'; // G-2 narration
+  static const asanam = 'audio.gs.ayyappa.step_10'; // reuse
+  static const padyam = 'audio.gs.ayyappa.step_11'; // reuse
+  static const arghyam = 'audio.gs.ayyappa.step_12'; // reuse
+  static const achamaniyam = 'audio.gs.ayyappa.step_13'; // reuse
+  static const madhuparkam = 'audio.gs.ayyappa.step_14'; // reuse
+  static const panchamrutaSnanam = 'audio.gs.ayyappa.step_15'; // reuse
+  static const shuddhodakaSnanam = 'audio.gs.ayyappa.step_16'; // reuse
+  static const vastram = 'audio.gs.ayyappa.step_17'; // reuse
+  static const yajnopaveetam = 'audio.gs.ayyappa.step_18'; // reuse
+  static const parimalaDravyani = 'audio.gs.ayyappa.step_19'; // reuse (alankaram)
+  static const akshatalu = 'audio.gs.ayyappa.step_20'; // reuse (alankaram)
+  static const angaPooja = 'audio.gs.ayyappa.step_21'; // reuse
+  static const moolaMantram = 'audio.gs.ayyappa.step_22'; // reuse
+  static const pushpamArchana = 'audio.gs.ayyappa.step_24'; // reuse
+  static const archana16 = 'audio.gs.ayyappa.archana_16'; // reuse (16 names)
+  static const archanaClosing = 'audio.gs.ayyappa.archana_closing'; // reuse
+  static const dhoopam = 'audio.gs.ayyappa.step_25'; // reuse
+  static const deepam = 'audio.gs.ayyappa.step_26'; // reuse
+  static const naivedyamInstr = 'audio.gs.ayyappa.padi.instr_naivedyam'; // G-3 narration
+  static const naivedyam = 'audio.gs.ayyappa.step_27'; // reuse
+  static const tambulam = 'audio.gs.ayyappa.step_28'; // reuse
+  static const saranamSong = 'audio.gs.ayyappa.saranam_108_song'; // reuse (bhajans)
 }
 
-enum PadiPhase { opening, sankalpam, steps, song, closing, done }
+/// The flow's phases, in the Atlanta Ayyappa Temple Home Padi Pooja
+/// Booklet's programme order (founder decision, 8 Dec 2026; study:
+/// files/PADI-VIDHANAM-STUDY.md §2.1 + §6): Ganesh Pooja + Sankalpam →
+/// the steps block → Ayyappa Abhishekam → the main pooja (archana) →
+/// naivedyam → bhajans + sharana ghosha → Padi paatu (the song) →
+/// Harivarasanam → aarathi → prasadam/closing. Booklet phases with no
+/// verified material (Ganapathi Homam, Subramanya Pooja, the
+/// Bhoothanatha opening sloka, the morning Sabarigireesashtakam) are
+/// NOT silently dropped — they are named sourcing gaps in the batch
+/// manifest, awaiting sourcing.
+enum PadiPhase { opening, sankalpam, steps, abhishekam, archana, naivedyam, bhajans, song, closing, done }
 
 /// Plays one manifest track to completion (the screen resolves the asset;
 /// a track whose file is not in this build's bundle completes at once, so
@@ -133,6 +187,13 @@ class PadiFlowController extends ChangeNotifier {
   bool awaitingTap = false;
   bool handsOn;
 
+  /// Hands-on in the sanctum phases (Item F): the abhishekam, archana
+  /// and naivedyam phases each hold at their offering moment until the
+  /// devotee performs the action — the panel's offering button, or a
+  /// scene tap (the same tap-to-perform pattern as the steps). Darshan
+  /// never waits. [performAction] releases the wait.
+  bool awaitingAction = false;
+
   /// Transport state (founder, 8 Dec 2026: the Padi screen had no way to
   /// pause or stop the pooja). [paused] freezes the sounding clip and the
   /// flow's progression; [stopped] ends the pooja where it stands — the
@@ -144,7 +205,21 @@ class PadiFlowController extends ChangeNotifier {
   bool _disposed = false;
   int _gen = 0;
   int? _rewindTo;
+
+  /// A tap for the current step that arrived BEFORE the tap wait began
+  /// (scene-completion batch, Item 0). On the founder's phone the step
+  /// glows for the whole step phase, so a devotee naturally taps while
+  /// the salutation is still sounding; the shipped flow dropped that
+  /// tap (it only listened during the wait) while Unity latched its own
+  /// `_awaiting` on the same tap and refused every later one — the two
+  /// together hard-stuck Hands-on at step 1. A tap for the current step
+  /// is therefore buffered whenever it lands during the step's clips
+  /// and consumed the moment the tap wait begins. Duplicates are
+  /// harmless: the buffer holds one step number, and consuming it is
+  /// the same completion a wait-time tap produces.
+  int? _bufferedTap;
   Completer<void>? _tapWait;
+  Completer<void>? _actionWait;
   Completer<void>? _litWait;
   Completer<void>? _songWait;
   Completer<void>? _resumeWait;
@@ -194,10 +269,34 @@ class PadiFlowController extends ChangeNotifier {
   /// the runner then re-checks its state and does the right thing.
   void _wakeWaits() {
     _delayTimer?.cancel();
-    for (final c in [_tapWait, _litWait, _songWait, _delayWait]) {
+    for (final c in [_tapWait, _actionWait, _litWait, _songWait, _delayWait]) {
       if (c != null && !c.isCompleted) c.complete();
     }
     _releasePauseGate();
+  }
+
+  /// The Hands-on offering wait of the sanctum phases (Item F): parks
+  /// the runner until the devotee performs the offering
+  /// ([performAction]), the mode switches to Darshan, or the pooja is
+  /// stopped. Returns false when the runner should retire.
+  Future<bool> _offeringWait(int g) async {
+    if (!handsOn) return _checkpoint(g);
+    awaitingAction = true;
+    _notify();
+    _actionWait = Completer<void>();
+    await _actionWait!.future;
+    awaitingAction = false;
+    _notify();
+    if (!_alive(g) || stopped) return false;
+    return _checkpoint(g);
+  }
+
+  /// The devotee performed the sanctum-phase offering (panel button or
+  /// a scene tap while [awaitingAction]).
+  void performAction() {
+    if (!awaitingAction || paused || stopped) return;
+    final w = _actionWait;
+    if (w != null && !w.isCompleted) w.complete();
   }
 
   /// The pause gate, checked after every clip and every wait: while the
@@ -269,9 +368,15 @@ class PadiFlowController extends ChangeNotifier {
     var n = 1;
     while (n <= 18) {
       currentStep = n;
+      _bufferedTap = null; // a stale buffer never crosses a step boundary
       send(SanctumCommand('padiPhase', {'phase': 'step', 'step': n}));
       _notify();
       if (!await _play(PadiClips.salutation(n), g)) return;
+      if (_takeRewind() case final rw?) {
+        n = rw;
+        continue;
+      }
+      if (!await _play(PadiClips.meaning(n), g)) return;
       if (_takeRewind() case final rw?) {
         n = rw;
         continue;
@@ -282,13 +387,19 @@ class PadiFlowController extends ChangeNotifier {
         continue;
       }
       if (handsOn) {
-        awaitingTap = true;
-        _notify();
-        _tapWait = Completer<void>();
-        await _tapWait!.future;
-        if (!_alive(g) || stopped) return;
-        awaitingTap = false;
-        _notify();
+        if (_bufferedTap == n) {
+          // The devotee already tapped this step while its clips were
+          // sounding (Item 0): the tap counts, no second tap is asked.
+          _bufferedTap = null;
+        } else {
+          awaitingTap = true;
+          _notify();
+          _tapWait = Completer<void>();
+          await _tapWait!.future;
+          if (!_alive(g) || stopped) return;
+          awaitingTap = false;
+          _notify();
+        }
         if (_takeRewind() case final rw?) {
           n = rw;
           continue;
@@ -307,7 +418,63 @@ class PadiFlowController extends ChangeNotifier {
       _notify();
       n++;
     }
-    // The song: one whole recording, its own phase, skippable.
+    // Abhishekam (Item F — the booklet's order: the steps block, then
+    // the Ayyappa Abhishekam). The template's verified snanam run:
+    // asanam → padyam → arghyam → achamaniyam → madhuparkam →
+    // panchamruta snanam → shuddhodaka snanam → vastram →
+    // yajnopaveetam. The G-2 instruction narration names the offering
+    // and its substances (the booklet's list); no traditional text was
+    // needed — the mantram clips are the template's own.
+    phase = PadiPhase.abhishekam;
+    send(const SanctumCommand('padiPhase', {'phase': 'abhishekam'}));
+    _notify();
+    if (!await _play(PadiClips.abhishekamInstr, g)) return;
+    if (!await _offeringWait(g)) return;
+    send(const SanctumCommand('cue', {'upachara': 'abhishekam', 'cue': 'pour', 'arg': 'panchamrutam'}));
+    for (final clip in [
+      PadiClips.asanam, PadiClips.padyam, PadiClips.arghyam, PadiClips.achamaniyam, PadiClips.madhuparkam,
+      PadiClips.panchamrutaSnanam, PadiClips.shuddhodakaSnanam, PadiClips.vastram, PadiClips.yajnopaveetam,
+    ]) {
+      if (!await _play(clip, g)) return;
+    }
+    // The main pooja — archana (the booklet readies thamboolams "for
+    // archana and Padi"; the study's §6 row 6): alankaram (parimala
+    // dravyani, akshatalu), anga pooja, moola mantram, the pushpam
+    // archana run, the 16 names (the Ayyappa Archana tier's verified
+    // form — never silently swapped for the 108), dhoopam, deepam.
+    phase = PadiPhase.archana;
+    send(const SanctumCommand('padiPhase', {'phase': 'archana'}));
+    _notify();
+    if (!await _offeringWait(g)) return;
+    send(const SanctumCommand('cue', {'upachara': 'archana', 'cue': 'flowers', 'arg': 20}));
+    for (final clip in [
+      PadiClips.parimalaDravyani, PadiClips.akshatalu, PadiClips.angaPooja, PadiClips.moolaMantram,
+      PadiClips.pushpamArchana, PadiClips.archana16, PadiClips.archanaClosing, PadiClips.dhoopam, PadiClips.deepam,
+    ]) {
+      if (!await _play(clip, g)) return;
+    }
+    // Naivedyam (G-3 narration; the template's naivedyam + tambulam).
+    phase = PadiPhase.naivedyam;
+    send(const SanctumCommand('padiPhase', {'phase': 'naivedyam'}));
+    _notify();
+    if (!await _play(PadiClips.naivedyamInstr, g)) return;
+    if (!await _offeringWait(g)) return;
+    send(const SanctumCommand('cue', {'upachara': 'naivedyam', 'cue': 'offerTray', 'arg': 'naivedyam'}));
+    if (!await _play(PadiClips.naivedyam, g)) return;
+    if (!await _play(PadiClips.tambulam, g)) return;
+    // Bhajans + sharana ghosha (the booklet's bhajan team, woven
+    // through the event, is a section here — the study's §6 row 8):
+    // the ghosha and the verified Saranam 108 SONG version (the
+    // founder's 6 Dec ruling: the song version only). The ghosha moved
+    // here from the closing, where it sat before this restructure.
+    phase = PadiPhase.bhajans;
+    send(const SanctumCommand('padiPhase', {'phase': 'bhajans'}));
+    _notify();
+    if (!await _play(PadiClips.ghoshaInstr, g)) return;
+    if (!await _play(PadiClips.sharanaGhosha, g)) return;
+    if (!await _play(PadiClips.saranamSong, g)) return;
+    // The song (Padi paatu): one whole recording, its own phase,
+    // skippable.
     if (songAvailable) {
       phase = PadiPhase.song;
       send(const SanctumCommand('padiPhase', {'phase': 'song'}));
@@ -319,14 +486,23 @@ class PadiFlowController extends ChangeNotifier {
       await _songWait!.future;
       if (!_alive(g)) return;
     }
-    // Closing.
+    // Closing: Harivarasanam, then the aarathi, then prasadam — the
+    // booklet's evening close (Padi paatu → Harivarasanam →
+    // prasadham), with the aarathi at the Harivarasanam's side as in
+    // S2/S3's combined step.
     phase = PadiPhase.closing;
     send(const SanctumCommand('padiPhase', {'phase': 'closing'}));
     _notify();
-    if (!await _play(PadiClips.ghoshaInstr, g)) return;
-    if (!await _play(PadiClips.sharanaGhosha, g)) return;
     if (!await _play(PadiClips.harivarasanam, g)) return;
     if (!await _play(PadiClips.aarathiInstr, g)) return;
+    // The closing aarathi is SEEN, not only heard (scene-completion
+    // batch, Item C): the aarathi plate comes before Swamy and circles
+    // as in the everyday sanctum, the bell ringing once at the round's
+    // start — the standing aarathi rule, the everyday flow's own cue
+    // pair. (In the Padi scene the plate starts hidden with the other
+    // sanctum props; the aartiCircle cue is what brings it out.)
+    send(const SanctumCommand('cue', {'upachara': 'aarathi', 'cue': 'bell', 'arg': null}));
+    send(const SanctumCommand('cue', {'upachara': 'aarathi', 'cue': 'aartiCircle', 'arg': null}));
     if (!await _play(PadiClips.neerajanam, g)) return;
     if (!await _play(PadiClips.closing, g)) return;
     phase = PadiPhase.done;
@@ -338,11 +514,27 @@ class PadiFlowController extends ChangeNotifier {
   /// step lamps. (The panel lamps are a full tap path of their own, not
   /// a stand-in-only fallback: if a scene tap ever fails to arrive on a
   /// phone, the pooja can still be completed from the panel.)
+  ///
+  /// A tap counts whenever it lands on the current step during that
+  /// step's turn — during the tap wait it completes the wait at once;
+  /// earlier (while the step's salutation, meaning and action clips are
+  /// still sounding) it is buffered and consumed when the wait begins
+  /// (Item 0 — the two-sided latch that hard-stuck the founder's phone
+  /// at step 1). A tap while paused is still held, not consumed: the
+  /// pause contract is unchanged.
   void tapStep(int n) {
-    if (phase != PadiPhase.steps || !awaitingTap || n != currentStep || paused || stopped) return;
-    final w = _tapWait;
-    if (w != null && !w.isCompleted) w.complete();
+    if (phase != PadiPhase.steps || n != currentStep || paused || stopped) return;
+    if (awaitingTap) {
+      final w = _tapWait;
+      if (w != null && !w.isCompleted) w.complete();
+    } else if (handsOn) {
+      _bufferedTap = n;
+    }
   }
+
+  /// Whether a tap for the current step already landed early and is
+  /// buffered for the tap wait (Item 0; read by tests).
+  bool get hasBufferedTap => _bufferedTap != null && _bufferedTap == currentStep;
 
   // ------------------------------------------------------------- transport
   /// Pause: the sounding clip pauses (via the screen's [pauseClip]) and
@@ -374,6 +566,8 @@ class PadiFlowController extends ChangeNotifier {
     stopped = true;
     paused = false;
     awaitingTap = false;
+    awaitingAction = false;
+    _bufferedTap = null;
     _gen++;
     stopClip?.call();
     send(SanctumCommand.stopAll());
@@ -412,6 +606,7 @@ class PadiFlowController extends ChangeNotifier {
     if (target == null) return null;
     _rewindTo = null;
     awaitingTap = false;
+    _bufferedTap = null;
     litCount = target - 1;
     send(const SanctumCommand('padiReset', {}));
     if (litCount > 0) send(SanctumCommand('padiRestore', {'lit': litCount}));
@@ -435,8 +630,11 @@ class PadiFlowController extends ChangeNotifier {
     handsOn = value;
     send(SanctumCommand('padiMode', {'mode': value ? 'handsOn' : 'darshan'}));
     if (!value) {
+      _bufferedTap = null;
       final w = _tapWait;
       if (w != null && !w.isCompleted) w.complete();
+      final a = _actionWait;
+      if (a != null && !a.isCompleted) a.complete();
     }
     _notify();
   }
@@ -445,7 +643,14 @@ class PadiFlowController extends ChangeNotifier {
   void onEvent(SanctumEvent e) {
     switch (e.type) {
       case SanctumEventType.padiStepTapped:
-        tapStep((e.value ?? 0).round());
+        // In the sanctum phases a scene tap is the devotee performing
+        // the phase's offering (Item F); in the steps phase it is the
+        // step tap.
+        if (awaitingAction) {
+          performAction();
+        } else {
+          tapStep((e.value ?? 0).round());
+        }
       case SanctumEventType.padiStepLit:
         final n = (e.value ?? 0).round();
         if (n > litCount) {

@@ -11,8 +11,9 @@ namespace Kalpam.Sanctum
     /// Resources/Plates/ayyappa (built by PlateSanctum, nothing copied).
     /// The steps, their 18 deepams, the outer walls and the guardians'
     /// plinths are procedural geometry (no textures). The only new
-    /// textures are the two guardian cards in Resources/Plates/padi/
-    /// (labelled placeholders until the founder's plates land).
+    /// textures are the two painted guardian plates in
+    /// Resources/Plates/padi/ (Karuppu Swami right, Valiya Kadutha
+    /// Swami left — scene-completion batch, Item A).
     ///
     /// Modes: Hands-on (primary) waits for the devotee to tap the active
     /// step; Darshan plays the same sequence driven by the narration. In
@@ -70,6 +71,11 @@ namespace Kalpam.Sanctum
         readonly float[] _flameK = new float[StepCount + 1];
         readonly BoxCollider[] _stepCol = new BoxCollider[StepCount + 1];
         readonly bool[] _lit = new bool[StepCount + 1];
+        // Per-step flower offering (scene-completion batch, Item B): a
+        // scatter of petals per step, dropped onto the tread when the
+        // step completes and resting there for the rest of the pooja.
+        readonly Transform[] _petals = new Transform[StepCount + 1];
+        readonly float[] _petalK = new float[StepCount + 1];
         Transform _highlight;
         Material _highlightMat;
         readonly List<Vector3> _guardCorners = new List<Vector3>();
@@ -115,6 +121,7 @@ namespace Kalpam.Sanctum
             BuildSurround();
             BuildGuardians();
             BuildLamps(detail);
+            BuildFlowers();
             BuildHighlight();
             HideSanctumItems();
             LampField.SetFog(new Color(0.07f, 0.025f, 0.02f, 1f), 14f, 34f);
@@ -277,6 +284,51 @@ namespace Kalpam.Sanctum
             MeshKit.Spawn("PadiLamps", _root, lamps.ToMesh("PadiLamps"), _rig.BakedMat);
         }
 
+        void BuildFlowers()
+        {
+            // One petal scatter per step (Item B): small coloured quads
+            // lying on the tread, in the everyday sanctum's Pushpam
+            // palette. Procedural geometry on the baked material — no
+            // new textures, no asset bytes. Each step's scatter is one
+            // merged mesh, held above the tread until CompleteStep
+            // drops it (see Animate), then resting for good.
+            var palette = new[]
+            {
+                MeshKit.Hex("#F2A33A"), MeshKit.Hex("#E85D2A"),
+                MeshKit.Hex("#F7E07A"), MeshKit.Hex("#D94B6A"),
+            };
+            for (int n = 1; n <= StepCount; n++)
+            {
+                var rng = new System.Random(n * 31 + 7);
+                var k = new MeshKit();
+                for (int i = 0; i < 14; i++)
+                {
+                    float px = (float)(rng.NextDouble() * 2 - 1) * (Width * 0.42f);
+                    float pz = (float)(rng.NextDouble() * 2 - 1) * (Run * 0.32f);
+                    float rot = (float)(rng.NextDouble() * 180);
+                    var m = Matrix4x4.TRS(new Vector3(px, 0.004f, pz), Quaternion.Euler(90, 0, rot), Vector3.one);
+                    k.Quad(m, 0.028f, 0.02f, palette[rng.Next(palette.Length)]);
+                }
+                var go = MeshKit.Spawn("padi_flowers_" + n.ToString("00"), _root, k.ToMesh("PadiPetals" + n), _rig.BakedMat);
+                go.transform.position = _tread[n] + new Vector3(0, PetalDrop, 0);
+                go.SetActive(false);
+                _petals[n] = go.transform;
+                _petalK[n] = 0;
+            }
+        }
+
+        const float PetalDrop = 0.3f;
+
+        /// The step's flowers arrive: the petal scatter appears above
+        /// the tread and settles onto it (Animate runs the drop).
+        void OfferFlowers(int n)
+        {
+            if (_petals[n] == null) return;
+            _petals[n].gameObject.SetActive(true);
+            _petalK[n] = 0.001f;
+            _petals[n].position = _tread[n] + new Vector3(0, PetalDrop, 0);
+        }
+
         void BuildHighlight()
         {
             // Where to tap: a warm glow on the active step's tread and a
@@ -314,6 +366,8 @@ namespace Kalpam.Sanctum
                 _lit[n] = false;
                 _flameK[n] = 0;
                 if (_flame[n] != null) _flame[n].gameObject.SetActive(false);
+                _petalK[n] = 0;
+                if (_petals[n] != null) _petals[n].gameObject.SetActive(false);
             }
             LitCount = 0;
             Active = 1;
@@ -334,7 +388,10 @@ namespace Kalpam.Sanctum
             Debug.Log("[Kalpam] padi mode " + Mode);
         }
 
-        /// opening | sankalpam | step (with n) | closing | song
+        /// opening | sankalpam | step (with n) | abhishekam | archana |
+        /// naivedyam | bhajans | closing | song — the booklet order
+        /// (scene-completion batch, Item F). Every non-step phase takes
+        /// the full framing.
         public void SetPhase(string phase, int step)
         {
             Phase = string.IsNullOrEmpty(phase) ? "opening" : phase;
@@ -345,10 +402,23 @@ namespace Kalpam.Sanctum
                 SetFraming("step");
             }
             else SetFraming("full");
+            // The sanctum phases' props (Item F): HideSanctumItems put
+            // the kindi and the tray away with the everyday props; the
+            // abhishekam pour and the naivedyam offering bring their
+            // own prop back for their phase, so SanctumApp's cue
+            // animations (pour / offerTray) are visible here too.
+            if (_rig != null)
+            {
+                if (Phase == "abhishekam" && _rig.Kindi != null) _rig.Kindi.gameObject.SetActive(true);
+                if (Phase == "naivedyam" && _rig.Tray != null) _rig.Tray.gameObject.SetActive(true);
+            }
             Debug.Log("[Kalpam] padi phase " + Phase + (Phase == "step" ? " " + Active : ""));
         }
 
-        /// The step's salutation has finished: its lamp lights and stays lit.
+        /// The step's salutation has finished: its lamp lights and stays
+        /// lit, and the step receives its flower offering (Item B) —
+        /// the spoken instruction's "light the lamp and offer flowers"
+        /// is now what the devotee sees.
         public void CompleteStep(int n)
         {
             if (n < 1 || n > StepCount) return;
@@ -358,6 +428,7 @@ namespace Kalpam.Sanctum
                 LitCount++;
                 _flame[n].gameObject.SetActive(true);
                 _flameK[n] = 0.001f;
+                OfferFlowers(n);
                 UpdateLampLight(n);
                 SanctumApp.Notify("padiStepLit", null, n);
             }
@@ -373,7 +444,8 @@ namespace Kalpam.Sanctum
             if (LitCount == StepCount) SanctumApp.Notify("padiComplete", null, StepCount);
         }
 
-        /// Resume: steps 1..count already done (lamps lit at once).
+        /// Resume: steps 1..count already done (lamps lit at once,
+        /// their flower offerings already resting on the treads).
         public void Restore(int count)
         {
             for (int n = 1; n <= Mathf.Clamp(count, 0, StepCount); n++)
@@ -384,6 +456,12 @@ namespace Kalpam.Sanctum
                 _flame[n].gameObject.SetActive(true);
                 _flameK[n] = 1f;
                 _flame[n].localScale = Vector3.one;
+                if (_petals[n] != null)
+                {
+                    _petals[n].gameObject.SetActive(true);
+                    _petalK[n] = 1f;
+                    _petals[n].position = _tread[n];
+                }
                 UpdateLampLight(n);
             }
             Active = Mathf.Max(Active, Mathf.Clamp(count, 0, StepCount) + 1);
@@ -404,13 +482,25 @@ namespace Kalpam.Sanctum
         /// A tap at viewport (x, y), top-left origin (Flutter's convention).
         /// Hands-on only, and only the active step during its step phase;
         /// everything else is inert.
+        ///
+        /// Item 0 (scene-completion batch): a tap on the ACTIVE step
+        /// while `_awaiting` RE-SENDS `padiStepTapped` instead of going
+        /// inert. The shipped latch treated the first tap anywhere in
+        /// the step phase as the step's one tap — but the step glows
+        /// for its whole turn, so a devotee naturally taps while the
+        /// salutation is still sounding, before the Flutter flow is
+        /// listening; Flutter dropped that first notification, and the
+        /// latch then refused every later tap, hard-sticking Hands-on
+        /// at step 1 on the founder's phone. Re-notifying is safe:
+        /// Flutter's flow buffers an early tap for the current step and
+        /// consumes it when its tap wait begins, and a duplicate
+        /// notification during the wait completes the same wait.
         public void TapViewport(float x, float yTop)
         {
             string why = null;
             if (Mode != "handsOn") why = "darshan mode";
             else if (Phase != "step") why = "phase " + Phase;
             else if (Active > StepCount) why = "all steps done";
-            else if (_awaiting) why = "step " + Active + " already tapped";
             int hit = HitStep(x, yTop);
             if (why == null && hit != Active) why = hit == 0 ? "not on a step" : "step " + hit + " is not the active step";
             if (why != null)
@@ -418,8 +508,9 @@ namespace Kalpam.Sanctum
                 Debug.Log($"[Kalpam] padi tap ({x:F3},{yTop:F3}) inert: {why}");
                 return;
             }
+            bool retap = _awaiting;
             _awaiting = true;
-            Debug.Log($"[Kalpam] padi tap ({x:F3},{yTop:F3}) on active step {Active}: salutation requested");
+            Debug.Log($"[Kalpam] padi tap ({x:F3},{yTop:F3}) on active step {Active}: {(retap ? "re-notifying (early tap already latched)" : "salutation requested")}");
             SanctumApp.Notify("padiStepTapped", null, Active);
         }
 
@@ -602,9 +693,18 @@ namespace Kalpam.Sanctum
         {
             for (int n = 1; n <= StepCount; n++)
             {
-                if (!_lit[n] || _flameK[n] >= 1f) continue;
-                _flameK[n] = Mathf.MoveTowards(_flameK[n], 1f, dt / 0.6f);
-                _flame[n].localScale = Vector3.one * Mathf.SmoothStep(0, 1, _flameK[n]);
+                if (_lit[n] && _flameK[n] < 1f)
+                {
+                    _flameK[n] = Mathf.MoveTowards(_flameK[n], 1f, dt / 0.6f);
+                    _flame[n].localScale = Vector3.one * Mathf.SmoothStep(0, 1, _flameK[n]);
+                }
+                // the step's petals settle onto the tread (Item B)
+                if (_petals[n] != null && _petals[n].gameObject.activeSelf && _petalK[n] > 0 && _petalK[n] < 1f)
+                {
+                    _petalK[n] = Mathf.MoveTowards(_petalK[n], 1f, dt / 0.9f);
+                    float drop = (1f - Mathf.SmoothStep(0, 1, _petalK[n])) * PetalDrop;
+                    _petals[n].position = _tread[n] + new Vector3(0, drop, 0);
+                }
             }
             bool show = Phase == "step" && Active <= StepCount && !_awaiting;
             _highlight.gameObject.SetActive(show);

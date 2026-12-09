@@ -68,6 +68,16 @@ namespace Kalpam.Sanctum
             for (int n = 1; n <= PadiScene.StepCount; n++)
             {
                 Msg("{\"type\":\"padiPhase\",\"phase\":\"step\",\"step\":" + n + "}");
+                // Item 0 regression (scene-completion batch): the tap
+                // lands EARLY — the moment the step phase begins, while
+                // the salutation would still be sounding in the app —
+                // then again a moment later. The first tap latches, the
+                // second must RE-NOTIFY padiStepTapped (watch the log:
+                // "re-notifying"), never go inert; the app's flow
+                // buffers the early tap and completes the step with no
+                // further tap. Steps 1, a mid step and 18 all run this
+                // same path.
+                Tap(Padi.ViewportOfStep(n));              // early tap, during the "salutation"
                 yield return new WaitForSeconds(n == 1 ? 3f : 2.2f);
                 if (n == 10) yield return Shot("02-mid-sequence-step10-focus-lamps-1-9");
                 if (n == 1)
@@ -76,14 +86,20 @@ namespace Kalpam.Sanctum
                     Tap(Padi.ViewportOfGuardian(false));  // inert
                     Tap(Padi.ViewportOfStep(3));          // not the active step: inert
                 }
-                Tap(Padi.ViewportOfStep(n));              // the active step
-                Tap(Padi.ViewportOfStep(n));              // a second tap while the salutation plays: inert
-                yield return new WaitForSeconds(0.6f);    // (the app plays the salutation here)
+                Tap(Padi.ViewportOfStep(n));              // re-tap: re-notifies (Item 0)
+                yield return new WaitForSeconds(0.6f);
                 Msg("{\"type\":\"padiCompleteStep\",\"step\":" + n + "}");
                 yield return new WaitForSeconds(0.7f);
             }
             Msg("{\"type\":\"padiPhase\",\"phase\":\"closing\"}");
-            yield return new WaitForSeconds(4.5f);
+            // Item C: the closing aarathi — the flow's cue pair brings
+            // the aarathi plate out (it starts hidden with the sanctum
+            // props) and circles it before Swamy, bell first.
+            Msg("{\"type\":\"cue\",\"cue\":\"bell\"}");
+            Msg("{\"type\":\"cue\",\"cue\":\"aartiCircle\"}");
+            yield return new WaitForSeconds(1.6f);
+            yield return Shot("05-closing-aarathi-plate-visible");
+            yield return new WaitForSeconds(3f);
             yield return Shot("03-complete-all-18-lit");
 
             // Darshan: same sequence, no taps needed (and taps are inert).

@@ -19,6 +19,13 @@ class PlaceholderSanctum extends StatefulWidget {
   final SanctumBridge bridge;
   final DeityPack deity;
 
+  /// Test seams (scene-completion batch): the Padi scene's flower
+  /// offerings (steps whose petals rest on the tread) and whether the
+  /// closing aarathi plate is presented, mirrored by the state so
+  /// tests can assert the scene state without reaching into it.
+  static final debugPadiFlowers = ValueNotifier<Set<int>>(const {});
+  static final debugPadiAarti = ValueNotifier<bool>(false);
+
   /// The active step's recognizer (from the pooja engine). Raw touches go
   /// here; when null the sanctum is a passive darshan view.
   final UpacharaRecognizer? Function()? recognizer;
@@ -77,6 +84,30 @@ class _PlaceholderSanctumState extends State<PlaceholderSanctum> with SingleTick
   int _padiStep = 0;
   final Set<int> _padiLit = {};
 
+  /// Steps that have received their flower offering (scene-completion
+  /// batch, Item B): `padiCompleteStep` showers petals onto the step
+  /// and a scatter of petals then rests on its tread, matching the
+  /// spoken instruction ("light the lamp and offer flowers").
+  final Set<int> _padiFlowers = {};
+
+  /// The closing aarathi plate is presented before Swamy (Item C):
+  /// set by the flow's `aartiCircle` cue during the closing phase;
+  /// the plate then circles (the shared orbit animation) and stays
+  /// visible, lit, for the rest of the closing.
+  bool _padiAarti = false;
+
+  /// The sanctum-phase offerings (Item F): the abhishekam pour and
+  /// the naivedyam tray, set by the flow's cues and drawn while their
+  /// phase runs — the stand-in's minimal form of the Unity scene's
+  /// kindi and tray (which the Padi scene un-hides for those phases).
+  bool _padiPour = false;
+  bool _padiTray = false;
+
+  void _syncPadiDebug() {
+    PlaceholderSanctum.debugPadiFlowers.value = Set.unmodifiable(_padiFlowers);
+    PlaceholderSanctum.debugPadiAarti.value = _padiAarti;
+  }
+
   // Content insets from the hosting screen (setInsets): the staircase
   // and the idol live inside the band they leave visible, exactly as
   // Unity's PadiScene fits its content to the same fractions.
@@ -112,6 +143,10 @@ class _PlaceholderSanctumState extends State<PlaceholderSanctum> with SingleTick
 
   @override
   void dispose() {
+    if (_padi) {
+      PlaceholderSanctum.debugPadiFlowers.value = const {};
+      PlaceholderSanctum.debugPadiAarti.value = false;
+    }
     _ticker.dispose();
     _sub.cancel();
     super.dispose();
@@ -128,6 +163,10 @@ class _PlaceholderSanctumState extends State<PlaceholderSanctum> with SingleTick
           _padiPhase = 'opening';
           _padiStep = 0;
           _padiLit.clear();
+          _padiFlowers.clear();
+          _padiAarti = false;
+          _padiPour = false;
+          _padiTray = false;
         }
       case 'padiPhase':
         _padiPhase = c.payload['phase'] as String? ?? 'opening';
@@ -139,6 +178,10 @@ class _PlaceholderSanctumState extends State<PlaceholderSanctum> with SingleTick
       case 'padiCompleteStep':
         final n = (c.payload['step'] as num?)?.toInt() ?? 0;
         if (n >= 1 && n <= 18 && _padiLit.add(n)) {
+          // The step's flower offering (Item B): petals shower onto
+          // the step and come to rest on its tread.
+          _padiFlowers.add(n);
+          _spawnStepFlowers(n);
           _emitLater(SanctumEvent(SanctumEventType.padiStepLit, value: n.toDouble()));
           if (_padiLit.length == 18) _emitLater(const SanctumEvent(SanctumEventType.padiComplete, value: 18));
         }
@@ -147,8 +190,15 @@ class _PlaceholderSanctumState extends State<PlaceholderSanctum> with SingleTick
         _padiLit
           ..clear()
           ..addAll([for (var n = 1; n <= k; n++) n]);
+        _padiFlowers
+          ..clear()
+          ..addAll([for (var n = 1; n <= k; n++) n]);
       case 'padiReset':
         _padiLit.clear();
+        _padiFlowers.clear();
+        _padiAarti = false;
+        _padiPour = false;
+        _padiTray = false;
         _padiPhase = 'opening';
         _padiStep = 0;
       case 'beginStep':
@@ -169,6 +219,7 @@ class _PlaceholderSanctumState extends State<PlaceholderSanctum> with SingleTick
         _upachara = 'closing';
         _closingCurtains = widget.deity.closingType == 'curtains';
     }
+    if (_padi) _syncPadiDebug();
   }
 
   void _resetStepVisuals() {
@@ -192,9 +243,17 @@ class _PlaceholderSanctumState extends State<PlaceholderSanctum> with SingleTick
         _spawnFlowers(n, archana: _upachara == 'archana');
       case 'aartiCircle' || 'dhoopCircle':
         _plateOrbit = 0;
+        // Padi closing (Item C): the aarathi plate is presented before
+        // Swamy for the closing aarathi — drawn by the Padi painter
+        // while this flag stands.
+        if (_padi && cue == 'aartiCircle') {
+          _padiAarti = true;
+          _syncPadiDebug();
+        }
       case 'pour':
         _option = arg as String? ?? _option;
         _pourTarget = 1;
+        if (_padi) _padiPour = true;
       case 'coconut':
         _coconut = 0.01;
         HapticFeedback.heavyImpact();
@@ -206,6 +265,7 @@ class _PlaceholderSanctumState extends State<PlaceholderSanctum> with SingleTick
         _walkTarget = _walk.floorToDouble() + 1;
       case 'offerTray':
         _tray = 0.01;
+        if (_padi) _padiTray = true;
       case 'drape':
         _drape = 0.01;
       case 'curtainsClose':
@@ -282,6 +342,23 @@ class _PlaceholderSanctumState extends State<PlaceholderSanctum> with SingleTick
     if (_closingCurtains) _curtain = math.min(1, _curtain + dt * 0.12);
     if (_holdStart != null) _shankh = math.min(1, (_time - _holdStart!) / 0.8);
     setState(() {});
+  }
+
+  /// Item B: a petal shower onto step [n] — petals fall from above
+  /// the staircase and come to rest scattered on that step's tread.
+  void _spawnStepFlowers(int n) {
+    const colors = [Color(0xFFF2A33A), Color(0xFFE85D2A), Color(0xFFF7E07A), Color(0xFFD94B6A)];
+    final treadY = relToAbs(padiBandTop(n) + padiBandH * 0.55);
+    for (var i = 0; i < 14; i++) {
+      _flowers.add(_Flower(
+        padiLeftX + 0.06 + _rand.nextDouble() * (padiRightX - padiLeftX - 0.12),
+        treadY - 0.10 - _rand.nextDouble() * 0.12,
+        0.05 + _rand.nextDouble() * 0.08,
+        _rand.nextDouble() * 6,
+        colors[_rand.nextInt(colors.length)],
+        settle: treadY + _rand.nextDouble() * 0.006,
+      ));
+    }
   }
 
   void _spawnFlowers(int n, {bool archana = false}) {
@@ -410,15 +487,134 @@ class _SanctumPainter extends CustomPainter {
       }
     }
 
-    // guardians at the foot of the steps (Karuppu right, Valiya Kadutha left)
-    for (final gx in [w * 0.05, w * 0.95]) {
-      final base = Offset(gx, y(_PlaceholderSanctumState.padiBottomY));
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(Rect.fromCenter(center: base.translate(0, -bandPx * 0.055), width: w * 0.055, height: bandPx * 0.11), const Radius.circular(6)),
-        Paint()..color = const Color(0xFF3A2E28),
-      );
-      canvas.drawCircle(base.translate(0, -bandPx * 0.125), w * 0.02, Paint()..color = const Color(0xFF3A2E28));
-      canvas.drawRect(Rect.fromCenter(center: base.translate(0, -bandPx * 0.105), width: w * 0.055, height: 2.5), Paint()..color = accent);
+    // the flower offerings resting on the completed steps' treads
+    // (Item B): a scatter of petals per offered step, drawn from a
+    // per-step seed so the scatter is stable frame to frame.
+    const petalColors = [Color(0xFFF2A33A), Color(0xFFE85D2A), Color(0xFFF7E07A), Color(0xFFD94B6A)];
+    for (final n in s._padiFlowers) {
+      final rng = math.Random(n * 31 + 7);
+      final top = y(_PlaceholderSanctumState.padiBandTop(n));
+      for (var i = 0; i < 9; i++) {
+        final px = left + (right - left) * (0.08 + rng.nextDouble() * 0.84);
+        final py = top + bandH * (0.25 + rng.nextDouble() * 0.6);
+        canvas.drawOval(Rect.fromCenter(center: Offset(px, py), width: w * 0.016, height: bandH * 0.22),
+            Paint()..color = petalColors[rng.nextInt(petalColors.length)].withValues(alpha: 0.9));
+      }
+    }
+
+    // petals still falling (the step shower, Item B)
+    for (final f in s._flowers) {
+      final p = Offset(f.x * w, f.y * h);
+      canvas.save();
+      canvas.translate(p.dx, p.dy);
+      canvas.rotate(f.spin + s._time);
+      for (var i = 0; i < 5; i++) {
+        canvas.rotate(2 * math.pi / 5);
+        canvas.drawOval(Rect.fromCenter(center: const Offset(0, -4), width: 5, height: 8), Paint()..color = f.color);
+      }
+      canvas.restore();
+    }
+
+    // The abhishekam pour (Item F): the kindi above the idol, the
+    // stream falling on Swamy while the abhishekam phase runs.
+    if (s._padiPour && s._padiPhase == 'abhishekam') {
+      final kx = w / 2, ky = y(0.10);
+      canvas.drawOval(Rect.fromCenter(center: Offset(kx, ky), width: w * 0.11, height: bandPx * 0.028), Paint()..color = accent);
+      canvas.drawLine(Offset(kx, ky + bandPx * 0.012), Offset(kx, y(0.225)), Paint()
+        ..color = const Color(0xFFF8F4EA).withValues(alpha: 0.85)
+        ..strokeWidth = 5
+        ..strokeCap = StrokeCap.round);
+    }
+
+    // The naivedyam tray (Item F): the offering plate raised before
+    // the idol while the naivedyam phase runs.
+    if (s._padiTray && s._padiPhase == 'naivedyam') {
+      final c = Offset(w / 2, y(0.44));
+      canvas.drawOval(Rect.fromCenter(center: c, width: w * 0.22, height: bandPx * 0.04), Paint()..color = accent);
+      canvas.drawCircle(c.translate(-w * 0.04, -bandPx * 0.014), w * 0.024, Paint()..color = const Color(0xFFF5E6C8));
+      canvas.drawCircle(c.translate(w * 0.04, -bandPx * 0.014), w * 0.024, Paint()..color = const Color(0xFFF5E6C8));
+    }
+
+    // The closing aarathi (Item C): the plate, lit, presented before
+    // Swamy and circling while the orbit runs, then resting visible.
+    if (s._padiAarti) {
+      final c = s._plate != null ? Offset(s._plate!.dx * w, s._plate!.dy * h) : Offset(w / 2, y(0.44));
+      canvas.drawOval(Rect.fromCenter(center: c, width: w * 0.17, height: bandPx * 0.045), Paint()..color = accent);
+      canvas.drawOval(Rect.fromCenter(center: c, width: w * 0.13, height: bandPx * 0.032), Paint()..color = const Color(0xFF8A6A1F));
+      _flame(canvas, c.translate(0, -bandPx * 0.012), w * 0.02, s._time);
+    }
+
+    // guardians at the foot of the steps — painted standing figures,
+    // as the Unity scene's guardian plates show them (scene-completion
+    // batch, Item A): Valiya Kadutha Swami at the LEFT with his long
+    // staff, Karuppu Swami at the RIGHT with his curved arival. No
+    // boards, no text — figures only.
+    _guardian(canvas, Offset(w * 0.05, y(_PlaceholderSanctumState.padiBottomY)), bandPx, w, accent, karuppu: false);
+    _guardian(canvas, Offset(w * 0.95, y(_PlaceholderSanctumState.padiBottomY)), bandPx, w, accent, karuppu: true);
+  }
+
+  /// One guardian figure standing at [foot] (its base point): dark
+  /// powerful body, gold crown and waist band, a marigold garland;
+  /// Karuppu carries the curved arival, Valiya Kadutha the long staff.
+  void _guardian(Canvas canvas, Offset foot, double bandPx, double w, Color accent, {required bool karuppu}) {
+    final hgt = bandPx * 0.30;
+    final bodyW = w * 0.052;
+    final dark = Paint()..color = const Color(0xFF2E1B12);
+    final gold = Paint()..color = accent;
+    // legs and torso
+    canvas.drawRect(Rect.fromLTRB(foot.dx - bodyW * 0.5, foot.dy - hgt * 0.42, foot.dx - bodyW * 0.08, foot.dy), dark);
+    canvas.drawRect(Rect.fromLTRB(foot.dx + bodyW * 0.08, foot.dy - hgt * 0.42, foot.dx + bodyW * 0.5, foot.dy), dark);
+    canvas.drawPath(
+      Path()
+        ..moveTo(foot.dx - bodyW * 0.62, foot.dy - hgt * 0.38)
+        ..lineTo(foot.dx - bodyW * 0.42, foot.dy - hgt * 0.86)
+        ..lineTo(foot.dx + bodyW * 0.42, foot.dy - hgt * 0.86)
+        ..lineTo(foot.dx + bodyW * 0.62, foot.dy - hgt * 0.38)
+        ..close(),
+      dark,
+    );
+    // gold waist band
+    canvas.drawRect(Rect.fromLTRB(foot.dx - bodyW * 0.46, foot.dy - hgt * 0.44, foot.dx + bodyW * 0.46, foot.dy - hgt * 0.38), gold);
+    // head and crown
+    canvas.drawCircle(Offset(foot.dx, foot.dy - hgt * 0.93), bodyW * 0.34, dark);
+    canvas.drawPath(
+      Path()
+        ..moveTo(foot.dx - bodyW * 0.34, foot.dy - hgt * 0.99)
+        ..lineTo(foot.dx, foot.dy - hgt * 1.12)
+        ..lineTo(foot.dx + bodyW * 0.34, foot.dy - hgt * 0.99)
+        ..close(),
+      gold,
+    );
+    // garland
+    canvas.drawArc(Rect.fromCenter(center: Offset(foot.dx, foot.dy - hgt * 0.82), width: bodyW * 0.8, height: hgt * 0.22), 0.15 * math.pi, 0.7 * math.pi, false,
+        Paint()
+          ..color = const Color(0xFFF2A33A)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.2);
+    // the weapon arm, raised at the outer side
+    final outX = karuppu ? foot.dx + bodyW * 0.85 : foot.dx - bodyW * 0.85;
+    canvas.drawLine(Offset(foot.dx + (karuppu ? bodyW * 0.4 : -bodyW * 0.4), foot.dy - hgt * 0.78), Offset(outX, foot.dy - hgt * 0.98),
+        Paint()
+          ..color = const Color(0xFF2E1B12)
+          ..strokeWidth = bodyW * 0.22
+          ..strokeCap = StrokeCap.round);
+    if (karuppu) {
+      // the curved arival blade
+      final blade = Path()
+        ..moveTo(outX, foot.dy - hgt * 0.98)
+        ..quadraticBezierTo(outX + bodyW * 0.55, foot.dy - hgt * 1.10, outX + bodyW * 0.30, foot.dy - hgt * 1.30);
+      canvas.drawPath(blade, Paint()
+        ..color = const Color(0xFFD9D9D9)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round);
+    } else {
+      // the long staff, planted at the ground
+      canvas.drawLine(Offset(outX, foot.dy - hgt * 1.18), Offset(outX, foot.dy), Paint()
+        ..color = const Color(0xFF8A6A1F)
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round);
+      canvas.drawCircle(Offset(outX, foot.dy - hgt * 1.20), 3.2, gold);
     }
   }
 

@@ -1379,6 +1379,21 @@ class AppLocalizationsTe extends AppLocalizations {
   String get padiClosingPhase => 'ముగింపు';
 
   @override
+  String get padiAbhishekamPhase => 'అయ్యప్ప అభిషేకం';
+
+  @override
+  String get padiArchanaPhase => 'అయ్యప్ప పూజ — అర్చన';
+
+  @override
+  String get padiNaivedyamPhase => 'నైవేద్యం';
+
+  @override
+  String get padiBhajansPhase => 'భజనలు, శరణఘోష';
+
+  @override
+  String get padiMakeOffering => 'సమర్పణ చేయండి';
+
+  @override
   String get padiCompleteMsg => 'పది పూజ పూర్తయింది — స్వామియే శరణం అయ్యప్పా';
 
   @override

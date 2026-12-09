@@ -373,15 +373,41 @@ class _PadiPoojaScreenState extends State<PadiPoojaScreen> {
         ),
       ]);
     } else {
-      children.add(
-        Text(
-          f.phase == PadiPhase.sankalpam ? l.padiSankalpam : (f.phase == PadiPhase.closing ? l.padiClosingPhase : l.padiTitle),
-          style: tt.titleMedium?.copyWith(color: K.maroonDeep, fontWeight: FontWeight.w700),
-        ),
-      );
+      // The sanctum phases (Item F): the phase's name, and — Hands-on,
+      // at the offering moment — the offering button. The devotee's
+      // tap on it (or on the scene) performs the offering, the same
+      // tap-to-perform pattern as the steps; Darshan shows no button.
+      final title = switch (f.phase) {
+        PadiPhase.sankalpam => l.padiSankalpam,
+        PadiPhase.abhishekam => l.padiAbhishekamPhase,
+        PadiPhase.archana => l.padiArchanaPhase,
+        PadiPhase.naivedyam => l.padiNaivedyamPhase,
+        PadiPhase.bhajans => l.padiBhajansPhase,
+        PadiPhase.closing => l.padiClosingPhase,
+        _ => l.padiTitle,
+      };
+      children.add(Text(title, style: tt.titleMedium?.copyWith(color: K.maroonDeep, fontWeight: FontWeight.w700)));
+      if (f.awaitingAction) {
+        children.addAll([
+          const SizedBox(height: 8),
+          FilledButton(
+            key: const Key('padi-make-offering'),
+            style: FilledButton.styleFrom(backgroundColor: K.gold, foregroundColor: K.maroonDeep),
+            onPressed: _flow.performAction,
+            child: Text(l.padiMakeOffering),
+          ),
+        ]);
+      }
     }
     // The 18 step lamps, always visible once the steps begin.
-    if (f.phase == PadiPhase.steps || f.phase == PadiPhase.song || f.phase == PadiPhase.closing || f.phase == PadiPhase.done) {
+    if (f.phase == PadiPhase.steps ||
+        f.phase == PadiPhase.abhishekam ||
+        f.phase == PadiPhase.archana ||
+        f.phase == PadiPhase.naivedyam ||
+        f.phase == PadiPhase.bhajans ||
+        f.phase == PadiPhase.song ||
+        f.phase == PadiPhase.closing ||
+        f.phase == PadiPhase.done) {
       children.addAll([const SizedBox(height: 10), _stepDots(context)]);
     }
     return Container(
@@ -409,8 +435,14 @@ class _PadiPoojaScreenState extends State<PadiPoojaScreen> {
             // Tappable in EVERY build, Unity or stand-in: the panel
             // lamps are a full tap path, not a fallback for one
             // renderer — a scene tap that fails to arrive on a phone
-            // must never strand the pooja (8 Dec 2026 defect).
-            onTap: (f.awaitingTap && n == f.currentStep) ? () => f.tapStep(n) : null,
+            // must never strand the pooja (8 Dec 2026 defect). The
+            // current step's lamp is live for the WHOLE step phase
+            // (scene-completion batch, Item 0): a tap during the
+            // step's clips is buffered by the flow and completes the
+            // step when the tap wait begins, and the completion drives
+            // the SAME scene state (padiCompleteStep → the lamp lights
+            // in the scene), so Hands-on can never be hard-stuck.
+            onTap: (f.handsOn && f.phase == PadiPhase.steps && n == f.currentStep && !f.paused && !f.stopped) ? () => f.tapStep(n) : null,
             child: Container(
               width: 22,
               height: 22,

@@ -28,7 +28,7 @@ class _Rig {
 }
 
 void main() {
-  test('darshan: the whole 35-entry sequence plays in order, phases and step messages bound', () async {
+  test('darshan: the whole sequence plays in the Atlanta booklet order, phases and step messages bound', () async {
     final r = _Rig();
     r.flow.setHandsOn(false);
     await r.flow.start();
@@ -39,14 +39,27 @@ void main() {
       PadiClips.ganapatiInstr, PadiClips.ganapatiDhyanam, PadiClips.sankalpam05a, PadiClips.sankalpamPrompt,
       // (name pause — no clip)
       PadiClips.sankalpam05b, PadiClips.avahanamInstr, PadiClips.avahanamInterim, PadiClips.stepsInstr,
-      for (var n = 1; n <= 18; n++) ...[PadiClips.salutation(n), PadiClips.stepAction],
+      for (var n = 1; n <= 18; n++) ...[PadiClips.salutation(n), PadiClips.meaning(n), PadiClips.stepAction],
+      // Abhishekam (Item F, booklet order — after the steps block):
+      // the G-2 narration, then the template's verified snanam run.
+      PadiClips.abhishekamInstr, PadiClips.asanam, PadiClips.padyam, PadiClips.arghyam, PadiClips.achamaniyam,
+      PadiClips.madhuparkam, PadiClips.panchamrutaSnanam, PadiClips.shuddhodakaSnanam, PadiClips.vastram, PadiClips.yajnopaveetam,
+      // The main pooja — archana (alankaram, anga pooja, moola mantram,
+      // pushpam archana, the 16 names, dhoopam, deepam).
+      PadiClips.parimalaDravyani, PadiClips.akshatalu, PadiClips.angaPooja, PadiClips.moolaMantram,
+      PadiClips.pushpamArchana, PadiClips.archana16, PadiClips.archanaClosing, PadiClips.dhoopam, PadiClips.deepam,
+      // Naivedyam (G-3 narration + the template's pair).
+      PadiClips.naivedyamInstr, PadiClips.naivedyam, PadiClips.tambulam,
+      // Bhajans + sharana ghosha (the ghosha lives here now, not in
+      // the closing), then Padi paatu (the song).
+      PadiClips.ghoshaInstr, PadiClips.sharanaGhosha, PadiClips.saranamSong,
       PadiClips.song,
-      PadiClips.ghoshaInstr, PadiClips.sharanaGhosha, PadiClips.harivarasanam, PadiClips.aarathiInstr, PadiClips.neerajanam, PadiClips.closing,
+      PadiClips.harivarasanam, PadiClips.aarathiInstr, PadiClips.neerajanam, PadiClips.closing,
     ]);
     expect(r.phases, [
       'opening', 'sankalpam',
       for (var n = 1; n <= 18; n++) 'step:$n',
-      'song', 'closing',
+      'abhishekam', 'archana', 'naivedyam', 'bhajans', 'song', 'closing',
     ]);
     expect(r.completedSteps, [for (var n = 1; n <= 18; n++) n]);
     // The name mechanism spoke the devotee's own line in the pause.
@@ -80,6 +93,19 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 2));
       }
       expect(r.flow.litCount, n);
+    }
+    // The sanctum phases (Item F): in Hands-on each holds at its
+    // offering moment until the devotee acts. Poll on the PHASE (not
+    // just the wait flag): the flag stays up across the hand-off
+    // between one phase's wait and the next, so a flag-only poll can
+    // fire performAction at a wait that has already been released.
+    for (final phase in [PadiPhase.abhishekam, PadiPhase.archana, PadiPhase.naivedyam]) {
+      for (var i = 0; i < 200 && !(r.flow.phase == phase && r.flow.awaitingAction); i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 2));
+      }
+      expect(r.flow.phase, phase);
+      expect(r.flow.awaitingAction, isTrue, reason: '$phase waits for the devotee\'s offering');
+      r.flow.performAction();
     }
     await done;
     expect(r.flow.phase, PadiPhase.done);
@@ -185,6 +211,21 @@ void main() {
       total += (t['duration_sec'] as num).toDouble();
     }
     expect(total, closeTo(202.9, 1.0), reason: 'the render batch totalled 202.9 s');
+    // The 18 fuller step-meaning clips (scene-completion batch, Item D):
+    // registered with files, measured durations and hashes; rendered
+    // 8 Dec 2026 at the Ayyappa bed gain (0.012).
+    var meaningTotal = 0.0;
+    for (var n = 1; n <= 18; n++) {
+      final id = 'audio.gs.ayyappa.padi.step_${n.toString().padLeft(2, '0')}_meaning';
+      final t = tracks[id];
+      expect(t, isNotNull, reason: id);
+      expect(File(t!['file'] as String).existsSync(), isTrue, reason: id);
+      expect((t['sha256_mp3_prefix'] as String).length, 16, reason: id);
+      expect(t['pending'], isNot(true), reason: id);
+      expect(t['encoding'], contains('0.012'), reason: id);
+      meaningTotal += (t['duration_sec'] as num).toDouble();
+    }
+    expect(meaningTotal, closeTo(215.37, 1.5), reason: 'the meaning render batch totalled 215.37 s');
     final song = tracks['audio.padi.song']!;
     expect(song['bundle'], isNot(false), reason: 'the Mana Stars permission landed 6 Dec 2026 — the song ships');
     expect(File(song['file'] as String).existsSync(), isTrue);
@@ -312,6 +353,78 @@ void main() {
       await done;
       f.dispose();
     });
+  });
+
+  group('Item 0: the device tap path (scene-completion batch, 8 Dec 2026)', () {
+    Future<void> until(bool Function() ok, String what) async {
+      for (var i = 0; i < 300; i++) {
+        if (ok()) return;
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+      fail('timed out waiting for $what');
+    }
+
+    Future<void> drive(_GateRig rig, bool Function() ok, String what) async {
+      for (var i = 0; i < 400; i++) {
+        rig.finishClip();
+        if (ok()) return;
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+      fail('timed out driving to $what');
+    }
+
+    test('an early tap during the salutation completes the step — no second tap needed', () async {
+      final rig = _GateRig();
+      final f = rig.flow;
+      final done = f.start();
+      // Reach step 1 with its salutation still sounding (a clip gated).
+      await drive(rig, () => rig.played.contains(PadiClips.salutation(1)), 'step 1 salutation');
+      expect(f.currentStep, 1);
+      expect(f.awaitingTap, isFalse, reason: 'the tap wait has not begun — this is the founder\'s phone case');
+      // The devotee taps the glowing step now (and once more, impatient).
+      f.onEvent(const SanctumEvent(SanctumEventType.padiStepTapped, value: 1));
+      f.onEvent(const SanctumEvent(SanctumEventType.padiStepTapped, value: 1));
+      expect(f.hasBufferedTap, isTrue, reason: 'the early tap is buffered, not dropped');
+      expect(rig.completedSteps, isEmpty, reason: 'nothing completes before the clips finish');
+      // Let the salutation, meaning and action clips finish: the step
+      // completes from the buffered tap alone.
+      await drive(rig, () => rig.completedSteps.contains(1), 'step 1 completes from the buffered tap');
+      expect(f.hasBufferedTap, isFalse, reason: 'the buffer is consumed by the completion');
+      f.onEvent(const SanctumEvent(SanctumEventType.padiStepLit, value: 1));
+      // A mid step behaves the same: early tap at step 2's salutation.
+      await drive(rig, () => rig.played.contains(PadiClips.salutation(2)), 'step 2 salutation');
+      f.onEvent(const SanctumEvent(SanctumEventType.padiStepTapped, value: 2));
+      await drive(rig, () => rig.completedSteps.contains(2), 'step 2 completes from its buffered tap');
+      f.stop();
+      await done;
+      f.dispose();
+    });
+
+    test('an early tap on the WRONG step is not buffered', () async {
+      final rig = _GateRig();
+      final f = rig.flow;
+      final done = f.start();
+      await drive(rig, () => rig.played.contains(PadiClips.salutation(1)), 'step 1 salutation');
+      f.onEvent(const SanctumEvent(SanctumEventType.padiStepTapped, value: 2));
+      expect(f.hasBufferedTap, isFalse);
+      // The step still waits for its own tap when the wait begins.
+      await drive(rig, () => f.awaitingTap && f.currentStep == 1, 'step 1 tap wait');
+      f.onEvent(const SanctumEvent(SanctumEventType.padiStepTapped, value: 1));
+      await until(() => rig.completedSteps.contains(1), 'step 1 completes on its wait tap');
+      f.stop();
+      await done;
+      f.dispose();
+    });
+  });
+
+  test('scene cues: the sanctum offerings and the closing aarathi, in flow order (Items C+F)', () async {
+    final r = _Rig();
+    r.flow.setHandsOn(false);
+    await r.flow.start();
+    final cues = [for (final c in r.sent.where((c) => c.type == 'cue')) c.payload['cue'] as String];
+    expect(cues, ['pour', 'flowers', 'offerTray', 'bell', 'aartiCircle'],
+        reason: 'abhishekam pour, archana flowers, naivedyam tray — then the closing aarathi: one bell at the round\'s start, then the plate circles');
+    r.flow.dispose();
   });
 }
 
