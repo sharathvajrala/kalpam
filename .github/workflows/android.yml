@@ -30,6 +30,7 @@ jobs:
     uses: ./.github/workflows/unity-export.yml
     with:
       targets: '["android"]'
+      padi: 'true'
     secrets: inherit
 
   build:
