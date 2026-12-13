@@ -83,11 +83,18 @@ void main() {
     await t.tap(find.byKey(const ValueKey('vratam-tab-udyapanam')));
     await t.pumpAndSettle();
     expect(find.text('Udyapana Sankalpam'), findsOneWidget);
-    // Vidhanam: the pooja itself, with a real Begin.
+    // Vidhanam: the pooja itself, with a real Begin. Since build 1.2.5
+    // the tab lists the 12-step daily Archana, so the Begin sits below
+    // the fold — drag the outline until the lazy list builds it.
     await t.ensureVisible(find.byKey(const ValueKey('vratam-tab-vidhanam')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('vratam-tab-vidhanam')));
     await t.pumpAndSettle();
+    final outline = find.ancestor(of: find.text('Moola Mantram'), matching: find.byType(ListView));
+    for (var i = 0; i < 15 && find.byKey(const ValueKey('vidhanam-begin')).evaluate().isEmpty; i++) {
+      await t.drag(outline, const Offset(0, -400));
+      await t.pump(const Duration(milliseconds: 200));
+    }
     expect(find.byKey(const ValueKey('vidhanam-begin')), findsOneWidget);
   });
 
@@ -112,7 +119,7 @@ void main() {
     expect(state.deekshas['ayyappa_mandala'], isNull, reason: 'the Pournami card joins Satyanarayana, not Mandala');
   });
 
-  testWidgets('Udyapanam runs Darshan-only: Watch badge, no mode switch, no do-it-for-me (founder rule, 5 Dec 2026)', (t) async {
+  testWidgets('Vratam Vidhanam runs Darshan-only: Watch badge, no mode switch, no do-it-for-me (founder rule, 5 Dec 2026)', (t) async {
     PoojaScreen.debugUseSensors = false;
     final state = await boot(t);
     await t.pumpWidget(KalpamApp(state: state));
@@ -128,6 +135,13 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('vratam-tab-vidhanam')));
     await t.pumpAndSettle();
+    // Build 1.2.5: the Begin sits below the 12-step Archana outline —
+    // drag until the lazy list builds it.
+    final outline = find.ancestor(of: find.text('Moola Mantram'), matching: find.byType(ListView));
+    for (var i = 0; i < 15 && find.byKey(const ValueKey('vidhanam-begin')).evaluate().isEmpty; i++) {
+      await t.drag(outline, const Offset(0, -400));
+      await t.pump(const Duration(milliseconds: 200));
+    }
     await t.ensureVisible(find.byKey(const ValueKey('vidhanam-begin')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('vidhanam-begin')));
@@ -135,7 +149,7 @@ void main() {
       await t.pump(const Duration(milliseconds: 100));
     }
     final s = PoojaScreen.debugSession.value!;
-    expect(s.vidhanam.isVratam, isTrue, reason: 'the Udyapanam vidhanam is a vratam flow');
+    expect(s.vidhanam.isVratam, isTrue, reason: 'the launched vidhanam is a vratam flow');
     expect(s.mode, PoojaMode.watch, reason: 'a vratam has no Hands-on variant');
     expect(s.modeLocked, isTrue);
     expect(find.byKey(const Key('mode-badge-watch')), findsOneWidget);

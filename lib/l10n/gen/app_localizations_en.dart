@@ -528,6 +528,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The Udyapanam is the conclusion of the vratam. Its closing steps are the last steps of the Vidhanam itself — when the Vidhanam is complete, the vratam is complete.';
 
   @override
+  String get udyapanamClosingIntro =>
+      'The Udyapanam is the conclusion of the deeksha. When the vratam\'s days are complete, perform these closing steps here — with them, the deeksha is complete.';
+
+  @override
   String get fasting => 'Fasting';
 
   @override

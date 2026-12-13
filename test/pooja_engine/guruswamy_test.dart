@@ -280,8 +280,8 @@ void main() {
       }
       expect(t['file'], startsWith('assets/audio/guruswamy/$g-'), reason: id);
     }
-    expect(gs.where((t) => (t['id'] as String).startsWith('audio.gs.ayyappa.')).length, 94,
-        reason: 'archana_108 removed (it was step 24 under a second name); +3 on 2 Dec 2026: the spoken pushpam / bell / coconut instructions of the everyday flow; +1: the full 108 Saranam chant track (WS4); +1: the 108 Saranam song version (founder-approved 2 Dec 2026); +27 on 6 Dec 2026 (build 1.2.0): the Padi Pooja spoken clips, audio.gs.ayyappa.padi.*; −1 on 6 Dec 2026 (build 1.0.3): the spoken Sharanu Ghosha track removed on the founder\'s ruling — the song version only; +20 on 8 Dec 2026 (Padi scene-completion batch, manifest v11): the 18 fuller step-meaning clips and the instr_abhishekam / instr_naivedyam narration (vidhanam study G-2/G-3)');
+    expect(gs.where((t) => (t['id'] as String).startsWith('audio.gs.ayyappa.')).length, 95,
+        reason: 'archana_108 removed (it was step 24 under a second name); +3 on 2 Dec 2026: the spoken pushpam / bell / coconut instructions of the everyday flow; +1: the full 108 Saranam chant track (WS4); +1: the 108 Saranam song version (founder-approved 2 Dec 2026); +27 on 6 Dec 2026 (build 1.2.0): the Padi Pooja spoken clips, audio.gs.ayyappa.padi.*; −1 on 6 Dec 2026 (build 1.0.3): the spoken Sharanu Ghosha track removed on the founder\'s ruling — the song version only; +20 on 8 Dec 2026 (Padi scene-completion batch, manifest v11): the 18 fuller step-meaning clips and the instr_abhishekam / instr_naivedyam narration (vidhanam study G-2/G-3); +1 on 13 Dec 2026 (build 1.2.5): the Mandala Deeksha udyapanam mala-removal instruction (audio.gs.ayyappa.mandala.instr_mala_removal)');
     expect(gs.any((t) => t['id'] == 'audio.gs.ayyappa.archana_108'), isFalse);
     // Bed gain, named per track in the manifest. The 2 Dec 2026 standard
     // was a uniform 0.04. Founder order 5 Dec 2026 (build 28) supersedes
@@ -303,6 +303,10 @@ void main() {
           // The Dec-5 Padi set (salutations, instr_*) stays at its 0.04.
           (base.startsWith('padi-step-') && base.endsWith('-meaning.mp3')) ||
           base == 'padi-instr-abhishekam.mp3' ||
+          // Build 1.2.5 (13 Dec 2026): the Mandala udyapanam's
+          // mala-removal instruction was rendered at the Ayyappa gain
+          // 0.012 per the batch brief (the step's own pack text).
+          base == 'mandala-instr-mala-removal.mp3' ||
           base == 'padi-instr-naivedyam.mp3';
     }
 

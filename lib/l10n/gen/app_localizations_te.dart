@@ -528,6 +528,10 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఉద్యాపనం వ్రతం ముగింపు. దాని చివరి అడుగులు విధానంలోని చివరి అడుగులే — విధానం పూర్తయితే వ్రతం పూర్తయినట్టే.';
 
   @override
+  String get udyapanamClosingIntro =>
+      'ఉద్యాపనం దీక్ష ముగింపు. వ్రత దినాలు పూర్తయిన తరువాత ఈ ముగింపు అడుగులు ఇక్కడే చేయండి — వీటితో దీక్ష పూర్తవుతుంది.';
+
+  @override
   String get fasting => 'ఉపవాస నియమాలు';
 
   @override

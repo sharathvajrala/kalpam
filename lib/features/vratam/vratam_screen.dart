@@ -20,6 +20,7 @@ import '../../app/app_state.dart';
 import '../../app/theme.dart';
 import '../../core/content/localized.dart';
 import '../../core/content/models.dart';
+import '../../core/content/pack_repository.dart';
 import '../../core/voice/recitation.dart';
 import '../../pooja_engine/pooja_session.dart';
 import '../../pooja_engine/screen_awake.dart';
@@ -371,11 +372,41 @@ class _SamagriTab extends StatelessWidget {
 
 // ------------------------------------------------------------------ Vidhanam
 
+/// The vratam's DAILY vidhanam, when its pack declares one
+/// (`vidhanamPoojaId`) against a registry deity — founder decision,
+/// 13 Dec 2026 (build 1.2.5): the Mandala Deeksha's daily Vidhanam is
+/// not a separate flow and not the Shodasha pooja; it is the everyday
+/// 5-minute Ayyappa Archana, the deity's own Archana choice
+/// ([PoojaChoices.archanaId]), kept as the deeksha's daily routine.
+/// 'archana5' resolves to the deity's Archana choice; any other declared
+/// id resolves to the deity pooja of that id. The steps are re-wrapped
+/// as a vratam flow (Darshan-only, engine-enforced) under the vratam's
+/// own id. Null when the pack declares nothing resolvable — its own
+/// `udyapanam` steps then ARE its vidhanam (Satyanarayana: the full
+/// 77-step flow lives under that key, SATYANARAYANA-TEXT-VERIFIED §4)
+/// and both tabs keep their original behaviour.
+PoojaVidhanam? dailyVidhanamFor(PackRepository repo, VratamPack vratam) {
+  final deity = repo.deities[vratam.deityId];
+  if (deity == null) return null;
+  if (vratam.vidhanamPoojaId == PoojaChoices.archanaId) {
+    for (final c in PoojaChoices.of(repo, deity)) {
+      if (c.id == PoojaChoices.archanaId) {
+        return PoojaVidhanam(id: '${vratam.id}:vidhanam', name: c.vidhanam.name, lengthMin: c.vidhanam.lengthMin, steps: c.vidhanam.steps, kind: PoojaFlowKind.vratam);
+      }
+    }
+    return null;
+  }
+  final p = deity.pooja(vratam.vidhanamPoojaId);
+  if (p == null) return null;
+  return PoojaVidhanam(id: '${vratam.id}:vidhanam', name: p.name, lengthMin: p.lengthMin, steps: p.steps, kind: PoojaFlowKind.vratam);
+}
+
 /// The Vidhanam tab: the vratam's pooja itself — its steps in order and
-/// the door into the sanctum. (The pack stores the flow under its
-/// `udyapanam` key and the launched [PoojaVidhanam] keeps that id; the
-/// founder's section order names this tab for what the devotee does
-/// here — the vidhanam.)
+/// the door into the sanctum. A pack that declares a daily vidhanam
+/// (Mandala → the everyday Archana) lists and launches THAT here, and
+/// its closing steps live in the Udyapanam tab; a pack without one
+/// stores its whole vidhanam under its `udyapanam` key and the launched
+/// [PoojaVidhanam] keeps that id (Satyanarayana, unchanged).
 class _VidhanamTab extends StatelessWidget {
   const _VidhanamTab({required this.vratam});
   final VratamPack vratam;
@@ -389,13 +420,15 @@ class _VidhanamTab extends StatelessWidget {
     // Ayyappa); otherwise the pack's own sanctum host (Satyanarayana,
     // build 28) — its pooja opens its own sanctum and plate.
     final deity = app.repo.deities[vratam.deityId] ?? vratam.sanctumHost;
+    final daily = dailyVidhanamFor(app.repo, vratam);
+    final steps = daily?.steps ?? vratam.udyapanam;
     final done = r?.completedAt != null;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
       children: [
         GoldCard(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            for (final (i, s) in vratam.udyapanam.indexed)
+            for (final (i, s) in steps.indexed)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -420,6 +453,37 @@ class _VidhanamTab extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(child: Text(context.l.poojaComplete, style: tt.titleMedium)),
             ]),
+          )
+        else if (r != null && deity != null && daily != null)
+          FilledButton.icon(
+            key: const ValueKey('vidhanam-begin'),
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                fullscreenDialog: true,
+                builder: (_) => PoojaScreen(
+                  deity: deity,
+                  // The deeksha's daily routine, launched in Darshan
+                  // mode — vratams have no Hands-on variant (founder
+                  // rule, 5 Dec 2026; the engine enforces it too, see
+                  // modeForFlow).
+                  vidhanam: daily,
+                  mode: PoojaMode.watch,
+                  sankalpamText: app.sankalpam(deity: deity, vratam: vratam).full,
+                  // Finishing the day's Archana marks the day's pooja in
+                  // the tracker (the pack's morning "pooja" check, where
+                  // it carries one) — it does NOT complete the deeksha;
+                  // only the Udyapanam does (founder, 13 Dec 2026).
+                  onCompleted: () {
+                    if (vratam.morningChecklist.any((c) => c.id == 'pooja')) {
+                      unawaited(app.markCheck(vratam.id, 'm:pooja'));
+                    }
+                  },
+                ),
+              ),
+            ),
+            icon: const Icon(Icons.temple_hindu_outlined),
+            label: Text(context.l.beginPooja),
           )
         else if (r != null && deity != null)
           FilledButton.icon(
@@ -458,11 +522,14 @@ class _VidhanamTab extends StatelessWidget {
 
 // ------------------------------------------------------------------ Udyapanam
 
-/// The Udyapanam tab: the conclusion of the vratam. The verified vidhi
-/// carries no separate concluding rite — the vratam ends inside the
-/// Vidhanam, with its closing steps (SATYANARAYANA-TEXT-VERIFIED §4) —
-/// so this tab shows those closing steps and the completion state, and
-/// points the devotee to the Vidhanam tab to perform them.
+/// The Udyapanam tab: the conclusion of the vratam. Two shapes:
+/// a pack with a daily vidhanam (Mandala) keeps its closing steps HERE,
+/// with their own Begin — performing them is what completes the
+/// deeksha (founder, 13 Dec 2026). A pack without one follows the
+/// verified vidhi: no separate concluding rite — the vratam ends inside
+/// the Vidhanam, with its closing steps (SATYANARAYANA-TEXT-VERIFIED
+/// §4) — so its tab shows those closing steps and the completion state,
+/// and points the devotee to the Vidhanam tab to perform them.
 class _UdyapanamTab extends StatelessWidget {
   const _UdyapanamTab({required this.vratam, required this.onVidhanam});
   final VratamPack vratam;
@@ -481,7 +548,78 @@ class _UdyapanamTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = context.app;
     final tt = Theme.of(context).textTheme;
-    final done = app.deekshas[vratam.id]?.completedAt != null;
+    final r = app.deekshas[vratam.id];
+    final done = r?.completedAt != null;
+    if (dailyVidhanamFor(app.repo, vratam) != null) {
+      // Mandala shape: the closing steps live here, with their own
+      // Begin; completing THIS flow completes the deeksha.
+      final deity = app.repo.deities[vratam.deityId] ?? vratam.sanctumHost;
+      return ListView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+        children: [
+          GoldCard(
+            child: Text(context.l.udyapanamClosingIntro, style: tt.bodyMedium?.copyWith(height: 1.6)),
+          ),
+          const SizedBox(height: 12),
+          GoldCard(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              for (final (i, s) in _closing.indexed)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    CircleAvatar(radius: 13, backgroundColor: K.goldSoft, child: Text('${i + 1}', style: tt.labelMedium?.copyWith(color: K.maroon))),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        BiL(s.title, style: tt.titleSmall?.copyWith(color: K.maroon)),
+                        Text(context.t(s.instruction), style: tt.bodySmall),
+                      ]),
+                    ),
+                  ]),
+                ),
+            ]),
+          ),
+          const SizedBox(height: 16),
+          if (done)
+            GoldCard(
+              key: const ValueKey('udyapanam-done'),
+              child: Row(children: [
+                const Icon(Icons.check_circle, color: K.success),
+                const SizedBox(width: 10),
+                Expanded(child: Text(context.l.poojaComplete, style: tt.titleMedium)),
+              ]),
+            )
+          else if (r != null && deity != null)
+            FilledButton.icon(
+              key: const ValueKey('udyapanam-begin'),
+              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  fullscreenDialog: true,
+                  builder: (_) => PoojaScreen(
+                    deity: deity,
+                    // The deeksha's closing rite: a vratam flow, Darshan
+                    // mode only (founder rule, 5 Dec 2026).
+                    vidhanam: PoojaVidhanam(id: '${vratam.id}:udyapanam', name: LocalizedText({'en': context.l.vidhanam, 'te': context.l2.vidhanam}), lengthMin: 5, steps: vratam.udyapanam, kind: PoojaFlowKind.vratam),
+                    mode: PoojaMode.watch,
+                    sankalpamText: app.sankalpam(deity: deity, vratam: vratam).full,
+                    onCompleted: () => app.completeDeeksha(vratam.id),
+                  ),
+                ),
+              ),
+              icon: const Icon(Icons.flag),
+              label: Text(context.l.beginUdyapanam),
+            )
+          else
+            FilledButton.icon(
+              key: const ValueKey('udyapanam-join-first'),
+              onPressed: () => showJoinVratamSheet(context, vratam),
+              icon: const Icon(Icons.self_improvement),
+              label: Text(context.l.startDeeksha),
+            ),
+        ],
+      );
+    }
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
       children: [

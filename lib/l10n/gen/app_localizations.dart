@@ -1058,6 +1058,12 @@ abstract class AppLocalizations {
   /// **'The Udyapanam is the conclusion of the vratam. Its closing steps are the last steps of the Vidhanam itself — when the Vidhanam is complete, the vratam is complete.'**
   String get udyapanamIntro;
 
+  /// No description provided for @udyapanamClosingIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The Udyapanam is the conclusion of the deeksha. When the vratam\'s days are complete, perform these closing steps here — with them, the deeksha is complete.'**
+  String get udyapanamClosingIntro;
+
   /// No description provided for @fasting.
   ///
   /// In en, this message translates to:

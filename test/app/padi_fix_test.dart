@@ -213,6 +213,13 @@ void main() {
     await t.ensureVisible(find.byKey(const ValueKey('vratam-tab-vidhanam')));
     await t.tap(find.byKey(const ValueKey('vratam-tab-vidhanam')));
     await pumpN(t);
+    // Build 1.2.5: the Begin sits below the 12-step Archana outline —
+    // drag until the lazy list builds it.
+    final outline = find.ancestor(of: find.text('Moola Mantram'), matching: find.byType(ListView));
+    for (var i = 0; i < 15 && find.byKey(const ValueKey('vidhanam-begin')).evaluate().isEmpty; i++) {
+      await t.drag(outline, const Offset(0, -400));
+      await t.pump(const Duration(milliseconds: 200));
+    }
     await t.ensureVisible(find.byKey(const ValueKey('vidhanam-begin')));
     await t.tap(find.byKey(const ValueKey('vidhanam-begin')));
     await pumpN(t);

@@ -214,7 +214,7 @@
    "te": "శ్రీ అయ్యప్ప స్వామి మండల దీక్షను నిష్ఠతో ఆచరించి శబరిమలలో స్వామి దర్శనం పొందుటకు"
   }
  },
- "vidhanamPoojaId": "shodasha",
+ "vidhanamPoojaId": "archana5",
  "katha": [
   {
    "chapter": 1,
@@ -265,8 +265,15 @@
      "en": "Listen to the closing Sankalpam of your deeksha.",
      "te": "దీక్ష ముగింపు సంకల్పం వినండి."
     },
+    "voice": "manifest://audio.gs.ayyappa.step_05",
     "action": "tap",
-    "autoDurationSec": 20
+    "autoDurationSec": 96.46,
+    "voiceSplit": {
+     "opening": "manifest://audio.gs.ayyappa.opening",
+     "beforeName": "manifest://audio.gs.ayyappa.step_05a",
+     "afterName": "manifest://audio.gs.ayyappa.step_05b",
+     "prompt": "manifest://audio.gs.ayyappa.step_05_prompt"
+    }
    },
    {
     "upachara": "aarti",
@@ -278,6 +285,7 @@
      "en": "Wave the aarti three times.",
      "te": "మూడుసార్లు హారతి ఇవ్వండి."
     },
+    "voice": "manifest://audio.gs.ayyappa.step_29",
     "action": "drag_circle",
     "target": 3,
     "autoDurationSec": 20
@@ -292,6 +300,7 @@
      "en": "With your Guruswamy's blessing, remove the mala and offer it to the Lord.",
      "te": "గురుస్వామి ఆశీస్సులతో మాల తీసి స్వామికి సమర్పించండి."
     },
+    "voice": "manifest://audio.gs.ayyappa.mandala.instr_mala_removal",
     "action": "tap",
     "autoDurationSec": 15
    }

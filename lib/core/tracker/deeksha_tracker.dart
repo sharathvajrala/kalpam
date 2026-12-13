@@ -50,6 +50,13 @@ class DeekshaRecord {
     if (!s.remove(id)) s.add(id);
   }
 
+  /// Marks [id] as kept on [day] (idempotent — unlike [toggle] it never
+  /// un-marks). Used when the app itself witnesses the observance, e.g.
+  /// the devotee completing the day's pooja inside the app.
+  void mark(DateTime day, String id) {
+    checks.putIfAbsent(iso(civil(day)), () => <String>{}).add(id);
+  }
+
   /// A day counts as kept when every required morning+evening item was ticked.
   bool dayKept(DateTime day, Iterable<String> requiredIds) =>
       requiredIds.every(checksOn(day).contains);

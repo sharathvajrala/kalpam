@@ -360,6 +360,18 @@ class AppState extends ChangeNotifier {
     await _saveDeeksha(r);
   }
 
+  /// Marks a checklist item kept for [day] without ever un-marking it
+  /// (the app witnessed the observance itself — e.g. the day's pooja was
+  /// completed in the sanctum). No-op when already marked.
+  Future<void> markCheck(String vratamId, String itemId, {DateTime? day}) async {
+    final r = deekshas[vratamId];
+    if (r == null) return;
+    final d = day ?? today;
+    if (r.checksOn(d).contains(itemId)) return;
+    r.mark(d, itemId);
+    await _saveDeeksha(r);
+  }
+
   Future<void> completeDeeksha(String vratamId) async {
     final r = deekshas[vratamId];
     if (r == null) return;
