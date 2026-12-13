@@ -433,6 +433,37 @@ TrackPlayer Function()? debugRecordingPlayer;
 /// Recording players for programs (null on web previews).
 TrackPlayer Function()? get recordingPlayer => debugRecordingPlayer ?? (kIsWeb ? null : JustAudioTrack.new);
 
+/// just_audio for a streamed recording (the weekly Ghanta Naadam brief
+/// MP3, hosted with the website). Same contract as [JustAudioTrack];
+/// only the source differs. Interruptions are handled centrally above.
+class JustAudioUrlTrack implements TrackPlayer {
+  final _p = AudioPlayer(handleInterruptions: false);
+  @override
+  Future<Duration?> load(String url) => _p.setAudioSource(AudioSource.uri(Uri.parse(url)));
+  @override
+  Future<void> play() async => unawaited(_p.play());
+  @override
+  Future<void> pause() => _p.pause();
+  @override
+  Future<void> seek(Duration d) => _p.seek(d);
+  @override
+  Future<void> setVolume(double v) => _p.setVolume(v);
+  @override
+  Duration get position => _p.position;
+  @override
+  Duration? get duration => _p.duration;
+  @override
+  bool get completed => _p.processingState == ProcessingState.completed;
+  @override
+  Future<void> dispose() => _p.dispose();
+}
+
+/// Test seam: replaces the streamed-recording player.
+TrackPlayer Function()? debugUrlTrackPlayer;
+
+/// Streamed-recording players (null on web previews).
+TrackPlayer Function()? get urlTrackPlayer => debugUrlTrackPlayer ?? (kIsWeb ? null : JustAudioUrlTrack.new);
+
 /// just_audio's gapless playlist for a [SequenceProgram]: every segment is
 /// prepared up front, so each join is preloaded; loop and shuffle are off.
 class JustAudioSequence implements SequencePlayer {

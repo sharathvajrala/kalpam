@@ -10,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/app_scope.dart';
 import '../../app/theme.dart';
+import '../news/temple_news_strip.dart';
 import 'temple.dart';
 
 class TempleDetailScreen extends StatelessWidget {
@@ -54,6 +55,10 @@ class TempleDetailScreen extends StatelessWidget {
             ),
           ),
           if (temple.nextSeva(templeLocalNow()) case final next?) SliverToBoxAdapter(child: _nextSevaStrip(context, next)),
+          // This temple's latest news from the hosted News feed
+          // (build 1.2.4); renders nothing when the feed holds no
+          // item for this temple.
+          SliverToBoxAdapter(child: TempleNewsStrip(templeId: temple.id)),
           for (final (id, label, body) in sections)
             SliverToBoxAdapter(
               child: Padding(

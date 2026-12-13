@@ -67,6 +67,38 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఆలయ కార్యక్రమం గురించి తెలుసా? మాకు చెప్పండి — మేము ధృవీకరించిన తర్వాతే జాబితా చేస్తాము';
 
   @override
+  String get tabNews => 'వార్తలు';
+
+  @override
+  String get newsDisclaimer =>
+      'అధికారిక ఆలయ వనరుల నుండి సేకరించిన దేవాలయ వార్తలు, కల్పం సారాంశంగా అందిస్తుంది. ఏ వార్తనైనా నొక్కితే అసలు మూలం తెరుచుకుంటుంది.';
+
+  @override
+  String get newsEmpty => 'ప్రస్తుతం దేవాలయ వార్తలు లేవు.';
+
+  @override
+  String get newsLoadFailed =>
+      'వార్తలు లోడ్ కాలేదు. దయచేసి మీ కనెక్షన్ చూడండి.';
+
+  @override
+  String get newsRetry => 'మళ్ళీ ప్రయత్నించండి';
+
+  @override
+  String get newsSource => 'మూలం';
+
+  @override
+  String get newsLatest => 'తాజా వార్తలు';
+
+  @override
+  String get newsNew => 'కొత్తది';
+
+  @override
+  String get briefTitle => 'ఘంటా నాదం — దేవాలయ వార్తలు';
+
+  @override
+  String get briefOffline => 'వినడానికి ఇంటర్నెట్‌కు కనెక్ట్ అవ్వండి';
+
+  @override
   String get subhodayam => 'శుభోదయం';
 
   @override

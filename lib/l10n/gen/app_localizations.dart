@@ -206,6 +206,66 @@ abstract class AppLocalizations {
   /// **'Know of a temple event? Tell us — we verify it before listing.'**
   String get eventsSubmitDesc;
 
+  /// No description provided for @tabNews.
+  ///
+  /// In en, this message translates to:
+  /// **'News'**
+  String get tabNews;
+
+  /// No description provided for @newsDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple news from official temple sources, summarised by Kalpam. Tap any item to read the original.'**
+  String get newsDisclaimer;
+
+  /// No description provided for @newsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No temple news right now.'**
+  String get newsEmpty;
+
+  /// No description provided for @newsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'News could not be loaded. Please check your connection.'**
+  String get newsLoadFailed;
+
+  /// No description provided for @newsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get newsRetry;
+
+  /// No description provided for @newsSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get newsSource;
+
+  /// No description provided for @newsLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest news'**
+  String get newsLatest;
+
+  /// No description provided for @newsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get newsNew;
+
+  /// No description provided for @briefTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ghanta Naadam — Temple News'**
+  String get briefTitle;
+
+  /// No description provided for @briefOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the internet to listen'**
+  String get briefOffline;
+
   /// No description provided for @subhodayam.
   ///
   /// In en, this message translates to:

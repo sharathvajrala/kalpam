@@ -67,6 +67,38 @@ class AppLocalizationsEn extends AppLocalizations {
       'Know of a temple event? Tell us — we verify it before listing.';
 
   @override
+  String get tabNews => 'News';
+
+  @override
+  String get newsDisclaimer =>
+      'Temple news from official temple sources, summarised by Kalpam. Tap any item to read the original.';
+
+  @override
+  String get newsEmpty => 'No temple news right now.';
+
+  @override
+  String get newsLoadFailed =>
+      'News could not be loaded. Please check your connection.';
+
+  @override
+  String get newsRetry => 'Try again';
+
+  @override
+  String get newsSource => 'Source';
+
+  @override
+  String get newsLatest => 'Latest news';
+
+  @override
+  String get newsNew => 'New';
+
+  @override
+  String get briefTitle => 'Ghanta Naadam — Temple News';
+
+  @override
+  String get briefOffline => 'Connect to the internet to listen';
+
+  @override
   String get subhodayam => 'Subhodayam';
 
   @override

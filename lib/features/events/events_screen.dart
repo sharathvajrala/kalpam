@@ -4,25 +4,179 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/app_scope.dart';
 import '../../app/theme.dart';
+import '../news/news_freshness.dart';
+import '../news/news_repository.dart';
+import '../news/news_screen.dart';
+import '../news/temple_news_item.dart';
 import 'events_repository.dart';
 import 'kalpam_event.dart';
 import 'submit_event_link.dart';
 
-/// Events tab (build 28): curated temple and community listings from the
-/// hosted feed, for the user's Panchangam city by default. Kalpam lists,
-/// does not organize — no booking, no payments; event submissions arrive
-/// through the hosted form and are Dwarapalak-gated before listing.
+/// Events tab (build 28), with the News sub-tab beside it since
+/// build 1.2.4 (founder decision, 13 Dec 2026: no new bottom tab —
+/// the reading version of Temple News lives inside Events). The
+/// toggle at the top switches between the curated Events feed and
+/// the Temple News list; a dot on the News side marks an edition
+/// the devotee hasn't read yet (see [NewsFreshnessStore]).
 class EventsScreen extends StatefulWidget {
-  const EventsScreen({super.key, this.repository});
+  const EventsScreen({super.key, this.repository, this.newsRepository});
 
-  /// Injectable for tests; the app uses the hosted feed.
+  /// Injectable for tests; the app uses the hosted feeds.
   final EventsRepository? repository;
+  final NewsRepository? newsRepository;
 
   @override
   State<EventsScreen> createState() => _EventsScreenState();
 }
 
+enum _EventsSection { events, news }
+
 class _EventsScreenState extends State<EventsScreen> {
+  _EventsSection _section = _EventsSection.events;
+  bool _newsIsNew = false;
+  late final NewsRepository _newsRepo = widget.newsRepository ?? NewsRepository();
+  final NewsFreshnessStore _fresh = NewsFreshnessStore();
+
+  @override
+  void initState() {
+    super.initState();
+    _checkNewsFreshness();
+  }
+
+  /// The freshness check runs when the shell builds this tab (at app
+  /// open): cache first, then the fresh download — the marker is
+  /// decided entirely on-device.
+  Future<void> _checkNewsFreshness() async {
+    final cached = await _newsRepo.loadCached();
+    if (cached != null) await _evalFreshness(cached);
+    final fresh = await _newsRepo.refresh();
+    if (fresh != null) await _evalFreshness(fresh);
+  }
+
+  Future<void> _evalFreshness(NewsFeed feed) async {
+    await _fresh.establishIfFirstOpen(feed.editionKey);
+    final isNew = await _fresh.listIsNew(feed.editionKey);
+    if (mounted) setState(() => _newsIsNew = isNew);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+              child: _SubTabToggle(
+                section: _section,
+                newsIsNew: _newsIsNew,
+                onSelect: (s) => setState(() => _section = s),
+              ),
+            ),
+            Expanded(
+              child: _section == _EventsSection.events
+                  ? _EventsView(repository: widget.repository)
+                  : NewsListView(
+                      repository: widget.newsRepository,
+                      onRead: () {
+                        if (_newsIsNew && mounted) setState(() => _newsIsNew = false);
+                      },
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The Events | News sub-tab toggle at the top of the section.
+class _SubTabToggle extends StatelessWidget {
+  const _SubTabToggle({required this.section, required this.newsIsNew, required this.onSelect});
+  final _EventsSection section;
+  final bool newsIsNew;
+  final void Function(_EventsSection) onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return Container(
+      decoration: BoxDecoration(color: K.ivoryDeep.withValues(alpha: 0.7), borderRadius: BorderRadius.circular(24)),
+      padding: const EdgeInsets.all(4),
+      child: Row(
+        children: [
+          _segment(context, key: 'events-subtab-events', label: l.tabEvents, selected: section == _EventsSection.events, onTap: () => onSelect(_EventsSection.events)),
+          _segment(context, key: 'events-subtab-news', label: l.tabNews, selected: section == _EventsSection.news, showDot: newsIsNew, onTap: () => onSelect(_EventsSection.news)),
+        ],
+      ),
+    );
+  }
+
+  Widget _segment(
+    BuildContext context, {
+    required String key,
+    required String label,
+    required bool selected,
+    bool showDot = false,
+    required VoidCallback onTap,
+  }) {
+    final tt = Theme.of(context).textTheme;
+    return Expanded(
+      child: Material(
+        color: selected ? K.maroon : Colors.transparent,
+        borderRadius: BorderRadius.circular(20),
+        child: InkWell(
+          key: ValueKey(key),
+          borderRadius: BorderRadius.circular(20),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 9),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: tt.titleSmall?.copyWith(color: selected ? Colors.white : K.maroon, fontWeight: FontWeight.w700),
+                  ),
+                ),
+                if (showDot) ...[
+                  const SizedBox(width: 6),
+                  Container(
+                    key: const Key('news-subtab-new-dot'),
+                    width: 8,
+                    height: 8,
+                    decoration: const BoxDecoration(color: K.saffron, shape: BoxShape.circle),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The Events list itself (build 28): curated temple and community
+/// listings from the hosted feed, for the user's Panchangam city by
+/// default. Kalpam lists, does not organize — no booking, no
+/// payments; event submissions arrive through the hosted form and are
+/// Dwarapalak-gated before listing.
+class _EventsView extends StatefulWidget {
+  const _EventsView({this.repository});
+
+  /// Injectable for tests; the app uses the hosted feed.
+  final EventsRepository? repository;
+
+  @override
+  State<_EventsView> createState() => _EventsViewState();
+}
+
+class _EventsViewState extends State<_EventsView> {
   late final EventsRepository _repo = widget.repository ?? EventsRepository();
   List<KalpamEvent>? _events;
   String? _city;
@@ -71,34 +225,30 @@ class _EventsScreenState extends State<EventsScreen> {
     ];
 
     if (events == null) {
-      return Scaffold(
-        body: SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-            children: [
-              ...header,
-              const SizedBox(height: 36),
-              Center(
-                child: _failed
-                    ? Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(l.eventsLoadFailed, style: tt.bodyLarge, textAlign: TextAlign.center),
-                          const SizedBox(height: 12),
-                          OutlinedButton(
-                            onPressed: () {
-                              setState(() => _failed = false);
-                              _load();
-                            },
-                            child: Text(l.eventsRetry),
-                          ),
-                        ],
-                      )
-                    : const CircularProgressIndicator(),
-              ),
-            ],
+      return ListView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+        children: [
+          ...header,
+          const SizedBox(height: 36),
+          Center(
+            child: _failed
+                ? Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(l.eventsLoadFailed, style: tt.bodyLarge, textAlign: TextAlign.center),
+                      const SizedBox(height: 12),
+                      OutlinedButton(
+                        onPressed: () {
+                          setState(() => _failed = false);
+                          _load();
+                        },
+                        child: Text(l.eventsRetry),
+                      ),
+                    ],
+                  )
+                : const CircularProgressIndicator(),
           ),
-        ),
+        ],
       );
     }
 
@@ -110,40 +260,36 @@ class _EventsScreenState extends State<EventsScreen> {
         : (cities.isEmpty ? null : cities.first);
     final shown = _city == null ? events : [for (final e in events) if (e.city == _city) e];
 
-    return Scaffold(
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-          children: [
-            ...header,
-            if (cities.length > 1)
-              SizedBox(
-                height: 40,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  children: [
-                    for (final c in cities)
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: ChoiceChip(
-                          label: Text(c),
-                          selected: c == _city,
-                          onSelected: (_) => setState(() => _city = c),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            const SizedBox(height: 8),
-            if (shown.isEmpty)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 32),
-                child: Text(l.eventsNoListings, textAlign: TextAlign.center, style: tt.bodyLarge),
-              ),
-            for (final e in shown) _EventCard(event: e),
-          ],
-        ),
-      ),
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+      children: [
+        ...header,
+        if (cities.length > 1)
+          SizedBox(
+            height: 40,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: [
+                for (final c in cities)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      label: Text(c),
+                      selected: c == _city,
+                      onSelected: (_) => setState(() => _city = c),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        const SizedBox(height: 8),
+        if (shown.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 32),
+            child: Text(l.eventsNoListings, textAlign: TextAlign.center, style: tt.bodyLarge),
+          ),
+        for (final e in shown) _EventCard(event: e),
+      ],
     );
   }
 }

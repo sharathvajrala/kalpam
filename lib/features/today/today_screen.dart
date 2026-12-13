@@ -13,6 +13,7 @@ import '../../core/rituals/daily_rituals.dart';
 import '../common/deity_avatar.dart';
 import '../common/god_picker.dart';
 import '../elder/elder_mode.dart';
+import '../news/ghanta_naadam_card.dart';
 import '../rituals/ritual_screen.dart';
 import '../rituals/rituals_card.dart';
 import '../grantham/chant_player_screen.dart';
@@ -40,6 +41,9 @@ class TodayScreen extends StatelessWidget {
         children: [
           const _GreetingHeader(),
           const SizedBox(height: 14),
+          // The week's Ghanta Naadam brief (build 1.2.4): renders only
+          // when the News feed carries a brief block.
+          const GhantaNaadamCard(),
           if (app.elderMode) ...[const ElderTodayCard(), const SizedBox(height: 14)],
           const AyyappaPoojaTile(),
           const SizedBox(height: 14),
